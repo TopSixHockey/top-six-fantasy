@@ -13,7 +13,8 @@ Posts only when the repository variable X_POSTING is "true" and the four X secre
   python lineups/post_ncaa.py --test KEY      post ONE real test card ("TEST (please ignore)") for e.g. ncaa_michigan
   python lineups/post_ncaa.py --force KEY     post that team's current lineup now, even if it was posted before
 """
-import datetime, hashlib, os, re, sys
+import datetime, hashlib, json, os, re, sys, urllib.request
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import post_to_x as X
@@ -40,11 +41,122 @@ READ = """() => Object.keys(L).filter(k => k.indexOf('ncaa_') === 0).map(k => ({
 
 def caption(item):
     d = datetime.date.fromisoformat(item["date_only"])
+    when_line = "%s %d" % (d.strftime("%b"), d.day)
+    if item.get("local"):
+        when, ab = X.local_when(item)
+        when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
     tags = ["#NCAAHockey", "#NCHC" if item["key"] in NCHC_KEYS else "#BigTen"] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
-    return "\U0001F3D2 %s lines %s %s\n%s %d\n\n%s" % (item["team"], item["vsat"], item["opp"], d.strftime("%b"), d.day, " ".join(tags))
+    return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
 
 X.caption = caption   # post_item() builds its text with this
+
+
+ESPN_ID = {
+    "ncaa_michigan": 130, "ncaa_michiganstate": 127, "ncaa_notredame": 87, "ncaa_ohiostate": 194,
+    "ncaa_wisconsin": 275, "ncaa_minnesota": 135, "ncaa_pennstate": 213, "ncaa_minnesotaduluth": 134,
+    "ncaa_miamioh": 193, "ncaa_denver": 2172, "ncaa_northdakota": 155, "ncaa_westernmichigan": 2711,
+    "ncaa_coloradocollege": 2144, "ncaa_omaha": 2437, "ncaa_arizonastate": 9, "ncaa_stthomas": 2900,
+    "ncaa_stcloudstate": 2594,
+}
+# Time zone of each team's own rink (home games). Away and neutral games use the rink's state or province.
+HOME_ZONE = {
+    "ncaa_michigan": "ET", "ncaa_michiganstate": "ET", "ncaa_notredame": "ET", "ncaa_ohiostate": "ET",
+    "ncaa_pennstate": "ET", "ncaa_miamioh": "ET", "ncaa_westernmichigan": "ET",
+    "ncaa_wisconsin": "CT", "ncaa_minnesota": "CT", "ncaa_minnesotaduluth": "CT", "ncaa_northdakota": "CT",
+    "ncaa_omaha": "CT", "ncaa_stthomas": "CT", "ncaa_stcloudstate": "CT",
+    "ncaa_coloradocollege": "MT", "ncaa_denver": "MT", "ncaa_arizonastate": "MST",
+}
+STATE_ZONE = {}
+for _z, _s in {
+    "ET": "ME NH VT MA RI CT NY NJ PA DE MD DC VA WV OH MI NC SC GA FL IN KY ON QC NS NB PE NL",
+    "CT": "IL WI MN IA MO ND SD NE KS OK TX AR LA MS AL TN MB SK",
+    "MT": "CO UT WY MT NM ID AB",
+    "PT": "CA WA OR NV BC",
+    "MST": "AZ",
+    "AKT": "AK",
+}.items():
+    for _x in _s.split():
+        STATE_ZONE[_x] = _z
+ZONE_TZ = {"ET": "America/New_York", "CT": "America/Chicago", "MT": "America/Denver", "MST": "America/Phoenix",
+           "PT": "America/Los_Angeles", "AKT": "America/Anchorage"}
+# post_to_x.local_when() reads these names; the labels below are what shows in the post.
+ZONE_KEY = {"ET": "America/New_York", "CT": "America/Chicago", "MT": "America/Edmonton", "PT": "America/Los_Angeles",
+            "MST": "America/Phoenix", "AKT": "America/Anchorage"}
+X.ZONE_LABEL.setdefault("America/Phoenix", "MST")
+X.ZONE_LABEL.setdefault("America/Anchorage", "AKT")
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def game_time(item):
+    """(puck drop in the rink's own time zone, zone label) from ESPN's team schedule, or None if unknown."""
+    tid = ESPN_ID.get(item["key"])
+    if not tid:
+        return None
+    day = datetime.date.fromisoformat(item["date_only"])
+    url = "https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/%d/schedule?season=%d" % (
+        tid, day.year + 1 if day.month >= 7 else day.year)
+    events = None
+    for _try in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "TopSixHockey-lineup-bot"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                events = json.load(r).get("events", [])
+            break
+        except Exception as e:
+            print("schedule lookup failed:", str(e)[:80])
+            X.time.sleep(3)
+    if events is None:
+        return None
+    cands = []
+    for e in events:
+        try:
+            utc = datetime.datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if utc.astimezone(X.ET).date() == day and e.get("timeValid") is not False:
+            cands.append((e, utc))
+    want = _norm(item["opp"])
+
+    def opp_ok(e):
+        for c in e["competitions"][0].get("competitors", []):
+            t = c.get("team", {})
+            if str(t.get("id")) == str(tid):
+                continue
+            for k in ("displayName", "location", "shortDisplayName", "nickname"):
+                n = _norm(t.get(k))
+                if n and want and (n in want or want in n):
+                    return True
+        return False
+
+    pick = [c for c in cands if opp_ok(c[0])] or (cands if len(cands) == 1 else [])
+    if not pick:
+        return None
+    e, utc = pick[0]
+    comp = e["competitions"][0]
+    home = [c for c in comp.get("competitors", []) if c.get("homeAway") == "home"]
+    lab = None
+    if home and str(home[0].get("team", {}).get("id")) == str(tid) and not comp.get("neutralSite"):
+        lab = HOME_ZONE.get(item["key"])
+    if not lab:
+        lab = STATE_ZONE.get(((comp.get("venue") or {}).get("address") or {}).get("state"))
+    lab = lab or "ET"
+    return utc.astimezone(ZoneInfo(ZONE_TZ[lab])), lab
+
+
+def add_time(it):
+    """Adds the real puck-drop time (local to the rink) so the post says e.g. 7:30 PM CT. No time found -> date only."""
+    got = game_time(it)
+    if not got:
+        print(it["team"], "-> game time not found, posting with the date only")
+        return
+    when, lab = got
+    it["start"] = when.astimezone(datetime.timezone.utc).isoformat()
+    it["zone"] = ZONE_KEY[lab]
+    it["local"] = when.replace(tzinfo=None).isoformat()
 
 
 def game_id(key, vsat, opp, day):
@@ -79,6 +191,7 @@ def main(argv):
             it = by_key.get(argv[1])
             if not it: print("no NCAA lineup for", argv[1]); return 1
             if not creds: print("The four X secrets are not all set."); return 1
+            add_time(it)
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, prefix="TEST (please ignore) – " if mode == "--test" else "", shooter=shooter)
             print(it["team"], "->", out, info)
             if mode == "--force" and out in ("ok", "dup"):
@@ -96,6 +209,7 @@ def main(argv):
             print("X posting is OFF (needs X_POSTING=true and the four X secrets). Would have posted:", ", ".join(i["team"] for i in todo))
             return 0
         for it in todo:
+            add_time(it)
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
             print(it["team"], "->", out, info)
             if out in ("ok", "dup"): state.append(it["id"])
