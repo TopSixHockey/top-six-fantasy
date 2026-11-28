@@ -1339,5 +1339,139 @@
    ]
   },
   "queued": "2026-11-28T17:27:56.048128-05:00"
+ },
+ {
+  "id": "ohl:29250:away",
+  "lg": "ohl",
+  "key": "kingston",
+  "team": "Kingston Frontenacs",
+  "opp": "Barrie Colts",
+  "vsat": "at",
+  "start": "2026-11-28T19:30:00-05:00",
+  "local": "2026-11-28T19:30:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      86,
+      "Alex",
+      "Misiak"
+     ],
+     [
+      10,
+      "Tomas",
+      "Pobezal"
+     ],
+     [
+      36,
+      "Landon",
+      "Wright"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nolan",
+      "Buttar"
+     ],
+     [
+      28,
+      "Ty",
+      "Robar"
+     ],
+     [
+      44,
+      "Cole",
+      "Zurawski"
+     ]
+    ],
+    [
+     [
+      91,
+      "Robin",
+      "Kuzma"
+     ],
+     [
+      41,
+      "Aleks",
+      "Kulemin"
+     ],
+     [
+      74,
+      "Nolan",
+      "Snyder"
+     ]
+    ],
+    [
+     [
+      71,
+      "Roman",
+      "Vanacker"
+     ],
+     [
+      55,
+      "Logan",
+      "Prud'homme"
+     ],
+     [
+      47,
+      "Adam",
+      "Kelly"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      77,
+      "Matthew",
+      "Henderson"
+     ],
+     [
+      27,
+      "Vann",
+      "Williamson"
+     ]
+    ],
+    [
+     [
+      92,
+      "Dante",
+      "D'Andrea"
+     ],
+     [
+      8,
+      "Adam",
+      "Goljer"
+     ]
+    ],
+    [
+     [
+      25,
+      "André",
+      "Mondoux"
+     ],
+     [
+      13,
+      "Gavin",
+      "Christie"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Royden",
+     "Smith"
+    ],
+    [
+     76,
+     "Matthew",
+     "Minchak"
+    ]
+   ]
+  },
+  "queued": "2026-11-28T17:39:14.519883-05:00"
  }
 ]
