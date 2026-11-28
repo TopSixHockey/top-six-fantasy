@@ -13,17 +13,23 @@ on:
     # Wed Dec 16: St. Cloud State 8:00 pm
     - cron: "4-54/10 23 16 12 *"
     - cron: "4-54/10 0 17 12 *"
-    # Tue Dec 29: Western Michigan 3:30 pm, Arizona State 4:00 pm, Michigan State 7:00 pm, Wisconsin 8:30 pm
+    # Tue Dec 29: Western Michigan 3:30 pm, Arizona State 4:00 pm (at UMass), Michigan State 7:00 pm, Wisconsin 8:30 pm
     - cron: "34-54/10 18 29 12 *"
     - cron: "4-54/10 19-23 29 12 *"
     - cron: "4-54/10 0-1 30 12 *"
+    # Mon Feb 1: Northeastern 5:00 pm, Boston College 8:00 pm, Boston University 8:00 pm (Beanpot)
+    - cron: "4-54/10 20-23 1 2 *"
+    - cron: "4-54/10 0-1 2 2 *"
+    # Tue Feb 2: UMass 7:00 pm, Providence 7:00 pm
+    - cron: "4-54/10 22-23 2 2 *"
+    - cron: "4-54/10 0 3 2 *"
   workflow_dispatch:
     inputs:
       hours:
         description: "How many hours back to look for lineup posts"
         default: "48"
       teams:
-        description: "Team keys, comma separated (blank = all 17), e.g. ncaa_michigan,ncaa_denver"
+        description: "Team keys, comma separated (blank = all 25), e.g. ncaa_michigan,ncaa_denver"
         default: ""
       explore:
         description: "Only list each team's recent media posts (no lineup reading)"
@@ -70,7 +76,9 @@ jobs:
           TEAMS_USE="$TEAMS"
           case "$SCHED" in
             *" 16 12 *"|*" 17 12 *") TEAMS_USE="ncaa_stcloudstate" ;;
-            *" 29 12 *"|*" 30 12 *") TEAMS_USE="ncaa_westernmichigan,ncaa_arizonastate,ncaa_michiganstate,ncaa_wisconsin" ;;
+            *" 29 12 *"|*" 30 12 *") TEAMS_USE="ncaa_westernmichigan,ncaa_arizonastate,ncaa_michiganstate,ncaa_wisconsin,ncaa_umass" ;;
+            "4-54/10 20-23 1 2 *"|"4-54/10 0-1 2 2 *") TEAMS_USE="ncaa_northeastern,ncaa_bostoncollege,ncaa_bostonuniversity" ;;
+            "4-54/10 22-23 2 2 *"|"4-54/10 0 3 2 *") TEAMS_USE="ncaa_umass,ncaa_providence" ;;
           esac
           ARGS=""
           if [ "$EXPLORE" = "true" ]; then ARGS="--explore"; fi
