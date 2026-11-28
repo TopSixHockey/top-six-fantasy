@@ -16,5 +16,13 @@
  "ncaa_omaha": "OmahaHKY",
  "ncaa_arizonastate": "SunDevilHockey",
  "ncaa_stthomas": "TommieMHockey",
- "ncaa_stcloudstate": "SCSUHuskies_MH"
+ "ncaa_stcloudstate": "SCSUHuskies_MH",
+ "ncaa_providence": "FriarsHockey",
+ "ncaa_northeastern": "GoNUmhockey",
+ "ncaa_bostonuniversity": "TerrierHockey",
+ "ncaa_vermont": "UVMmhockey",
+ "ncaa_maine": "mainemhockey",
+ "ncaa_unh": "UNHMHOCKEY",
+ "ncaa_bostoncollege": "BC_MHockey",
+ "ncaa_umass": "UMassHockey"
 }
