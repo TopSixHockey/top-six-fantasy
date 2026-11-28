@@ -1209,5 +1209,139 @@
    ]
   },
   "queued": "2026-11-28T17:14:30.287889-05:00"
+ },
+ {
+  "id": "ohl:29257:home",
+  "lg": "ohl",
+  "key": "sudbury",
+  "team": "Sudbury Wolves",
+  "opp": "Oshawa Generals",
+  "vsat": "vs",
+  "start": "2026-11-28T19:05:00-05:00",
+  "local": "2026-11-28T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      71,
+      "Adam",
+      "Nemec"
+     ],
+     [
+      26,
+      "Jan",
+      "Chovan"
+     ],
+     [
+      66,
+      "Jean-Cristoph",
+      "Lemieux"
+     ]
+    ],
+    [
+     [
+      91,
+      "Hudson",
+      "Chitaroni"
+     ],
+     [
+      73,
+      "Kash",
+      "Kwajah"
+     ],
+     [
+      86,
+      "Mason",
+      "Walker"
+     ]
+    ],
+    [
+     [
+      97,
+      "Vladimir",
+      "Provorov"
+     ],
+     [
+      19,
+      "Blake",
+      "Clayton"
+     ],
+     [
+      51,
+      "Kingston",
+      "Harris"
+     ]
+    ],
+    [
+     [
+      96,
+      "Parker",
+      "Smith"
+     ],
+     [
+      9,
+      "Brayden",
+      "Bennett"
+     ],
+     [
+      22,
+      "Norman",
+      "Greene"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      88,
+      "Genc",
+      "Ula"
+     ],
+     [
+      27,
+      "Hudson",
+      "Martin"
+     ]
+    ],
+    [
+     [
+      2,
+      "Finn",
+      "Kearns"
+     ],
+     [
+      93,
+      "Luca",
+      "Blonda"
+     ]
+    ],
+    [
+     [
+      84,
+      "Artem",
+      "Gonchar"
+     ],
+     [
+      18,
+      "Liam",
+      "Ladds"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Bjorn",
+     "Bronas"
+    ],
+    [
+     30,
+     "Owen",
+     "Leonard"
+    ]
+   ]
+  },
+  "queued": "2026-11-28T17:24:12.224397-05:00"
  }
 ]
