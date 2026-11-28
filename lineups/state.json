@@ -286,6 +286,14 @@
   "done": true,
   "flipped": true
  },
+ "ohl:29253:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29253:home": {
+  "done": true,
+  "flipped": false
+ },
  "players_full": "2026-11-28T03:12:41.471058-05:00",
  "qmjhl:32662:away": {
   "done": true,
@@ -479,6 +487,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:33017:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33017:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:33048:away": {
   "done": true,
   "flipped": true
@@ -519,6 +535,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:33111:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33111:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:33144:away": {
   "done": true,
   "flipped": true
@@ -550,6 +574,14 @@
  "qmjhl:33178:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:33179:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33179:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33211:away": {
   "done": true,
