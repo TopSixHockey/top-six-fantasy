@@ -31,7 +31,7 @@ NHL = {
     "VGK": "Vegas Golden Knights", "VEG": "Vegas Golden Knights", "WSH": "Washington Capitals",
     "WAS": "Washington Capitals", "WPG": "Winnipeg Jets",
 }
-PLAYER = re.compile(r'\[(\d+),\s*("(?:[^"\\]|\\.)*"),\s*("(?:[^"\\]|\\.)*")\]')
+PLAYER = re.compile(r'\[(\d+),\s*("(?:[^"\\]|\\.)*"),\s*("(?:[^"\\]|\\.)*")(?:,\s*"[A-Za-z]*")?\]')   # an injured/ill scratch carries a 4th flag, e.g. [43,"A","B","I"]
 
 
 def norm(s):
