@@ -1,8 +1,14 @@
 name: NCAA lines watcher (dry run)
 
-# Manual only for now. Reads the team X lineup posts, has Claude read the graphics and
-# reports what would change. It never edits index.html or posts anything.
+# Reads the team X lineup posts and has Claude read the graphics. Runs by hand, and on a
+# game-day schedule (Thu to Sun evenings and weekend afternoons, Eastern time). Scheduled
+# runs put any new lines on the branch lines/auto-update and open (or refresh) one pull
+# request. Nothing goes live until you merge it.
 on:
+  schedule:
+    - cron: "12 21-23 * * 4,5,6,0"
+    - cron: "12 0-3 * * 5,6,0,1"
+    - cron: "12 17-20 * * 6,0"
   workflow_dispatch:
     inputs:
       hours:
@@ -29,6 +35,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   watch:
@@ -43,31 +50,39 @@ jobs:
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          HOURS: ${{ inputs.hours }}
+          HOURS: ${{ inputs.hours || '8' }}
           TEAMS: ${{ inputs.teams }}
           EXPLORE: ${{ inputs.explore }}
           EXTRA: ${{ inputs.extra }}
-          LIMIT: ${{ inputs.limit }}
-          APPLY: ${{ inputs.apply }}
+          LIMIT: ${{ inputs.limit || '20' }}
+          APPLY: ${{ inputs.apply || github.event_name == 'schedule' }}
         run: |
           ARGS=""
           if [ "$EXPLORE" = "true" ]; then ARGS="--explore"; fi
           if [ "$APPLY" = "true" ]; then ARGS="$ARGS --apply"; fi
           python lineups/ncaa_lines_watch.py --hours "$HOURS" --teams "$TEAMS" --limit "$LIMIT" --extra "$EXTRA" $ARGS
       - name: Open a pull request with the new lines
-        if: ${{ inputs.apply }}
+        if: ${{ inputs.apply || github.event_name == 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- index.html; then echo "No line changes to propose."; exit 0; fi
-          BR="lines/update-$(date -u +%Y%m%d-%H%M)"
+          BR="lines/auto-update"
           git config user.name "Top Six Hockey bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "$BR"
           git add index.html
           git commit -m "Update NCAA lines from team X posts"
-          git push origin "$BR"
-          gh pr create --base main --head "$BR" --title "NCAA lines update $(date -u +%Y-%m-%d)" --body-file lineups/_pr_body.md || echo "Branch $BR is pushed. Open a pull request here: https://github.com/${{ github.repository }}/compare/main...$BR"
+          git push --force origin "$BR"
+          TITLE="NCAA lines update $(date -u +%Y-%m-%d)"
+          if gh pr list --head "$BR" --state open --json number --jq ".[0].number" | grep -q .; then
+            gh pr edit "$BR" --title "$TITLE" --body-file lineups/_pr_body.md
+          elif ! gh pr create --base main --head "$BR" --title "$TITLE" --body-file lineups/_pr_body.md; then
+            T="NCAA lines ready to review"
+            if ! gh issue list --state open --json title --jq ".[].title" | grep -qx "$T"; then
+              gh issue create --title "$T" --body "New lines are ready on the branch $BR. Open a pull request here: https://github.com/${{ github.repository }}/compare/main...$BR?expand=1"
+            fi
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
