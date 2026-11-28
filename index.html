@@ -2288,6 +2288,7 @@ function fillTeams(lg, pick) {
 var start = "barrie";
 try { var saved = localStorage.getItem("ohlTeam"); if (saved && C[saved]) start = saved; } catch (e) {}
 try { var qt = new URLSearchParams(location.search).get("team"); if (qt && C[qt]) start = qt; } catch (e) {}
+if (!lsel.querySelector('option[value="' + divOf(start) + '"]')) start = "barrie";
 lsel.value = divOf(start);
 fillTeams(lsel.value, start);
 lsel.addEventListener("change", function () { fillTeams(lsel.value, null); try { localStorage.setItem("ohlTeam", sel.value); } catch (e) {} render(sel.value); });
