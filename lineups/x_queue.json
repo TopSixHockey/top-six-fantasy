@@ -1343,5 +1343,139 @@
    ]
   },
   "queued": "2026-11-28T17:24:12.224397-05:00"
+ },
+ {
+  "id": "ohl:29255:home",
+  "lg": "ohl",
+  "key": "owensound",
+  "team": "Owen Sound Attack",
+  "opp": "Ottawa 67's",
+  "vsat": "vs",
+  "start": "2026-11-28T19:00:00-05:00",
+  "local": "2026-11-28T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Pierce",
+      "Mbuyi"
+     ],
+     [
+      10,
+      "Max",
+      "Delisle"
+     ],
+     [
+      33,
+      "Jeremy",
+      "Freeman"
+     ]
+    ],
+    [
+     [
+      27,
+      "Jace",
+      "Voortman"
+     ],
+     [
+      93,
+      "Brenner",
+      "Lammens"
+     ],
+     [
+      34,
+      "Harry",
+      "Nansi"
+     ]
+    ],
+    [
+     [
+      7,
+      "Lucas",
+      "Prud'homme"
+     ],
+     [
+      17,
+      "Dillon",
+      "Atkinson"
+     ],
+     [
+      90,
+      "Lucian",
+      "Bernat"
+     ]
+    ],
+    [
+     [
+      88,
+      "Alexander",
+      "Lisi"
+     ],
+     [
+      9,
+      "Ethan",
+      "Kindree"
+     ],
+     [
+      6,
+      "Brody",
+      "Cook"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Julian",
+      "Brown"
+     ],
+     [
+      23,
+      "Cameron",
+      "Merrick"
+     ]
+    ],
+    [
+     [
+      12,
+      "John",
+      "Banks"
+     ],
+     [
+      8,
+      "Caden",
+      "Bell"
+     ]
+    ],
+    [
+     [
+      43,
+      "Max",
+      "Fransen"
+     ],
+     [
+      44,
+      "Adrian",
+      "Manzo"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Ryerson",
+     "Leenders"
+    ],
+    [
+     1,
+     "Dylan",
+     "Durno"
+    ]
+   ]
+  },
+  "queued": "2026-11-28T17:27:56.048128-05:00"
  }
 ]
