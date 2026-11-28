@@ -2144,7 +2144,7 @@ L.ncaa_michiganstate.score = [2, 0]; L.ncaa_michigan.score = [0, 2]; L.ncaa_wisc
   NCAA_HIST[K] = NCAA_HIST[K] || {};
   Object.keys(T).forEach(function (n) { var o = T[n], p = PL[K][n]; if (p) { if (o.cur) p.st = o.cur; if (o.dob) p.dob = o.dob; if (o.nhl) p.nhl = o.nhl; } if (o.hist && o.hist.length) NCAA_HIST[K][n] = o.hist; });
   PL[K][77].nhl = "2022 · Round 6, #167 · Pittsburgh Penguins";
-  PL[K][8].dob = "2006-08-12";
+  PL[K][8].dob = "2006-08-12"; PL[K][8].st = [6, 0, 0, 0, -3, 4];
   PL[K][9].dob = "2004-03-01"; PL[K][9].st = [1, 0, 0, 0, 0, 0];
   PL[K][10].st = [10, 0, 1, 1, -1, 4];
   NCAA_HIST[K][8] = [["2025-26", "Miami", 5, 0, 0, 0, 2, 0]];
