@@ -1216,5 +1216,139 @@
    ]
   },
   "queued": "2026-11-28T17:09:32.619855-05:00"
+ },
+ {
+  "id": "ohl:29255:away",
+  "lg": "ohl",
+  "key": "ottawa",
+  "team": "Ottawa 67's",
+  "opp": "Owen Sound Attack",
+  "vsat": "at",
+  "start": "2026-11-28T19:00:00-05:00",
+  "local": "2026-11-28T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Chase",
+      "Yanni"
+     ],
+     [
+      12,
+      "Spencer",
+      "Bowes"
+     ],
+     [
+      21,
+      "Matthew",
+      "Manza"
+     ]
+    ],
+    [
+     [
+      10,
+      "Nic",
+      "Whitehead"
+     ],
+     [
+      11,
+      "Reid",
+      "Hayes"
+     ],
+     [
+      20,
+      "Lucas",
+      "Balanyk"
+     ]
+    ],
+    [
+     [
+      24,
+      "Teddy",
+      "Spitznagel"
+     ],
+     [
+      25,
+      "Zach",
+      "Houben"
+     ],
+     [
+      17,
+      "Brock",
+      "Chitaroni"
+     ]
+    ],
+    [
+     [
+      37,
+      "Colby",
+      "Coombe"
+     ],
+     [
+      8,
+      "Jaiden",
+      "Newton"
+     ],
+     [
+      9,
+      "Andrew",
+      "Laurin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      13,
+      "Ondrej",
+      "Ruml"
+     ],
+     [
+      2,
+      "Justin",
+      "Handsor"
+     ]
+    ],
+    [
+     [
+      4,
+      "Kaleb",
+      "Dietsch"
+     ],
+     [
+      19,
+      "Kohyn",
+      "Eshkawkogan"
+     ]
+    ],
+    [
+     [
+      27,
+      "Nolan",
+      "Jackson"
+     ],
+     [
+      22,
+      "Jack",
+      "Johnson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Jaeden",
+     "Nelson"
+    ],
+    [
+     31,
+     "Noah",
+     "LaGambina"
+    ]
+   ]
+  },
+  "queued": "2026-11-28T17:14:30.287889-05:00"
  }
 ]
