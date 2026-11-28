@@ -190,6 +190,8 @@ def main(argv):
     shooter = shots.Shooter().__enter__()
     try:
         items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i]
+        if os.environ.get("HE_PUBLIC", "").lower() != "true":   # Hockey East is private for now: never post it
+            items = [i for i in items if i["key"] not in HE_KEYS]
         by_key = {i["key"]: i for i in items}
         state = X.load(STATE, None)
         mode = argv[0] if argv else ""
