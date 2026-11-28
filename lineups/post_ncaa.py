@@ -23,6 +23,9 @@ STATE = os.path.join(X.ROOT, "lineups", "ncaa_x_posted.json")
 # NCHC teams (their posts get #NCHC instead of #BigTen).
 NCHC_KEYS = {"ncaa_minnesotaduluth", "ncaa_miamioh", "ncaa_denver", "ncaa_northdakota", "ncaa_westernmichigan",
              "ncaa_coloradocollege", "ncaa_omaha", "ncaa_arizonastate", "ncaa_stthomas", "ncaa_stcloudstate"}
+# Hockey East teams (their posts get #HockeyEast).
+HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_umass", "ncaa_unh", "ncaa_northeastern",
+           "ncaa_providence", "ncaa_vermont"}
 # Team hashtags for the posts (after #NCAAHockey and #BigTen or #NCHC). Edit here to change them.
 TAGS = {
     "ncaa_michigan": "GoBlue",
@@ -45,7 +48,7 @@ def caption(item):
     if item.get("local"):
         when, ab = X.local_when(item)
         when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
-    tags = ["#NCAAHockey", "#NCHC" if item["key"] in NCHC_KEYS else "#BigTen"] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
+    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else "#BigTen")] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
     return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
 
@@ -58,6 +61,8 @@ ESPN_ID = {
     "ncaa_miamioh": 193, "ncaa_denver": 2172, "ncaa_northdakota": 155, "ncaa_westernmichigan": 2711,
     "ncaa_coloradocollege": 2144, "ncaa_omaha": 2437, "ncaa_arizonastate": 9, "ncaa_stthomas": 2900,
     "ncaa_stcloudstate": 2594,
+    "ncaa_bostoncollege": 103, "ncaa_bostonuniversity": 104, "ncaa_maine": 311, "ncaa_umass": 113, "ncaa_unh": 160,
+    "ncaa_northeastern": 111, "ncaa_providence": 2507, "ncaa_vermont": 261,
 }
 # Time zone of each team's own rink (home games). Away and neutral games use the rink's state or province.
 HOME_ZONE = {
@@ -66,6 +71,8 @@ HOME_ZONE = {
     "ncaa_wisconsin": "CT", "ncaa_minnesota": "CT", "ncaa_minnesotaduluth": "CT", "ncaa_northdakota": "CT",
     "ncaa_omaha": "CT", "ncaa_stthomas": "CT", "ncaa_stcloudstate": "CT",
     "ncaa_coloradocollege": "MT", "ncaa_denver": "MT", "ncaa_arizonastate": "MST",
+    "ncaa_bostoncollege": "ET", "ncaa_bostonuniversity": "ET", "ncaa_maine": "ET", "ncaa_umass": "ET", "ncaa_unh": "ET",
+    "ncaa_northeastern": "ET", "ncaa_providence": "ET", "ncaa_vermont": "ET",
 }
 STATE_ZONE = {}
 for _z, _s in {
