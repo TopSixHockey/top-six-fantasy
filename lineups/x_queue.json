@@ -546,5 +546,139 @@
    ]
   },
   "queued": "2026-11-28T14:01:33.968774-05:00"
+ },
+ {
+  "id": "ohl:29254:away",
+  "lg": "ohl",
+  "key": "hamilton",
+  "team": "Brantford Bulldogs",
+  "opp": "Niagara IceDogs",
+  "vsat": "at",
+  "start": "2026-11-28T16:00:00-05:00",
+  "local": "2026-11-28T16:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Aleksandr",
+      "Sementsov"
+     ],
+     [
+      39,
+      "Max",
+      "Calce"
+     ],
+     [
+      16,
+      "Kaden",
+      "McGregor"
+     ]
+    ],
+    [
+     [
+      20,
+      "Camden",
+      "McCuaig"
+     ],
+     [
+      66,
+      "Aiden",
+      "Kelly"
+     ],
+     [
+      63,
+      "Jack",
+      "Good"
+     ]
+    ],
+    [
+     [
+      23,
+      "Adam",
+      "Nemec"
+     ],
+     [
+      17,
+      "Xavier",
+      "Lieb"
+     ],
+     [
+      21,
+      "Brayden",
+      "Lappalainen"
+     ]
+    ],
+    [
+     [
+      86,
+      "Philip",
+      "Govedaris"
+     ],
+     [
+      94,
+      "Carson",
+      "Andrew"
+     ],
+     [
+      72,
+      "Owen",
+      "DeGraff"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      13,
+      "Abe",
+      "Barnett"
+     ],
+     [
+      26,
+      "Jet",
+      "Kwajah"
+     ]
+    ],
+    [
+     [
+      71,
+      "David",
+      "Buchman"
+     ],
+     [
+      53,
+      "Cullen",
+      "McCrate"
+     ]
+    ],
+    [
+     [
+      22,
+      "Noah",
+      "Lapointe"
+     ],
+     [
+      2,
+      "George",
+      "Komadoski"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Chase",
+     "Petrova"
+    ],
+    [
+     29,
+     "Vilmer",
+     "Salen Forsberg"
+    ]
+   ]
+  },
+  "queued": "2026-11-28T14:06:50.147313-05:00"
  }
 ]
