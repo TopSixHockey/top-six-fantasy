@@ -3,7 +3,7 @@ name: NCAA lines watcher (dry run)
 # Reads the team X lineup posts and has Claude read the graphics. Runs by hand, and on a
 # game-day schedule (Thu to Sun evenings and weekend afternoons, Eastern time). Scheduled
 # runs put any new lines on the branch lines/auto-update and open (or refresh) one pull
-# request. Nothing goes live until you merge it.
+# request, then merge it and start the X poster. Manual runs still wait for you to merge.
 on:
   schedule:
     - cron: "12 21-23 * * 4,5,6,0"
@@ -99,9 +99,9 @@ jobs:
               gh issue create --title "$T" --body "New lines are ready on the branch $BR. Open a pull request here: https://github.com/${{ github.repository }}/compare/main...$BR?expand=1"
             fi
           fi
-          # Midweek games (Dec 16 and Dec 29): merge by itself, then start the X poster.
+          # Scheduled runs only (not manual ones): merge by itself, then start the X poster.
           case "$SCHED" in
-            *" 16 12 *"|*" 17 12 *"|*" 29 12 *"|*" 30 12 *")
+            ?*)
               MERGED=no
               for i in 1 2 3 4 5 6; do
                 if gh pr merge "$BR" --squash; then MERGED=yes; break; fi
