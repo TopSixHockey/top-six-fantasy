@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29259:home",
+  "lg": "ohl",
+  "key": "northbay",
+  "team": "North Bay Battalion",
+  "opp": "Brampton Steelheads",
+  "vsat": "vs",
+  "start": "2026-11-29T14:00:00-05:00",
+  "local": "2026-11-29T14:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Nolan",
+      "Laird"
+     ],
+     [
+      18,
+      "Evgeny",
+      "Dubrovtsev"
+     ],
+     [
+      11,
+      "Ryder",
+      "Carey"
+     ]
+    ],
+    [
+     [
+      20,
+      "Arseny",
+      "Pronin"
+     ],
+     [
+      8,
+      "Dmitry",
+      "Savin"
+     ],
+     [
+      24,
+      "Shamar",
+      "Moses"
+     ]
+    ],
+    [
+     [
+      9,
+      "George",
+      "Lovell"
+     ],
+     [
+      17,
+      "Rene",
+      "Van Bommel"
+     ],
+     [
+      21,
+      "Kam",
+      "Hodgson"
+     ]
+    ],
+    [
+     [
+      27,
+      "Lincoln",
+      "Edwards"
+     ],
+     [
+      12,
+      "Alexandre",
+      "Saulnier"
+     ],
+     [
+      25,
+      "Austin",
+      "Brekelmans"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Aaron",
+      "Enright"
+     ],
+     [
+      5,
+      "Kent",
+      "Greer"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jean-Samuel",
+      "Daigneault"
+     ],
+     [
+      15,
+      "Carter",
+      "Kunopaski"
+     ]
+    ],
+    [
+     [
+      2,
+      "Braeden",
+      "Begley"
+     ],
+     [
+      26,
+      "Easton",
+      "Poe"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     34,
+     "Mike",
+     "McIvor"
+    ],
+    [
+     32,
+     "Cole",
+     "Vreugdenhil"
+    ]
+   ]
+  },
+  "queued": "2026-11-29T12:28:29.667644-05:00"
+ }
+]
