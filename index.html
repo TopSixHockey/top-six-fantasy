@@ -2308,6 +2308,22 @@ var start = "barrie";
 try { var saved = localStorage.getItem("ohlTeam"); if (saved && C[saved]) start = saved; } catch (e) {}
 try { var qt = new URLSearchParams(location.search).get("team"); if (qt && C[qt]) start = qt; } catch (e) {}
 if (!lsel.querySelector('option[value="' + divOf(start) + '"]')) start = "barrie";
+var csel = document.createElement("select"); csel.id = "cat"; csel.setAttribute("aria-label", "Category");
+var LOPTS = [].slice.call(lsel.options).map(function (o) { return { v: o.value, t: o.textContent, d: o.disabled }; });
+function catOf(v) { return /^NCAA/.test(v) ? "NCAA" : "CHL"; }
+["CHL", "NCAA"].forEach(function (c) { if (LOPTS.some(function (o) { return !o.d && catOf(o.v) === c; })) { var o = document.createElement("option"); o.value = c; o.textContent = c; csel.appendChild(o); } });
+lsel.parentNode.insertBefore(csel, lsel);
+var NORD = { NCAA_HE: 1, NCAA: 2, NCAA_NCHC: 3, NCAA_IP: 9 };
+function fillLeagues(c) {
+  lsel.innerHTML = "";
+  LOPTS.filter(function (o) { return catOf(o.v) === c; }).sort(function (a, b) { return c === "NCAA" ? (NORD[a.v] || 5) - (NORD[b.v] || 5) : 0; }).forEach(function (o) {
+    var e = document.createElement("option"); e.value = o.v; e.disabled = o.d;
+    e.textContent = c === "NCAA" ? (o.v === "NCAA_IP" ? "More conferences in progress" : o.t.replace(/^NCAA\s*-\s*/, "")) : o.t;
+    lsel.appendChild(e);
+  });
+}
+csel.value = catOf(divOf(start)); fillLeagues(csel.value);
+csel.addEventListener("change", function () { fillLeagues(csel.value); var f = [].filter.call(lsel.options, function (o) { return !o.disabled; })[0]; lsel.value = f.value; fillTeams(lsel.value, null); try { localStorage.setItem("ohlTeam", sel.value); } catch (e) {} render(sel.value); });
 lsel.value = divOf(start);
 fillTeams(lsel.value, start);
 lsel.addEventListener("change", function () { fillTeams(lsel.value, null); try { localStorage.setItem("ohlTeam", sel.value); } catch (e) {} render(sel.value); });
