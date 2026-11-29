@@ -1,1 +1,274 @@
-[]
+[
+ {
+  "id": "whl:1023364:home",
+  "lg": "whl",
+  "key": "whl_tricity",
+  "team": "Tri-City Americans",
+  "opp": "Portland Winterhawks",
+  "vsat": "vs",
+  "start": "2026-11-29T19:05:00-05:00",
+  "local": "2026-11-29T16:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      11,
+      "Cruz",
+      "Pavao"
+     ],
+     [
+      22,
+      "David",
+      "Huk"
+     ],
+     [
+      17,
+      "Eli",
+      "McKamey"
+     ]
+    ],
+    [
+     [
+      26,
+      "Brock",
+      "Cheslock"
+     ],
+     [
+      20,
+      "Alexander",
+      "Laing"
+     ],
+     [
+      24,
+      "Crew",
+      "Martinson"
+     ]
+    ],
+    [
+     [
+      25,
+      "Koji",
+      "Gibson"
+     ],
+     [
+      28,
+      "Grady",
+      "Martin"
+     ],
+     [
+      27,
+      "Lukas",
+      "Lima"
+     ]
+    ],
+    [
+     "h",
+     [
+      18,
+      "Trae",
+      "Peterson"
+     ],
+     [
+      12,
+      "Kenzo",
+      "Gibson"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      21,
+      "Jakub",
+      "Vanecek"
+     ],
+     [
+      2,
+      "Dylan",
+      "LeBret"
+     ]
+    ],
+    [
+     [
+      10,
+      "Aden",
+      "Bouchard"
+     ],
+     [
+      3,
+      "Jaxen",
+      "Adam"
+     ]
+    ],
+    [
+     [
+      6,
+      "Carter",
+      "Bylycia"
+     ],
+     [
+      7,
+      "Caden",
+      "Campion"
+     ]
+    ],
+    [
+     [
+      5,
+      "Lukasz",
+      "McIsaac"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     40,
+     "Xavier",
+     "Wendt"
+    ],
+    [
+     35,
+     "Ryan",
+     "Grout"
+    ]
+   ]
+  },
+  "queued": "2026-11-29T17:07:44.899564-05:00"
+ },
+ {
+  "id": "whl:1023364:away",
+  "lg": "whl",
+  "key": "whl_portland",
+  "team": "Portland Winterhawks",
+  "opp": "Tri-City Americans",
+  "vsat": "at",
+  "start": "2026-11-29T19:05:00-05:00",
+  "local": "2026-11-29T16:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Jordan",
+      "Duguay"
+     ],
+     [
+      72,
+      "Reed",
+      "Brown"
+     ],
+     [
+      28,
+      "Nathan",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      81,
+      "Trevor",
+      "Toyne"
+     ],
+     [
+      96,
+      "Luke",
+      "Wilfley"
+     ],
+     [
+      27,
+      "Jake",
+      "Gustafson"
+     ]
+    ],
+    [
+     [
+      18,
+      "Kyle",
+      "McDonough"
+     ],
+     [
+      37,
+      "David",
+      "Hoy"
+     ],
+     [
+      92,
+      "Alessandro",
+      "Domenichelli"
+     ]
+    ],
+    [
+     [
+      8,
+      "Sam",
+      "Auld"
+     ],
+     [
+      19,
+      "Jordin",
+      "St. Louis"
+     ],
+     [
+      14,
+      "Ben",
+      "Miller"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Avery",
+      "Laliberte"
+     ],
+     [
+      13,
+      "Easton",
+      "Dozark"
+     ]
+    ],
+    [
+     [
+      4,
+      "Stevie",
+      "Grumley"
+     ],
+     [
+      24,
+      "Will",
+      "McLaughlin"
+     ]
+    ],
+    [
+     [
+      16,
+      "Liam",
+      "Reed"
+     ],
+     [
+      20,
+      "Luke",
+      "Christopherson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Ondřej",
+     "Štěbeták"
+    ],
+    [
+     32,
+     "Cruz",
+     "Chase"
+    ]
+   ]
+  },
+  "queued": "2026-11-29T17:07:44.899564-05:00"
+ }
+]
