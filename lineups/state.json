@@ -320,11 +320,11 @@
  },
  "ohl:29254:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29254:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29255:away": {
   "done": true,
@@ -629,11 +629,11 @@
  },
  "qmjhl:33179:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:33179:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:33211:away": {
   "done": true,
@@ -995,6 +995,14 @@
   "done": true,
   "flipped": false
  },
+ "whl:1023358:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023358:home": {
+  "done": true,
+  "flipped": false
+ },
  "whl:1023359:away": {
   "done": true,
   "flipped": false
@@ -1008,6 +1016,14 @@
   "flipped": false
  },
  "whl:1023361:home": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023362:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023362:home": {
   "done": true,
   "flipped": false
  }
