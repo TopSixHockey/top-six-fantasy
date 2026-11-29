@@ -2318,7 +2318,7 @@ function fillLeagues(c) {
   lsel.innerHTML = "";
   LOPTS.filter(function (o) { return catOf(o.v) === c; }).sort(function (a, b) { return c === "NCAA" ? (NORD[a.v] || 5) - (NORD[b.v] || 5) : 0; }).forEach(function (o) {
     var e = document.createElement("option"); e.value = o.v; e.disabled = o.d;
-    e.textContent = c === "NCAA" ? (o.v === "NCAA_IP" ? "More conferences in progress" : o.t.replace(/^NCAA\s*-\s*/, "")) : o.t;
+    e.textContent = c === "NCAA" ? (o.v === "NCAA_IP" ? "More coming soon" : o.t.replace(/^NCAA\s*-\s*/, "")) : o.t;
     lsel.appendChild(e);
   });
 }
