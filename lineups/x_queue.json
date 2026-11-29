@@ -1,1 +1,274 @@
-[]
+[
+ {
+  "id": "whl:1023365:home",
+  "lg": "whl",
+  "key": "whl_victoria",
+  "team": "Victoria Royals",
+  "opp": "Seattle Thunderbirds",
+  "vsat": "vs",
+  "start": "2026-11-29T18:05:00-05:00",
+  "local": "2026-11-29T16:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      17,
+      "Nolan",
+      "Stewart"
+     ],
+     [
+      19,
+      "Hayden",
+      "Moore"
+     ],
+     [
+      14,
+      "Savin",
+      "Virk"
+     ]
+    ],
+    [
+     [
+      11,
+      "Ludovic",
+      "Perreault"
+     ],
+     [
+      89,
+      "Miles",
+      "Cooper"
+     ],
+     [
+      23,
+      "Ashton",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      18,
+      "Filip",
+      "Novak"
+     ],
+     [
+      9,
+      "Caleb",
+      "Matthews"
+     ],
+     [
+      53,
+      "Drayden",
+      "Uhrina"
+     ]
+    ],
+    [
+     [
+      73,
+      "Marek",
+      "Peroutka"
+     ],
+     [
+      16,
+      "Wyatt",
+      "Danyleyko"
+     ],
+     [
+      91,
+      "Max",
+      "Silver"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      44,
+      "Nate",
+      "Yellowaga"
+     ],
+     [
+      74,
+      "Landon",
+      "Young"
+     ]
+    ],
+    [
+     [
+      24,
+      "Jonas",
+      "Kohn"
+     ],
+     [
+      7,
+      "Sam",
+      "Schulte"
+     ]
+    ],
+    [
+     [
+      3,
+      "Trystan",
+      "James"
+     ],
+     [
+      12,
+      "Ryland",
+      "Moore"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Cole",
+     "Prelusky"
+    ],
+    [
+     59,
+     "Vladimir",
+     "Proskurin"
+    ]
+   ]
+  },
+  "queued": "2026-11-29T16:05:12.767391-05:00"
+ },
+ {
+  "id": "whl:1023365:away",
+  "lg": "whl",
+  "key": "whl_seattle",
+  "team": "Seattle Thunderbirds",
+  "opp": "Victoria Royals",
+  "vsat": "at",
+  "start": "2026-11-29T18:05:00-05:00",
+  "local": "2026-11-29T16:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Luke",
+      "Puchner"
+     ],
+     [
+      71,
+      "Noah",
+      "Kosick"
+     ],
+     [
+      89,
+      "Antonio",
+      "Martorana"
+     ]
+    ],
+    [
+     [
+      17,
+      "Ethan",
+      "Bibeau"
+     ],
+     [
+      7,
+      "Matthew",
+      "Gard"
+     ],
+     [
+      22,
+      "Simon",
+      "Lovsin"
+     ]
+    ],
+    [
+     [
+      21,
+      "Dominik",
+      "Ripa"
+     ],
+     [
+      14,
+      "Sawyer",
+      "Mayes"
+     ],
+     [
+      43,
+      "Josh",
+      "Polak"
+     ]
+    ],
+    [
+     "h",
+     [
+      19,
+      "Knox",
+      "Burton"
+     ],
+     [
+      39,
+      "Seamus",
+      "Dillon"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Brennen",
+      "Hocher"
+     ],
+     [
+      74,
+      "Grayson",
+      "Tash"
+     ]
+    ],
+    [
+     [
+      93,
+      "Jonas",
+      "Kemps"
+     ],
+     [
+      4,
+      "Reko",
+      "Alanko"
+     ]
+    ],
+    [
+     [
+      5,
+      "Owen",
+      "Hayden"
+     ],
+     [
+      18,
+      "Brook",
+      "Haile"
+     ]
+    ],
+    [
+     [
+      8,
+      "Henry",
+      "Peterson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Marek",
+     "Sklenicka"
+    ],
+    [
+     31,
+     "Grayson",
+     "Malinoski"
+    ]
+   ]
+  },
+  "queued": "2026-11-29T16:05:12.767391-05:00"
+ }
+]
