@@ -5,6 +5,7 @@ Sources, in order of priority:
   1. lineups/ncaa_commitments.json  - a hand-kept list of {"name", "school", "year"} (optional "team" key, "dob");
                                        it always wins, so use it to add or correct a player
   2. collegecommitments.com         - the public RinkNet commitments list, read once per run
+  3. collegehockeynews.com          - College Hockey News' per-school recruit lists (fills in players the first site misses)
 
 Players are matched by name, and by their current junior team when the list gives one. If the website can't be read,
 the pop-ups stay exactly as they are (nothing is removed).
@@ -12,7 +13,7 @@ the pop-ups stay exactly as they are (nothing is removed).
   python lineups/update_ncaa.py          apply
   python lineups/update_ncaa.py --dry    show what would change
 """
-import html as H, json, os, re, sys, unicodedata, urllib.request
+import html as H, json, os, re, sys, time, unicodedata, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import update_lineups as U
 import update_players as P
@@ -99,6 +100,57 @@ def fetch_site():
     return out if len(out) >= 100 else None   # a tiny result means the page changed; don't trust it
 
 
+CHN = "https://www.collegehockeynews.com"
+CHN_SCHOOL = {"Alaska": "Alaska Fairbanks", "Connecticut": "UConn", "Massachusetts": "UMass", "Mass.-Lowell": "UMass Lowell",
+              "Miami": "Miami (OH)", "Minnesota-Duluth": "Minnesota Duluth", "Lake Superior": "Lake Superior State",
+              "Long Island": "Long Island University"}
+
+
+def fetch_chn():
+    """College Hockey News' per-school recruit lists -> [{"name","first","last","school","year","team"}] for CHL players,
+    or None if the site can't be read properly."""
+    def get(u):
+        return urllib.request.urlopen(urllib.request.Request(CHN + u, headers=UA), timeout=40).read().decode("utf-8", "replace")
+    try:
+        links = sorted(set(re.findall(r'href="(/news/recruits/list/[^"/]+/\d+)"', get("/news/recruits/"))))
+    except Exception as e:
+        print("ncaa: College Hockey News not readable:", e)
+        return None
+    out, bad = [], 0
+    for u in links:
+        try:
+            t = get(u)
+        except Exception:
+            bad += 1
+            continue
+        for tr in re.findall(r"<tr>(.*?)</tr>", t, re.S):
+            c = [H.unescape(re.sub(r"<[^>]+>", "", x)).replace("\xa0", " ").strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+            if len(c) < 7 or "," not in c[2] or not re.fullmatch(r"\d{4}", c[1]):
+                continue
+            m = re.match(r"(.*)\((OHL|WHL|QMJHL)\)\s*$", c[6])
+            if not m:
+                continue
+            last, first = [x.strip() for x in c[2].split(",", 1)]
+            out.append({"name": first + " " + last, "first": first, "last": last, "school": CHN_SCHOOL.get(c[0], c[0]),
+                        "year": "%s-%02d" % (c[1], (int(c[1]) + 1) % 100), "team": tn(m.group(1))})
+        time.sleep(0.3)
+    print("ncaa: read %d CHL commitments from College Hockey News (%d of %d school pages failed)" % (len(out), bad, len(links)))
+    return out if len(out) >= 100 and bad <= 5 else None
+
+
+def chn_pick(chn, norm, team, first, last):
+    """The College Hockey News entry for this player, or None: same name on this team (or the only one with that name),
+    else same last name + first initial on this team."""
+    nm = norm(first + " " + last)
+    on_team = lambda r: bool(team and r["team"] and (r["team"] in team or team in r["team"]))
+    same = [r for r in chn if norm(r["name"]) == nm]
+    mine = [r for r in same if on_team(r)]
+    pick = mine or (same if len(same) == 1 else [])
+    if not pick:
+        pick = [r for r in chn if norm(r["last"]) == norm(last) and norm(r["first"])[:1] == norm(first)[:1] and on_team(r)]
+    return pick[0] if len(pick) == 1 or (pick and mine) else None
+
+
 def main():
     dry = "--dry" in sys.argv
     hand = []
@@ -109,13 +161,17 @@ def main():
     import datetime
     state = json.load(open(U.STATE)) if os.path.exists(U.STATE) else {}
     now = datetime.datetime.now(datetime.timezone.utc)
-    last = state.get("ncaa_fetched")
-    due = "--force" in sys.argv or not last or (now - datetime.datetime.fromisoformat(last)).total_seconds() > 20 * 3600
-    site = fetch_site() if due else None   # the commitments site is read about once a day
+    stale = lambda k: not state.get(k) or (now - datetime.datetime.fromisoformat(state[k])).total_seconds() > 20 * 3600
+    due = "--force" in sys.argv or stale("ncaa_fetched") or stale("ncaa_chn_fetched")
+    site = fetch_site() if due else None   # the commitments sites are read about once a day
+    chn = fetch_chn() if due else None
     if not due:
-        print("ncaa: commitments site read recently; applying the hand list only")
-    elif site is not None and not dry:
-        state["ncaa_fetched"] = now.isoformat()
+        print("ncaa: commitments sites read recently; applying the hand list only")
+    elif not dry:
+        if site is not None:
+            state["ncaa_fetched"] = now.isoformat()
+        if chn is not None:
+            state["ncaa_chn_fetched"] = now.isoformat()
         json.dump(state, open(U.STATE, "w"), indent=1, sort_keys=True)
     src = open(U.INDEX, encoding="utf-8").read()
     i = src.index("var PL = ") + len("var PL = ")
@@ -142,11 +198,15 @@ def main():
                 pick = (mine or (same if len(same) == 1 else []))[:1]   # same name on another team only counts if unique (traded)
                 if pick:
                     new = pick[0]["school"] + " · " + pick[0]["year"]
+            if new is None and chn is not None:
+                r = chn_pick(chn, P.norm, team, first, last)
+                if r:
+                    new = r["school"] + " · " + r["year"]
             if new and e.get("ncaa") != new:
                 e["ncaa"] = new
                 set_n += 1
                 print("  NCAA:", key, num, first, last, "->", new)
-            elif not new and "ncaa" in e and site is not None:
+            elif not new and "ncaa" in e and site is not None and chn is not None:   # only clear when both lists were readable
                 del e["ncaa"]
                 cleared += 1
                 print("  NCAA removed:", key, num, first, last)
