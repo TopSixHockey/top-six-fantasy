@@ -1234,7 +1234,49 @@ SPEC["St. Cloud State Huskies"] = d([[60,3.6,"#ffffff"],[63.6,5,"#111111"],[68.6
 SPEC["St. Cloud State Huskies"].ty = 82; SPEC["St. Cloud State Huskies"].sw = 5.12; SPEC["St. Cloud State Huskies"].nfill = "#ffffff"; SPEC["St. Cloud State Huskies"].nsw = 0; SPEC["St. Cloud State Huskies"].plate = "#c41230"; SPEC["St. Cloud State Huskies"].pstroke = "#8f0e24"; SPEC["St. Cloud State Huskies"].nf = SPEC["St. Cloud State Huskies"].nnf = "'Barlow Semi Condensed','Arial Narrow',sans-serif";
   }
 })();
+var J2 = { "Halifax Mooseheads": { body: "#0f3d2b", yoke: "#b9212d", trim: "#ffffff", stripe: "#b9212d", stripe2: "#ffffff", num: "#ffffff", ol: "#b9212d", name: "#ffffff" } };
+function jersey2(n, c, name, k) {
+  var u = "j2" + (window.__j2n = (window.__j2n || 0) + 1);
+  var has = n !== "" && n !== null, ds = String(n), nm = String(name || "").toUpperCase();
+  var F = k.font || "'Chakra Petch','Arial Narrow',sans-serif";
+  var B = "M43 4 Q60 10 77 4 L97 8 Q111 12 114 26 L118 108 L100.5 110 L101 115 Q60 123 19 115 L19.5 110 L2 108 L6 26 Q9 12 23 8 Z";
+  var cl = ' clip-path="url(#' + u + 'c)"';
+  var r = function (x, y, w, h, f, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; };
+  var band = function (x, w, y) { return r(x, y, w, 3.4, k.stripe) + r(x, y + 5.6, w, 5.4, k.stripe2) + r(x, y + 13.2, w, 3.4, k.stripe); };
+  var txt = function (x, y, size, t, fill, st, sw, tl, extra) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="' + F + '" font-weight="700" font-size="' + size + '"' + (tl ? ' textLength="' + tl + '" lengthAdjust="spacingAndGlyphs"' : '') + ' fill="' + fill + '" stroke="' + st + '" stroke-width="' + sw + '" paint-order="stroke" stroke-linejoin="round"' + (extra || '') + '>' + t + '</text>'; };
+  var stitch = function (x, y, size, t, tl, w1) { return txt(x, y + 0.7, size, t, "rgba(0,0,0,.35)", "rgba(0,0,0,.35)", w1 + 0.6, tl) + txt(x, y, size, t, k.ol, k.ol, w1, tl) + txt(x, y, size, t, k.num, "rgba(0,0,0,.18)", 0.5, tl); };
+  var nl = Math.min(64, Math.max(8, nm.length * 9.2)), d2 = ds.length > 1;
+  return '<svg viewBox="0 0 120 122" role="img" aria-label="Jersey ' + (has ? n : "") + '"><defs>' +
+    '<clipPath id="' + u + 'c"><path d="' + B + '"/></clipPath>' +
+    '<pattern id="' + u + 'm" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><circle cx=".4" cy=".4" r=".32" fill="#000" opacity=".22"/><circle cx="1.2" cy="1.2" r=".32" fill="#000" opacity=".22"/></pattern>' +
+    '<linearGradient id="' + u + 'x" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".12" stop-color="#000" stop-opacity=".05"/><stop offset=".19" stop-color="#000" stop-opacity=".32"/><stop offset=".26" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".74" stop-color="#fff" stop-opacity=".03"/><stop offset=".81" stop-color="#000" stop-opacity=".32"/><stop offset=".88" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>' +
+    '<linearGradient id="' + u + 'y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>' +
+    '<radialGradient id="' + u + 'r" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+    '<filter id="' + u + 'd" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#000" flood-opacity=".45"/></filter>' +
+    '</defs>' +
+    '<path d="' + B + '" fill="' + k.body + '" filter="url(#' + u + 'd)"/>' +
+    '<g' + cl + '>' +
+      '<path d="M0 0 H120 V33.5 L99 28.5 H21 L0 33.5 Z" fill="' + k.yoke + '"/>' +
+      '<path d="M0 33.5 L21 28.5 H99 L120 33.5" fill="none" stroke="' + k.trim + '" stroke-width="2.2"/>' +
+      band(0, 23, 58) + band(97, 23, 58) + band(19, 82, 88) +
+      '<path d="M43 4 Q60 10 77 4" fill="none" stroke="' + k.trim + '" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<path d="M45 4.6 Q60 9.6 75 4.6" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".6"/>' +
+      (has ? stitch(12.5, 50, 12, ds, d2 ? 11 : 0, 2.2) + stitch(107.5, 50, 12, ds, d2 ? 11 : 0, 2.2) : '') +
+      (nm ? txt(60, 41.5, 13.5, nm, "rgba(0,0,0,.35)", "rgba(0,0,0,.35)", 0.9, nl, ' transform="translate(0 .6)"') + txt(60, 41.5, 13.5, nm, k.name, "rgba(0,0,0,.2)", 0.4, nl) : '') +
+      (has ? stitch(60, 82, 38, ds, d2 ? 56 : 0, 4) : '') +
+      '<rect x="0" y="0" width="120" height="122" fill="url(#' + u + 'm)"/>' +
+      '<rect x="0" y="0" width="120" height="122" fill="url(#' + u + 'x)"/>' +
+      '<rect x="0" y="0" width="120" height="122" fill="url(#' + u + 'y)"/>' +
+      '<rect x="0" y="0" width="120" height="122" fill="url(#' + u + 'r)"/>' +
+      '<path d="M23.5 31 Q22 70 20 110 M96.5 31 Q98 70 100 110" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.1"/>' +
+      '<path d="M24.6 34 Q23.4 70 21.6 109 M95.4 34 Q96.6 70 98.4 109" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".8"/>' +
+      '<path d="M30 98 Q44 102 52 99 M70 104 Q82 101 92 104" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.4"/>' +
+    '</g>' +
+    '<path d="' + B + '" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".9" stroke-linejoin="round"/>' +
+    '</svg>';
+}
 function jersey(n, c, name) {
+  if (J2[c[0]]) return jersey2(n, c, name, J2[c[0]]);
   var b = c[0] === "Minnesota Golden Gophers" ? "#e3a21a" : c[1], y = c[2], s1 = c[3], s2 = c[4], num = c[5], ol = c[6];
   var B = "M45 2 Q60 9 75 2 L101 12 L120 45 L118.5 98 L100 96 L100.5 120 L19.5 120 L20 96 L1.5 98 L0 45 L19 12 Z";
   var has = n !== "" && n !== null;
