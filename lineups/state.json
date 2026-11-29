@@ -1,6 +1,6 @@
 {
- "inj:ohl": 1795892200.853934,
- "inj:whl": 1795892200.853934,
+ "inj:ohl": 1795975232.520149,
+ "inj:whl": 1795975232.520149,
  "ncaa_chn_fetched": "2026-11-29T02:55:23.486885+00:00",
  "ncaa_fetched": "2026-11-29T02:55:23.486885+00:00",
  "ohl:29211:away": {
@@ -363,6 +363,14 @@
   "done": true,
   "flipped": false
  },
+ "ohl:29260:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29260:home": {
+  "done": true,
+  "flipped": false
+ },
  "ohl:29261:away": {
   "done": true,
   "flipped": false
@@ -488,6 +496,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:32857:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32857:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:32886:away": {
   "done": true,
   "flipped": true
@@ -555,6 +571,14 @@
  "qmjhl:32984:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:32985:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32985:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33014:away": {
   "done": true,
