@@ -1448,16 +1448,16 @@ function histFetch(url) { return scJsonp(url).catch(function () { return scJsonp
 async function histLoad(lg, nm, num, team, x) {
   var ck = lg + "|" + nm + "|" + num + "|" + (x ? 1 : 0); if (HIST[ck]) return HIST[ck];
   var base = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=f1aa699db3d81487&lang=en&fmt=json&client_code=" + lg;
-  var q = nm.split(" "), last = q[q.length - 1], want = injNrm(nm), pid = null;
+  var q = nm.split(" "), last = q[q.length - 1], want = injNrm(nm), pid = null, bd = "";
   var terms = [nm, last].map(function (t) { return t.replace(/['\u2019`.]/g, " ").replace(/\s+/g, " ").trim(); });
   for (var i = 0; i < terms.length && !pid; i++) {
     var s = await histFetch(base + "&view=searchplayers&search_term=" + encodeURIComponent(terms[i]));
     var arr = (s.SiteKit && s.SiteKit.Searchplayers) || [];
     var hit = arr.filter(function (x) { return injNrm(x.first_name + " " + x.last_name) === want; });
-    if (x) { if (hit.length === 1) pid = hit[0].player_id; continue; }
+    if (x) { if (typeof x === "string") hit = hit.filter(function (h) { return h.birthdate === x; }); if (hit.length === 1) pid = hit[0].player_id; continue; }
     if (hit.length > 1) { var h2 = hit.filter(function (x) { return String(x.jersey_number) === String(num); }); if (h2.length) hit = h2; }
     if (!hit.length) hit = arr.filter(function (x) { return String(x.jersey_number) === String(num) && injNrm(x.last_name) === injNrm(last) && injNrm(x.last_team_name || "") === injNrm(team); });
-    if (hit.length) pid = hit[0].player_id;
+    if (hit.length) { pid = hit[0].player_id; bd = hit[0].birthdate || ""; }
   }
   if (!pid) return { none: 1 };
   var p = await histFetch(base + "&view=player&category=seasonstats&player_id=" + pid);
@@ -1474,6 +1474,14 @@ async function histLoad(lg, nm, num, team, x) {
       try {
         var o = await histLoad(SCLG[f], nm, "", "", true);
         if (o && o.reg) o.reg.forEach(function (r) { var c = {}; for (var k in r) c[k] = r[k]; c.team_name = (r.team_name || "") + " (" + f + ")"; own.push(c); });
+      } catch (e) {}
+    }
+    if (bd) for (var L in SCLG) {
+      if (SCLG[L] === lg || foreign[L]) continue;
+      try {
+        var o2 = await histLoad(SCLG[L], nm, "", "", bd), tn = {};
+        own.forEach(function (r) { tn[injNrm(r.team_name).replace(/ /g, "")] = 1; });
+        if (o2 && o2.reg && o2.reg.length) o2.reg.forEach(function (r) { if (tn[injNrm(r.team_name).replace(/ /g, "")]) return; var c = {}; for (var k in r) c[k] = r[k]; c.team_name = (r.team_name || "") + " (" + L + ")"; own.push(c); });
       } catch (e) {}
     }
     own.sort(function (a, b) { var ya = histYear(a, 0), yb = histYear(b, 0); return yb < ya ? -1 : yb > ya ? 1 : (/\(/.test(a.team_name) ? 1 : 0) - (/\(/.test(b.team_name) ? 1 : 0); });
