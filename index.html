@@ -1285,7 +1285,7 @@ function jersey2(n, c, name, k, old) {
     '<filter id="' + u + 'd" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.3" flood-color="#000" flood-opacity=".4"/></filter>' +
     '</defs>' +
     '<image href="' + j2src(k, c[0]) + '" x="0" y="4" width="120" height="112.4" preserveAspectRatio="none" filter="url(#' + u + 'd)"/>' +
-    (old != null ? old : '<g filter="url(#' + u + 's)">' + (nm ? j2gl('l', nm, 60, nm.length <= 3 ? 28.17 : 25.8, nm.length <= 3 ? 12.37 : 15.08, 99, 1, nm.length <= 3 ? Math.round(nm.length * 11 * 0.82) : Math.min(76, Math.max(36, nm.length * 8))) : '') + (has ? j2gl('d', ds, 60, 43.93, 39.48, 1.43, 3) + '<g transform="rotate(15 13.2 36.7)">' + j2gl('d', ds.charAt(0), 13.2, 30.03, 13.41, 1.44, 0) + '</g><g transform="rotate(-15 103.8 36.7)">' + j2gl('d', ds.length > 1 ? ds.slice(1) : ds, 103.8, 30.03, 13.41, 1.44, 0) + '</g>' : '') + '</g>') +
+    (old != null ? old : '<g filter="url(#' + u + 's)">' + (nm ? j2gl('l', nm, 60, nm.length <= 3 ? 28.17 : 25.8, nm.length <= 3 ? 12.37 : 15.08, 99, 1, nm.length <= 3 ? Math.round(nm.length * 11 * 0.82) : Math.min(76, Math.max(36, nm.length * 8))) : '') + (has ? j2gl('d', ds, 60, 43.93, 39.48, 1.43, 3) + '<mask id="' + u + 'm" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="122"><image href="' + j2src(k, c[0]) + '" x="0" y="4" width="120" height="112.4" preserveAspectRatio="none"/></mask><g mask="url(#' + u + 'm)"><g transform="rotate(15 12 36.7)">' + j2gl('d', ds.charAt(0), 12, 30.03, 13.41, 1.44, 0) + '</g><g transform="rotate(-15 105 36.7)">' + j2gl('d', ds.length > 1 ? ds.slice(1) : ds, 105, 30.03, 13.41, 1.44, 0) + '</g></g>' : '') + '</g>') +
     '</svg>';
 }
 function jersey(n, c, name) {
