@@ -1269,7 +1269,7 @@ function j2gl(set, s, cx, top, hgt, sx, gap, maxw) {
   var fx = f * sx; if (maxw && w * fx > maxw) fx = maxw / w;
   x = cx - (w * fx) / 2;
   var src = j2src({ img: S.src }, "glyph_" + set);
-  ch.forEach(function (g) { out += '<svg x="' + x.toFixed(2) + '" y="' + top.toFixed(2) + '" width="' + (g[1] * fx).toFixed(2) + '" height="' + hgt.toFixed(2) + '" viewBox="' + g[0] + ' 0 ' + g[1] + ' ' + S.H + '" preserveAspectRatio="none" overflow="hidden"><image href="' + src + '" width="' + S.W + '" height="' + S.H + '"/></svg>'; x += (g[1] + gap) * fx; });
+  ch.forEach(function (g) { var id = "j2c" + (window.__j2c = (window.__j2c || 0) + 1); out += '<clipPath id="' + id + '"><rect x="' + x.toFixed(2) + '" y="' + top.toFixed(2) + '" width="' + (g[1] * fx).toFixed(2) + '" height="' + hgt.toFixed(2) + '"/></clipPath><image href="' + src + '" x="' + (x - g[0] * fx).toFixed(2) + '" y="' + top.toFixed(2) + '" width="' + (S.W * fx).toFixed(2) + '" height="' + hgt.toFixed(2) + '" preserveAspectRatio="none" clip-path="url(#' + id + ')"/>'; x += (g[1] + gap) * fx; });
   return out;
 }
 function jersey2(n, c, name, k, old) {
