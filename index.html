@@ -1278,7 +1278,7 @@ function jersey2(n, c, name, k, old) {
     '</svg>';
 }
 function jersey(n, c, name) {
-  if (J2[c[0]]) { var j2k = J2[c[0]]; if (j2k.oldNums) { J2 = Object.assign({}, J2); delete J2[c[0]]; var j2o = jersey(n, c, name); J2[c[0]] = j2k; return jersey2(n, c, name, j2k, (j2o.match(/<text[\s\S]*?<\/text>/g) || []).join('')); } return jersey2(n, c, name, j2k); }
+  if (J2[c[0]]) { var j2k = J2[c[0]]; if (j2k.oldNums) { J2 = Object.assign({}, J2); delete J2[c[0]]; var j2o = jersey(n, c, name); J2[c[0]] = j2k; return jersey2(n, c, name, j2k, (j2o.match(/<text[\s\S]*?<\/text>/g) || []).map(function (q) { var m = q.match(/ x="([\d.]+)"/); if (!m || +m[1] === 60) return q; return q.replace(/ x="[^"]*"/, ' x="' + (+m[1] < 60 ? 12.3 : 104.7) + '"').replace(/ y="[^"]*"/, ' y="45.3"').replace(/font-size="[^"]*"/, 'font-size="21"'); }).join('')); } return jersey2(n, c, name, j2k); }
   var b = c[0] === "Minnesota Golden Gophers" ? "#e3a21a" : c[1], y = c[2], s1 = c[3], s2 = c[4], num = c[5], ol = c[6];
   var B = "M45 2 Q60 9 75 2 L101 12 L120 45 L118.5 98 L100 96 L100.5 120 L19.5 120 L20 96 L1.5 98 L0 45 L19 12 Z";
   var has = n !== "" && n !== null;
