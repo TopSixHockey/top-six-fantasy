@@ -1285,7 +1285,7 @@ function jersey2(n, c, name, k, old) {
     '<filter id="' + u + 'd" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.3" flood-color="#000" flood-opacity=".4"/></filter>' +
     '</defs>' +
     '<image href="' + j2src(k, c[0]) + '" x="0" y="4" width="120" height="112.4" preserveAspectRatio="none" filter="url(#' + u + 'd)"/>' +
-    (old != null ? old : '<g filter="url(#' + u + 's)">' + (nm ? j2gl('l', nm, 60, 26.7, 14.16, 1.28, 1, 64) : '') + (has ? j2gl('d', ds, 60, 43.64, 35.85, 1.35, 3) + j2gl('d', ds.charAt(0), 12.4, 29.93, 16, 1.1, 0) + j2gl('d', ds.length > 1 ? ds.slice(1) : ds, 104.6, 29.93, 16, 1.1, 0) : '') + '</g>') +
+    (old != null ? old : '<g filter="url(#' + u + 's)">' + (nm ? j2gl('l', nm, 60, 26.7, 14.16, 1.28, 1, 64) : '') + (has ? j2gl('d', ds, 60, 43.93, 39.48, 1.43, 3) + '<g transform="rotate(15 12.4 37.93)">' + j2gl('d', ds.charAt(0), 12.4, 29.93, 16, 1.1, 0) + '</g><g transform="rotate(-15 104.6 37.93)">' + j2gl('d', ds.length > 1 ? ds.slice(1) : ds, 104.6, 29.93, 16, 1.1, 0) + '</g>' : '') + '</g>') +
     '</svg>';
 }
 function jersey(n, c, name) {
