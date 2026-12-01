@@ -288,7 +288,7 @@ for (var hk in HE_C) C[hk] = HE_C[hk]; (function () { var lgs = document.getElem
 // To put Norway back instead: replace the wjc_russia line with
 //   "wjc_norway":["Norway","#ba0c2f","#ba0c2f","#ffffff","#00205b","#ffffff","#00205b"]
 var WJC_C = {
-  "wjc_canada":["Canada","#c8102e","#c8102e","#ffffff","#ffffff","#ffffff","#8a0a1f"],
+  "wjc_canada":["Canada","#cf1020","#cf1020","#ffffff","#ffffff","#ffffff","#cf1020"],
   "wjc_czechia":["Czechia","#d7141a","#d7141a","#11457e","#ffffff","#ffffff","#11457e"],
   "wjc_finland":["Finland","#ffffff","#ffffff","#003580","#003580","#003580","#ffffff"],
   "wjc_germany":["Germany","#1a1a1a","#1a1a1a","#dd0000","#ffce00","#ffffff","#dd0000"],
@@ -301,7 +301,9 @@ var WJC_C = {
 };
 for (var wk in WJC_C) C[wk] = WJC_C[wk];
 // Preview players (3-5 per team), shown under "Coming Soon": "wjc_canada": [[7, "First", "Last"], ...]
-var WJC_PREVIEW = {};
+var WJC_PREVIEW = {
+  "wjc_canada": [[1, "Jack", "Ivankovic"], [18, "Keaton", "Verhoeff"], [5, "Carson", "Carels"], [8, "Braeden", "Cootes"], [28, "Brady", "Martin"]]
+};
 function wjcSoon(k, c) {
   var pv = WJC_PREVIEW[k] || [], rs = [], i, r;
   for (i = 0; i < pv.length; i += 3) { r = pv.slice(i, i + 3); while (r.length < 3) r.push(""); rs.push(r); }
@@ -1224,6 +1226,7 @@ var SPEC = {
   SPEC["Boston College Eagles"].ty = 82; SPEC["Boston College Eagles"].nsw = 2.4; SPEC["Boston College Eagles"].sw = 1.92;
   SPEC["Vermont Catamounts"] = d([[55,3,"#f2c500"],[61,3,"#f2c500"],[67,3,"#f2c500"]], [[95,3,"#f2c500"],[101,3,"#f2c500"],[107,3,"#f2c500"]], "body");   // green, three thin gold stripes on sleeves and hem; plain gold name and numbers
   SPEC["Vermont Catamounts"].ty = 85; SPEC["Vermont Catamounts"].nsz = 58; SPEC["Vermont Catamounts"].nsw = 0; SPEC["Vermont Catamounts"].sw = 0; SPEC["Vermont Catamounts"].nfill = "#f2c500";
+  SPEC["Canada"] = { sw: 0, nsw: 0, ny: 37, ty: 82, nsz: 56, col: "#111111", nfill: "#ffffff", nf: "'Barlow Semi Condensed','Arial Narrow',sans-serif", nnf: "'Barlow Semi Condensed','Arial Narrow',sans-serif", svg: '<rect x="0" y="88" width="20" height="12" fill="#ffffff"/><polygon points="2,88 5,79 7,84 10,72 13,84 15,79 18,88" fill="#ffffff"/><rect x="100" y="88" width="20" height="12" fill="#ffffff"/><polygon points="118,88 115,79 113,84 110,72 107,84 105,79 102,88" fill="#ffffff"/><rect x="20" y="99" width="80" height="9" fill="#ffffff"/>' };   // from the supplied template: red, black collar, white leaf-point cuffs, white hem stripe, plain white name and numbers
   SPEC["Providence Friars"] = d([[57,3.4,"#ffffff"],[60.4,5.7,"#a3a3a3"],[66.1,3.4,"#ffffff"]], [], "body"); SPEC["Providence Friars"].nsz = 58;   // black, white and grey stripes; white name and numbers with a thin grey outline
   SPEC["Providence Friars"].ty = 85; SPEC["Providence Friars"].nsw = 1.2; SPEC["Providence Friars"].sw = 2.4; SPEC["Providence Friars"].nf = "'Kanit','Barlow Semi Condensed',sans-serif"; SPEC["Providence Friars"].nnf = "'Kanit','Barlow Semi Condensed',sans-serif"; SPEC["Providence Friars"].nfill = "#ffffff";
   SPEC["New Hampshire Wildcats"] = d([[66,3.5,"#ffffff"],[76,2.5,"#ffffff"]], [[92,3,"#ffffff"],[101,4.5,"#ffffff"]], "#ffffff");   // navy, white stripes, white collar, plain white name and numbers
