@@ -1860,6 +1860,7 @@ function render(k) {
   curKey = k; hidePop(); if (typeof bdShow === "function") bdShow(k); if (typeof tsLogo === "function") tsLogo(k);
   var bg = document.getElementById("bgimg"), want = BGS[k] || "rink.jpg"; if (bg && bg.getAttribute("src") !== want) bg.setAttribute("src", want);
   var c = C[k], d = L[k], out = document.getElementById("out");
+  out.style.paddingTop = (!d && typeof WJC_PREVIEW !== "undefined" && WJC_PREVIEW[k] && WJC_PREVIEW[k].length) ? "12px" : "";
   if (d) {
     document.getElementById("game").innerHTML = String(d.game).replace(/^Tonight:/, "Today:");
 scStart(k, d);
