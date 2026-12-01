@@ -307,7 +307,7 @@ var WJC_PREVIEW = {
 function wjcSoon(k, c) {
   var pv = WJC_PREVIEW[k] || [], rs = [], i, r;
   for (i = 0; i < pv.length; i += 3) { r = pv.slice(i, i + 3); while (r.length < 3) r.push(""); rs.push(r); }
-  if (rs.length) return '<div class="sec">Players to watch</div>' + rows(rs, c);
+  if (rs.length) return '<div class="sec">Coming soon</div>' + rows(rs, c);
   return '<div class="empty"><div class="p">' + jersey("00", c, c[0]) + '</div><p><b>' + c[0] + '</b></p><p>Coming Soon</p></div>';
 }
 (function () { var lgs = document.getElementById("league"); if (!lgs || !/[?&]wjc=1/.test(location.search)) return; var o = document.createElement("option"); o.value = "WJC"; o.textContent = "2027 World Juniors"; lgs.appendChild(o); })();
