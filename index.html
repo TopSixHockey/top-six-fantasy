@@ -1743,7 +1743,7 @@ function showPop(el) {
   }
   window.addEventListener("scroll", hidePop, { passive: true });
 })();
-function pl(p, c) { var hv = PL[curKey] && PL[curKey][p[0]]; return '<div class="p' + (hv ? ' hv' : '') + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + (p[1] + ' ' + p[2]).replace(/"/g, '&quot;') + '"' : '') + '>' + jersey(p[0], c, p[2]) + '<div class="nm"' + (/[^ ]{11,}/.test(p[1] + ' ' + p[2]) ? ' style="font-size:.64rem"' : '') + '>' + p[1] + ' ' + p[2] + (inScr ? injMark(curKey, p) : '') + '</div></div>'; }
+function pl(p, c) { var hv = PL[curKey] && PL[curKey][p[0]]; return '<div class="p' + (hv ? ' hv' : '') + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + (p[1] + ' ' + p[2]).replace(/"/g, '&quot;') + '"' : '') + '>' + jersey(p[0], c, p[2]) + '<div class="nm"' + (/[^ ]{13,}/.test(p[1] + ' ' + p[2]) && WJC_PREVIEW[curKey] ? ' style="font-size:.5rem"' : /[^ ]{11,}/.test(p[1] + ' ' + p[2]) ? ' style="font-size:.64rem"' : '') + '>' + p[1] + (WJC_PREVIEW[curKey] && /[^ ]{13,}/.test(WJC_PREVIEW[curKey].map(function (q) { return q[1] + ' ' + q[2]; }).join(' | ')) ? '<br>' : ' ') + p[2] + (inScr ? injMark(curKey, p) : '') + '</div></div>'; }
 function cols(labels) { return '<div class="cols">' + labels.map(function (t) { return '<div class="ch">' + t + '</div>'; }).join("") + '</div>'; }
 function rows(list, c) { return list.map(function (r) { return '<div class="row">' + r.map(function (p) { return p === "h" ? '<div class="p h"></div>' : p ? pl(p, c) : '<div class="p"></div>'; }).join("") + '</div>'; }).join(""); }
 function section(title, labels, list, c) { return '<div class="sec">' + title + '</div>' + cols(labels) + rows(list, c); }
