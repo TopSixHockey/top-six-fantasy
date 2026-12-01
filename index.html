@@ -309,7 +309,7 @@ function wjcSoon(k, c) {
   for (i = 0; i < pv.length; i += 3) { r = pv.slice(i, i + 3); while (r.length < 3) r.push(""); rs.push(r); }
   return '<div class="empty"><div class="p">' + jersey("00", c, c[0]) + '</div><p><b>' + c[0] + '</b></p><p>Coming Soon</p></div>' + (rs.length ? '<div class="sec">Players to watch</div>' + rows(rs, c) : "");
 }
-(function () { var lgs = document.getElementById("league"); if (!lgs) return; var o = document.createElement("option"); o.value = "WJC"; o.textContent = "2027 World Juniors"; lgs.appendChild(o); })();
+(function () { var lgs = document.getElementById("league"); if (!lgs || !/[?&]wjc=1/.test(location.search)) return; var o = document.createElement("option"); o.value = "WJC"; o.textContent = "2027 World Juniors"; lgs.appendChild(o); })();
 
 // Lineup data is kept separate so a refresh only edits this object. Teams not listed here have no lines loaded yet.
 var L = {
