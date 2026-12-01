@@ -2528,8 +2528,8 @@ try { var qt = new URLSearchParams(location.search).get("team"); if (qt && C[qt]
 if (!lsel.querySelector('option[value="' + divOf(start) + '"]')) start = "barrie";
 var csel = document.createElement("select"); csel.id = "cat"; csel.setAttribute("aria-label", "Category");
 var LOPTS = [].slice.call(lsel.options).map(function (o) { return { v: o.value, t: o.textContent, d: o.disabled }; });
-function catOf(v) { return /^NCAA/.test(v) ? "NCAA" : /^WJC/.test(v) ? "IIHF WJC 2027" : "CHL"; }
-["CHL", "NCAA", "IIHF WJC 2027"].forEach(function (c) { if (LOPTS.some(function (o) { return !o.d && catOf(o.v) === c; })) { var o = document.createElement("option"); o.value = c; o.textContent = c; csel.appendChild(o); } });
+function catOf(v) { return /^NCAA/.test(v) ? "NCAA" : /^WJC/.test(v) ? "WJC 2027" : "CHL"; }
+["CHL", "NCAA", "WJC 2027"].forEach(function (c) { if (LOPTS.some(function (o) { return !o.d && catOf(o.v) === c; })) { var o = document.createElement("option"); o.value = c; o.textContent = c; csel.appendChild(o); } });
 lsel.parentNode.insertBefore(csel, lsel);
 var NORD = { NCAA_HE: 1, NCAA: 2, NCAA_NCHC: 3, NCAA_IP: 9 };
 function fillLeagues(c) {
@@ -2539,7 +2539,7 @@ function fillLeagues(c) {
     e.textContent = c === "NCAA" ? (o.v === "NCAA_IP" ? "More coming soon" : o.t.replace(/^NCAA\s*-\s*/, "")) : o.t;
     lsel.appendChild(e);
   });
-  lsel.style.display = c === "IIHF WJC 2027" ? "none" : "";
+  lsel.style.display = c === "WJC 2027" ? "none" : "";
 }
 csel.value = catOf(divOf(start)); fillLeagues(csel.value);
 csel.addEventListener("change", function () { fillLeagues(csel.value); var f = [].filter.call(lsel.options, function (o) { return !o.disabled; })[0]; lsel.value = f.value; fillTeams(lsel.value, null); try { localStorage.setItem("ohlTeam", sel.value); } catch (e) {} render(sel.value); });
