@@ -2518,7 +2518,7 @@ function divOf(k) { return WJC_C[k] ? "WJC" : NCHC_ON && NCHC_C[k] ? "NCAA_NCHC"
 function fillTeams(lg, pick) {
   sel.innerHTML = "";
   Object.keys(C).filter(function (k) { return divOf(k) === lg; }).sort(function (a, b) { return C[a][0].localeCompare(C[b][0]); }).forEach(function (k) {
-    var o = document.createElement("option"); o.value = k; o.textContent = C[k][0] + (L[k] ? "" : " (coming soon)"); sel.appendChild(o);
+    var o = document.createElement("option"); o.value = k; o.textContent = C[k][0] + (L[k] || /^wjc_/.test(k) ? "" : " (coming soon)"); sel.appendChild(o);
   });
   sel.value = (pick && C[pick] && divOf(pick) === lg) ? pick : sel.options[0].value;
 }
