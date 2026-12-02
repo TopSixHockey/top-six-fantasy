@@ -1,20 +1,42 @@
 {
- "ohl": [],
- "qmjhl": [],
- "whl": [
+ "ohl": [
   {
-   "away": "Prince George Cougars",
-   "et": "20:00",
-   "home": "Lethbridge Hurricanes",
-   "id": "1023368",
+   "away": "Soo Greyhounds",
+   "et": "19:00",
+   "home": "Barrie Colts",
+   "id": "29262",
    "time": "19:00"
   },
   {
-   "away": "Spokane Chiefs",
-   "et": "22:05",
-   "home": "Everett Silvertips",
-   "id": "1023367",
+   "away": "Erie Otters",
+   "et": "19:00",
+   "home": "North Bay Battalion",
+   "id": "29264",
+   "time": "19:00"
+  },
+  {
+   "away": "Brampton Steelheads",
+   "et": "19:00",
+   "home": "Niagara IceDogs",
+   "id": "29263",
+   "time": "19:00"
+  },
+  {
+   "away": "Flint Firebirds",
+   "et": "19:05",
+   "home": "Peterborough Petes",
+   "id": "29265",
    "time": "19:05"
   }
- ]
+ ],
+ "qmjhl": [
+  {
+   "away": "Sherbrooke, Ph\u0153nix",
+   "et": "19:00",
+   "home": "Drummondville, Voltigeurs",
+   "id": "32822",
+   "time": "19:00"
+  }
+ ],
+ "whl": []
 }
