@@ -1,0 +1,45 @@
+name: Update rankings
+
+# Keeps the ranking badges current: the CHL Top 10 (chl.ca, published Tuesday or Wednesday)
+# and the USCHO.com Division I Men's Poll (published Monday).
+# Runs Monday to Thursday, twice a day; it only commits when a new ranking was actually found.
+# If a page cannot be read, the run fails (GitHub emails you) and the old ranking stays on the site.
+on:
+  schedule:
+    - cron: "20 15 * * 1-4"
+    - cron: "20 21 * * 1-4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rankings
+  cancel-in-progress: false
+
+jobs:
+  rankings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the latest rankings
+        id: run
+        run: |
+          rc=0
+          python lineups/update_rankings.py || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: Commit changes
+        run: |
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add lineups/chl_top10.json lineups/ncaa_top20.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update rankings"
+          git pull --rebase origin main
+          git push
+      - name: Fail the run if a source could not be read
+        if: steps.run.outputs.rc != '0'
+        run: exit 1
