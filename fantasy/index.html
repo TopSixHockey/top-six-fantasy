@@ -2746,16 +2746,18 @@ navRestore();
     "<h3>6. Waivers: players returned from the NHL</h3>" +
     "<p>If an NHL-drafted player is sent back to his junior team after the season has started, he goes on waivers for 3 days in every league of that junior league. Place a claim from the Players tab. The team with the highest waiver priority wins.</p>";
   }
+  function hidden(){ try { return localStorage.getItem("tsf_guide_hide") === "1"; } catch (e) { return false; } }
+  function foot(){ return '<div class="gdfoot" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(128,128,128,.35);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px"><input type="checkbox" id="gdHide"' + (hidden() ? ' checked' : '') + '> Do not show this guide again</label><button class="sec" id="gdOk">Got it</button></div>'; }
   function render(){
     ov.innerHTML = "<div id=\"gd\"><div class=\"gdtop\"><h2>How it works</h2><button class=\"sec\" id=\"gdX\">Close</button></div>" +
       "<div class=\"pills\"><button class=\"pill" + (cur === "pub" ? " on" : "") + "\" data-gd=\"pub\">Public leagues</button><button class=\"pill" + (cur === "pl" ? " on" : "") + "\" data-gd=\"pl\">Private leagues</button></div>" +
-      (cur === "pub" ? pub() : priv()) + "</div>";
+      (cur === "pub" ? pub() : priv()) + foot() + "</div>";
     ov.scrollTop = 0;
   }
   function openG(w){ cur = w === "pl" ? "pl" : "pub"; render(); ov.classList.add("on"); document.body.style.overflow = "hidden"; var x = document.getElementById("gdX"); if (x) x.focus(); }
   function closeG(){ ov.classList.remove("on"); document.body.style.overflow = ""; }
   ov.addEventListener("click", function(e){
-    if (e.target === ov || e.target.id === "gdX") return closeG();
+    if (e.target === ov || e.target.id === "gdX" || e.target.id === "gdOk") return closeG();
     var b = e.target.closest ? e.target.closest("[data-gd]") : null;
     if (b){ cur = b.getAttribute("data-gd"); render(); }
   });
@@ -2763,6 +2765,8 @@ navRestore();
   var btn = document.getElementById("guideBtn");
   if (btn) btn.addEventListener("click", function(){ var m = document.querySelector(".mtab.on"); openG(m && m.getAttribute("data-main") === "pl" ? "pl" : "pub"); });
   if (location.hash === "#how") openG("pub"); else if (location.hash === "#how-private") openG("pl");
+  ov.addEventListener("change", function(e){ if (e.target && e.target.id === "gdHide"){ try { if (e.target.checked) localStorage.setItem("tsf_guide_hide", "1"); else localStorage.removeItem("tsf_guide_hide"); } catch (er) {} } });
+  if (!location.hash && !hidden()) setTimeout(function(){ if (!ov.classList.contains("on") && !hidden()){ var m = document.querySelector(".mtab.on"); openG(m && m.getAttribute("data-main") === "pl" ? "pl" : "pub"); } }, 800);
   window.tshGuide = openG;
 })();
 </script>
