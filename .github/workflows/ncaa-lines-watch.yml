@@ -1,7 +1,8 @@
 name: NCAA lines watcher (dry run)
 
 # Reads the team X lineup posts and has Claude read the graphics. Runs by hand, and on a
-# game-day schedule (Thu to Sun evenings and weekend afternoons, Eastern time). Scheduled
+# game-day schedule (Thu to Sun evenings and weekend afternoons, Eastern time), plus every
+# 10 minutes before each known Mon-Wed game. Scheduled
 # runs put any new lines on the branch lines/auto-update and open (or refresh) one pull
 # request, then merge it and start the X poster. Manual runs still wait for you to merge.
 on:
@@ -9,20 +10,91 @@ on:
     - cron: "12 21-23 * * 4,5,6,0"
     - cron: "12 0-3 * * 5,6,0,1"
     - cron: "12 17-20 * * 6,0"
-    # Midweek games: every 10 minutes from 2 hours before puck drop (Eastern time), only for the teams playing.
-    # Wed Dec 16: St. Cloud State 8:00 pm
+    # Games outside the Thu-Sun runs (NCAA and USHL, from each league schedule): every 10 minutes from 2 hours before
+    # puck drop until puck drop, only for the teams playing. Times below are local; the cron times are UTC.
+    # Tue Dec 15: Cedar Rapids at Des Moines 7:05 pm CT
+    - cron: "14-54/10 23 15 12 *"
+    - cron: "4-54/10 0 16 12 *"
+    - cron: "4 1 16 12 *"
+    # Wed Dec 16: Muskegon at USA Hockey NTDP 10:30 am ET; St. Cloud State 8:00 pm ET
+    - cron: "34-54/10 13 16 12 *"
+    - cron: "4-54/10 14 16 12 *"
+    - cron: "4-24/10 15 16 12 *"
     - cron: "4-54/10 23 16 12 *"
     - cron: "4-54/10 0 17 12 *"
-    # Tue Dec 29: Western Michigan 3:30 pm, Arizona State 4:00 pm (at UMass), Michigan State 7:00 pm, Wisconsin 8:30 pm
+    # Mon Dec 28: Youngstown at Muskegon 7:10 pm ET; Fargo at Sioux Falls 7:05 pm CT; Tri-City at Omaha 7:05 pm CT
+    - cron: "14-54/10 22 28 12 *"
+    - cron: "4-54/10 23 28 12 *"
+    - cron: "4-54/10 0 29 12 *"
+    - cron: "4 1 29 12 *"
+    # Tue Dec 29: Western Michigan 3:30 pm ET; Arizona State at UMass 4:00 pm ET; Michigan State 7:00 pm ET; Youngstown at Muskegon 7:10 pm ET; Des Moines at Waterloo 6:35 pm CT; Chicago at Green Bay 7:05 pm CT; Omaha at Cedar Rapids 7:05 pm CT; Wisconsin 8:30 pm ET
     - cron: "34-54/10 18 29 12 *"
-    - cron: "4-54/10 19-23 29 12 *"
-    - cron: "4-54/10 0-1 30 12 *"
-    # Mon Feb 1: Northeastern 5:00 pm, Boston College 8:00 pm, Boston University 8:00 pm (Beanpot)
-    - cron: "4-54/10 20-23 1 2 *"
-    - cron: "4-54/10 0-1 2 2 *"
-    # Tue Feb 2: UMass 7:00 pm, Providence 7:00 pm
+    - cron: "4-54/10 19-20 29 12 *"
+    - cron: "4-54/10 22-23 29 12 *"
+    - cron: "4-54/10 0 30 12 *"
+    - cron: "4-24/10 1 30 12 *"
+    # Wed Jan 20: USA Hockey NTDP at Youngstown 7:00 pm ET; Des Moines at Tri-City 7:05 pm CT
+    - cron: "4-54/10 22-23 20 1 *"
+    - cron: "4-54/10 0 21 1 *"
+    - cron: "4 1 21 1 *"
+    # Wed Jan 27: Tri-City at Lincoln 7:05 pm CT
+    - cron: "14-54/10 23 27 1 *"
+    - cron: "4-54/10 0 28 1 *"
+    - cron: "4 1 28 1 *"
+    # Mon Feb 1: Northeastern 5:00 pm ET; Beanpot 8:00 pm ET
+    - cron: "4-54/10 20-21 1 2 *"
+    - cron: "4-54/10 23 1 2 *"
+    - cron: "4-54/10 0 2 2 *"
+    # Tue Feb 2: UMass, Providence 7:00 pm ET; Chicago at Waterloo 6:35 pm CT
     - cron: "4-54/10 22-23 2 2 *"
-    - cron: "4-54/10 0 3 2 *"
+    - cron: "4-34/10 0 3 2 *"
+    # Wed Feb 3: Cedar Rapids at Sioux City 7:05 pm CT
+    - cron: "14-54/10 23 3 2 *"
+    - cron: "4-54/10 0 4 2 *"
+    - cron: "4 1 4 2 *"
+    # Tue Feb 9: Dubuque at Waterloo 6:35 pm CT
+    - cron: "44-54/10 22 9 2 *"
+    - cron: "4-54/10 23 9 2 *"
+    - cron: "4-34/10 0 10 2 *"
+    # Wed Feb 10: Cedar Rapids at Madison 7:05 pm CT; Sioux City at Tri-City 7:05 pm CT
+    - cron: "14-54/10 23 10 2 *"
+    - cron: "4-54/10 0 11 2 *"
+    - cron: "4 1 11 2 *"
+    # Mon Feb 15: Des Moines at Sioux Falls 7:05 pm CT
+    - cron: "14-54/10 23 15 2 *"
+    - cron: "4-54/10 0 16 2 *"
+    - cron: "4 1 16 2 *"
+    # Wed Feb 17: Madison at Dubuque 7:05 pm CT
+    - cron: "14-54/10 23 17 2 *"
+    - cron: "4-54/10 0 18 2 *"
+    - cron: "4 1 18 2 *"
+    # Tue Feb 23: Muskegon at Youngstown 10:05 am ET
+    - cron: "14-54/10 13 23 2 *"
+    - cron: "4-54/10 14 23 2 *"
+    - cron: "4 15 23 2 *"
+    # Tue Mar 2: Lincoln at Des Moines 11:05 am CT
+    - cron: "14-54/10 15 2 3 *"
+    - cron: "4-54/10 16 2 3 *"
+    - cron: "4 17 2 3 *"
+    # Wed Mar 10: Muskegon at Des Moines 6:35 pm CT
+    - cron: "44-54/10 22 10 3 *"
+    - cron: "4-54/10 23 10 3 *"
+    - cron: "4-34/10 0 11 3 *"
+    # Wed Mar 17: Dubuque at Green Bay 7:05 pm CT; Madison at Cedar Rapids 7:05 pm CT; Sioux Falls at Fargo 7:05 pm CT
+    - cron: "14-54/10 22 17 3 *"
+    - cron: "4-54/10 23 17 3 *"
+    - cron: "4 0 18 3 *"
+    # Wed Mar 24: Green Bay at Madison 7:05 pm CT
+    - cron: "14-54/10 22 24 3 *"
+    - cron: "4-54/10 23 24 3 *"
+    - cron: "4 0 25 3 *"
+    # Tue Mar 30: Muskegon at USA Hockey NTDP 7:00 pm ET; Des Moines at Waterloo 6:35 pm CT
+    - cron: "4-54/10 21-22 30 3 *"
+    - cron: "4-34/10 23 30 3 *"
+    # Wed Mar 31: Tri-City at Lincoln 7:05 pm CT
+    - cron: "14-54/10 22 31 3 *"
+    - cron: "4-54/10 23 31 3 *"
+    - cron: "4 0 1 4 *"
   workflow_dispatch:
     inputs:
       hours:
@@ -75,10 +147,26 @@ jobs:
         run: |
           TEAMS_USE="$TEAMS"
           case "$SCHED" in
-            *" 16 12 *"|*" 17 12 *") TEAMS_USE="ncaa_stcloudstate" ;;
-            *" 29 12 *"|*" 30 12 *") TEAMS_USE="ncaa_westernmichigan,ncaa_arizonastate,ncaa_michiganstate,ncaa_wisconsin,ncaa_umass" ;;
-            "4-54/10 20-23 1 2 *"|"4-54/10 0-1 2 2 *") TEAMS_USE="ncaa_northeastern,ncaa_bostoncollege,ncaa_bostonuniversity" ;;
-            "4-54/10 22-23 2 2 *"|"4-54/10 0 3 2 *") TEAMS_USE="ncaa_umass,ncaa_providence" ;;
+            "14-54/10 23 15 12 *"|"4-54/10 0 16 12 *"|"4 1 16 12 *") TEAMS_USE="ushl_cedarrapids,ushl_desmoines" ;;
+            "34-54/10 13 16 12 *"|"4-54/10 14 16 12 *"|"4-24/10 15 16 12 *"|"4-54/10 23 16 12 *"|"4-54/10 0 17 12 *") TEAMS_USE="ncaa_stcloudstate,ushl_muskegon,ushl_usntdp17,ushl_usntdp18" ;;
+            "14-54/10 22 28 12 *"|"4-54/10 23 28 12 *"|"4-54/10 0 29 12 *"|"4 1 29 12 *") TEAMS_USE="ushl_fargo,ushl_muskegon,ushl_omaha,ushl_siouxfalls,ushl_tricity,ushl_youngstown" ;;
+            "34-54/10 18 29 12 *"|"4-54/10 19-20 29 12 *"|"4-54/10 22-23 29 12 *"|"4-54/10 0 30 12 *"|"4-24/10 1 30 12 *") TEAMS_USE="ncaa_arizonastate,ncaa_michiganstate,ncaa_umass,ncaa_westernmichigan,ncaa_wisconsin,ushl_cedarrapids,ushl_chicago,ushl_desmoines,ushl_greenbay,ushl_muskegon,ushl_omaha,ushl_waterloo,ushl_youngstown" ;;
+            "4-54/10 22-23 20 1 *"|"4-54/10 0 21 1 *"|"4 1 21 1 *") TEAMS_USE="ushl_desmoines,ushl_tricity,ushl_usntdp17,ushl_usntdp18,ushl_youngstown" ;;
+            "14-54/10 23 27 1 *"|"4-54/10 0 28 1 *"|"4 1 28 1 *") TEAMS_USE="ushl_lincoln,ushl_tricity" ;;
+            "4-54/10 20-21 1 2 *"|"4-54/10 23 1 2 *"|"4-54/10 0 2 2 *") TEAMS_USE="ncaa_bostoncollege,ncaa_bostonuniversity,ncaa_northeastern" ;;
+            "4-54/10 22-23 2 2 *"|"4-34/10 0 3 2 *") TEAMS_USE="ncaa_providence,ncaa_umass,ushl_chicago,ushl_waterloo" ;;
+            "14-54/10 23 3 2 *"|"4-54/10 0 4 2 *"|"4 1 4 2 *") TEAMS_USE="ushl_cedarrapids,ushl_siouxcity" ;;
+            "44-54/10 22 9 2 *"|"4-54/10 23 9 2 *"|"4-34/10 0 10 2 *") TEAMS_USE="ushl_dubuque,ushl_waterloo" ;;
+            "14-54/10 23 10 2 *"|"4-54/10 0 11 2 *"|"4 1 11 2 *") TEAMS_USE="ushl_cedarrapids,ushl_madison,ushl_siouxcity,ushl_tricity" ;;
+            "14-54/10 23 15 2 *"|"4-54/10 0 16 2 *"|"4 1 16 2 *") TEAMS_USE="ushl_desmoines,ushl_siouxfalls" ;;
+            "14-54/10 23 17 2 *"|"4-54/10 0 18 2 *"|"4 1 18 2 *") TEAMS_USE="ushl_dubuque,ushl_madison" ;;
+            "14-54/10 13 23 2 *"|"4-54/10 14 23 2 *"|"4 15 23 2 *") TEAMS_USE="ushl_muskegon,ushl_youngstown" ;;
+            "14-54/10 15 2 3 *"|"4-54/10 16 2 3 *"|"4 17 2 3 *") TEAMS_USE="ushl_desmoines,ushl_lincoln" ;;
+            "44-54/10 22 10 3 *"|"4-54/10 23 10 3 *"|"4-34/10 0 11 3 *") TEAMS_USE="ushl_desmoines,ushl_muskegon" ;;
+            "14-54/10 22 17 3 *"|"4-54/10 23 17 3 *"|"4 0 18 3 *") TEAMS_USE="ushl_cedarrapids,ushl_dubuque,ushl_fargo,ushl_greenbay,ushl_madison,ushl_siouxfalls" ;;
+            "14-54/10 22 24 3 *"|"4-54/10 23 24 3 *"|"4 0 25 3 *") TEAMS_USE="ushl_greenbay,ushl_madison" ;;
+            "4-54/10 21-22 30 3 *"|"4-34/10 23 30 3 *") TEAMS_USE="ushl_desmoines,ushl_muskegon,ushl_usntdp17,ushl_usntdp18,ushl_waterloo" ;;
+            "14-54/10 22 31 3 *"|"4-54/10 23 31 3 *"|"4 0 1 4 *") TEAMS_USE="ushl_lincoln,ushl_tricity" ;;
           esac
           ARGS=""
           if [ "$EXPLORE" = "true" ]; then ARGS="--explore"; fi
