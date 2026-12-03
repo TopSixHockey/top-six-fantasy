@@ -83,8 +83,11 @@ def fetch_image(url):
     return body, ct if ct in ("image/jpeg", "image/png", "image/webp", "image/gif") else "image/jpeg"
 
 
-def read_lineup(img, media_type, handle, text):
+def read_lineup(img, media_type, handle, text, key=""):
     prompt = PROMPT.replace("@@HANDLE@@", handle).replace("@@TEXT@@", re.sub(r"\s+", " ", text)[:200].replace('"', "'"))
+    if key.startswith("ushl_"):
+        prompt = prompt.replace("a college hockey team's", "a junior (USHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
+            'If the graphic shows a 13th forward, add him as a fifth forward line with one player. List every defenceman shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end. Also add "ntdp_team": "U17" or "U18" if the graphic says Under-17/U17 or Under-18/U18, otherwise null.')
     payload = {"model": MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": base64.b64encode(img).decode()}},
         {"type": "text", "text": prompt}]}]}
@@ -107,6 +110,16 @@ def field(block, name):
 
 
 def load_current(html, key):
+    if key.startswith("ushl_"):
+        i = html.find("var USHL_DATA = ")
+        if i < 0:
+            return None
+        line = html[i + len("var USHL_DATA = "):html.index("\n", i)].rstrip().rstrip(";")
+        t = json.loads(line).get(key)
+        if not t:
+            return None
+        return {"F": [[q for q in g if isinstance(q, list)] for g in t["F"]], "D": t["D"], "G": t["G"], "S": t["S"], "game": t.get("game", ""),
+                "roster": {int(n) for n in t["p"] if str(n).isdigit()}, "fmt": "ushl"}
     i = html.find("var NCHC_DATA = ")
     if i >= 0:
         line = html[i + len("var NCHC_DATA = "):html.index("\n", i)].rstrip().rstrip(";")
@@ -199,6 +212,21 @@ def diffs(old, new, label):
 
 
 def write_team(html, key, fmt, F, D, G, S, game, updated, note, cap):
+    if fmt == "ushl":
+        i = html.index("var USHL_DATA = ") + len("var USHL_DATA = ")
+        j = html.index("\n", i)
+        line = html[i:j]
+        data = json.loads(line.rstrip().rstrip(";"))
+        if js(data) + ";" != line.rstrip():
+            raise ValueError("USHL data is not in the compact form I expect")
+        pad = lambda g: g if len(g) == 3 else (["h", g[0], g[1], "h"] if len(g) == 2 else [None, g[0], None])
+        t = data[key]
+        t.update({"F": [pad(g) for g in F], "D": D, "G": G, "S": S, "game": game})
+        if cap:  # captains also come from Elite Prospects, so add the graphic's C/A to the ones already on the site
+            c = dict(t.get("cap") or {})
+            c.update(cap)
+            t["cap"] = c
+        return html[:i] + js(data) + ";" + line[len(line.rstrip()):] + html[j:]
     if fmt == "nchc":
         i = html.index("var NCHC_DATA = ") + len("var NCHC_DATA = ")
         j = html.index("\n", i)
@@ -284,13 +312,18 @@ def normalize(lu):
     return lu
 
 
-def check(lu):
+def check(lu, key=""):
     bad = []
     try:
         F, D, G = lu.get("F") or [], lu.get("D") or [], lu.get("G") or []
-        if len(F) != 4 or any(len(x) != 3 for x in F):
+        if key.startswith("ushl_"):  # USHL teams often dress a 13th forward and 7-9 defencemen
+            if not 4 <= len(F) <= 6 or any(len(x) != 3 for x in F[:3]) or len(F[3]) not in (2, 3) or any(len(x) != 1 for x in F[4:]):
+                bad.append("forwards are not 4 lines (plus optional extra forwards)")
+            if not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2):
+                bad.append("defence is not 3-5 pairs")
+        if not key.startswith("ushl_") and (len(F) != 4 or any(len(x) != 3 for x in F)):
             bad.append("forwards are not 4 lines of 3")
-        if len(D) not in (3, 4) or any(len(x) != 2 for x in D[:3]) or (len(D) == 4 and len(D[3]) != 1):
+        if not key.startswith("ushl_") and (len(D) not in (3, 4) or any(len(x) != 2 for x in D[:3]) or (len(D) == 4 and len(D[3]) != 1)):
             bad.append("defence is not 3 pairs (+ optional lone 7th)")
         if not 1 <= len(G) <= 3:
             bad.append("%d goalies" % len(G))
@@ -319,15 +352,18 @@ def main():
     ap.add_argument("--explore", action="store_true", help="only list each team's recent media posts (no Claude)")
     a = ap.parse_args()
     acc = {k: v for k, v in json.load(open(os.path.join(HERE, "ncaa_x_accounts.json"))).items() if not k.startswith("_")}
+    if os.path.exists(os.path.join(HERE, "ushl_x_accounts.json")):  # USHL teams (hidden preview on the site, never posted to X)
+        acc.update({k: v for k, v in json.load(open(os.path.join(HERE, "ushl_x_accounts.json"))).items() if not k.startswith("_")})
     want = {x.strip() for x in a.teams.split(",") if x.strip()}
     if want:
         acc = {k: v for k, v in acc.items() if k in want}
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
-    rep, tin, tout, nimg, cands = [], 0, 0, 0, {}
+    rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
     for key, cfg in acc.items():
         handle, tx = (cfg, None) if isinstance(cfg, str) else (cfg["handle"], cfg.get("extra"))
+        ntdp = None if isinstance(cfg, str) else cfg.get("ntdp")  # the NTDP account posts lines for both its U17 and U18 teams
         row = {"team": key, "handle": handle, "status": "", "detail": ""}
         rep.append(row)
         try:
@@ -335,7 +371,10 @@ def main():
             if not cur:
                 row["status"], row["detail"] = "ERROR", "team not found in index.html"
                 continue
-            posts, stats = recent_photo_posts(handle, since, a.extra or tx or DEFAULT_EXTRA, a.limit)
+            ck = (handle, a.extra or tx or DEFAULT_EXTRA)
+            if ck not in cache:
+                cache[ck] = recent_photo_posts(handle, since, ck[1], a.limit)
+            posts, stats = cache[ck]
             row["fetched"] = stats
             if a.explore:
                 row["status"] = "explore"
@@ -353,12 +392,12 @@ def main():
                         break
                     seen += 1
                     img, mt = fetch_image(url)
-                    lu, use = read_lineup(img, mt, "@" + handle, p["text"])
+                    lu, use = read_lineup(img, mt, "@" + handle, p["text"], key)
                     nimg += 1
                     row.setdefault("saw", []).append((lu or {}).get("what"))
                     tin += use.get("input_tokens", 0)
                     tout += use.get("output_tokens", 0)
-                    if lu and lu.get("is_lineup"):
+                    if lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp):
                         try:
                             normalize(lu)
                         except Exception:
@@ -368,7 +407,7 @@ def main():
                         row["posted"] = str(pdate(p["created"]))
                         row["opponent"], row["home_away"], row["game_date"] = lu.get("opponent"), lu.get("home_away"), lu.get("game_date")
                         row["uncertain"] = lu.get("uncertain") or []
-                        bad = check(lu)
+                        bad = check(lu, key)
                         if bad:
                             row["status"], row["detail"] = "NEEDS REVIEW", "; ".join(bad)
                             row["raw"] = lu
