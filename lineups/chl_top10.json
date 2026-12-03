@@ -1,16 +1,16 @@
 {
-  "asof": "2026-11-25",
-  "source": "CHL Top 10 weekly ranking (chl.ca), Week 10",
+  "asof": "2026-12-01",
+  "source": "CHL Top 10 weekly ranking (chl.ca), Week 11",
   "ranks": {
     "guelph": 1,
     "qmjhl_valdor": 2,
-    "whl_spokane": 3,
-    "qmjhl_quebec": 4,
+    "qmjhl_quebec": 3,
+    "whl_spokane": 4,
     "qmjhl_saintjohn": 5,
-    "qmjhl_victoriaville": 6,
-    "whl_reddeer": 7,
-    "whl_victoria": 8,
-    "kitchener": 9,
-    "whl_medhat": 10
+    "kitchener": 6,
+    "whl_medhat": 7,
+    "whl_kamloops": 8,
+    "whl_reddeer": 9,
+    "qmjhl_halifax": 10
   }
 }
