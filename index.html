@@ -2968,8 +2968,13 @@ render(sel.value);
     var rr = r.getBoundingClientRect(), left = 12, top = 12;
     if (lg && lg.getBoundingClientRect().width) {
       var lr = lg.getBoundingClientRect();
-      left = lr.right - rr.left + 10;
-      top = lr.top - rr.top;
+      if (window.matchMedia && window.matchMedia("(max-width:520px)").matches) {
+        left = lr.left - rr.left;
+        top = lr.bottom - rr.top + 6;
+      } else {
+        left = lr.right - rr.left + 10;
+        top = lr.top - rr.top;
+      }
     }
     b.style.left = Math.max(0, left) + "px"; b.style.top = Math.max(0, top) + "px";
   }
