@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){try{var s=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){s=true;break}}if(s&&localStorage.getItem("tsh_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <script src="/consent.js"></script>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9cnhN3GPIv2XWzMpDGYtN-AQioD2ihJeWMmy1YJaY_8" />
@@ -25,10 +26,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Barlow+Semi+Condensed:wght@700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e9eef2;--ink:#14202b;--mute:#56656f;--ice:#e6f1f8;--board:#9fb0bd;--blue:rgba(43,95,168,.55);--red:rgba(200,16,46,.5);--pill:#ffffffcc;--head:#12315f}
+--bg:#0d1319;--ink:#e9f0f5;--mute:#9aabb7;--ice:#1b2a35;--board:#3d5262;--blue:rgba(80,140,220,.5);--red:rgba(230,70,90,.45);--pill:#0d1319cc;--head:#0b1d3a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1319;--ink:#e9f0f5;--mute:#9aabb7;--ice:#1b2a35;--board:#3d5262;--blue:rgba(80,140,220,.5);--red:rgba(230,70,90,.45);--pill:#0d1319cc;--head:#0b1d3a}}
-:root[data-theme="dark"]{--bg:#0d1319;--ink:#e9f0f5;--mute:#9aabb7;--ice:#1b2a35;--board:#3d5262;--blue:rgba(80,140,220,.5);--red:rgba(230,70,90,.45);--pill:#0d1319cc;--head:#0b1d3a}
+:root[data-theme="light"]{--bg:#e9eef2;--ink:#14202b;--mute:#56656f;--ice:#e6f1f8;--board:#9fb0bd;--blue:rgba(43,95,168,.55);--red:rgba(200,16,46,.5);--pill:#ffffffcc;--head:#12315f}
 *,*:before,*:after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--head);color:#fff;padding:16px 16px 12px}
@@ -2332,6 +2332,9 @@ if (BD.sb) {
 }
 
 /* ---- Profile (name, picture, password, log out) ---- */
+function thApply(t) { var d = document.documentElement; if (t === "light") d.setAttribute("data-theme", "light"); else d.removeAttribute("data-theme"); }
+function thPref() { var m = BD.user && BD.user.user_metadata && BD.user.user_metadata.theme; if (m === "light" || m === "dark") return m; try { return localStorage.getItem("tsh_theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+function thSync() { thApply(BD.user ? thPref() : "dark"); }
 var PF = { open: false, msg: "", good: false, mode: "login" };
 function pfBtn() { var b = document.getElementById("profBtn"); if (b) b.textContent = BD.user ? "Profile" : "Log in"; var g = document.getElementById("signBtn"); if (g) g.style.display = (BD.user || !BD.sb) ? "none" : ""; }
 function pfClose() { PF.open = false; var o = document.getElementById("pfOv"); if (o) o.remove(); }
@@ -2350,6 +2353,7 @@ function pfPaint() {
     h += '<label class="pf-l" for="pfName">Display name</label><div class="pf-row"><input id="pfName" type="text" maxlength="30" value="' + bdEsc(bdName(BD.user)) + '"><button type="button" class="bd-send" data-pf="name">Save</button></div>';
     h += '<label class="pf-l">Email</label><div>' + bdEsc(BD.user.email || "") + '</div>';
     h += '<label class="pf-l" for="pfNew">New password</label><input id="pfNew" type="password" autocomplete="new-password" placeholder="At least 6 characters"><label class="pf-l" for="pfNew2">Confirm new password</label><div class="pf-row"><input id="pfNew2" type="password" autocomplete="new-password" placeholder="Type it again"><button type="button" class="bd-b" data-pf="pw">Update</button></div>';
+    h += '<label class="pf-l">Appearance</label><div class="pf-row"><button type="button" class="bd-b' + (thPref() === "dark" ? " on" : "") + '" data-pf="theme-dark">Dark</button><button type="button" class="bd-b' + (thPref() === "light" ? " on" : "") + '" data-pf="theme-light">Light</button></div>';
     h += '<div class="pf-sec"><button type="button" class="bd-b" data-pf="out">Log out</button></div>';
   } else {
     if (PF.mode === "signup") h += '<p class="bd-note">Pick a display name. It is shown on your posts, and your email stays private.</p><div class="pf-fields"><input id="pfEm" type="email" placeholder="Email" autocomplete="email"><input id="pfPw" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password"><input id="pfDn" type="text" placeholder="Display name (required)" maxlength="30"></div><div class="bd-act"><button type="button" class="bd-send" data-pf="signup">Create account</button><button type="button" class="bd-b" data-pf="tologin">I already have an account</button></div>';
@@ -2392,6 +2396,12 @@ document.addEventListener("click", async function (e) {
     if (p !== val("pfNew2")) { pfSay("The two passwords do not match."); return; }
     var pr = await BD.sb.auth.updateUser({ password: p });
     if (pr.error) pfSay(pr.error.message); else { var pi = document.getElementById("pfNew"), pj = document.getElementById("pfNew2"); if (pi) pi.value = ""; if (pj) pj.value = ""; pfSay("Password updated.", true); }
+  } else if (a === "theme-light" || a === "theme-dark") {
+    var tv = a === "theme-light" ? "light" : "dark";
+    try { localStorage.setItem("tsh_theme", tv); } catch (e) {}
+    if (BD.user) BD.user.user_metadata = Object.assign({}, BD.user.user_metadata, { theme: tv });
+    thSync(); pfPaint();
+    BD.sb.auth.updateUser({ data: { theme: tv } });
   } else if (a === "out") { await BD.sb.auth.signOut(); pfClose(); }
   else if (a === "login") {
     var lr = await BD.sb.auth.signInWithPassword({ email: val("pfEm").trim(), password: val("pfPw") });
@@ -2410,7 +2420,7 @@ document.addEventListener("change", async function (e) {
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && PF.open) pfClose(); });
 if (BD.sb) {
   BD.sb.auth.onAuthStateChange(function () {
-    setTimeout(function () { pfBtn(); if (PF.open) { if (BD.user) PF.msg = ""; pfPaint(); } }, 400);
+    thSync(); setTimeout(function () { pfBtn(); if (PF.open) { if (BD.user) PF.msg = ""; pfPaint(); } }, 400);
   });
 }
 if (location.hash === "#profile") setTimeout(pfOpen, 900);
