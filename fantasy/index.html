@@ -2215,10 +2215,10 @@ if (lg0 && me0 && lg0.status !== "drafting" && lg0.status !== "active"){ try { v
   }
   plRender(); plDraftUpdate(true); plPoll();
 }
-async function plQRead(){ var g = function(id){ var e = $(id), s = e ? String(e.value).trim() : ""; return s === "" ? null : +s; }, o = {};
+function plQRead(){ var g = function(id){ var e = $(id), s = e ? String(e.value).trim() : ""; return s === "" ? null : +s; }, o = {};
   ["16", "17", "18", "19", "20"].forEach(function(a){ o["q" + a + "_min"] = g("pldMin" + a) || 0; o["q" + a + "_max"] = g("pldMax" + a); });
   o.qimp_min = g("pldMinImp") || 0; o.qimp_max = g("pldMaxImp"); o.qdr_max = g("pldMaxDr"); return o; }
-function plDraftAct(a, el, d){
+async function plDraftAct(a, el, d){
   var lg = plLg(), me = plMine();
   if (a === "save" || a === "start"){
     if (a === "start"){ el.parentNode.innerHTML = '<span class="why">Start the draft right now? Teams will be taken to the draft room.</span><button data-pldr="startyes">Yes, start</button><button class="sec" data-pldr="cancel">Cancel</button>'; return; }
