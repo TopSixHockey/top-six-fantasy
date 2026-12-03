@@ -1,8 +1,8 @@
 {
  "inj:ohl": 1796224677.238464,
  "inj:whl": 1796224677.238464,
- "ncaa_chn_fetched": "2026-12-02T12:54:29.020621+00:00",
- "ncaa_fetched": "2026-12-02T12:54:29.020621+00:00",
+ "ncaa_chn_fetched": "2026-12-03T09:38:48.735785+00:00",
+ "ncaa_fetched": "2026-12-03T09:38:48.735785+00:00",
  "ohl:29211:away": {
   "done": true,
   "flipped": true
@@ -379,7 +379,7 @@
   "done": true,
   "flipped": true
  },
- "players_full": "2026-12-02T22:19:25.982190-05:00",
+ "players_full": "2026-12-03T04:38:16.291292-05:00",
  "qmjhl:32662:away": {
   "done": true,
   "flipped": true
