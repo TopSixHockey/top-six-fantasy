@@ -987,7 +987,8 @@ function loadJerseys(){
     if (a < 0 || b < a || c < b || d < c) throw new Error("jersey code not found");
     var m = t.match(/<svg width="0" height="0"[^>]*>[\s\S]*?<\/svg>/);
     if (m){ var h = document.createElement("div"); h.innerHTML = m[0]; document.body.appendChild(h); }
-    var api = new Function(t.slice(a, b) + "\n" + t.slice(c, d) + "\nreturn { C: C, jersey: jersey };")();
+    var src = (t.slice(a, b) + "\n" + t.slice(c, d)).replace(/(["'])jerseys\//g, "$1../jerseys/");  // jersey pictures live at /jerseys/, one folder up from this page
+    var api = new Function(src + "\nreturn { C: C, jersey: jersey };")();
     var map = {}; Object.keys(api.C).forEach(function(k){ map[tnorm(api.C[k][0])] = api.C[k]; });
     JERS = { jersey: api.jersey, map: map };
   });
