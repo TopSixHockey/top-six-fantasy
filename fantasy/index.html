@@ -1963,6 +1963,21 @@ function plNT(){ var lg = plLg(); return lg && lg.draft_order ? lg.draft_order.l
 function plPickTeam(lg, n){ var o = lg.draft_order, k = o.length, r = Math.floor(n / k), i = n % k; return o[r % 2 === 0 ? i : k - 1 - i]; }
 function plRP(lg, n){ var k = lg.draft_order.length; return (Math.floor(n / k) + 1) + "." + (n % k + 1); }
 function plCap(lg){ var f = lg && lg.roster_f || 12, d = lg && lg.roster_d || 6, g = lg && lg.roster_g || 2; return { F: f, D: d, G: g, T: f + d + g }; }
+function plQ(lg){ var u = function(v, d){ return v === undefined ? d : v; };
+  return { min: { 2010: u(lg.q16_min, 1), 2009: u(lg.q17_min, 4), 2008: u(lg.q18_min, 0), 2007: u(lg.q19_min, 0), 2006: u(lg.q20_min, 1) },
+    max: { 2010: u(lg.q16_max, null), 2009: u(lg.q17_max, null), 2008: u(lg.q18_max, null), 2007: u(lg.q19_max, null), 2006: u(lg.q20_max, 2) },
+    impMin: u(lg.qimp_min, 1), impMax: u(lg.qimp_max, 3), drMax: u(lg.qdr_max, 5) }; }
+function plQLabel(lg, y){ return y === 2010 ? (lg.chl_league === "WHL" ? "15/16-year-old" : "16-year-old") : y === 2009 ? "17-year-old" : y === 2008 ? "18-year-old" : y === 2007 ? "19-year-old" : "20-year-old (overage)"; }
+function plRange(mn, mx){ var s = []; if (mn) s.push("min " + mn); if (mx !== null && mx !== undefined) s.push("max " + mx); return s.join(", "); }
+function plQAges(lg){ var q = plQ(lg); return [[2010, a16(lg.chl_league)], [2009, "17"], [2008, "18"], [2007, "19"], [2006, "20"]].map(function(a){ return [a[0], a[1], plRange(q.min[a[0]], q.max[a[0]])]; }); }
+function plQText(lg){ var q = plQ(lg), ages = plQAges(lg).filter(function(a){ return a[2]; }).map(function(a){ return a[1] + ": " + a[2]; });
+  return "Quotas on. Ages: " + (ages.length ? ages.join(" &middot; ") : "no limits") + ". Imports: " + (plRange(q.impMin, q.impMax) || "no limits") + ". NHL-drafted: " + (q.drMax !== null ? "max " + q.drMax : "no limit") + "."; }
+function plQRows(lg){ var q = plQ(lg), v = function(x){ return x === null || x === undefined ? "" : x; };
+  var row = function(lbl, a, b, mn, mx){ return '<tr><td>' + lbl + '</td><td>' + (a ? '<input id="' + a + '" type="number" min="0" max="20" value="' + v(mn) + '" style="width:72px">' : '&ndash;') + '</td><td><input id="' + b + '" type="number" min="0" max="20" value="' + v(mx) + '" placeholder="none" style="width:72px"></td></tr>'; };
+  return '<table style="border-collapse:separate;border-spacing:0 6px;margin-bottom:6px"><tr><th style="text-align:left;padding-right:16px"></th><th style="text-align:left">Min</th><th style="text-align:left">Max</th></tr>' +
+    row(a16(lg.chl_league) + '-year-olds', "pldMin16", "pldMax16", q.min[2010], q.max[2010]) + row("17-year-olds", "pldMin17", "pldMax17", q.min[2009], q.max[2009]) +
+    row("18-year-olds", "pldMin18", "pldMax18", q.min[2008], q.max[2008]) + row("19-year-olds", "pldMin19", "pldMax19", q.min[2007], q.max[2007]) +
+    row("20-year-olds (overage)", "pldMin20", "pldMax20", q.min[2006], q.max[2006]) + row("Imports", "pldMinImp", "pldMaxImp", q.impMin, q.impMax) + row("NHL-drafted players", "", "pldMaxDr", null, q.drMax) + '</table>'; }
 function plTotalPicks(lg){ return lg.draft_order ? lg.draft_order.length * plCap(lg).T : 0; }
 function plDrafted(){ var m = {}; PL.picks.forEach(function(k){ if (k.player_id) m[k.player_id] = k.team_id; }); return m; }
 function plHave(tid){
@@ -1975,19 +1990,17 @@ function plWhy(lg, tid, p){
   var c = plHave(tid), cap = plCap(lg);
   if (c[p.g] >= cap[p.g]) return "Your " + cap[p.g] + " " + (p.g === "F" ? "forward" : p.g === "D" ? "defence" : "goalie") + " spots are full";
   if (lg.use_quotas){
-    if (p.imp && c.imp >= 3) return "Max 3 imports";
-    if (p.dr && c.dr >= 5) return "Max 5 NHL-drafted players";
-    if (p.g !== "G"){
-      var ay = p.ay, a = c.age || {}, h16 = a[2010] || 0, h17 = a[2009] || 0, hoa = a[2006] || 0;
+    var q = plQ(lg), ag = c.age || {}, isSk = p.g !== "G", ay = isSk ? p.ay : 0;
+    if (p.imp && q.impMax !== null && c.imp >= q.impMax) return "Max " + q.impMax + " imports";
+    if (p.dr && q.drMax !== null && c.dr >= q.drMax) return "Max " + q.drMax + " NHL-drafted players";
+    if (isSk){
       if (!(ay >= 2006 && ay <= 2010)) return "Not eligible in this league";
-      if (ay === 2006 && hoa >= 2) return "Max 2 overage (20 year old) players";
-      var sh = Math.max(0, 1 - h16 - (ay === 2010 ? 1 : 0)) + Math.max(0, 4 - h17 - (ay === 2009 ? 1 : 0)) + Math.max(0, 1 - hoa - (ay === 2006 ? 1 : 0));
-      if (sh > cap.F + cap.D - 1 - c.F - c.D) return "Your remaining spots are needed for the age minimums";
+      var mxA = q.max[ay]; if (mxA !== null && (ag[ay] || 0) >= mxA) return "Max " + mxA + " " + plQLabel(lg, ay) + " players";
     }
-    var skA = c.F + c.D + (p.g !== "G" ? 1 : 0), ay2 = p.g !== "G" ? p.ay : 0, ag = c.age || {};
-    var sh2 = Math.max(0, 1 - (ag[2010] || 0) - (ay2 === 2010 ? 1 : 0)) + Math.max(0, 4 - (ag[2009] || 0) - (ay2 === 2009 ? 1 : 0)) + Math.max(0, 1 - (ag[2006] || 0) - (ay2 === 2006 ? 1 : 0));
-    var idf = Math.max(0, 1 - c.imp - (p.imp ? 1 : 0));
-    if (sh2 + idf > cap.T - 1 - c.F - c.D - c.G) return "Your remaining spots are needed for the age and import minimums";
+    var sh = 0; [2010, 2009, 2008, 2007, 2006].forEach(function(y){ sh += Math.max(0, q.min[y] - (ag[y] || 0) - (ay === y ? 1 : 0)); });
+    var skA = c.F + c.D + (isSk ? 1 : 0), idf = Math.max(0, q.impMin - c.imp - (p.imp ? 1 : 0));
+    if (sh > cap.F + cap.D - skA) return "Your remaining spots are needed for the age minimums";
+    if (sh + idf > cap.T - 1 - c.F - c.D - c.G) return "Your remaining spots are needed for the age and import minimums";
   }
   return "";
 }
@@ -2002,13 +2015,13 @@ function plLobbyHtml(lg, me){
   var isC = lg.commissioner === user.id, h = '';
   h += '<div class="pl-note"><b>' + (lg.draft_at ? 'Draft: ' + esc(plWhen(lg.draft_at)) + ' &middot; <span id="drCount">' + esc(plCountdown(lg.draft_at)) + '</span>' : 'The commissioner hasn\'t picked a draft time yet.') + '</b><br>' +
     plCap(lg).T + ' rounds, snake order (order is drawn at random when the draft starts). ' + (lg.pick_seconds ? lg.pick_seconds + ' seconds per pick' : 'No time limit per pick') + (lg.pick_seconds ? ', then the best available player is picked automatically.' : '.') +
-    '<br>Roster: ' + plCap(lg).F + ' forwards, ' + plCap(lg).D + ' defence, ' + plCap(lg).G + ' goalies. ' + (lg.use_quotas ? 'Quotas on: age rules (at least 1 ' + (lg.chl_league === "WHL" ? "15/16-year-old" : "sixteen") + ', at least 4 seventeen, 1 to 2 overage, no limits on 18 and 19), 1 to 3 imports, max 5 NHL-drafted.' : 'No age or import quotas.') + '</div>';
+    '<br>Roster: ' + plCap(lg).F + ' forwards, ' + plCap(lg).D + ' defence, ' + plCap(lg).G + ' goalies. ' + (lg.use_quotas ? plQText(lg) : 'No age or import quotas.') + '</div>';
   if (isC){
     h += '<h2>Draft settings</h2><div class="pl-form">' +
       '<label>Draft date and time<input id="pldAt" type="datetime-local" value="' + esc(plLocalInput(lg.draft_at)) + '"></label>' +
       '<label>Time per pick<select id="pldSecs">' + [[30,"30 seconds"],[60,"60 seconds"],[90,"90 seconds"],[120,"2 minutes"],[180,"3 minutes"],[0,"No limit"]].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === lg.pick_seconds ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></label>' +
       '<label>Roster quotas<select id="pldQ"><option value="0"' + (lg.use_quotas ? "" : " selected") + '>Off: positions only</option><option value="1"' + (lg.use_quotas ? " selected" : "") + '>On: age, import and NHL-draft quotas</option></select></label></div>' +
-      '<div class="why" style="margin-bottom:10px">Quotas make a draft much harder. They work best in 8 to 10 team leagues; with 12 or more teams some teams may run out of eligible players and finish with an incomplete roster.</div>' +
+      '<h3 style="margin:14px 0 6px;font-size:14px">Quota limits (used when quotas are On)</h3>' + plQRows(lg) + '<div class="row" style="margin:8px 0"><button class="sec" data-pldr="qdef">Reset to the defaults</button></div><div class="why" style="margin-bottom:10px">Leave a Max box empty for no limit. Quotas make a draft much harder. They work best in 8 to 10 team leagues; with 12 or more teams some teams may run out of eligible players and finish with an incomplete roster.</div>' +
       '<div class="row"><button class="sec" data-pldr="save">Save draft settings</button></div>' +
       '<div class="row" id="pldStartRow"><button data-pldr="start">Start the draft now</button><span class="why">Everyone in the league can then open this tab to join the draft room.</span></div>';
   } else h += '<div class="why">The commissioner will start the draft. Keep this tab open: the room appears here as soon as it begins.</div>';
@@ -2147,7 +2160,7 @@ function plDraftSide(lg, me){
         (lines[g[0]].length ? lines[g[0]].map(function(p){ return '<div><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span> <span class="dr-sub">' + esc(p.pos) + ' &middot; ' + esc(p.team) + '</span></div>'; }).join("") : '<div class="why">None yet</div>') + '</div>';
     });
     if (lg.use_quotas){
-      h += '<div class="why">Ages: ' + [[2010,a16(lg.chl_league),"min 1"],[2009,"17","min 4"],[2008,"18",""],[2007,"19",""],[2006,"20","min 1, max 2"]].map(function(a){ return a[1] + ': ' + (c.age[a[0]] || 0) + (a[2] ? ' (' + a[2] + ')' : ""); }).join(" &middot; ") + '<br>Imports ' + c.imp + ' (min 1, max 3) &middot; NHL-drafted ' + c.dr + '/5</div>';
+      h += '<div class="why">Ages: ' + plQAges(lg).map(function(a){ return a[1] + ': ' + (c.age[a[0]] || 0) + (a[2] ? ' (' + a[2] + ')' : ""); }).join(" &middot; ") + '<br>Imports ' + c.imp + ' (' + (plRange(plQ(lg).impMin, plQ(lg).impMax) || 'no limits') + ') &middot; NHL-drafted ' + c.dr + (plQ(lg).drMax !== null ? '/' + plQ(lg).drMax : '') + '</div>';
     }
   } else {
     if (PL.dv === "team"){ box.innerHTML = plDraftViewBar() + plDraftTeamHtml(lg, me); return; }
@@ -2202,14 +2215,20 @@ if (lg0 && me0 && lg0.status !== "drafting" && lg0.status !== "active"){ try { v
   }
   plRender(); plDraftUpdate(true); plPoll();
 }
-async function plDraftAct(a, el, d){
+async function plQRead(){ var g = function(id){ var e = $(id), s = e ? String(e.value).trim() : ""; return s === "" ? null : +s; }, o = {};
+  ["16", "17", "18", "19", "20"].forEach(function(a){ o["q" + a + "_min"] = g("pldMin" + a) || 0; o["q" + a + "_max"] = g("pldMax" + a); });
+  o.qimp_min = g("pldMinImp") || 0; o.qimp_max = g("pldMaxImp"); o.qdr_max = g("pldMaxDr"); return o; }
+function plDraftAct(a, el, d){
   var lg = plLg(), me = plMine();
   if (a === "save" || a === "start"){
     if (a === "start"){ el.parentNode.innerHTML = '<span class="why">Start the draft right now? Teams will be taken to the draft room.</span><button data-pldr="startyes">Yes, start</button><button class="sec" data-pldr="cancel">Cancel</button>'; return; }
     var at = $("pldAt").value ? new Date($("pldAt").value).toISOString() : null;
-    var r = await SB.rpc("set_pleague_draft", { p_league: lg.id, p_at: at, p_secs: +$("pldSecs").value, p_quotas: $("pldQ").value === "1" });
+    var r = await SB.rpc("set_pleague_draft", { p_league: lg.id, p_at: at, p_secs: +$("pldSecs").value, p_quotas: $("pldQ").value === "1", p_q: plQRead() });
     if (r.error){ plMsg(r.error.message); } else { plMsg("Draft settings saved.", true); var x = await SB.from("pleagues").select("*").eq("id", lg.id).single(); if (x.data) for (var k in x.data) lg[k] = x.data[k]; }
     plRender();
+  } else if (a === "qdef"){
+    var dv = { pldMin16: 1, pldMax16: "", pldMin17: 4, pldMax17: "", pldMin18: 0, pldMax18: "", pldMin19: 0, pldMax19: "", pldMin20: 1, pldMax20: 2, pldMinImp: 1, pldMaxImp: 3, pldMaxDr: 5 };
+    for (var kk in dv) if ($(kk)) $(kk).value = dv[kk];
   } else if (a === "cancel"){ plRender();
   } else if (a === "startyes"){
     var r2 = await SB.rpc("start_pleague_draft", { p_league: lg.id });
@@ -2740,7 +2759,7 @@ navRestore();
     "<li>The commissioner sets the draft date and time and the time per pick (30 seconds to 3 minutes, or no limit).</li>" +
     "<li>It is a snake draft with one round for every roster spot (20 rounds with the default 12 forwards, 6 defence and 2 goalies). The order is drawn at random when the draft starts. If your clock runs out, the best available player is picked for you.</li>" +
     "<li>You can build a draft list before the draft starts, and it carries into the draft room.</li>" +
-    "<li>The commissioner chooses whether roster quotas apply. With quotas on: at least 1 sixteen-year-old (15 or 16 in the WHL), at least 4 seventeen-year-olds, 1 to 2 overage players, no limits on 18 and 19, 1 to 3 imports, and no more than 5 NHL-drafted. With quotas off, the only rule is 12 forwards, 6 defence and 2 goalies.</li></ul>" +
+    "<li>The commissioner chooses whether roster quotas apply, and can set them: a minimum and a maximum for each age group (16, 17, 18, 19 and 20), a minimum and maximum number of imports, and a maximum number of NHL-drafted players. The defaults are at least 1 sixteen-year-old (15 or 16 in the WHL), at least 4 seventeen-year-olds, 1 to 2 overage players, no limits on 18 and 19, 1 to 3 imports, and no more than 5 NHL-drafted. With quotas off, the only rule is the roster size (12 forwards, 6 defence and 2 goalies by default).</li></ul>" +
     "<h3>4. During the season</h3><ul>" +
     "<li>Weeks run Monday to Sunday. Check <b>Matchups</b>, <b>Standings</b> and <b>Transactions</b> in your league.</li>" +
     "<li><b>Adds:</b> up to " + ADDS_PER_WEEK + " adds a week. Once the season has started, a move takes effect the following Monday. A dropped player keeps scoring for you until then.</li>" +
