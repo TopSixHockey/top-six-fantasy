@@ -2,72 +2,89 @@
  "_note": "USHL team X accounts for lineup posts (hidden preview on the site; never posted to X). 'extra' is the X search words a lineup post must contain.",
  "ushl_cedarrapids": {
   "handle": "RidertownUSA",
-  "extra": "(lineup OR lines)"
+  "extra": "(lineup OR lines)",
+  "replies": true
  },
  "ushl_chicago": {
   "handle": "ChicagoSteel",
-  "extra": "(lines OR lineup)"
+  "extra": "(lines OR lineup)",
+  "replies": true
  },
  "ushl_desmoines": {
   "handle": "bucshockey",
-  "extra": "(lineup OR lines)"
+  "extra": "(lineup OR lines)",
+  "replies": true
  },
  "ushl_dubuque": {
   "handle": "fightingsaints",
-  "extra": "(squad OR lines OR lineup)"
+  "extra": "(squad OR lines OR lineup)",
+  "replies": true
  },
  "ushl_fargo": {
   "handle": "FargoForce",
-  "extra": "(lines OR lineup OR \"line 'em\")"
+  "extra": "(lines OR lineup OR \"line 'em\")",
+  "replies": true
  },
  "ushl_greenbay": {
   "handle": "GamblersHockey",
-  "extra": "(\"line chart\" OR lines OR lineup)"
+  "extra": "(\"line chart\" OR lines OR lineup)",
+  "replies": true
  },
  "ushl_lincoln": {
   "handle": "LincolnStars",
-  "extra": "(lines OR lineup)"
+  "extra": "(lines OR lineup)",
+  "replies": true
  },
  "ushl_madison": {
   "handle": "MadCapsHockey",
-  "extra": "(game OR lines OR lineup)"
+  "extra": "(game OR lines OR lineup)",
+  "replies": true
  },
  "ushl_muskegon": {
   "handle": "MuskegonJacks",
-  "extra": "(lines OR lineup)"
+  "extra": "(lines OR lineup)",
+  "replies": true
  },
  "ushl_omaha": {
   "handle": "OmahaLancers",
-  "extra": "(\"line chart\" OR lines OR lineup)"
+  "extra": "(\"line chart\" OR lines OR lineup)",
+  "replies": true
  },
  "ushl_siouxcity": {
   "handle": "Musketeerhockey",
-  "extra": "(\"ready to roll\" OR lines OR lineup)"
+  "extra": "(\"ready to roll\" OR lines OR lineup)",
+  "replies": true
  },
  "ushl_siouxfalls": {
   "handle": "sfstampede",
-  "extra": "(lines OR lineup)"
+  "extra": "(lines OR lineup)",
+  "replies": true
  },
  "ushl_tricity": {
   "handle": "TriCityStorm",
-  "extra": "(lineup OR lines)"
+  "extra": "(lineup OR lines)",
+  "replies": true
  },
  "ushl_usntdp17": {
   "handle": "USAHockeyNTDP",
   "extra": "-final",
-  "ntdp": "U17"
+  "ntdp": "U17",
+  "replies": true
  },
  "ushl_usntdp18": {
   "handle": "USAHockeyNTDP",
   "extra": "-final",
-  "ntdp": "U18"
+  "ntdp": "U18",
+  "replies": true
  },
  "ushl_waterloo": {
   "handle": "BlckHawksHockey",
-  "extra": "(lines OR lineup)"
+  "extra": "(lines OR lineup)",
+  "replies": true
  },
  "ushl_youngstown": {
   "handle": "YtownPhantoms",
-  "extra": "(game OR lines OR lineup)"
+  "extra": "(game OR lines OR lineup)",
+  "replies": true
  }
 }

@@ -57,9 +57,9 @@ def xget(path, params):
     return json.loads(body)
 
 
-def recent_photo_posts(handle, since, extra="", limit=20):
+def recent_photo_posts(handle, since, extra="", limit=20, replies=False):
     """Posts by the account that have an attachment, newest first. Uses recent search, so X bills only for the posts returned."""
-    q = ("from:%s has:images -is:retweet -is:reply %s" % (handle, extra)).strip()
+    q = ("from:%s has:images -is:retweet%s %s" % (handle, "" if replies else " -is:reply", extra)).strip()  # some teams post their lines as a reply in a game-day thread
     d = xget("/tweets/search/recent", {"query": q, "max_results": max(10, min(limit, 100)), "start_time": since.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                        "tweet.fields": "created_at", "expansions": "attachments.media_keys", "media.fields": "type,url"})
     media = {m["media_key"]: m for m in d.get("includes", {}).get("media", [])}
@@ -371,9 +371,9 @@ def main():
             if not cur:
                 row["status"], row["detail"] = "ERROR", "team not found in index.html"
                 continue
-            ck = (handle, a.extra or tx or DEFAULT_EXTRA)
+            ck = (handle, a.extra or tx or DEFAULT_EXTRA, not isinstance(cfg, str) and bool(cfg.get("replies")))
             if ck not in cache:
-                cache[ck] = recent_photo_posts(handle, since, ck[1], a.limit)
+                cache[ck] = recent_photo_posts(handle, since, ck[1], a.limit, ck[2])
             posts, stats = cache[ck]
             row["fetched"] = stats
             if a.explore:
@@ -397,7 +397,7 @@ def main():
                     row.setdefault("saw", []).append((lu or {}).get("what"))
                     tin += use.get("input_tokens", 0)
                     tout += use.get("output_tokens", 0)
-                    if lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp):
+                    if lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
                         try:
                             normalize(lu)
                         except Exception:
