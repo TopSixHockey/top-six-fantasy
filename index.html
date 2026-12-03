@@ -2945,10 +2945,10 @@ render(sel.value);
 <script>
 (function () {
   /* CHL Top 10 weekly ranking badge, drawn next to the team logo. Data: lineups/chl_top10.json (team key -> rank 1 to 10). */
-  var P = null;
-  function load() {
-    if (!P) P = fetch("lineups/chl_top10.json?d=" + new Date().toISOString().slice(0, 13), { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return null; });
-    return P;
+  var P = {};
+  function load(f) {
+    if (!P[f]) P[f] = fetch("lineups/" + f + "?d=" + new Date().toISOString().slice(0, 13), { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return null; });
+    return P[f];
   }
   function place() {
     var r = document.querySelector(".rink"), lg = document.getElementById("teamLogo"), b = document.getElementById("rankBadge");
@@ -2962,15 +2962,18 @@ render(sel.value);
     b.style.left = Math.max(0, left) + "px"; b.style.top = Math.max(0, top) + "px";
   }
   function sync() {
-    load().then(function (d) {
+    var k0 = (typeof curKey !== "undefined" && curKey) || "", nc0 = k0.indexOf("ncaa_") === 0;
+    load(nc0 ? "ncaa_top20.json" : "chl_top10.json").then(function (d) {
       var r = document.querySelector(".rink"); if (!r) return;
-      var k = (typeof curKey !== "undefined" && curKey) || "";
-      var rk = d && d.ranks ? Number(d.ranks[k]) : 0;
+      var k = (typeof curKey !== "undefined" && curKey) || "", nc = k.indexOf("ncaa_") === 0;
+      if (nc !== nc0) return sync();
+      var mx = nc ? 20 : 10, rk = d && d.ranks ? Number(d.ranks[k]) : 0;
       var b = document.getElementById("rankBadge");
-      if (!(rk >= 1 && rk <= 10)) { if (b) b.style.display = "none"; return; }
+      if (!(rk >= 1 && rk <= mx)) { if (b) b.style.display = "none"; return; }
       if (!b) { b = document.createElement("div"); b.id = "rankBadge"; r.appendChild(b); }
-      b.innerHTML = '<span class="t">CHL Top 10 Ranking</span><span class="n">#' + rk + '</span>';
-      b.setAttribute("aria-label", "CHL Top 10 Ranking number " + rk);
+      var lab = nc ? "USCHO Top 20" : "CHL Top 10 Ranking";
+      b.innerHTML = '<span class="t">' + lab + '</span><span class="n">#' + rk + '</span>';
+      b.setAttribute("aria-label", lab + " number " + rk);
       b.style.display = "flex";
       place(); setTimeout(place, 300);
     });
