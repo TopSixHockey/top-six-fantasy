@@ -1232,7 +1232,10 @@ function plCreateHtml(){
     '<label>Teams<select id="plcMax">' + plOpts([8,10,12,14,16], 10) + '</select></label>' +
     '<label>Scoring<select id="plcMode"><option value="points">Total fantasy points</option><option value="categories">Categories (G, A, PTS, +/-, SOG, PPP, W, SV%)</option></select></label>' +
     '<label>Week 1 starts (a Monday)<input id="plcStart" type="date" value="' + plNextMonday() + '"></label>' +
-    '<label>Weeks in season<select id="plcWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 10) + '</select></label></div>' +
+    '<label>Weeks in season<select id="plcWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 10) + '</select></label>' +
+    '<label>Forwards per team<select id="plcF">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 12) + '</select></label>' +
+    '<label>Defence per team<select id="plcD">' + plOpts([2,3,4,5,6,7,8,9,10,11,12], 6) + '</select></label>' +
+    '<label>Goalies per team<select id="plcG">' + plOpts([1,2,3,4], 2) + '</select></label></div>' +
     '<div class="row"><button data-plact="create">Create league</button><button class="sec" data-plmode="list">Cancel</button></div>' +
     '<small class="note">Players are drafted (one owner per player) from the league you pick. The draft room is the next feature to arrive.</small>';
 }
@@ -1445,7 +1448,10 @@ h += '<h2>Teams (' + PL.teams.length + ' of ' + lg.max_teams + ')</h2><table><th
         '<label>Teams<select id="plsMax">' + plOpts([8,10,12,14,16], lg.max_teams) + '</select></label>' +
         '<label>Scoring<select id="plsMode"><option value="points"' + (lg.scoring_mode === "points" ? " selected" : "") + '>Total fantasy points</option><option value="categories"' + (lg.scoring_mode === "categories" ? " selected" : "") + '>Categories</option></select></label>' +
         '<label>Week 1 starts (a Monday)<input id="plsStart" type="date" value="' + esc(lg.start_date) + '"></label>' +
-        '<label>Weeks<select id="plsWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], lg.weeks) + '</select></label></div>' +
+        '<label>Weeks<select id="plsWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], lg.weeks) + '</select></label>' +
+        '<label>Forwards per team<select id="plsF">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], lg.roster_f || 12) + '</select></label>' +
+        '<label>Defence per team<select id="plsD">' + plOpts([2,3,4,5,6,7,8,9,10,11,12], lg.roster_d || 6) + '</select></label>' +
+        '<label>Goalies per team<select id="plsG">' + plOpts([1,2,3,4], lg.roster_g || 2) + '</select></label></div>' +
         '<div class="row"><button class="sec" data-plact="save">Save settings</button></div>' +
         '<h2 style="margin-top:18px">Set the schedule</h2><div class="why" style="margin-bottom:8px">Needs at least 8 teams. This closes the league to new teams and draws the weekly matchups at random. You can reopen it until the draft starts.</div>' +
         '<div class="row" id="plSchedRow"><button data-plact="sched"' + (PL.teams.length < 8 ? " disabled" : "") + '>Set schedule</button></div>';
@@ -1748,7 +1754,7 @@ function plTeamInfo(lg, t){
 function plTeamRosterHtml(lg, t){
   if (lg.status !== "active") return '<div class="pl-note">Rosters open once the draft is finished.</div>';
   var hold = plMyHold(t), h = "";
-  [["F","Forwards",12],["D","Defence",6],["G","Goalies",2]].forEach(function(g){
+  [["F","Forwards",plCap(lg).F],["D","Defence",plCap(lg).D],["G","Goalies",plCap(lg).G]].forEach(function(g){
     var rows = hold.map(function(r){ return { r: r, p: BYID[r.player_id] }; }).filter(function(x){ return x.p && x.p.g === g[0]; }).sort(function(a, b){ return b.p.fp - a.p.fp; });
     var cols = g[0] === "G" ? COLS_G : [["gp","GP"],["g","G"],["a","A"],["pts","P"],["pm","+/-"],["shots","SOG"],["ppp","PPP"],["fp","FPts"]];
     h += '<h2 style="margin:14px 0 6px">' + g[1] + ' <span class="why">' + rows.length + '/' + g[2] + '</span></h2><div class="dr-scroll" style="max-height:none"><table><thead><tr><th>Player</th>' + cols.map(function(c){ return '<th>' + c[1] + '</th>'; }).join("") + '</tr></thead><tbody>';
@@ -1782,7 +1788,7 @@ async function plAct(a, el){
   var lg = plLg(), v = function(id){ return ($(id) ? $(id).value : "").trim(); };
   if (a === "create"){
     var st = v("plcStart"); if (!st || new Date(st + "T00:00:00Z").getUTCDay() !== 1){ plMsg("Week 1 must start on a Monday."); return plRender(); }
-    var r = await plDo(function(){ return SB.rpc("create_pleague", { p_name: v("plcName"), p_chl: v("plcChl"), p_max: +v("plcMax"), p_mode: v("plcMode"), p_start: st, p_weeks: +v("plcWeeks"), p_team: v("plcTeam") }); });
+    var r = await plDo(function(){ return SB.rpc("create_pleague", { p_name: v("plcName"), p_chl: v("plcChl"), p_max: +v("plcMax"), p_mode: v("plcMode"), p_start: st, p_weeks: +v("plcWeeks"), p_team: v("plcTeam"), p_f: +v("plcF"), p_d: +v("plcD"), p_g: +v("plcG") }); });
     if (r && r.data){ PL.cur = r.data; PL.mode = "list"; PL.sub = "league"; await plLoadLeagues(); await plLoadLeague(); plMsg("League created. Share the invite code with your friends.", true); }
   } else if (a === "join"){
     var r2 = await plDo(function(){ return SB.rpc("join_pleague", { p_code: v("pljCode"), p_team: v("pljTeam") }); });
@@ -1799,7 +1805,7 @@ async function plAct(a, el){
     var me4 = plMine(); if (me4){ await plDo(function(){ return SB.rpc("set_pteam_cover", { p_team: me4.id, p_url: null }); }, "Cover photo removed."); await plLoadLeague(); }
   } else if (a === "save"){
     var s2 = v("plsStart"); if (!s2 || new Date(s2 + "T00:00:00Z").getUTCDay() !== 1){ plMsg("Week 1 must start on a Monday."); return plRender(); }
-    await plDo(function(){ return SB.rpc("update_pleague", { p_league: lg.id, p_name: v("plsName"), p_max: +v("plsMax"), p_mode: v("plsMode"), p_start: s2, p_weeks: +v("plsWeeks") }); }, "Settings saved.");
+    await plDo(function(){ return SB.rpc("update_pleague", { p_league: lg.id, p_name: v("plsName"), p_max: +v("plsMax"), p_mode: v("plsMode"), p_start: s2, p_weeks: +v("plsWeeks"), p_f: +v("plsF"), p_d: +v("plsD"), p_g: +v("plsG") }); }, "Settings saved.");
     await plLoadLeagues(); await plLoadLeague();
   } else if (a === "slugsave"){
 await plDo(function(){ return SB.rpc("set_pleague_slug", { p_league: lg.id, p_slug: v("plSlug") }); }, "League URL saved.");
@@ -1956,7 +1962,8 @@ function plCountdown(iso){
 function plNT(){ var lg = plLg(); return lg && lg.draft_order ? lg.draft_order.length : PL.teams.length; }
 function plPickTeam(lg, n){ var o = lg.draft_order, k = o.length, r = Math.floor(n / k), i = n % k; return o[r % 2 === 0 ? i : k - 1 - i]; }
 function plRP(lg, n){ var k = lg.draft_order.length; return (Math.floor(n / k) + 1) + "." + (n % k + 1); }
-function plTotalPicks(lg){ return lg.draft_order ? lg.draft_order.length * 20 : 0; }
+function plCap(lg){ var f = lg && lg.roster_f || 12, d = lg && lg.roster_d || 6, g = lg && lg.roster_g || 2; return { F: f, D: d, G: g, T: f + d + g }; }
+function plTotalPicks(lg){ return lg.draft_order ? lg.draft_order.length * plCap(lg).T : 0; }
 function plDrafted(){ var m = {}; PL.picks.forEach(function(k){ if (k.player_id) m[k.player_id] = k.team_id; }); return m; }
 function plHave(tid){
   var c = { F: 0, D: 0, G: 0, imp: 0, dr: 0, age: {} };
@@ -1965,7 +1972,7 @@ function plHave(tid){
 }
 /* mirrors the SQL pl_check_pick: "" means the pick is allowed */
 function plWhy(lg, tid, p){
-  var c = plHave(tid), cap = { F: 12, D: 6, G: 2 };
+  var c = plHave(tid), cap = plCap(lg);
   if (c[p.g] >= cap[p.g]) return "Your " + cap[p.g] + " " + (p.g === "F" ? "forward" : p.g === "D" ? "defence" : "goalie") + " spots are full";
   if (lg.use_quotas){
     if (p.imp && c.imp >= 3) return "Max 3 imports";
@@ -1975,12 +1982,12 @@ function plWhy(lg, tid, p){
       if (!(ay >= 2006 && ay <= 2010)) return "Not eligible in this league";
       if (ay === 2006 && hoa >= 2) return "Max 2 overage (20 year old) players";
       var sh = Math.max(0, 1 - h16 - (ay === 2010 ? 1 : 0)) + Math.max(0, 4 - h17 - (ay === 2009 ? 1 : 0)) + Math.max(0, 1 - hoa - (ay === 2006 ? 1 : 0));
-      if (sh > 17 - c.F - c.D) return "Your remaining spots are needed for the age minimums";
+      if (sh > cap.F + cap.D - 1 - c.F - c.D) return "Your remaining spots are needed for the age minimums";
     }
     var skA = c.F + c.D + (p.g !== "G" ? 1 : 0), ay2 = p.g !== "G" ? p.ay : 0, ag = c.age || {};
     var sh2 = Math.max(0, 1 - (ag[2010] || 0) - (ay2 === 2010 ? 1 : 0)) + Math.max(0, 4 - (ag[2009] || 0) - (ay2 === 2009 ? 1 : 0)) + Math.max(0, 1 - (ag[2006] || 0) - (ay2 === 2006 ? 1 : 0));
     var idf = Math.max(0, 1 - c.imp - (p.imp ? 1 : 0));
-    if (sh2 + idf > 19 - c.F - c.D - c.G) return "Your remaining spots are needed for the age and import minimums";
+    if (sh2 + idf > cap.T - 1 - c.F - c.D - c.G) return "Your remaining spots are needed for the age and import minimums";
   }
   return "";
 }
@@ -1994,8 +2001,8 @@ function plDraftHtml(lg, me){
 function plLobbyHtml(lg, me){
   var isC = lg.commissioner === user.id, h = '';
   h += '<div class="pl-note"><b>' + (lg.draft_at ? 'Draft: ' + esc(plWhen(lg.draft_at)) + ' &middot; <span id="drCount">' + esc(plCountdown(lg.draft_at)) + '</span>' : 'The commissioner hasn\'t picked a draft time yet.') + '</b><br>' +
-    '20 rounds, snake order (order is drawn at random when the draft starts). ' + (lg.pick_seconds ? lg.pick_seconds + ' seconds per pick' : 'No time limit per pick') + (lg.pick_seconds ? ', then the best available player is picked automatically.' : '.') +
-    '<br>' + (lg.use_quotas ? 'Quotas on: age rules (at least 1 ' + (lg.chl_league === "WHL" ? "15/16-year-old" : "sixteen") + ', at least 4 seventeen, 1 to 2 overage, no limits on 18 and 19), 1 to 3 imports, max 5 NHL-drafted.' : 'Roster: 12 forwards, 6 defence, 2 goalies. No age or import quotas.') + '</div>';
+    plCap(lg).T + ' rounds, snake order (order is drawn at random when the draft starts). ' + (lg.pick_seconds ? lg.pick_seconds + ' seconds per pick' : 'No time limit per pick') + (lg.pick_seconds ? ', then the best available player is picked automatically.' : '.') +
+    '<br>Roster: ' + plCap(lg).F + ' forwards, ' + plCap(lg).D + ' defence, ' + plCap(lg).G + ' goalies. ' + (lg.use_quotas ? 'Quotas on: age rules (at least 1 ' + (lg.chl_league === "WHL" ? "15/16-year-old" : "sixteen") + ', at least 4 seventeen, 1 to 2 overage, no limits on 18 and 19), 1 to 3 imports, max 5 NHL-drafted.' : 'No age or import quotas.') + '</div>';
   if (isC){
     h += '<h2>Draft settings</h2><div class="pl-form">' +
       '<label>Draft date and time<input id="pldAt" type="datetime-local" value="' + esc(plLocalInput(lg.draft_at)) + '"></label>' +
@@ -2135,7 +2142,7 @@ function plDraftSide(lg, me){
   if (PL.ds === "team"){
     var c = plHave(me ? me.id : ""), lines = { F: [], D: [], G: [] };
     PL.picks.forEach(function(k){ if (me && k.team_id === me.id && k.player_id && BYID[k.player_id]) lines[BYID[k.player_id].g].push(BYID[k.player_id]); });
-    [["F","Forwards",12],["D","Defence",6],["G","Goalies",2]].forEach(function(g){
+    [["F","Forwards",plCap(lg).F],["D","Defence",plCap(lg).D],["G","Goalies",plCap(lg).G]].forEach(function(g){
       h += '<div class="dr-pos"><b>' + g[1] + ' ' + c[g[0]] + '/' + g[2] + '</b></div><div class="dr-res" style="max-height:none;margin-bottom:10px">' +
         (lines[g[0]].length ? lines[g[0]].map(function(p){ return '<div><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span> <span class="dr-sub">' + esc(p.pos) + ' &middot; ' + esc(p.team) + '</span></div>'; }).join("") : '<div class="why">None yet</div>') + '</div>';
     });
@@ -2305,7 +2312,7 @@ function plMyTeamHtml(lg, me){
   var hold = plMyHold(me), eff = plEff(lg), started = plStarted(lg), h = '<div class="pl-note">Weekly adds: <b>' + plAddsUsed(lg, me) + '/' + ADDS_PER_WEEK + '</b></div>';
   if (PL.dropPid && BYID[PL.dropPid]) h += '<div class="pl-note" id="plDropBox" style="color:var(--tx)">' + esc(plEffTxt(lg)) + plMoveInfo(lg, me) + '<div style="margin-top:10px">Are you sure you want to drop <b>' + esc(BYID[PL.dropPid].name) + '</b>? <button class="danger" data-plmtyes="1">Yes, drop</button> <button class="sec" data-plmtcancel="1">Cancel</button></div></div>';
   var irN = plIrHold(me).length, own = plOwned(), leaving = PL.roster.filter(function(r){ return me && r.team_id === me.id && r.to_week === eff && started && !own[r.player_id]; });
-  [["F","Forwards",12],["D","Defence",6],["G","Goalies",2]].forEach(function(g){
+  [["F","Forwards",plCap(lg).F],["D","Defence",plCap(lg).D],["G","Goalies",plCap(lg).G]].forEach(function(g){
     var rows = hold.map(function(r){ return { r: r, p: BYID[r.player_id] }; }).filter(function(x){ return x.p && x.p.g === g[0]; }).sort(function(a, b){ return b.p.fp - a.p.fp; });
     var cols = g[0] === "G" ? COLS_G : [["gp","GP"],["g","G"],["a","A"],["pts","P"],["pm","+/-"],["shots","SOG"],["ppp","PPP"],["fp","FPts"]];
     h += '<h2 style="margin:14px 0 6px">' + g[1] + ' <span class="why">' + rows.length + '/' + g[2] + '</span></h2><div class="dr-scroll" style="max-height:none"><table><thead><tr><th>Player</th>' + cols.map(function(c){ return '<th>' + c[1] + '</th>'; }).join("") + '<th></th></tr></thead><tbody>';
@@ -2335,7 +2342,7 @@ function plPlayersHtml(lg, me){
 function plAddPanel(lg, me){
   var p = PL.addPid ? BYID[PL.addPid] : null; if (!p || !me) return "";
   var hold = plMyHold(me), same = hold.map(function(r){ return BYID[r.player_id]; }).filter(function(q){ return q && q.g === p.g; });
-  var cap = { F: 12, D: 6, G: 2 }[p.g], h = '<div class="pl-note" style="color:var(--tx)">' + (PL.claimMode ? "Claiming" : "Adding") + ' <b>' + esc(p.name) + '</b> (' + esc(p.pos) + '). ';
+  var cap = plCap(lg)[p.g], h = '<div class="pl-note" style="color:var(--tx)">' + (PL.claimMode ? "Claiming" : "Adding") + ' <b>' + esc(p.name) + '</b> (' + esc(p.pos) + '). ';
   if (same.length >= cap) h += 'Your ' + (p.g === "F" ? "forward" : p.g === "D" ? "defence" : "goalie") + ' spots are full, so choose who to drop:<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">';
   else h += 'You have an open spot. You can add without dropping, or swap someone out:<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button data-pladdgo="">' + (PL.claimMode ? "Claim" : "Add") + ' (no drop)</button>';
   same.sort(function(a, b){ return a.fp - b.fp; }).forEach(function(q){ h += '<button class="sec" data-pladdgo="' + esc(q.id) + '">Drop ' + esc(q.name) + ' (' + q.fp.toFixed(1) + ')</button>'; });
@@ -2481,10 +2488,10 @@ function plFit(tid, outIds, inIds){
   var ids = PL.roster.filter(function(r){ return r.team_id === tid && r.to_week == null && !r.ir && outIds.indexOf(r.player_id) < 0; }).map(function(r){ return r.player_id; }).concat(inIds);
   var c = { F: 0, D: 0, G: 0 }, m = [];
   ids.forEach(function(id){ var p = BYID[id]; if (p) c[p.g]++; });
-  if (ids.length > 20) m.push(ids.length + " players (max 20)");
-  if (c.F > 12) m.push(c.F + " forwards (max 12)");
-  if (c.D > 6) m.push(c.D + " defencemen (max 6)");
-  if (c.G > 2) m.push(c.G + " goalies (max 2)");
+  var cp = plCap(plLg()); if (ids.length > cp.T) m.push(ids.length + " players (max " + cp.T + ")");
+  if (c.F > cp.F) m.push(c.F + " forwards (max " + cp.F + ")");
+  if (c.D > cp.D) m.push(c.D + " defencemen (max " + cp.D + ")");
+  if (c.G > cp.G) m.push(c.G + " goalies (max " + cp.G + ")");
   return m.join(", ");
 }
 function plBoxes(tid, attr, key, sel, excl){
@@ -2510,7 +2517,7 @@ function plAccPanel(t, me){
     '</div>' + plBoxes(me.id, "pltracc", "drop", a.drop, t.get) + '<div class="row" style="margin-top:10px"><button data-pltraccok="1"' + (fit ? " disabled" : "") + '>Confirm and accept</button><button class="sec" data-pltracccancel="1">Back</button>' + (fit ? ' <span class="why">Still over: ' + esc(fit) + '</span>' : "") + '</div></td></tr>';
 }
 function plTradeNote(lg){
-return '<div class="pl-note">Swap players with another team, any numbers each way (1 to 5). The team taking on more players drops players to fit the roster limits (20 players, 12 F, 6 D, 2 G). A trade takes effect the next day, and trades don\'t use up your ' + ADDS_PER_WEEK + ' adds a week.<br>' + esc(plTradeRuleTxt(lg)) + '</div>';
+return '<div class="pl-note">Swap players with another team, any numbers each way (1 to 5). The team taking on more players drops players to fit the roster limits (' + plCap(lg).T + ' players, ' + plCap(lg).F + ' F, ' + plCap(lg).D + ' D, ' + plCap(lg).G + ' G). A trade takes effect the next day, and trades don\'t use up your ' + ADDS_PER_WEEK + ' adds a week.<br>' + esc(plTradeRuleTxt(lg)) + '</div>';
 }
 function plTradeFormHtml(lg, me, tt){
 var h = plTradeNote(lg) + '<h2 style="margin-top:14px">Propose a trade with ' + esc(tt.name) + '</h2>';
@@ -2722,7 +2729,7 @@ navRestore();
   function priv(){
     return "<p>Private leagues are head-to-head leagues for you and your friends. One person is the commissioner and creates the league, friends join with a code, everyone drafts their own players (each player belongs to one team only), and teams face each other every week.</p>" +
     "<h3>1. Create or join a league</h3><ul>" +
-    "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL or QMJHL), the number of teams (8 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs.</li>" +
+    "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL or QMJHL), the number of teams (8 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs. The commissioner can also set how many forwards, defence and goalies each team carries (the default is 12, 6 and 2, which makes 20 players); this is locked once the schedule is set.</li>" +
     "<li>Share the 8-character invite code. Friends press <b>Join with code</b>, enter it and pick a team name.</li>" +
     "<li>When there are at least 8 teams, the commissioner presses <b>Set schedule</b>. That closes the league to new teams and draws the weekly matchups at random. It can be reopened until the draft starts.</li></ul>" +
     "<h3>2. Scoring</h3><ul>" +
@@ -2731,7 +2738,7 @@ navRestore();
     "<li>In category leagues, a team needs at least 2 goalie starts in the week, or it forfeits both goalie categories (W and SV%).</li></ul>" +
     "<h3>3. The draft</h3><ul>" +
     "<li>The commissioner sets the draft date and time and the time per pick (30 seconds to 3 minutes, or no limit).</li>" +
-    "<li>It is a 20-round snake draft. The order is drawn at random when the draft starts. If your clock runs out, the best available player is picked for you.</li>" +
+    "<li>It is a snake draft with one round for every roster spot (20 rounds with the default 12 forwards, 6 defence and 2 goalies). The order is drawn at random when the draft starts. If your clock runs out, the best available player is picked for you.</li>" +
     "<li>You can build a draft list before the draft starts, and it carries into the draft room.</li>" +
     "<li>The commissioner chooses whether roster quotas apply. With quotas on: at least 1 sixteen-year-old (15 or 16 in the WHL), at least 4 seventeen-year-olds, 1 to 2 overage players, no limits on 18 and 19, 1 to 3 imports, and no more than 5 NHL-drafted. With quotas off, the only rule is 12 forwards, 6 defence and 2 goalies.</li></ul>" +
     "<h3>4. During the season</h3><ul>" +
@@ -2740,7 +2747,7 @@ navRestore();
     "<li><b>Injured reserve:</b> 3 spots per team. Only players marked injured on a lineup sheet can go there. It frees a roster spot, and a player on injured reserve does not score for you. A healed player can stay there, but you need an open roster spot to bring him back.</li></ul>" +
     "<h3>5. Trades</h3><ul>" +
     "<li>Press <b>Propose Trade</b> on another team's page and swap 1 to 5 players each way.</li>" +
-    "<li>A team that takes on more players drops players to fit the roster limits (20 players, 12 forwards, 6 defence, 2 goalies).</li>" +
+    "<li>A team that takes on more players drops players to fit the roster limits (the league’s roster limits, 20 players by default: 12 forwards, 6 defence, 2 goalies).</li>" +
     "<li>A trade takes effect the next day and does not use up your weekly adds.</li>" +
     "<li>The commissioner picks how trades are approved: commissioner veto, a majority league vote, or no review. A league can also set a trade deadline. Completed trades show for 3 days for the whole league.</li></ul>" +
     "<h3>6. Waivers: players returned from the NHL</h3>" +
