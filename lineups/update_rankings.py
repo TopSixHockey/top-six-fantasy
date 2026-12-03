@@ -17,6 +17,7 @@ import re
 import sys
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -82,46 +83,47 @@ def season_label(today):
     return "%d-%02d" % (y, (y + 1) % 100)
 
 
+# chl.ca itself refuses automated readers (HTTP 403), so the weekly CHL release is read from its
+# copy on OurSports Central, which carries the same press release the day it comes out.
+OSC_LISTS = ["https://www.oursportscentral.com/sports/quebec-maritimes-junior-hockey-league/l-112"]
+
+
 def chl_update(today):
     prev = load(CHL_FILE)
-    m = re.search(r"Week (\d+)", prev.get("source", ""))
-    last = int(m.group(1)) if m else 0
+    weeks = [int(x) for x in re.findall(r"\d+", prev.get("source", "").partition("Week")[2])]
+    last = max(weeks) if weeks else 0
     season = season_label(today)
     names = {norm(n): k for k, n in site_names().items() if not k.startswith("ncaa_")}
-    for week in range(last + 1, last + 4):
-        found = None
-        for slug in ("week-%d" % week, "week-%d-%d" % (week, week + 1)):
-            url = "https://chl.ca/article/%s-chl-top-10-rankings-%s" % (season, slug)
-            try:
-                found = (url, get(url))
+    pat = re.compile(r'href=["\']([^"\']*/services/releases/%s-chl-top-10-rankings-week-([0-9-]+)/n-\d+)["\']' % season)
+    best = None
+    for lst in OSC_LISTS:
+        page = get(lst)
+        for href, wk in pat.findall(page):
+            nums = [int(x) for x in wk.split("-") if x.isdigit()]
+            if nums and max(nums) > last and (best is None or max(nums) > best[0]):
+                best = (max(nums), urllib.parse.urljoin(lst, href), nums)
+    if not best:
+        print("CHL: no newer ranking published yet (last was week %d)" % last)
+        return False
+    week, url, nums = best
+    text = plain(get(url))
+    rows = re.findall(r"(?<![\d.])(\d{1,2})\.\s+([^():]{3,40}?)\s+\((OHL|WHL|QMJHL)\)", text)
+    ranks, want = {}, 1
+    for n, team, _lg in rows:
+        if int(n) == want:
+            key = names.get(norm(team))
+            if not key:
+                raise RuntimeError("CHL: unknown team name %r" % team)
+            ranks[key] = want
+            want += 1
+            if want > 10:
                 break
-            except urllib.error.HTTPError as e:
-                if e.code != 404:
-                    raise
-        if not found:
-            continue
-        url, page = found
-        text = plain(page)
-        rows = re.findall(r"(?<![\d.])(\d{1,2})\.\s+([^():]{3,40}?)\s+\((OHL|WHL|QMJHL)\)", text)
-        ranks, want = {}, 1
-        for n, team, _lg in rows:
-            if int(n) == want:
-                key = names.get(norm(team))
-                if not key:
-                    raise RuntimeError("CHL: unknown team name %r" % team)
-                ranks[key] = want
-                want += 1
-                if want > 10:
-                    break
-        if want != 11:
-            raise RuntimeError("CHL: could not read a full Top 10 from %s" % url)
-        label = "Week %d" % week if "week-%d-%d" % (week, week + 1) not in url else "Week %d & %d" % (week, week + 1)
-        data = {"asof": today.isoformat(), "source": "CHL Top 10 weekly ranking (chl.ca), " + label, "ranks": ranks}
-        save(CHL_FILE, data)
-        print("CHL updated:", label, ranks)
-        return True
-    print("CHL: no newer ranking published yet (last was week %d)" % last)
-    return False
+    if want != 11:
+        raise RuntimeError("CHL: could not read a full Top 10 from %s" % url)
+    label = "Week " + " & ".join(str(x) for x in nums)
+    save(CHL_FILE, {"asof": today.isoformat(), "source": "CHL Top 10 weekly ranking (chl.ca), " + label, "ranks": ranks})
+    print("CHL updated:", label, ranks)
+    return True
 
 
 def ncaa_key(name):
