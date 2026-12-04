@@ -2,7 +2,7 @@
  "_note": "X handles of the team accounts that post lineup graphics. Keys are the site team keys.",
  "ncaa_michigan": "umichhockey",
  "ncaa_wisconsin": "BadgerMHockey",
- "ncaa_michiganstate": "MSU_Hockey",
+ "ncaa_michiganstate": {"handle": "MSU_Hockey", "extra": "(lines OR lineup OR \"Follow along live\")"},
  "ncaa_notredame": "NDHockey",
  "ncaa_minnesota": "GopherHockey",
  "ncaa_ohiostate": "OhioStateMHKY",
