@@ -24,5 +24,13 @@
  "ncaa_maine": "mainemhockey",
  "ncaa_unh": "UNHMHOCKEY",
  "ncaa_bostoncollege": "BC_MHockey",
- "ncaa_umass": "UMassHockey"
+ "ncaa_umass": "UMassHockey",
+  "ncaa_augustana": "AugieMHockey",
+  "ncaa_michigantech": "mtuhky",
+  "ncaa_bowlinggreen": "BGSUHKY",
+  "ncaa_northernmichigan": "NMUHockey",
+  "ncaa_minnesotastate": "MinnStMHockey",
+  "ncaa_lakesuperiorstate": "lakerhockey",
+  "ncaa_bemidjistate": "BSUBeaversMHKY",
+  "ncaa_ferrisstate": "FerrisHockey"
 }
