@@ -1,0 +1,11 @@
+{
+  "_note": "X accounts that post each CCHA team's lineups (supplied by the site owner, Dec 4 2026). NOT read by the lines watcher yet: a team is moved into ncaa_x_accounts.json once its roster and first lineup are on the site.",
+  "ncaa_augustana": "AugieMHockey",
+  "ncaa_michigantech": "mtuhky",
+  "ncaa_bowlinggreen": "BGSUHKY",
+  "ncaa_northernmichigan": "NMUHockey",
+  "ncaa_minnesotastate": "MinnStMHockey",
+  "ncaa_lakesuperiorstate": "lakerhockey",
+  "ncaa_bemidjistate": "BSUBeaversMHKY",
+  "ncaa_ferrisstate": "FerrisHockey"
+}
