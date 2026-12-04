@@ -59,7 +59,7 @@ OHL_KEYS = {
  "Kitchener": "kitchener", "London": "london", "Niagara": "niagara",
  "North Bay": "northbay", "Oshawa": "oshawa", "Ottawa": "ottawa",
  "Owen Sound": "owensound", "Peterborough": "peterborough", "Saginaw": "saginaw",
- "Sarnia": "sarnia", "Sault": "soo", "Sudbury": "sudbury", "Windsor": "windsor",
+ "Sarnia": "sarnia", "Sault": "soo", "Soo": "soo", "Sudbury": "sudbury", "Windsor": "windsor",
  "Brantford": "hamilton",
 }
 
