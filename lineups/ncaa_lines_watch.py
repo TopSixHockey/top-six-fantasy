@@ -20,7 +20,7 @@ MODEL = os.environ.get("LINES_MODEL", "claude-sonnet-5-5")
 ET = ZoneInfo("America/New_York")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 # Words that teams use in their lineup posts. Only matching posts are fetched, so X bills only for those.
-DEFAULT_EXTRA = '(lines OR lineup OR lineups OR "hit the ice" OR crew)'
+DEFAULT_EXTRA = ""   # no keyword filter: some teams post their lines with no "lines/lineup" wording (Minnesota, Notre Dame, Chicago...); Claude decides which photo is a lineup
 
 PROMPT = """You are reading a college hockey team's game-day lineup graphic posted on X by @@HANDLE@@ (post text: "@@TEXT@@").
 Decide whether the image is a lineup (forward lines, defence pairs, goalies) for an upcoming or current game. Season previews, final scores, stat graphics, schedules, promos and ordinary photos are NOT lineups.
@@ -345,7 +345,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=48)
     ap.add_argument("--teams", default="")
-    ap.add_argument("--max-images", type=int, default=5, help="most photos to read per team")
+    ap.add_argument("--max-images", type=int, default=10, help="most photos to read per team")
     ap.add_argument("--extra", default="", help="extra X search terms, e.g. (lines OR lineup)")
     ap.add_argument("--limit", type=int, default=20, help="most posts to fetch per team")
     ap.add_argument("--apply", action="store_true", help="write the changed lines into index.html (the workflow then opens a pull request)")
@@ -363,6 +363,7 @@ def main():
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
     for key, cfg in acc.items():
         handle, tx = (cfg, None) if isinstance(cfg, str) else (cfg["handle"], cfg.get("extra"))
+        if tx and not tx.lstrip().startswith("-"): tx = None   # keyword filters hid lineup posts that used other words; only exclusions (e.g. "-final") are kept
         ntdp = None if isinstance(cfg, str) else cfg.get("ntdp")  # the NTDP account posts lines for both its U17 and U18 teams
         row = {"team": key, "handle": handle, "status": "", "detail": ""}
         rep.append(row)
