@@ -2655,11 +2655,13 @@ function popNcaaSt(d) {
   var g = d.pos === "G", lab = g ? ["GP", "GAA", "SV%", "W", "L", "OTL", "SO"] : ["GP", "G", "A", "PTS", "+/-", "PIM"];
   return '<div class="pt">2026-27 regular season</div><div class="pst">' + d.st.map(function (v, i) { return '<div><b>' + lab[i] + '</b><span>' + (!g && i === 4 && v > 0 ? "+" + v : v) + '</span></div>'; }).join("") + '</div><div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for past seasons</div>';
 }
-async function openHistNcaa(k, n, nm, d) {
+async /* Past USHL seasons for NCAA players missing from the USHL stats feed (source: Elite Prospects) */
+var USHL_EP = {"ncaa_michiganstate|18":[["2024-25","USHL|Madison Capitols",58,31,37,68,9,18],["2023-24","USHL|Madison Capitols",2,1,1,2,0,2]],"ncaa_ohiostate|10":[["2022-23","USHL|Madison Capitols",9,2,2,4,-8,6],["2021-22","USHL|Fargo Force",62,5,15,20,-1,56],["2019-20","USHL|Madison Capitols",38,2,2,4,-15,20]],"ncaa_notredame|12":[["2022-23","USHL|Lincoln Stars",44,5,11,16,5,32],["2021-22","USHL|Lincoln Stars",52,4,10,14,-3,68],["2020-21","USHL|Lincoln Stars",6,1,1,2,-3,6]],"ncaa_stthomas|8":[["2025-26","USHL|Cedar Rapids RoughRiders",61,3,36,39,17,8],["2024-25","USHL|Cedar Rapids RoughRiders",21,2,4,6,4,4],["2024-25","USHL|Sioux Falls Stampede",35,0,4,4,2,4]],"ncaa_vermont|15":[["2025-26","USHL|Tri-City Storm",61,11,14,25,-7,8],["2024-25","USHL|Tri-City Storm",62,9,10,19,-2,12],["2023-24","USHL|Tri-City Storm",3,0,0,0,0,0]]};
+function openHistNcaa(k, n, nm, d) {
   var g = d.pos === "G";
-  var nrows = (NCAA_HIST[k] && NCAA_HIST[k][n]) || [];
+  var nrows = ((NCAA_HIST[k] && NCAA_HIST[k][n]) || []).concat(USHL_EP[k + "|" + n] || []);
   var pm0 = /\((OHL|WHL|QMJHL)\)/.exec(d.prev || ""), lg0 = pm0 && pm0[1];
-  var xr = nrows.filter(function (r) { var q = /^(OHL|WHL|QMJHL)\|/.exec(r[1]); return !(q && q[1] === lg0); }).map(function (r) { var q = /^(OHL|WHL|QMJHL)\|(.*)$/.exec(r[1]); return [q ? q[1] : "NCAA", r[0], q ? q[2] : r[1]].concat(r.slice(2).map(function (x, i) { return !g && i === 4 && x > 0 ? "+" + x : x; })); });
+  var xr = nrows.filter(function (r) { var q = /^(OHL|WHL|QMJHL|USHL)\|/.exec(r[1]); return !(q && q[1] === lg0); }).map(function (r) { var q = /^(OHL|WHL|QMJHL|USHL)\|(.*)$/.exec(r[1]); return [q ? q[1] : "NCAA", r[0], q ? q[2] : r[1]].concat(r.slice(2).map(function (x, i) { return !g && i === 4 && x > 0 ? "+" + x : x; })); });
   var SNM = { ncaa_michigan: "Michigan", ncaa_michiganstate: "Michigan State", ncaa_wisconsin: "Wisconsin", ncaa_notredame: "Notre Dame", ncaa_ohiostate: "Ohio State", ncaa_pennstate: "Penn State", ncaa_minnesota: "Minnesota" };
   if (d.st && (SNM[k] || NCHC_SNM[k] || HE_SNM[k]) && !xr.some(function (r) { return r[1] === "2026-27"; })) xr.unshift(["NCAA", "2026-27", SNM[k] || NCHC_SNM[k] || HE_SNM[k]].concat(d.st.map(function (x, i) { return !g && i === 4 && x > 0 ? "+" + x : x; })));
   var m = /\((OHL|WHL|QMJHL)\)/.exec(d.prev || ""), lg = m && m[1];
