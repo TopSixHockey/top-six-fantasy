@@ -1,4 +1,4 @@
-USHL NCAA commitments (dry run): unchanged 0, new 38, changed 184, removed 0, kept but not on either site 0
+USHL NCAA commitments (applied): unchanged 0, new 38, changed 184, removed 0, kept but not on either site 0
 cedarrapids #25 Jackson Fox: Augustana -> Augustana · 2027-28  [collegecommitments.com]
 cedarrapids #17 David Bosco: Harvard -> Harvard · 2027-28  [collegecommitments.com]
 cedarrapids #15 Carter Ernst: St. Thomas -> St. Thomas · 2027-28  [collegecommitments.com]
@@ -205,7 +205,7 @@ waterloo #13 Colin Dustin: Niagara -> Niagara · 2027-28  [collegecommitments.co
 waterloo #22 Dylan Nolan: (none) -> Colorado College · 2027-28  [collegecommitments.com]
 waterloo #71 Salvatore Viviano: (none) -> Northern Michigan · 2027-28  [collegecommitments.com]
 waterloo #38 Cayden Jackman: Western Michigan -> Western Michigan · 2027-28  [collegecommitments.com]
-waterloo #9 Toby Carlson: (none) -> Alaska-Anchorage Seawolves · 2027-28  [collegecommitments.com]
+waterloo #9 Toby Carlson: (none) -> Alaska Anchorage · 2027-28  [collegecommitments.com]
 waterloo #21 Rian Marquardt: (none) -> Arizona State · 2028-29  [College Hockey News]
 waterloo #14 Justin Bloink: Alaska Fairbanks -> Alaska Fairbanks · 2027-28  [collegecommitments.com]
 waterloo #18 Jimmy Rieber: Miami -> Miami (OH) · 2027-28  [collegecommitments.com]
