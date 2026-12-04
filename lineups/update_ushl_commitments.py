@@ -23,6 +23,7 @@ import update_players as P
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPORT = os.path.join(HERE, "ushl_commitments_report.txt")
+SCH_FIX = {"Alaska-Anchorage Seawolves": "Alaska Anchorage"}   # schools the shared short-name helper leaves with a nickname
 LINE = re.compile(r"^([ \t]*var USHL_DATA = )(\{.*\})(;[ \t]*)$", re.M)
 
 
@@ -78,6 +79,7 @@ def fetch_site(names):
             continue
         last, first = [x.strip() for x in nm.split(",", 1)]
         sch = N.short_school(col)
+        sch = SCH_FIX.get(sch, sch)
         if sch and yr:
             out.append({"name": first + " " + last, "first": first, "last": last, "school": sch, "year": yr, "key": key_for(team, names)})
     print("ushl: read %d USHL / NTDP commitments from collegecommitments.com" % len(out))
