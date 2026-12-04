@@ -357,10 +357,10 @@ def fill_numbers(lu, cur):
         last.setdefault(nz(v[1]), []).append(n)
 
     def fix(q):
-        if isinstance(q, list) and len(q) > 1 and not isinstance(q[0], int):
+        if isinstance(q, list) and len(q) > 1:
             nm = nz(q[1])
-            n = full.get(nm)
-            if n is None and nm:
+            n = full.get(nm)            # a name that is already on the site wins over a number read from the graphic
+            if n is None and nm and not isinstance(q[0], int):
                 tok = nm.split(" ")[-1]
                 cand = [x for k, ns in last.items() if k == tok or k.endswith(" " + tok) for x in ns]
                 n = cand[0] if len(cand) == 1 else None
