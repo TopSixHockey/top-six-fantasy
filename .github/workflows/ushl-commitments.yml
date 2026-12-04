@@ -1,0 +1,50 @@
+name: USHL commitments
+
+on:
+  schedule:
+    # Once a week, Sunday 4:41 AM Eastern (09:41 UTC in winter; an hour later on the clock in summer).
+    - cron: "41 9 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = write only the report, the site does not change; apply = update USHL commitments; apply_clear = update and also remove commitments neither site lists"
+        default: "dry"
+        type: choice
+        options: [dry, apply, apply_clear]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ushl-commitments
+  cancel-in-progress: false
+
+jobs:
+  ushl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh USHL NCAA commitments
+        env:
+          MODE: ${{ github.event.inputs.mode || 'apply' }}
+        run: |
+          case "$MODE" in
+            dry) FLAGS="--dry" ;;
+            apply_clear) FLAGS="--clear" ;;
+            *) FLAGS="" ;;
+          esac
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            python lineups/update_ushl_commitments.py $FLAGS
+            git add index.html lineups/ushl_commitments_report.txt
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "Update USHL NCAA commitments ($MODE)"
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort || true
+            git reset --hard origin/main
+          done
+          exit 1
