@@ -488,9 +488,11 @@ def main():
             row["status"], row["detail"] = "ERROR", str(e)[:300]
         print("%-24s %-14s %s" % (key, row["status"], row["detail"]))
     print("\nPhotos read: %d, Claude tokens: %d in / %d out" % (nimg, tin, tout))
+    applied = set()
     if a.apply and cands:
         today = datetime.datetime.now(ET).date()
         new_html, done, text = apply_changes(html, cands, today)
+        applied = set(done)
         print("\nApplied to index.html: %s" % (", ".join(done) or "nothing"))
         if done:
             open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(new_html)
@@ -500,7 +502,7 @@ def main():
             with open(smp, "a") as f:
                 f.write("### Pull request text\n\n" + text + "\n\n")
     if a.use_state:
-        bad = {tuple(r["_ck"]) for r in rep if r.get("_ck") and r["status"] in ("ERROR", "NEEDS REVIEW")}
+        bad = {tuple(r["_ck"]) for r in rep if r.get("_ck") and (r["status"] in ("ERROR", "NEEDS REVIEW") or (r["status"] == "CHANGED" and r["team"] not in applied))}   # keep reading these posts until they work
         for ck, val in cache.items():
             if ck not in bad and val[1].get("newest_id"):
                 state[skey(ck)] = val[1]["newest_id"]
