@@ -1892,7 +1892,7 @@ function popHtml(k, n, nm) {
     (d.od ? '<div class="pr"><i>' + d.od[0] + '</i>' + d.od[1] + '</div>' : '') +
     (d.nhl === "Undrafted" || /^\d{4} · Round (?!\d+, #\d+)/.test(d.nhl) ? '' : '<div class="pr"><i class="tp">NHL Draft</i><span>' + d.nhl.replace("Top Prospect", '<b class="tp">Top Prospect</b>').replace(/(\d{4} · )Round 1,/, '$1<b class="tp">Round 1</b>,') + '</span></div>') +
     (d.ncaa ? '<div class="pr"><i>NCAA</i><span>' + d.ncaa + ncaaLogoImg(d.ncaa) + '</span></div>' : '') +
-    (function () { var q = String(nm).split(" "), e = injFor(k, [n, q.slice(0, -1).join(" "), q[q.length - 1]]); return e ? '<div class="pr"><i>Injury</i><span style="color:#ff7b7b;font-weight:700">' + injEsc(e[3]) + ' · ' + injEsc(e[4]) + '</span></div>' : ''; })() + '<div class="pt">2026-27 regular season</div>' + st + (leagueOf(k) === "USHL" ? '' : '<div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for past seasons</div>');
+    (function () { var q = String(nm).split(" "), e = injFor(k, [n, q.slice(0, -1).join(" "), q[q.length - 1]]); return e ? '<div class="pr"><i>Injury</i><span style="color:#ff7b7b;font-weight:700">' + injEsc(e[3]) + ' · ' + injEsc(e[4]) + '</span></div>' : ''; })() + '<div class="pt">2026-27 regular season</div>' + st + ('<div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for past seasons</div>');
 }
 
 /* ---- past seasons pop-up (click a player) ---- */
@@ -1932,7 +1932,7 @@ function histYear(r, po) {
 function histFetch(url) { return scJsonp(url).catch(function () { return scJsonp(url); }); }
 async function histLoad(lg, nm, num, team, x) {
   var ck = lg + "|" + nm + "|" + num + "|" + (x ? 1 : 0); if (HIST[ck]) return HIST[ck];
-  var base = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=f1aa699db3d81487&lang=en&fmt=json&client_code=" + lg;
+  var base = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=" + (lg === "ushl" ? "e828f89b243dc43f" : "f1aa699db3d81487") + "&lang=en&fmt=json&client_code=" + lg;
   var q = nm.split(" "), last = q[q.length - 1], want = injNrm(nm), pid = null, bd = "";
   var terms = [nm, last].map(function (t) { return t.replace(/['\u2019`.]/g, " ").replace(/\s+/g, " ").trim(); });
   for (var i = 0; i < terms.length && !pid; i++) {
@@ -1954,7 +1954,7 @@ async function histLoad(lg, nm, num, team, x) {
     if (m || /^\s*-/.test(r.team_name || "")) { if (m && SCLG[m[1].toUpperCase()] !== lg) foreign[m[1].toUpperCase()] = 1; }
     else own.push(r);
   });
-  if (!x) {
+  if (!x && lg !== "ushl") {
     for (var f in foreign) {
       try {
         var o = await histLoad(SCLG[f], nm, "", "", true);
@@ -2044,8 +2044,7 @@ function histUnified(reg, xr, g, lg) {
 async function openHist(el) {
   var k = el.getAttribute("data-k") || curKey, n = el.getAttribute("data-n"), nm = el.getAttribute("data-nm"), d = PL[k] && PL[k][n]; if (!d) return;
   hidePop(); closeHist();
-  if (leagueOf(k) === "USHL") return;
-  if (!SCLG[leagueOf(k)]) { if (d.st) openHistNcaa(k, n, nm, d); return; }   // CHL leagues load past seasons live; NCAA uses static data
+  if (!SCLG[leagueOf(k)] && leagueOf(k) !== "USHL") { if (d.st) openHistNcaa(k, n, nm, d); return; }   // CHL leagues load past seasons live; NCAA uses static data
   var lg = leagueOf(k), g = d.pos === "G";
   histBox = document.createElement("div"); histBox.id = "hist";
   histBox.innerHTML = '<div class="hb" style="background:' + ((C[k] && C[k][1]) || "#232f5a") + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + injEsc(nm) + '</span><span class="hm">#' + injEsc(n) + " &middot; " + injEsc(d.pos) + flagImg(d.home) + '</span></div><div class="hc"><div class="hs">Loading past seasons&hellip;</div></div></div>';
@@ -2055,7 +2054,7 @@ async function openHist(el) {
   document.addEventListener("keydown", histKey);
   var hc = box.querySelector(".hc"), html;
   try {
-    var r = await histLoad(SCLG[lg], nm, n, C[k] && C[k][0]);
+    var r = await histLoad(SCLG[lg] || "ushl", nm, n, C[k] && C[k][0]);
     var xr = XHIST[k + "|" + n] || [];
     if ((r.none || !r.reg.length) && !xr.length) html = '<div class="hs">' + (r.none ? 'No ' + lg + ' stats found for this player.' : 'No previous ' + lg + ' seasons yet.') + '</div>';
     else html = '<div class="ht">Past Regular Seasons</div>' + histUnified(r.reg || [], xr, g, lg);
