@@ -2451,5 +2451,146 @@
    ]
   },
   "queued": "2026-12-04T17:13:02.959562-05:00"
+ },
+ {
+  "id": "ohl:29270:away",
+  "lg": "ohl",
+  "key": "sarnia",
+  "team": "Sarnia Sting",
+  "opp": "London Knights",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Jake",
+      "Crawford"
+     ],
+     [
+      17,
+      "Alessandro",
+      "Di Iorio"
+     ],
+     [
+      14,
+      "Jack",
+      "Van Volsen"
+     ]
+    ],
+    [
+     [
+      27,
+      "Jonas",
+      "Gulbrandsen"
+     ],
+     [
+      11,
+      "Easton",
+      "Walos"
+     ],
+     [
+      26,
+      "Logan",
+      "Hawery"
+     ]
+    ],
+    [
+     [
+      53,
+      "Parker",
+      "Holmes"
+     ],
+     [
+      71,
+      "Chase",
+      "Gaughan"
+     ],
+     [
+      84,
+      "Tyler",
+      "Challenger"
+     ]
+    ],
+    [
+     [
+      13,
+      "Carter",
+      "Chadwick"
+     ],
+     [
+      9,
+      "Sarvir",
+      "Jaworski"
+     ],
+     [
+      88,
+      "Braydon",
+      "Sisco"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      49,
+      "Liam",
+      "Spencer"
+     ],
+     [
+      41,
+      "Cole",
+      "Emerton"
+     ]
+    ],
+    [
+     [
+      2,
+      "Adrian",
+      "Sgro"
+     ],
+     [
+      6,
+      "Cameron",
+      "Aucoin"
+     ]
+    ],
+    [
+     [
+      3,
+      "Brady",
+      "Murnane"
+     ],
+     [
+      33,
+      "Kaden",
+      "Aucoin"
+     ]
+    ],
+    [
+     [
+      8,
+      "Chase",
+      "Sewell"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Kale",
+     "Osipenko"
+    ],
+    [
+     34,
+     "Ivan",
+     "Tkach-Tkachenko"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:27:36.816268-05:00"
  }
 ]
