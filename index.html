@@ -2893,10 +2893,12 @@ function futMergeUshl() {
         var grp = (FUT[fk] = FUT[fk] || []).filter(function (g) { return g.season === m[2]; })[0];
         if (!grp) { grp = { season: m[2], p: [] }; FUT[fk].push(grp); }
         if (grp.p.some(function (q) { return q[0] === r[0] && q[4] === tk; })) return;
+        FUT[fk].forEach(function (g2) { g2.p = g2.p.filter(function (q) { return !(q[4].indexOf("ushl_") !== 0 && q[1] === r[1] && q[2] === r[2]); }); });   /* the same player listed earlier under a CHL team he has since left */
         grp.p.push([r[0], r[1], r[2], p.pos || "", tk]); touched[fk] = 1;
       });
     });
   });
+  Object.keys(touched).forEach(function (fk) { FUT[fk] = FUT[fk].filter(function (g) { return g.p.length; }); });
   Object.keys(touched).forEach(function (fk) { FUT[fk].sort(function (a, b) { return a.season < b.season ? -1 : a.season > b.season ? 1 : 0; }); });
 }
 function futTab(k) { futMergeUshl();
