@@ -2723,5 +2723,139 @@
    ]
   },
   "queued": "2026-12-04T17:37:21.201251-05:00"
+ },
+ {
+  "id": "ohl:29270:home",
+  "lg": "ohl",
+  "key": "london",
+  "team": "London Knights",
+  "opp": "Sarnia Sting",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      57,
+      "Marcus",
+      "Nordmark"
+     ],
+     [
+      11,
+      "Thomas",
+      "Zocco"
+     ],
+     [
+      87,
+      "Jaxon",
+      "Cover"
+     ]
+    ],
+    [
+     [
+      43,
+      "Ryan",
+      "Brown"
+     ],
+     [
+      77,
+      "Caleb",
+      "Mitchell"
+     ],
+     [
+      34,
+      "Cohen",
+      "Bidgood"
+     ]
+    ],
+    [
+     [
+      10,
+      "Kane",
+      "Barch"
+     ],
+     [
+      23,
+      "Carson",
+      "Harmer"
+     ],
+     [
+      14,
+      "Evan",
+      "Van Gorp"
+     ]
+    ],
+    [
+     [
+      29,
+      "Eloan",
+      "Le Gallic"
+     ],
+     [
+      37,
+      "Jake",
+      "Ritson"
+     ],
+     [
+      25,
+      "Thomas",
+      "Holtby"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      18,
+      "Jacob",
+      "Vandeven"
+     ],
+     [
+      44,
+      "Cooper",
+      "McAslan"
+     ]
+    ],
+    [
+     [
+      17,
+      "Maksim",
+      "Sokolovskii"
+     ],
+     [
+      92,
+      "Juho",
+      "Piiparinen"
+     ]
+    ],
+    [
+     [
+      55,
+      "Jonathan",
+      "Kapageridis"
+     ],
+     [
+      24,
+      "Cody",
+      "Wood"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Brian",
+     "Cooke"
+    ],
+    [
+     1,
+     "Arvin",
+     "Jaswal"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:47:11.219302-05:00"
  }
 ]
