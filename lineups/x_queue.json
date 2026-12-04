@@ -271,5 +271,1642 @@
    ]
   },
   "queued": "2026-12-04T16:04:52.511395-05:00"
+ },
+ {
+  "id": "ohl:29266:home",
+  "lg": "ohl",
+  "key": "brampton",
+  "team": "Brampton Steelheads",
+  "opp": "Peterborough Petes",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      13,
+      "Kieran",
+      "Witkowski"
+     ],
+     [
+      77,
+      "Troy",
+      "Patton"
+     ],
+     [
+      18,
+      "Stepan",
+      "Kuryachenkov"
+     ]
+    ],
+    [
+     [
+      29,
+      "Nathan",
+      "Amidovski"
+     ],
+     [
+      9,
+      "Geno",
+      "Carcone"
+     ],
+     [
+      10,
+      "Keaton",
+      "Ardagh"
+     ]
+    ],
+    [
+     [
+      97,
+      "Matej",
+      "Stankoven"
+     ],
+     [
+      71,
+      "Weston",
+      "Cameron"
+     ],
+     [
+      16,
+      "Tyler",
+      "Cooper"
+     ]
+    ],
+    [
+     [
+      42,
+      "Manuel",
+      "Amado"
+     ],
+     [
+      12,
+      "Easton",
+      "Mikus"
+     ],
+     [
+      73,
+      "MacGregor",
+      "Richmond"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      64,
+      "Mason",
+      "Roy"
+     ],
+     [
+      4,
+      "Peter",
+      "Green"
+     ]
+    ],
+    [
+     [
+      24,
+      "Jared",
+      "Harding"
+     ],
+     [
+      58,
+      "Carter",
+      "Hicks"
+     ]
+    ],
+    [
+     [
+      8,
+      "Reed",
+      "Gee"
+     ],
+     [
+      28,
+      "Sean Matthew",
+      "Goyette"
+     ]
+    ],
+    [
+     [
+      88,
+      "Jay",
+      "Nimchonok"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Neilan",
+     "Johnson"
+    ],
+    [
+     32,
+     "Oskari",
+     "Ahmajarvi"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "ohl:29266:away",
+  "lg": "ohl",
+  "key": "peterborough",
+  "team": "Peterborough Petes",
+  "opp": "Brampton Steelheads",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      44,
+      "Yanis",
+      "Lutz"
+     ],
+     [
+      17,
+      "Lucas",
+      "Karmiris"
+     ],
+     [
+      24,
+      "Cooper",
+      "Dennis"
+     ]
+    ],
+    [
+     [
+      16,
+      "Adam",
+      "Novotný"
+     ],
+     [
+      10,
+      "Adam",
+      "Levac"
+     ],
+     [
+      14,
+      "Mason",
+      "Quinn"
+     ]
+    ],
+    [
+     [
+      21,
+      "James",
+      "McMurray"
+     ],
+     [
+      26,
+      "Aiden",
+      "Young"
+     ],
+     [
+      27,
+      "Mason",
+      "Minsky"
+     ]
+    ],
+    [
+     "h",
+     [
+      13,
+      "Jack",
+      "Clarke"
+     ],
+     [
+      35,
+      "Landon",
+      "Roulston"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      76,
+      "Camron",
+      "Hankai"
+     ],
+     [
+      15,
+      "Carson",
+      "Cameron"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calum",
+      "Hartnell"
+     ],
+     [
+      72,
+      "Matthew",
+      "Perreault"
+     ]
+    ],
+    [
+     [
+      9,
+      "Jacob",
+      "Xu"
+     ],
+     [
+      7,
+      "Holden",
+      "Carter"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     78,
+     "Aleksei",
+     "Medvedev"
+    ],
+    [
+     31,
+     "Matthew",
+     "Koprowski"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "ohl:29269:home",
+  "lg": "ohl",
+  "key": "kitchener",
+  "team": "Kitchener Rangers",
+  "opp": "Owen Sound Attack",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      37,
+      "Tanner",
+      "Lam"
+     ],
+     [
+      23,
+      "Luca",
+      "Santala"
+     ],
+     [
+      86,
+      "Luca",
+      "Romano"
+     ]
+    ],
+    [
+     [
+      11,
+      "Cameron",
+      "Arquette"
+     ],
+     [
+      13,
+      "Haeden",
+      "Ellis"
+     ],
+     [
+      20,
+      "Gabriel",
+      "Chiarot"
+     ]
+    ],
+    [
+     [
+      93,
+      "Jack",
+      "LaBrash"
+     ],
+     [
+      98,
+      "Charlie",
+      "Puglisi"
+     ],
+     [
+      9,
+      "Avry",
+      "Anstis"
+     ]
+    ],
+    [
+     [
+      26,
+      "Evan",
+      "Nicholson"
+     ],
+     [
+      77,
+      "Ian",
+      "Robinson"
+     ],
+     [
+      14,
+      "Jacob",
+      "Lukes"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      89,
+      "Alexander",
+      "Bilecki"
+     ],
+     [
+      55,
+      "Tommy",
+      "Kut"
+     ]
+    ],
+    [
+     [
+      91,
+      "Alex",
+      "Forrest"
+     ],
+     [
+      21,
+      "Kaden",
+      "Schneider"
+     ]
+    ],
+    [
+     [
+      29,
+      "Jiří",
+      "Gombár"
+     ],
+     [
+      15,
+      "Logan",
+      "Massimi"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     39,
+     "Jason",
+     "Schaubel"
+    ],
+    [
+     30,
+     "Mason",
+     "Hriczov"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "ohl:29269:away",
+  "lg": "ohl",
+  "key": "owensound",
+  "team": "Owen Sound Attack",
+  "opp": "Kitchener Rangers",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Pierce",
+      "Mbuyi"
+     ],
+     [
+      10,
+      "Max",
+      "Delisle"
+     ],
+     [
+      33,
+      "Jeremy",
+      "Freeman"
+     ]
+    ],
+    [
+     [
+      27,
+      "Jace",
+      "Voortman"
+     ],
+     [
+      93,
+      "Brenner",
+      "Lammens"
+     ],
+     [
+      34,
+      "Harry",
+      "Nansi"
+     ]
+    ],
+    [
+     [
+      7,
+      "Lucas",
+      "Prud'homme"
+     ],
+     [
+      17,
+      "Dillon",
+      "Atkinson"
+     ],
+     [
+      90,
+      "Lucian",
+      "Bernat"
+     ]
+    ],
+    [
+     [
+      88,
+      "Alexander",
+      "Lisi"
+     ],
+     [
+      9,
+      "Ethan",
+      "Kindree"
+     ],
+     [
+      6,
+      "Brody",
+      "Cook"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Julian",
+      "Brown"
+     ],
+     [
+      23,
+      "Cameron",
+      "Merrick"
+     ]
+    ],
+    [
+     [
+      12,
+      "John",
+      "Banks"
+     ],
+     [
+      8,
+      "Caden",
+      "Bell"
+     ]
+    ],
+    [
+     [
+      43,
+      "Max",
+      "Fransen"
+     ],
+     [
+      44,
+      "Adrian",
+      "Manzo"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Ryerson",
+     "Leenders"
+    ],
+    [
+     1,
+     "Dylan",
+     "Durno"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "qmjhl:32791:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_chicoutimi",
+  "team": "Chicoutimi Saguenéens",
+  "opp": "Rimouski Océanic",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      11,
+      "Émile",
+      "Ricard"
+     ],
+     [
+      42,
+      "Nathan",
+      "Lecompte"
+     ],
+     [
+      48,
+      "Michal",
+      "Hartl"
+     ]
+    ],
+    [
+     [
+      94,
+      "Andrew",
+      "Mohesky"
+     ],
+     [
+      71,
+      "Alexis",
+      "Toussaint"
+     ],
+     [
+      32,
+      "Alec",
+      "Nasreddine"
+     ]
+    ],
+    [
+     [
+      8,
+      "Christophe",
+      "Berthelot"
+     ],
+     [
+      44,
+      "Étienne",
+      "Giroux"
+     ],
+     [
+      17,
+      "Joshua",
+      "Phillips"
+     ]
+    ],
+    [
+     [
+      89,
+      "Owen",
+      "McHale"
+     ],
+     [
+      27,
+      "Luca",
+      "Desjardins"
+     ],
+     [
+      12,
+      "Louis-Félix",
+      "Gagnon"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Brayden",
+      "Kaldenbach"
+     ],
+     [
+      25,
+      "William",
+      "Dubé"
+     ]
+    ],
+    [
+     [
+      10,
+      "Candon",
+      "O'Neill"
+     ],
+     [
+      22,
+      "Tobias",
+      "Tilley"
+     ]
+    ],
+    [
+     [
+      55,
+      "Kasen",
+      "Walsh"
+     ],
+     [
+      72,
+      "Ryan",
+      "Hecker"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Patriks",
+     "Plumins"
+    ],
+    [
+     34,
+     "Justin",
+     "Lee"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "qmjhl:32791:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_rimouski",
+  "team": "Rimouski Océanic",
+  "opp": "Chicoutimi Saguenéens",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      8,
+      "Caiden",
+      "Pellegrino"
+     ],
+     [
+      91,
+      "Maxmilian",
+      "Mares"
+     ],
+     [
+      21,
+      "A.J.",
+      "Schaaf"
+     ]
+    ],
+    [
+     [
+      57,
+      "Zack",
+      "Arsenault"
+     ],
+     [
+      18,
+      "Alex",
+      "Massé"
+     ],
+     [
+      17,
+      "Thomas",
+      "Belzil"
+     ]
+    ],
+    [
+     [
+      10,
+      "Rafaël",
+      "Cloutier"
+     ],
+     [
+      76,
+      "Jérémy",
+      "Turcot"
+     ],
+     [
+      77,
+      "Max",
+      "Brien"
+     ]
+    ],
+    [
+     [
+      16,
+      "Alexandre",
+      "Peterson"
+     ],
+     [
+      13,
+      "Teddy",
+      "Drury"
+     ],
+     [
+      20,
+      "Justin",
+      "Gagnon"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      3,
+      "Connor",
+      "Sturgeon"
+     ],
+     [
+      71,
+      "Luca",
+      "Nappiot"
+     ]
+    ],
+    [
+     [
+      27,
+      "Justin",
+      "Beaulieu"
+     ],
+     [
+      6,
+      "Benjamin",
+      "Rioux"
+     ]
+    ],
+    [
+     [
+      73,
+      "Julien",
+      "Nadeau"
+     ],
+     [
+      7,
+      "Phin",
+      "Howard"
+     ]
+    ],
+    [
+     [
+      2,
+      "Thomas",
+      "Miller"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Morgan",
+     "Blackwood"
+    ],
+    [
+     30,
+     "Tommy",
+     "Saulnier"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "qmjhl:33213:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_victoriaville",
+  "team": "Victoriaville Tigres",
+  "opp": "Val-d'Or Foreurs",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Alexis",
+      "Guévin"
+     ],
+     [
+      17,
+      "Thomas",
+      "Desruisseaux"
+     ],
+     [
+      71,
+      "Alexey",
+      "Vlasov"
+     ]
+    ],
+    [
+     [
+      19,
+      "Zack",
+      "Miller"
+     ],
+     [
+      9,
+      "Egor",
+      "Shilov"
+     ],
+     [
+      27,
+      "Alexis",
+      "Desroches"
+     ]
+    ],
+    [
+     [
+      22,
+      "Deryk",
+      "Lemaire"
+     ],
+     [
+      39,
+      "Loïk",
+      "Gariépy"
+     ],
+     [
+      34,
+      "Enzo",
+      "Lottin"
+     ]
+    ],
+    [
+     [
+      92,
+      "Xavier",
+      "Lebel"
+     ],
+     [
+      37,
+      "Jakob",
+      "Royer"
+     ],
+     [
+      26,
+      "Théo",
+      "Gravel"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      44,
+      "Mathéo",
+      "Lepage"
+     ],
+     [
+      93,
+      "Maxime",
+      "Dodier"
+     ]
+    ],
+    [
+     [
+      72,
+      "Cohen",
+      "Paquet"
+     ],
+     [
+      8,
+      "Nathan",
+      "Nadeau"
+     ]
+    ],
+    [
+     [
+      5,
+      "Vincent",
+      "Boutet"
+     ],
+     [
+      14,
+      "Louis-Félix",
+      "Guay"
+     ]
+    ],
+    [
+     [
+      25,
+      "Dominik",
+      "Necak"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Andrei",
+     "Nikolayev"
+    ],
+    [
+     31,
+     "Anthony",
+     "Catanzariti"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "qmjhl:33213:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_valdor",
+  "team": "Val-d'Or Foreurs",
+  "opp": "Victoriaville Tigres",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      44,
+      "Philippe",
+      "Veilleux"
+     ],
+     [
+      72,
+      "Nathan",
+      "Brisson"
+     ],
+     [
+      88,
+      "Maxime",
+      "Sauthier"
+     ]
+    ],
+    [
+     [
+      23,
+      "Jordan",
+      "Labelle"
+     ],
+     [
+      10,
+      "Benjamin",
+      "Olivier"
+     ],
+     [
+      81,
+      "Nolann",
+      "Héroux"
+     ]
+    ],
+    [
+     [
+      27,
+      "Josef",
+      "Holejšovský"
+     ],
+     [
+      11,
+      "Charles-Antoine",
+      "Thériault"
+     ],
+     [
+      89,
+      "Gabriel",
+      "Provencher"
+     ]
+    ],
+    [
+     [
+      8,
+      "Thomas",
+      "Guérard"
+     ],
+     [
+      12,
+      "Mathias",
+      "Bourque"
+     ],
+     [
+      14,
+      "Jérémy",
+      "Leroux"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Anthony",
+      "Paré"
+     ],
+     [
+      7,
+      "Benjamin",
+      "Cossette Ayotte"
+     ]
+    ],
+    [
+     [
+      26,
+      "Noah",
+      "McKinnon"
+     ],
+     [
+      6,
+      "Jacob",
+      "Gouchie"
+     ]
+    ],
+    [
+     [
+      24,
+      "Maxim",
+      "LeBlanc"
+     ],
+     [
+      15,
+      "Hemrick",
+      "Carbonneau"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Vincent",
+     "Moreau"
+    ],
+    [
+     20,
+     "Arseni",
+     "Radkov"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "qmjhl:32697:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_blainville",
+  "team": "Blainville-Boisbriand Armada",
+  "opp": "Shawinigan Cataractes",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      26,
+      "Jacob",
+      "McKinnon"
+     ],
+     [
+      11,
+      "Matt",
+      "Gosselin"
+     ],
+     [
+      90,
+      "Giovanni",
+      "Collin"
+     ]
+    ],
+    [
+     [
+      98,
+      "Oliver",
+      "Ozogany"
+     ],
+     [
+      10,
+      "Amelio",
+      "Santini"
+     ],
+     [
+      15,
+      "Stefano",
+      "Pietrantonio"
+     ]
+    ],
+    [
+     [
+      84,
+      "Ludovik",
+      "Grenier"
+     ],
+     [
+      44,
+      "Elliot",
+      "Dubé"
+     ],
+     [
+      75,
+      "Andrei",
+      "Milyayev"
+     ]
+    ],
+    [
+     [
+      92,
+      "Malyk",
+      "Côté"
+     ],
+     [
+      61,
+      "Mikhail",
+      "Zakharov"
+     ],
+     [
+      12,
+      "Zachary",
+      "Chouinard"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Olivier",
+      "Filaj"
+     ],
+     [
+      5,
+      "Logan",
+      "Brennan"
+     ]
+    ],
+    [
+     [
+      21,
+      "Alexis",
+      "Bonin-Lallemand"
+     ],
+     [
+      29,
+      "Camden",
+      "Jackson"
+     ]
+    ],
+    [
+     [
+      7,
+      "PJ",
+      "Fagan"
+     ],
+     [
+      71,
+      "Charles-Isaac",
+      "Leroux"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     39,
+     "Nicolas",
+     "Gillham-Cirka"
+    ],
+    [
+     73,
+     "Benjamin",
+     "Lelièvre"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "qmjhl:32697:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_shawinigan",
+  "team": "Shawinigan Cataractes",
+  "opp": "Blainville-Boisbriand Armada",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      86,
+      "Pierre-Alexandre",
+      "Lemieux"
+     ],
+     [
+      72,
+      "Chad",
+      "Lygitsakos"
+     ],
+     [
+      37,
+      "Frédéric",
+      "Bergeron"
+     ]
+    ],
+    [
+     [
+      93,
+      "Dylan",
+      "Laframboise"
+     ],
+     [
+      44,
+      "Olivier",
+      "Charron"
+     ],
+     [
+      96,
+      "Kody",
+      "Dupuis"
+     ]
+    ],
+    [
+     [
+      95,
+      "Julien",
+      "Bergeron"
+     ],
+     [
+      29,
+      "Nathan",
+      "Ouellet"
+     ],
+     [
+      13,
+      "Louis-Émile",
+      "Dumais"
+     ]
+    ],
+    [
+     "h",
+     [
+      2,
+      "Samuel",
+      "Boyer"
+     ],
+     [
+      11,
+      "Maxwell",
+      "Branton"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Rhys",
+      "Pederson"
+     ],
+     [
+      78,
+      "Vladimir",
+      "Shtyrkhunov"
+     ]
+    ],
+    [
+     [
+      15,
+      "Petr",
+      "Novozhilov"
+     ],
+     [
+      71,
+      "Benjamin",
+      "Corso"
+     ]
+    ],
+    [
+     [
+      23,
+      "Eliot",
+      "Faucher"
+     ],
+     [
+      59,
+      "Ludovic",
+      "Fréchette"
+     ]
+    ],
+    [
+     [
+      5,
+      "Noah",
+      "Collette"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     40,
+     "Philippe",
+     "Boucher"
+    ],
+    [
+     30,
+     "Yundi",
+     "Cai"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "whl:1023369:home",
+  "lg": "whl",
+  "key": "whl_brandon",
+  "team": "Brandon Wheat Kings",
+  "opp": "Saskatoon Blades",
+  "vsat": "vs",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Winnipeg",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Aiden",
+      "Foster"
+     ],
+     [
+      9,
+      "Jaxon",
+      "Jacobson"
+     ],
+     [
+      89,
+      "Kris",
+      "Muissu"
+     ]
+    ],
+    [
+     [
+      11,
+      "Chase",
+      "Surkan"
+     ],
+     [
+      13,
+      "Colin",
+      "Grubb"
+     ],
+     [
+      17,
+      "Joby",
+      "Baumuller"
+     ]
+    ],
+    [
+     [
+      22,
+      "Brett",
+      "Wilson"
+     ],
+     [
+      93,
+      "Levi",
+      "Ellingsen"
+     ],
+     [
+      7,
+      "Brady",
+      "Turko"
+     ]
+    ],
+    [
+     [
+      91,
+      "Ryan",
+      "Boyce"
+     ],
+     [
+      19,
+      "Cole",
+      "Hunter"
+     ],
+     [
+      23,
+      "Gunnar",
+      "Gleasman"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      12,
+      "Nigel",
+      "Boehm"
+     ],
+     [
+      2,
+      "Cole",
+      "Slobodian"
+     ]
+    ],
+    [
+     [
+      27,
+      "Ilari",
+      "Kapanen"
+     ],
+     [
+      6,
+      "Cameron",
+      "Allard"
+     ]
+    ],
+    [
+     [
+      77,
+      "Easten",
+      "Turko"
+     ],
+     [
+      10,
+      "Connor",
+      "Schmidt"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Filip",
+     "Ruzicka"
+    ],
+    [
+     29,
+     "Ryley",
+     "Budd"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
+ },
+ {
+  "id": "whl:1023369:away",
+  "lg": "whl",
+  "key": "whl_saskatoon",
+  "team": "Saskatoon Blades",
+  "opp": "Brandon Wheat Kings",
+  "vsat": "at",
+  "start": "2026-12-04T19:00:00-05:00",
+  "local": "2026-12-04T19:00:00",
+  "zone": "America/Winnipeg",
+  "entry": {
+   "F": [
+    [
+     [
+      77,
+      "Kazden",
+      "Mathies"
+     ],
+     [
+      11,
+      "David",
+      "Lewandowski"
+     ],
+     [
+      66,
+      "Yegor",
+      "Gusev"
+     ]
+    ],
+    [
+     [
+      6,
+      "Hayden",
+      "Harsanyi"
+     ],
+     [
+      16,
+      "Cooper",
+      "Williams"
+     ],
+     [
+      27,
+      "Hunter",
+      "Laing"
+     ]
+    ],
+    [
+     [
+      71,
+      "Ben",
+      "Bowtell"
+     ],
+     [
+      25,
+      "Triston",
+      "Mitchell-McElhone"
+     ],
+     [
+      20,
+      "Cohen",
+      "Lewko"
+     ]
+    ],
+    [
+     [
+      67,
+      "Jaggar",
+      "John"
+     ],
+     [
+      28,
+      "Noah",
+      "Fowler"
+     ],
+     [
+      19,
+      "Trevin",
+      "Vargo"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Brayden",
+      "Klimpke"
+     ],
+     [
+      3,
+      "Jordan",
+      "Martin"
+     ]
+    ],
+    [
+     [
+      56,
+      "Tyrone",
+      "Sobry"
+     ],
+     [
+      37,
+      "Jack",
+      "Kachkowski"
+     ]
+    ],
+    [
+     [
+      57,
+      "Josh",
+      "Fluker"
+     ],
+     [
+      41,
+      "Jack",
+      "Lavallee"
+     ]
+    ],
+    [
+     [
+      43,
+      "Luke",
+      "Dumas"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     81,
+     "Martin",
+     "Psohlavec"
+    ],
+    [
+     32,
+     "Koen",
+     "Cleaver"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:03:17.879716-05:00"
  }
 ]
