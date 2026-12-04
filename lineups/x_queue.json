@@ -2588,5 +2588,139 @@
    ]
   },
   "queued": "2026-12-04T17:33:00.196389-05:00"
+ },
+ {
+  "id": "ohl:29271:home",
+  "lg": "ohl",
+  "key": "oshawa",
+  "team": "Oshawa Generals",
+  "opp": "Soo Greyhounds",
+  "vsat": "vs",
+  "start": "2026-12-04T19:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      37,
+      "Ryan",
+      "Hedley"
+     ],
+     [
+      21,
+      "Tyler",
+      "Hinde"
+     ],
+     [
+      10,
+      "Brooks",
+      "Rogowski"
+     ]
+    ],
+    [
+     [
+      79,
+      "Aiden",
+      "O'Donnell"
+     ],
+     [
+      78,
+      "Onni",
+      "Kalto"
+     ],
+     [
+      4,
+      "Jacob",
+      "Therrien"
+     ]
+    ],
+    [
+     [
+      23,
+      "Mark",
+      "Pape"
+     ],
+     [
+      12,
+      "Harrison",
+      "Franssen"
+     ],
+     [
+      98,
+      "Kane",
+      "Cloutier"
+     ]
+    ],
+    [
+     [
+      13,
+      "Grant",
+      "Yingst"
+     ],
+     [
+      28,
+      "Brennan",
+      "Huyck"
+     ],
+     [
+      81,
+      "Jakub",
+      "Kuklinski"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      11,
+      "Anthony",
+      "Timmerman"
+     ],
+     [
+      7,
+      "Linus",
+      "Funck"
+     ]
+    ],
+    [
+     [
+      86,
+      "Leo",
+      "Laschon"
+     ],
+     [
+      43,
+      "Cody",
+      "Costello"
+     ]
+    ],
+    [
+     [
+      18,
+      "Jackson",
+      "Marthaler"
+     ],
+     [
+      5,
+      "Luca",
+      "Diplacido"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Matthew",
+     "Humphries"
+    ],
+    [
+     72,
+     "Cruz",
+     "Reznik"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T17:37:21.201251-05:00"
  }
 ]
