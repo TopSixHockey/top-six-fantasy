@@ -1,0 +1,41 @@
+name: NCAA lines poller
+
+# GitHub's schedules run late or skip runs, so lineups were being picked up late. This job starts about once an hour
+# and then asks "NCAA lines watcher (dry run)" to run every 5 minutes for the next ~55 minutes. Each of those runs
+# reads only the X posts that are new since the last run, puts new lines on the site, merges them by itself and
+# starts the X poster. When it finishes it starts the next poller (10 am to midnight Eastern); the hourly cron is a backup.
+on:
+  schedule:
+    - cron: "7 15-23,0-4 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: ncaa-lines-poller
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - name: Trigger lineup reads every 5 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10 11; do
+            gh workflow run ncaa-lines-watch.yml --repo "${{ github.repository }}" --ref main -f apply=true -f auto=true -f use_state=true -f hours=8 || true
+            sleep 290
+          done
+      - name: Keep the chain going
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(TZ=America/Toronto date +%H)
+          if [ "$H" -ge 10 ] && [ "$H" -le 23 ]; then
+            Q=$(gh run list --workflow ncaa-lines-poller.yml --repo "${{ github.repository }}" --json status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+            if [ "${Q:-0}" = "0" ]; then gh workflow run ncaa-lines-poller.yml --repo "${{ github.repository }}" --ref main || true; fi
+          fi
