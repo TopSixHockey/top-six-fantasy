@@ -1939,7 +1939,7 @@ async function histLoad(lg, nm, num, team, x) {
     var s = await histFetch(base + "&view=searchplayers&search_term=" + encodeURIComponent(terms[i]));
     var arr = (s.SiteKit && s.SiteKit.Searchplayers) || [];
     var hit = arr.filter(function (x) { return injNrm(x.first_name + " " + x.last_name) === want; });
-    if (x) { if (typeof x === "string") hit = hit.filter(function (h) { return h.birthdate === x; }); if (hit.length === 1) pid = hit[0].player_id; continue; }
+    if (x) { if (typeof x === "string") { var hn = hit.filter(function (h) { return h.birthdate === x; }); if (!hn.length) hn = arr.filter(function (h) { return h.birthdate === x && injNrm(h.last_name) === injNrm(last); }); hit = hn; } if (hit.length === 1) pid = hit[0].player_id; continue; }
     if (hit.length > 1) { var h2 = hit.filter(function (x) { return String(x.jersey_number) === String(num); }); if (h2.length) hit = h2; }
     if (!hit.length) hit = arr.filter(function (x) { return String(x.jersey_number) === String(num) && injNrm(x.last_name) === injNrm(last) && injNrm(x.last_team_name || "") === injNrm(team); });
     if (hit.length) { pid = hit[0].player_id; bd = hit[0].birthdate || ""; }
@@ -2023,7 +2023,7 @@ function histUnified(reg, xr, g, lg) {
   function sv(v) { v = parseFloat(v); return isFinite(v) ? v.toFixed(3).replace(/^0/, "") : "-"; }
   function gaa(v) { v = parseFloat(v); return isFinite(v) ? v.toFixed(2) : "-"; }
   function pm(v) { return +v > 0 ? "+" + v : v; }
-  var rows = [], sfx = /\s*\((OHL|WHL|QMJHL)\)\s*$/i;
+  var rows = [], sfx = /\s*\((OHL|WHL|QMJHL|USHL)\)\s*$/i;
   reg.forEach(function (r) {
     var m = sfx.exec(r.team_name || ""), tl = m ? m[1].toUpperCase() : lg, tn = (r.team_name || "").replace(sfx, "").replace(/,\s*/g, " ");
     var c = g ? [r.games_played, gaa(r.goals_against_average), sv(r.savepct), r.wins, r.losses, r.ot_losses, r.shutouts] : [r.games_played, r.goals, r.assists, r.points, pm(r.plus_minus), r.penalty_minutes];
@@ -2666,14 +2666,15 @@ async function openHistNcaa(k, n, nm, d) {
   var none = '<div class="hs">No previous seasons yet.</div>';
   var first = xr.length ? '<div class="ht">Past Regular Seasons</div>' + histUnified([], xr, g, "NCAA") : "";
   histBox = document.createElement("div"); histBox.id = "hist";
-  histBox.innerHTML = '<div class="hb" style="background:' + ((C[k] && C[k][1]) || "#232f5a") + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + injEsc(nm) + '</span><span class="hm">#' + injEsc(n) + " &middot; " + injEsc(d.pos) + flagImg(d.home) + '</span></div><div class="hc">' + first + (lg ? '<div class="hs">Loading ' + lg + ' seasons&hellip;</div>' : (first ? "" : none)) + '</div></div>';
+  histBox.innerHTML = '<div class="hb" style="background:' + ((C[k] && C[k][1]) || "#232f5a") + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + injEsc(nm) + '</span><span class="hm">#' + injEsc(n) + " &middot; " + injEsc(d.pos) + flagImg(d.home) + '</span></div><div class="hc">' + first + (lg || d.dob ? '<div class="hs">Loading ' + (lg || "USHL") + ' seasons&hellip;</div>' : (first ? "" : none)) + '</div></div>';
   document.body.appendChild(histBox);
   var box = histBox;
   box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeHist(); });
   document.addEventListener("keydown", histKey);
-  if (!lg) return;
-  var chl = [];
-  try {
+  if (!lg && !d.dob) return;
+  var chl = [], ush = [];
+  if (d.dob) { try { var ur = await histLoad("ushl", nm, n, "", d.dob); if (ur && ur.reg) ush = ur.reg.map(function (x) { var c3 = {}; for (var q in x) c3[q] = x[q]; c3.team_name = (x.team_name || "") + " (USHL)"; return c3; }); } catch (e3) {} }
+  if (lg) try {
     var r = await histLoad(SCLG[lg], nm, n, "", true);
     if (r && r.reg) chl = r.reg.slice();
     var fl = (r && r.foreign) || [];
@@ -2684,7 +2685,7 @@ async function openHistNcaa(k, n, nm, d) {
       } catch (e2) {}
     }
   } catch (e) {}
-  if (histBox === box) box.querySelector(".hc").innerHTML = (chl.length || xr.length) ? '<div class="ht">Past Regular Seasons</div>' + histUnified(chl, xr, g, lg) : none;
+  if (histBox === box) box.querySelector(".hc").innerHTML = (chl.length || ush.length || xr.length) ? '<div class="ht">Past Regular Seasons</div>' + histUnified(chl.concat(ush), xr, g, lg || "NCAA") : none;
 }
 var NCAA_HIST = {};
 (function () {
