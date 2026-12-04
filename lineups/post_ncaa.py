@@ -37,7 +37,7 @@ TAGS = {
     "ncaa_wisconsin": "OnWisconsin",
 }
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
-READ = """() => Object.keys(L).filter(k => k.indexOf('ncaa_') === 0).map(k => ({
+READ = """() => Object.keys(L).filter(k => k.indexOf('ncaa_') === 0 || k.indexOf('ushl_') === 0).map(k => ({
   key: k, name: (C[k] || [k])[0], game: L[k].game || '',
   F: L[k].F || [], D: L[k].D || [], G: L[k].G || []}))"""
 
@@ -49,11 +49,12 @@ def caption(item):
         when, ab = X.local_when(item)
         when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
     tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else "#BigTen")] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
+    if item["key"].startswith("ushl_"): tags = ["#USHL"]   # USHL posts: just #USHL
     return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
 
 X.caption = caption   # post_item() builds its text with this
-X.reply_league = lambda item: "NCAA"   # follow-up reply: "<Team> lines and the rest of tonight's NCAA lineups --> topsixhockey.ca"
+X.reply_league = lambda item: "USHL" if item["key"].startswith("ushl_") else "NCAA"   # follow-up reply: "<Team> lines and the rest of tonight's NCAA lineups --> topsixhockey.ca"
 
 
 ESPN_ID = {
@@ -155,9 +156,48 @@ def game_time(item):
     return utc.astimezone(ZoneInfo(ZONE_TZ[lab])), lab
 
 
+def _ushl_norm(s):
+    s = _norm(s)
+    return "usahockeyntdp" if "ntdp" in s else s
+
+
+def ushl_time(item):
+    """(puck drop in the arena's own time zone, zone label) from the USHL's HockeyTech scorebar, or None if unknown."""
+    day = datetime.date.fromisoformat(item["date_only"])
+    back = max(1, min(30, (datetime.datetime.now(X.ET).date() - day).days + 1))
+    url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1"
+           "&numberofdaysback=%d&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json" % back)
+    games = None
+    for _try in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "TopSixHockey-lineup-bot"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.load(r)
+            games = (d.get("SiteKit") or d).get("Scorebar") or []
+            break
+        except Exception as e:
+            print("USHL schedule lookup failed:", str(e)[:80])
+            X.time.sleep(3)
+    if games is None:
+        return None
+    me, opp = _ushl_norm(item["team"]), _ushl_norm(item["opp"])
+    for g in games:
+        if g.get("Date") != item["date_only"]:
+            continue
+        if {_ushl_norm(g.get("HomeLongName")), _ushl_norm(g.get("VisitorLongName"))} != {me, opp}:
+            continue
+        try:
+            utc = datetime.datetime.fromisoformat(g["GameDateISO8601"]).astimezone(datetime.timezone.utc)
+        except Exception:
+            return None
+        lab = "CT" if "Chicago" in (g.get("Timezone") or "") else "ET"
+        return utc.astimezone(ZoneInfo(ZONE_TZ[lab])), lab
+    return None
+
+
 def add_time(it):
     """Adds the real puck-drop time (local to the rink) so the post says e.g. 7:30 PM CT. No time found -> date only."""
-    got = game_time(it)
+    got = ushl_time(it) if it["key"].startswith("ushl_") else game_time(it)
     if not got:
         print(it["team"], "-> game time not found, posting with the date only")
         return
@@ -176,7 +216,7 @@ def item_from(row):
     m = re.search(r"<b>(vs|at) (.*?)</b>\s*·\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", row["game"])
     if not m or not (row["F"] and row["D"] and row["G"]): return None
     day = datetime.date(int(m.group(5)), MONTHS[m.group(3)], int(m.group(4)))
-    return {"id": game_id(row["key"], m.group(1), m.group(2), day.isoformat()), "lg": "ncaa", "key": row["key"], "team": row["name"],
+    return {"id": game_id(row["key"], m.group(1), m.group(2), day.isoformat()), "lg": "ushl" if row["key"].startswith("ushl_") else "ncaa", "key": row["key"], "team": row["name"],
             "opp": m.group(2), "vsat": m.group(1), "date_only": day.isoformat(),
             "start": datetime.datetime.combine(day, datetime.time(19, 0), tzinfo=X.ET).isoformat(),
             "entry": {"F": row["F"], "D": row["D"], "G": row["G"]}}
