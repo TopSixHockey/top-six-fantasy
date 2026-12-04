@@ -134,6 +134,16 @@ def parse_card(text):
         (F if mode == "F" else D).append(row)
     return {"players": players, "order": order, "F": F, "D": D, "subs": subs}
 
+def goalie_gp(src, key, n):
+    """Games played by goalie #n of a team, read from that team's player pop-up data in index.html (0 if unknown)."""
+    try:
+        m = re.search(r'"%s":\{"\d+":\{"pos"' % re.escape(key), src)
+        seg = src[m.start():m.start() + 80000]
+        mm = re.search(r'"%d":\{"pos":"G"[^{}]*?"st":\[(\d+)' % n, seg)
+        return int(mm.group(1)) if mm else 0
+    except Exception:
+        return 0
+
 def build_entry(card, roster_prev=None):
     P = card["players"]
     def nm(n): return [n, P[n][0], P[n][1]]
@@ -449,6 +459,7 @@ def main():
                     print("could not parse card:", tname, gid); continue
                 ent, caps, nums = build_entry(card)
                 scr = []
+                gset = set()                      # roster goalies who are not on the card
                 try:
                     if cfg.get("combined"): raise StopIteration
                     tid = g["home_team"] if side == "home" else g["visiting_team"]
@@ -458,10 +469,20 @@ def main():
                     scr = sorted([[int(r["tp_jersey_number"]), r["first_name"], r["last_name"]] for r in ros
                                   if r.get("active") == "1" and r.get("tp_jersey_number", "").isdigit()
                                   and int(r["tp_jersey_number"]) not in nums])
+                    gset = {int(r["tp_jersey_number"]) for r in ros if r.get("position") == "G" and r.get("active") == "1"
+                            and r.get("tp_jersey_number", "").isdigit() and int(r["tp_jersey_number"]) not in nums}
                 except StopIteration:
                     scr = card["scratch"]
                 except Exception as e:
                     print("roster fetch failed", tname, e)
+                # the card lists only one goalie but a second roster goalie is among the scratches -> he is the backup
+                if len(ent["G"]) == 1 and gset:
+                    cand = [r for r in scr if r[0] in gset]
+                    if cand:
+                        bk = max(cand, key=lambda r: goalie_gp(src, key, r[0]))
+                        ent["G"].append(bk[:3])
+                        scr = [r for r in scr if r[0] != bk[0]]
+                        print("backup goalie from scratches:", key, bk[0])
                 d = datetime.date.fromisoformat(g["date_played"])
                 label = "Last game" if final else "Tonight"
                 opp = opp.replace(", ", " ")
