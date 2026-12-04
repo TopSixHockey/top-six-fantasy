@@ -53,6 +53,7 @@ def caption(item):
 
 
 X.caption = caption   # post_item() builds its text with this
+X.reply_league = lambda item: "NCAA"   # follow-up reply: "<Team> lines and the rest of tonight's NCAA lineups --> topsixhockey.ca"
 
 
 ESPN_ID = {

@@ -355,8 +355,30 @@ def post_item(item, colors, caps, creds, prefix="", shooter=None):
         ids.append(mid)
     st, j = api("POST", API + "/tweets", {"text": prefix + caption(item), "media": {"media_ids": ids}}, creds)
     if st in (200, 201):
-        return "ok", (j.get("data") or {}).get("id", "")
+        tid = (j.get("data") or {}).get("id", "")
+        if tid and not prefix:                     # test posts get no reply
+            post_reply(item, tid, creds)
+        return "ok", tid
     return classify(st, j, "create post")
+
+def reply_league(item):
+    """League named in the follow-up reply; None = no reply. post_ncaa.py swaps this for NCAA posts."""
+    return TAG.get(item.get("lg", ""))
+
+def reply_text(item):
+    lg = reply_league(item)
+    if not lg: return ""
+    team = item["team"].replace("\u0153", "oe").replace("\u0152", "Oe")
+    return "%s lines and the rest of tonight's %s lineups --> topsixhockey.ca" % (team, lg)
+
+def post_reply(item, tweet_id, creds):
+    """Replies under the lineup post, from the same account. A failed reply never undoes the lineup post."""
+    text = reply_text(item)
+    if not text: return
+    time.sleep(3)
+    st, j = api("POST", API + "/tweets", {"text": text, "reply": {"in_reply_to_tweet_id": str(tweet_id)}}, creds)
+    if st in (200, 201): print("  reply ->", (j.get("data") or {}).get("id", ""))
+    else: print("  reply failed (%s): %s" % (st, json.dumps(j)[:300]))
 
 def classify(st, j, what):
     msg = "%s failed (%s): %s" % (what, st, json.dumps(j)[:400])
