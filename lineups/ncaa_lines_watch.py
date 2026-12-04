@@ -10,7 +10,7 @@ For each team in lineups/ncaa_x_accounts.json it:
 Secrets (GitHub Actions): X_BEARER_TOKEN, ANTHROPIC_API_KEY. Neither is ever printed.
 Output: a console log, the GitHub job summary, and lineups/_watch_report.json.
 """
-import argparse, base64, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import argparse, base64, datetime, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from itertools import zip_longest
 from zoneinfo import ZoneInfo
 
@@ -57,10 +57,10 @@ def xget(path, params):
     return json.loads(body)
 
 
-def recent_photo_posts(handle, since, extra="", limit=20, replies=False):
+def recent_photo_posts(handle, since, extra="", limit=20, replies=False, since_id=None):
     """Posts by the account that have an attachment, newest first. Uses recent search, so X bills only for the posts returned."""
     q = ("from:%s has:images -is:retweet%s %s" % (handle, "" if replies else " -is:reply", extra)).strip()  # some teams post their lines as a reply in a game-day thread
-    d = xget("/tweets/search/recent", {"query": q, "max_results": max(10, min(limit, 100)), "start_time": since.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    d = xget("/tweets/search/recent", {"query": q, "max_results": max(10, min(limit, 100)), **({"since_id": since_id} if since_id else {"start_time": since.strftime("%Y-%m-%dT%H:%M:%SZ")}),
                                        "tweet.fields": "created_at", "expansions": "attachments.media_keys", "media.fields": "type,url"})
     media = {m["media_key"]: m for m in d.get("includes", {}).get("media", [])}
     out, withmedia = [], 0
@@ -70,7 +70,7 @@ def recent_photo_posts(handle, since, extra="", limit=20, replies=False):
         imgs = [media[k]["url"] for k in keys if k in media and media[k].get("type") == "photo" and media[k].get("url")]
         if imgs:
             out.append({"id": t["id"], "created": t["created_at"], "text": t.get("text", ""), "images": imgs})
-    return out, {"posts": len(d.get("data", [])), "with_media": withmedia, "types": sorted({str(m.get("type")) for m in media.values()})}  # newest first
+    return out, {"posts": len(d.get("data", [])), "with_media": withmedia, "types": sorted({str(m.get("type")) for m in media.values()}), "newest_id": (d.get("meta") or {}).get("newest_id")}  # newest first
 
 
 # ---------- Claude ----------
@@ -337,6 +337,42 @@ def check(lu, key=""):
     return bad
 
 
+STATE = os.path.join(HERE, "watch_state.json")   # newest post already read per account (kept between runs by the workflow cache)
+
+
+def skey(ck):
+    return "%s|%s" % (ck[0], int(bool(ck[2])))
+
+
+def fill_numbers(lu, cur):
+    """Some teams post lines by name only (no jersey numbers). Fill the numbers in from the names already on the site."""
+    def nz(s):
+        s = unicodedata.normalize("NFKD", str(s or ""))
+        s = "".join(c for c in s if not unicodedata.combining(c))
+        return re.sub(r"[^a-z ]", "", s.lower().replace(".", "")).strip()
+    names = names_of(cur)
+    full, last = {}, {}
+    for n, v in names.items():
+        full.setdefault(nz("%s %s" % (v[0], v[1])), n)
+        last.setdefault(nz(v[1]), []).append(n)
+
+    def fix(q):
+        if isinstance(q, list) and len(q) > 1 and not isinstance(q[0], int):
+            nm = nz(q[1])
+            n = full.get(nm)
+            if n is None and nm:
+                tok = nm.split(" ")[-1]
+                cand = [x for k, ns in last.items() if k == tok or k.endswith(" " + tok) for x in ns]
+                n = cand[0] if len(cand) == 1 else None
+            if n is not None:
+                q[0] = n
+    for grp in (lu.get("F") or []) + (lu.get("D") or []):
+        for q in grp:
+            fix(q)
+    for q in (lu.get("G") or []) + (lu.get("S") or []):
+        fix(q)
+
+
 def pdate(created):
     return datetime.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ET).date()
 
@@ -349,6 +385,7 @@ def main():
     ap.add_argument("--extra", default="", help="extra X search terms, e.g. (lines OR lineup)")
     ap.add_argument("--limit", type=int, default=20, help="most posts to fetch per team")
     ap.add_argument("--apply", action="store_true", help="write the changed lines into index.html (the workflow then opens a pull request)")
+    ap.add_argument("--use-state", action="store_true", help="only read posts newer than the last run (state kept in watch_state.json)")
     ap.add_argument("--explore", action="store_true", help="only list each team's recent media posts (no Claude)")
     a = ap.parse_args()
     acc = {k: v for k, v in json.load(open(os.path.join(HERE, "ncaa_x_accounts.json"))).items() if not k.startswith("_")}
@@ -358,6 +395,12 @@ def main():
     if want:
         acc = {k: v for k, v in acc.items() if k in want}
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    state = {}
+    if a.use_state and os.path.exists(STATE):
+        try:
+            state = json.load(open(STATE))
+        except Exception:
+            state = {}
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
@@ -373,8 +416,9 @@ def main():
                 row["status"], row["detail"] = "ERROR", "team not found in index.html"
                 continue
             ck = (handle, a.extra or tx or DEFAULT_EXTRA, not isinstance(cfg, str) and bool(cfg.get("replies")))
+            row["_ck"] = list(ck)
             if ck not in cache:
-                cache[ck] = recent_photo_posts(handle, since, ck[1], a.limit, ck[2])
+                cache[ck] = recent_photo_posts(handle, since, ck[1], a.limit, ck[2], state.get(skey(ck)) if a.use_state else None)
             posts, stats = cache[ck]
             row["fetched"] = stats
             if a.explore:
@@ -400,6 +444,7 @@ def main():
                     tout += use.get("output_tokens", 0)
                     if lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
                         try:
+                            fill_numbers(lu, cur)
                             normalize(lu)
                         except Exception:
                             pass
@@ -454,6 +499,12 @@ def main():
         if smp:
             with open(smp, "a") as f:
                 f.write("### Pull request text\n\n" + text + "\n\n")
+    if a.use_state:
+        bad = {tuple(r["_ck"]) for r in rep if r.get("_ck") and r["status"] in ("ERROR", "NEEDS REVIEW")}
+        for ck, val in cache.items():
+            if ck not in bad and val[1].get("newest_id"):
+                state[skey(ck)] = val[1]["newest_id"]
+        json.dump(state, open(STATE, "w"))
     json.dump({"generated": datetime.datetime.utcnow().isoformat() + "Z", "model": MODEL, "photos_read": nimg, "tokens_in": tin, "tokens_out": tout, "teams": rep},
               open(os.path.join(HERE, "_watch_report.json"), "w"), indent=1)
     sm = os.environ.get("GITHUB_STEP_SUMMARY")
