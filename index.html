@@ -1893,14 +1893,14 @@ var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 function ageOf(s) { var a = s.split("-"), t = new Date(), y = t.getFullYear() - +a[0]; if (t.getMonth() + 1 < +a[1] || (t.getMonth() + 1 === +a[1] && t.getDate() < +a[2])) y--; return y; }
 var USHL_ST = null;
 function ushlLoadStats() {
-  if (USHL_ST) return; USHL_ST = { rows: {} };
+  if (USHL_ST) return; USHL_ST = { rows: {}, all: [] };
   var mk = function (pos) { return "https://lscluster.hockeytech.com/feed/index.php?feed=statviewfeed&view=players&season=91&team=all&position=" + pos + "&rookie=0&statsType=standard&rookieOnly=0&league_id=1&limit=3000&sort=" + (pos === "skaters" ? "points" : "wins") + "&division=-1&conference=-1&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json"; };
   ["skaters", "goalies"].forEach(function (pos) {
     scJsonp(mk(pos)).then(function (d) {
       (function walk(o) {
         if (Array.isArray(o)) o.forEach(walk);
         else if (o && typeof o === "object") {
-          if (o.row && o.row.games_played !== undefined && typeof o.row.games_played !== "object") { var r = o.row; r._g = pos === "goalies"; var key = scNorm(r.name); (USHL_ST.rows[key] = USHL_ST.rows[key] || []).push(r); }
+          if (o.row && o.row.games_played !== undefined && typeof o.row.games_played !== "object") { var r = o.row; r._g = pos === "goalies"; var key = scNorm(r.name); (USHL_ST.rows[key] = USHL_ST.rows[key] || []).push(r); USHL_ST.all.push(r); }
           else Object.values(o).forEach(walk);
         }
       })(d);
@@ -1909,7 +1909,9 @@ function ushlLoadStats() {
 }
 function ushlStat(k, n, nm, d) {
   ushlLoadStats();
-  var c = USHL_ST && USHL_ST.rows[scNorm(nm)]; if (!c) return d;
+  var c = USHL_ST && USHL_ST.rows[scNorm(nm)];
+  if (!c && USHL_ST) { var ln = scNorm(nm).split(" ").pop(); c = USHL_ST.all.filter(function (x) { return String(x.jersey_number) === String(n) && scNorm(x.name).split(" ").pop() === ln; }); }
+  if (!c || !c.length) return d;
   var g = d.pos === "G", r = c.filter(function (x) { return x._g === g; });
   if (!r.length) return d;
   r = r.filter(function (x) { return String(x.jersey_number) === String(n); })[0] || r[0];
