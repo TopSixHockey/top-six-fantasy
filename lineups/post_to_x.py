@@ -369,7 +369,7 @@ def reply_text(item):
     lg = reply_league(item)
     if not lg: return ""
     team = item["team"].replace("\u0153", "oe").replace("\u0152", "Oe")
-    return "%s lines and the rest of tonight's %s lineups --> topsixhockey.ca" % (team, lg)
+    return "%s lines and the rest of today's %s lineups --> topsixhockey.ca" % (team, lg)
 
 def post_reply(item, tweet_id, creds):
     """Replies under the lineup post, from the same account. A failed reply never undoes the lineup post."""
