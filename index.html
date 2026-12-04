@@ -2882,7 +2882,7 @@ function futMergeUshl() {
   if (!tks.length) return;
   futUshlDone = true;
   var touched = {};
-  Object.keys(FUT).forEach(function (fk) { FUT[fk].forEach(function (g) { g.p = g.p.filter(function (p) { var q = PL[p[4]] && PL[p[4]][p[0]]; if (!q) return true; var m = q.ncaa && /^(.*?) · \d{4}-\d{2}$/.exec(q.ncaa); return FUT_SCH[m ? m[1] : q.ncaa] === fk; }); }); });   /* drop anyone whose commitment has changed or been removed */
+  Object.keys(FUT).forEach(function (fk) { FUT[fk].forEach(function (g) { g.p = g.p.filter(function (p) { var q = PL[p[4]] && PL[p[4]][p[0]]; if (!q) return true; var m = q.ncaa && /^(.*?) · \d{4}-\d{2}$/.exec(q.ncaa); return m ? FUT_SCH[m[1]] === fk && m[2] === g.season : FUT_SCH[q.ncaa] === fk; }); }); });   /* drop anyone whose commitment has changed or been removed */
   function walk(x, f) { if (!Array.isArray(x)) return; if (x.length >= 3 && typeof x[0] === "number" && typeof x[1] === "string") f(x); else x.forEach(function (y) { walk(y, f); }); }
   tks.forEach(function (tk) {
     var seen = {};
@@ -2894,7 +2894,7 @@ function futMergeUshl() {
         var grp = (FUT[fk] = FUT[fk] || []).filter(function (g) { return g.season === m[2]; })[0];
         if (!grp) { grp = { season: m[2], p: [] }; FUT[fk].push(grp); }
         if (grp.p.some(function (q) { return q[0] === r[0] && q[4] === tk; })) return;
-        FUT[fk].forEach(function (g2) { g2.p = g2.p.filter(function (q) { return !(q[4] !== tk && q[1] === r[1] && q[2] === r[2]); }); });   /* the same player listed earlier under a team he has since left */
+        FUT[fk].forEach(function (g2) { g2.p = g2.p.filter(function (q) { return !((q[4] !== tk && q[1] === r[1] && q[2] === r[2]) || (q[4] === tk && q[0] === r[0] && g2 !== grp)); }); });   /* the same player listed earlier under a team he has since left */
         grp.p.push([r[0], r[1], r[2], p.pos || "", tk]); touched[fk] = 1;
       });
     });
