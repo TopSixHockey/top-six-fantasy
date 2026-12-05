@@ -43,8 +43,9 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'apply' }}
         run: |
           if [ "$MODE" = "dry" ]; then python lineups/update_ushl_stats.py --dry; else python lineups/update_ushl_stats.py; fi
+      # Elite Prospects refuses GitHub's servers (tested), so this step is OFF until a repository variable NCAA_STATS_ON is set to yes.
       - name: NCAA stats (Elite Prospects)
-        if: ${{ github.event.inputs.mode != 'probe' }}
+        if: ${{ github.event.inputs.mode != 'probe' && vars.NCAA_STATS_ON == 'yes' }}
         timeout-minutes: 25
         continue-on-error: true
         env:
