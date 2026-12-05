@@ -59,7 +59,7 @@ def main():
     sk = rows_of(fetch("skaters"), False)
     go = rows_of(fetch("goalies"), True)
     print("USHL skaters: %d, goalies: %d" % (len(sk), len(go)))
-    if len(sk) < 300 or len(go) < 40:
+    if len(sk) < 300 or len(go) < 20:
         print("Feed looks incomplete - keeping the previous snapshot.")
         sys.exit(1)
     snap = {"asof": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "rows": sk + go}
