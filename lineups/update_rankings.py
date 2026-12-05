@@ -37,6 +37,9 @@ NCAA_OVERRIDES = {
     "nebraskaomaha": "ncaa_omaha",
     "stthomas": "ncaa_stthomas",
     "stcloudstate": "ncaa_stcloudstate",
+    "lakesuperior": "ncaa_lakesuperiorstate",
+    "mankato": "ncaa_minnesotastate",
+    "northernmich": "ncaa_northernmichigan",
 }
 
 
