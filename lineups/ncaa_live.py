@@ -26,6 +26,9 @@ NCHC = {"minnesota-duluth": "duluth", "miami-oh": "miami", "denver": "denver", "
         "augustana": "augustana", "bemidji-state": "bemidji", "bowling-green": "bowling", "ferris-state": "ferris", "lake-superior-state": "lakesuperior",
         "michigan-tech": "michigantech", "minnesota-state": "minnesotast", "northern-michigan": "northernmich"}
 OURS |= set(NCHC)
+# Hockey East and ECAC: NCAA.com's own slugs are used as they are (the page uses the same ones in NCSEO), so nothing to match by name.
+OURS |= {"boston-college", "boston-u", "maine", "massachusetts", "new-hampshire", "northeastern", "providence", "vermont",
+         "quinnipiac", "union-ny", "dartmouth", "clarkson", "rensselaer", "yale", "princeton", "harvard", "cornell", "st-lawrence", "brown"}
 
 
 def canon(t):
