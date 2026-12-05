@@ -566,11 +566,11 @@
  },
  "qmjhl:32791:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:32791:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:32820:away": {
   "done": true,
