@@ -177,7 +177,7 @@ def js(v):
 
 def main():
     dry, probe = "--dry" in sys.argv, "--probe" in sys.argv
-    src = open(INDEX, encoding="utf-8").read()
+    src = open(INDEX, encoding="utf-8", newline="").read()   # newline="": keep the file's CRLF line endings untouched
     dec = json.JSONDecoder()
     EP, bad = {}, []
     allids = [("bt:" + k, v) for k, v in BIGTEN.items()] + [("nc:" + k, v) for k, v in NCHC.items()]
@@ -283,7 +283,7 @@ def main():
     if dry:
         print("dry run: nothing written")
         return
-    with open(INDEX, "w", encoding="utf-8") as f:
+    with open(INDEX, "w", encoding="utf-8", newline="") as f:
         f.write(new_src)
     print("index.html updated")
 
