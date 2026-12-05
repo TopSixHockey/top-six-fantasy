@@ -29,6 +29,8 @@ CCHA_KEYS = {"ncaa_augustana", "ncaa_bemidjistate", "ncaa_bowlinggreen", "ncaa_f
 # Hockey East teams (their posts get #HockeyEast).
 HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_umass", "ncaa_unh", "ncaa_northeastern",
            "ncaa_providence", "ncaa_vermont"}
+# ECAC teams (their posts get #ECAC). Private preview for now: never posted unless ECAC_PUBLIC=true is set.
+ECAC_KEYS = {"ncaa_quinnipiac", "ncaa_union", "ncaa_dartmouth", "ncaa_clarkson", "ncaa_rpi", "ncaa_yale", "ncaa_princeton", "ncaa_harvard", "ncaa_cornell", "ncaa_stlawrence", "ncaa_brown"}
 # Team hashtags for the posts (after #NCAAHockey and #BigTen or #NCHC). Edit here to change them.
 TAGS = {
     "ncaa_michigan": "GoBlue",
@@ -51,7 +53,7 @@ def caption(item):
     if item.get("local"):
         when, ab = X.local_when(item)
         when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
-    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else "#BigTen"))] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
+    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else ("#ECAC" if item["key"] in ECAC_KEYS else "#BigTen")))] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
     if item["key"].startswith("ushl_"): tags = ["#USHL"]   # USHL posts: just #USHL
     return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
@@ -68,6 +70,7 @@ ESPN_ID = {
     "ncaa_stcloudstate": 2594,
     "ncaa_bostoncollege": 103, "ncaa_bostonuniversity": 104, "ncaa_maine": 311, "ncaa_umass": 113, "ncaa_unh": 160,
     "ncaa_northeastern": 111, "ncaa_providence": 2507, "ncaa_vermont": 261,
+    "ncaa_quinnipiac": 2514, "ncaa_union": 2785, "ncaa_dartmouth": 159, "ncaa_clarkson": 2137, "ncaa_rpi": 2528, "ncaa_yale": 43, "ncaa_princeton": 163, "ncaa_harvard": 108, "ncaa_cornell": 172, "ncaa_stlawrence": 2779, "ncaa_brown": 225,
 }
 # Time zone of each team's own rink (home games). Away and neutral games use the rink's state or province.
 HOME_ZONE = {
@@ -78,6 +81,7 @@ HOME_ZONE = {
     "ncaa_coloradocollege": "MT", "ncaa_denver": "MT", "ncaa_arizonastate": "MST",
     "ncaa_bostoncollege": "ET", "ncaa_bostonuniversity": "ET", "ncaa_maine": "ET", "ncaa_umass": "ET", "ncaa_unh": "ET",
     "ncaa_northeastern": "ET", "ncaa_providence": "ET", "ncaa_vermont": "ET",
+    "ncaa_quinnipiac": "ET", "ncaa_union": "ET", "ncaa_dartmouth": "ET", "ncaa_clarkson": "ET", "ncaa_rpi": "ET", "ncaa_yale": "ET", "ncaa_princeton": "ET", "ncaa_harvard": "ET", "ncaa_cornell": "ET", "ncaa_stlawrence": "ET", "ncaa_brown": "ET",
 }
 STATE_ZONE = {}
 for _z, _s in {
@@ -236,6 +240,8 @@ def main(argv):
         items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i]
         if os.environ.get("HE_PUBLIC", "").lower() != "true":   # Hockey East is private for now: never post it
             items = [i for i in items if i["key"] not in HE_KEYS]
+        if os.environ.get("ECAC_PUBLIC", "").lower() != "true":   # ECAC is private for now: never post it
+            items = [i for i in items if i["key"] not in ECAC_KEYS]
         by_key = {i["key"]: i for i in items}
         state = X.load(STATE, None)
         mode = argv[0] if argv else ""
