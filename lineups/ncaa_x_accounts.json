@@ -32,5 +32,16 @@
   "ncaa_minnesotastate": "MinnStMHockey",
   "ncaa_lakesuperiorstate": "lakerhockey",
   "ncaa_bemidjistate": "BSUBeaversMHKY",
-  "ncaa_ferrisstate": "FerrisHockey"
+  "ncaa_ferrisstate": "FerrisHockey",
+  "ncaa_quinnipiac": "QU_MIH",
+  "ncaa_union": "UnionMHockey",
+  "ncaa_dartmouth": "Dartmouth_MIH",
+  "ncaa_clarkson": "ClarksonMHockey",
+  "ncaa_rpi": "RPI_Hockey",
+  "ncaa_yale": "YaleMHockey",
+  "ncaa_princeton": "princetonhockey",
+  "ncaa_harvard": "HarvardMHockey",
+  "ncaa_cornell": "CornellMHockey",
+  "ncaa_stlawrence": "SkatingSaints",
+  "ncaa_brown": "BrownU_MHockey"
 }
