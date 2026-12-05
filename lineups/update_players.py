@@ -2,7 +2,7 @@
 """Keeps the player pop-ups on the lineup page (the PL object in index.html) complete and current.
 
   python lineups/update_players.py          automatic: adds a pop-up for any player in a lineup who lacks one,
-                                            and refreshes every player's stats three times a day (3 AM, 5 PM, 10 PM ET)
+                                            and refreshes every player's stats once a day (3 AM ET, overnight)
   python lineups/update_players.py --full   refresh everything now
   add --dry to either to print what would change without writing anything
 
@@ -16,7 +16,7 @@ import update_lineups as U
 LG_KEYS = {"ohl": U.OHL_KEYS, "whl": U.WHL_KEYS, "qmjhl": U.QMJHL_KEYS}
 LABEL = {"ohl": "OHL Draft", "whl": "WHL Draft", "qmjhl": "QMJHL Draft"}
 SHORT = {"ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL"}
-SLOTS = (3, 17, 22)   # Eastern hours of the full stat refreshes
+SLOTS = (3,)   # Eastern hour of the daily full stat refresh (overnight, after the late WHL games are final)
 EXTRA = {"ohl": {"MISS": "Mississauga Steelheads", "HAM": "Hamilton Bulldogs"}}   # teams that were renamed or moved
 NHL = {
     "ANA": "Anaheim Ducks", "ARI": "Arizona Coyotes", "BOS": "Boston Bruins", "BUF": "Buffalo Sabres",
