@@ -1338,5 +1338,277 @@
    ]
   },
   "queued": "2026-12-05T17:00:24.829932-05:00"
+ },
+ {
+  "id": "ohl:29278:away",
+  "lg": "ohl",
+  "key": "kitchener",
+  "team": "Kitchener Rangers",
+  "opp": "Windsor Spitfires",
+  "vsat": "at",
+  "start": "2026-12-05T19:05:00-05:00",
+  "local": "2026-12-05T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      37,
+      "Tanner",
+      "Lam"
+     ],
+     [
+      23,
+      "Luca",
+      "Santala"
+     ],
+     [
+      86,
+      "Luca",
+      "Romano"
+     ]
+    ],
+    [
+     [
+      11,
+      "Cameron",
+      "Arquette"
+     ],
+     [
+      13,
+      "Haeden",
+      "Ellis"
+     ],
+     [
+      20,
+      "Gabriel",
+      "Chiarot"
+     ]
+    ],
+    [
+     [
+      93,
+      "Jack",
+      "LaBrash"
+     ],
+     [
+      98,
+      "Charlie",
+      "Puglisi"
+     ],
+     [
+      9,
+      "Avry",
+      "Anstis"
+     ]
+    ],
+    [
+     "h",
+     [
+      26,
+      "Evan",
+      "Nicholson"
+     ],
+     [
+      77,
+      "Ian",
+      "Robinson"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      89,
+      "Alexander",
+      "Bilecki"
+     ],
+     [
+      55,
+      "Tommy",
+      "Kut"
+     ]
+    ],
+    [
+     [
+      91,
+      "Alex",
+      "Forrest"
+     ],
+     [
+      21,
+      "Kaden",
+      "Schneider"
+     ]
+    ],
+    [
+     [
+      29,
+      "Jiří",
+      "Gombár"
+     ],
+     [
+      2,
+      "Dmitri",
+      "Toporowski"
+     ]
+    ],
+    [
+     [
+      15,
+      "Logan",
+      "Massimi"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Mason",
+     "Hriczov"
+    ],
+    [
+     39,
+     "Jason",
+     "Schaubel"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T17:11:53.210097-05:00"
+ },
+ {
+  "id": "ohl:29277:away",
+  "lg": "ohl",
+  "key": "sarnia",
+  "team": "Sarnia Sting",
+  "opp": "Saginaw Spirit",
+  "vsat": "at",
+  "start": "2026-12-05T19:05:00-05:00",
+  "local": "2026-12-05T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Jake",
+      "Crawford"
+     ],
+     [
+      17,
+      "Alessandro",
+      "Di Iorio"
+     ],
+     [
+      14,
+      "Jack",
+      "Van Volsen"
+     ]
+    ],
+    [
+     [
+      84,
+      "Tyler",
+      "Challenger"
+     ],
+     [
+      11,
+      "Easton",
+      "Walos"
+     ],
+     [
+      26,
+      "Logan",
+      "Hawery"
+     ]
+    ],
+    [
+     [
+      27,
+      "Jonas",
+      "Gulbrandsen"
+     ],
+     [
+      71,
+      "Chase",
+      "Gaughan"
+     ],
+     [
+      88,
+      "Braydon",
+      "Sisco"
+     ]
+    ],
+    [
+     [
+      53,
+      "Parker",
+      "Holmes"
+     ],
+     [
+      9,
+      "Sarvir",
+      "Jaworski"
+     ],
+     [
+      13,
+      "Carter",
+      "Chadwick"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      3,
+      "Brady",
+      "Murnane"
+     ],
+     [
+      41,
+      "Cole",
+      "Emerton"
+     ]
+    ],
+    [
+     [
+      6,
+      "Cameron",
+      "Aucoin"
+     ],
+     [
+      18,
+      "Dracen",
+      "Campbell"
+     ]
+    ],
+    [
+     [
+      2,
+      "Adrian",
+      "Sgro"
+     ],
+     [
+      33,
+      "Kaden",
+      "Aucoin"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Kale",
+     "Osipenko"
+    ],
+    [
+     34,
+     "Ivan",
+     "Tkach-Tkachenko"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T17:11:53.210097-05:00"
  }
 ]
