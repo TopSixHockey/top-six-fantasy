@@ -15,6 +15,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PYTHONUNBUFFERED: "1"
+
 concurrency:
   group: nightly-stats
   cancel-in-progress: false
@@ -31,6 +34,7 @@ jobs:
         run: python -c "import playwright" 2>/dev/null || pip install --quiet playwright
       - name: Probe Elite Prospects
         if: ${{ github.event.inputs.mode == 'probe' }}
+        timeout-minutes: 20
         run: python lineups/update_ncaa_stats.py --probe
       - name: USHL snapshot
         if: ${{ github.event.inputs.mode != 'probe' }}
@@ -41,6 +45,7 @@ jobs:
           if [ "$MODE" = "dry" ]; then python lineups/update_ushl_stats.py --dry; else python lineups/update_ushl_stats.py; fi
       - name: NCAA stats (Elite Prospects)
         if: ${{ github.event.inputs.mode != 'probe' }}
+        timeout-minutes: 25
         continue-on-error: true
         env:
           MODE: ${{ github.event.inputs.mode || 'apply' }}
