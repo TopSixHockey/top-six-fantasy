@@ -42,6 +42,15 @@ EP = {
     "ncaa_arizonastate": "18066/arizona-state-univ",
     "ncaa_stthomas": "2745/univ-of-st-thomas",
     "ncaa_stcloudstate": "773/st-cloud-state-univ",
+    # CCHA (hidden preview on the site)
+    "ncaa_augustana": "35387/augustana-univ",
+    "ncaa_bemidjistate": "790/bemidji-state-univ",
+    "ncaa_bowlinggreen": "1214/bowling-green-state-univ",
+    "ncaa_ferrisstate": "728/ferris-state-univ",
+    "ncaa_michigantech": "548/michigan-tech",
+    "ncaa_lakesuperiorstate": "1792/lake-superior-state-univ",
+    "ncaa_minnesotastate": "1520/minnesota-state-univ-mankato",
+    "ncaa_northernmichigan": "925/northern-michigan-univ",
 }
 
 
