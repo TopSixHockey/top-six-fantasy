@@ -133,5 +133,820 @@
   },
   "queued": "2026-12-04T20:03:25.726997-05:00",
   "tries": 1
+ },
+ {
+  "id": "whl:1023376:home",
+  "lg": "whl",
+  "key": "whl_seattle",
+  "team": "Seattle Thunderbirds",
+  "opp": "Kelowna Rockets",
+  "vsat": "vs",
+  "start": "2026-12-04T22:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Brock",
+      "England"
+     ],
+     [
+      71,
+      "Noah",
+      "Kosick"
+     ],
+     [
+      89,
+      "Antonio",
+      "Martorana"
+     ]
+    ],
+    [
+     [
+      17,
+      "Ethan",
+      "Bibeau"
+     ],
+     [
+      7,
+      "Matthew",
+      "Gard"
+     ],
+     [
+      22,
+      "Simon",
+      "Lovsin"
+     ]
+    ],
+    [
+     [
+      21,
+      "Dominik",
+      "Ripa"
+     ],
+     [
+      9,
+      "Luke",
+      "Puchner"
+     ],
+     [
+      27,
+      "Marcus",
+      "Laraque"
+     ]
+    ],
+    [
+     [
+      39,
+      "Seamus",
+      "Dillon"
+     ],
+     [
+      14,
+      "Sawyer",
+      "Mayes"
+     ],
+     [
+      43,
+      "Josh",
+      "Polak"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Brennen",
+      "Hocher"
+     ],
+     [
+      74,
+      "Grayson",
+      "Tash"
+     ]
+    ],
+    [
+     [
+      5,
+      "Owen",
+      "Hayden"
+     ],
+     [
+      4,
+      "Reko",
+      "Alanko"
+     ]
+    ],
+    [
+     [
+      18,
+      "Brook",
+      "Haile"
+     ],
+     [
+      8,
+      "Henry",
+      "Peterson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Grayson",
+     "Malinoski"
+    ],
+    [
+     35,
+     "Marek",
+     "Sklenicka"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T20:08:16.986524-05:00"
+ },
+ {
+  "id": "whl:1023376:away",
+  "lg": "whl",
+  "key": "whl_kelowna",
+  "team": "Kelowna Rockets",
+  "opp": "Seattle Thunderbirds",
+  "vsat": "at",
+  "start": "2026-12-04T22:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Dawson",
+      "Gerwing"
+     ],
+     [
+      10,
+      "Tomas",
+      "Poletin"
+     ],
+     [
+      19,
+      "Ryan",
+      "Oothoudt"
+     ]
+    ],
+    [
+     [
+      14,
+      "Cole",
+      "Braunshausen"
+     ],
+     [
+      16,
+      "Madden",
+      "Daneault"
+     ],
+     [
+      9,
+      "Jakub",
+      "Frolo"
+     ]
+    ],
+    [
+     [
+      25,
+      "Jaxon",
+      "Kehrig"
+     ],
+     [
+      21,
+      "Owen",
+      "Folstrom"
+     ],
+     [
+      17,
+      "Eli",
+      "Barrett"
+     ]
+    ],
+    [
+     [
+      28,
+      "Gabriel",
+      "O'Brien"
+     ],
+     [
+      24,
+      "Colton",
+      "Lien"
+     ],
+     [
+      37,
+      "Von",
+      "Lakovic"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Rowan",
+      "Guest"
+     ],
+     [
+      4,
+      "Peyton",
+      "Kettles"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nate",
+      "Corbet"
+     ],
+     [
+      27,
+      "Jacob",
+      "Henderson"
+     ]
+    ],
+    [
+     [
+      3,
+      "Will",
+      "Kelts"
+     ],
+     [
+      8,
+      "Remy",
+      "Koch"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Harrison",
+     "Boettiger"
+    ],
+    [
+     31,
+     "Linden",
+     "Sobocan"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T20:08:16.986524-05:00"
+ },
+ {
+  "id": "whl:1023377:home",
+  "lg": "whl",
+  "key": "whl_spokane",
+  "team": "Spokane Chiefs",
+  "opp": "Vancouver Giants",
+  "vsat": "vs",
+  "start": "2026-12-04T22:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      10,
+      "Parker",
+      "Colmer"
+     ],
+     [
+      21,
+      "Owen",
+      "Martin"
+     ],
+     [
+      88,
+      "Tyus",
+      "Sparks"
+     ]
+    ],
+    [
+     [
+      23,
+      "Tristen",
+      "Buckley"
+     ],
+     [
+      12,
+      "Gavin",
+      "Burcar"
+     ],
+     [
+      15,
+      "Luca",
+      "Jarvis"
+     ]
+    ],
+    [
+     [
+      96,
+      "Matěj",
+      "Tománek"
+     ],
+     [
+      17,
+      "Brody",
+      "Gillespie"
+     ],
+     [
+      11,
+      "Cohen",
+      "Harris"
+     ]
+    ],
+    [
+     [
+      86,
+      "Jan",
+      "Brabenec"
+     ],
+     [
+      91,
+      "Ethan",
+      "Hughes"
+     ],
+     [
+      16,
+      "Caden",
+      "Zasada"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Owen",
+      "Schoettler"
+     ],
+     [
+      47,
+      "Rhett",
+      "Sather"
+     ]
+    ],
+    [
+     [
+      5,
+      "Nathan",
+      "Mayes"
+     ],
+     [
+      22,
+      "Harry",
+      "Mattern"
+     ]
+    ],
+    [
+     [
+      2,
+      "Nolan",
+      "Saunderson"
+     ],
+     [
+      4,
+      "Bryson",
+      "Roberts"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Carter",
+     "Esler"
+    ],
+    [
+     35,
+     "Bryce",
+     "Francisco"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T20:08:16.986524-05:00"
+ },
+ {
+  "id": "whl:1023377:away",
+  "lg": "whl",
+  "key": "whl_vancouver",
+  "team": "Vancouver Giants",
+  "opp": "Spokane Chiefs",
+  "vsat": "at",
+  "start": "2026-12-04T22:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      17,
+      "Cam",
+      "Parr"
+     ],
+     [
+      20,
+      "Jakob",
+      "Oreskovic"
+     ],
+     [
+      27,
+      "Mathis",
+      "Preston"
+     ]
+    ],
+    [
+     [
+      13,
+      "Tobias",
+      "Tomik"
+     ],
+     [
+      16,
+      "Blake",
+      "Chorney"
+     ],
+     [
+      43,
+      "Brogan",
+      "McNeil"
+     ]
+    ],
+    [
+     [
+      34,
+      "Dennis",
+      "Emesibe"
+     ],
+     [
+      29,
+      "Sam",
+      "Charko"
+     ],
+     [
+      22,
+      "Joe",
+      "Iginla"
+     ]
+    ],
+    [
+     "h",
+     [
+      18,
+      "Colton",
+      "Gerrior"
+     ],
+     [
+      25,
+      "Gleb",
+      "Semenov"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      8,
+      "Derek",
+      "Thurston"
+     ],
+     [
+      6,
+      "Lance",
+      "McCloskey"
+     ]
+    ],
+    [
+     [
+      7,
+      "Kaleb",
+      "Hartmann"
+     ],
+     [
+      2,
+      "Sullivan",
+      "Humeniuk"
+     ]
+    ],
+    [
+     [
+      23,
+      "Crosby",
+      "Mateychuk"
+     ],
+     [
+      28,
+      "Tyson",
+      "Moss"
+     ]
+    ],
+    [
+     [
+      14,
+      "Nolen",
+      "Miller"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Burke",
+     "Hood"
+    ],
+    [
+     31,
+     "Oliver",
+     "Bryks"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T20:08:16.986524-05:00"
+ },
+ {
+  "id": "whl:1023378:home",
+  "lg": "whl",
+  "key": "whl_tricity",
+  "team": "Tri-City Americans",
+  "opp": "Wenatchee Wild",
+  "vsat": "vs",
+  "start": "2026-12-04T22:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Trae",
+      "Wilke"
+     ],
+     [
+      22,
+      "David",
+      "Huk"
+     ],
+     [
+      11,
+      "Cruz",
+      "Pavao"
+     ]
+    ],
+    [
+     [
+      25,
+      "Koji",
+      "Gibson"
+     ],
+     [
+      20,
+      "Alexander",
+      "Laing"
+     ],
+     [
+      17,
+      "Eli",
+      "McKamey"
+     ]
+    ],
+    [
+     [
+      28,
+      "Grady",
+      "Martin"
+     ],
+     [
+      24,
+      "Crew",
+      "Martinson"
+     ],
+     [
+      4,
+      "Ben",
+      "Oliverio"
+     ]
+    ],
+    [
+     [
+      26,
+      "Brock",
+      "Cheslock"
+     ],
+     [
+      18,
+      "Trae",
+      "Peterson"
+     ],
+     [
+      27,
+      "Lukas",
+      "Lima"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      21,
+      "Jakub",
+      "Vanecek"
+     ],
+     [
+      2,
+      "Dylan",
+      "LeBret"
+     ]
+    ],
+    [
+     [
+      10,
+      "Aden",
+      "Bouchard"
+     ],
+     [
+      3,
+      "Jaxen",
+      "Adam"
+     ]
+    ],
+    [
+     [
+      6,
+      "Carter",
+      "Bylycia"
+     ],
+     [
+      7,
+      "Caden",
+      "Campion"
+     ]
+    ],
+    [
+     [
+      5,
+      "Lukasz",
+      "McIsaac"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     40,
+     "Xavier",
+     "Wendt"
+    ],
+    [
+     35,
+     "Ryan",
+     "Grout"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T20:08:16.986524-05:00"
+ },
+ {
+  "id": "whl:1023378:away",
+  "lg": "whl",
+  "key": "whl_wenatchee",
+  "team": "Wenatchee Wild",
+  "opp": "Tri-City Americans",
+  "vsat": "at",
+  "start": "2026-12-04T22:05:00-05:00",
+  "local": "2026-12-04T19:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      15,
+      "Levi",
+      "Benson"
+     ],
+     [
+      22,
+      "Ty",
+      "Coupland"
+     ],
+     [
+      6,
+      "Zane",
+      "Torre"
+     ]
+    ],
+    [
+     [
+      8,
+      "Rui",
+      "Han"
+     ],
+     [
+      28,
+      "Caelan",
+      "Joudrey"
+     ],
+     [
+      23,
+      "Nolan",
+      "Caffey"
+     ]
+    ],
+    [
+     [
+      13,
+      "Mathias",
+      "Silaban"
+     ],
+     [
+      25,
+      "Grady",
+      "Wedman"
+     ],
+     [
+      20,
+      "Alexandre",
+      "Andre"
+     ]
+    ],
+    [
+     [
+      27,
+      "Caden",
+      "Leibel"
+     ],
+     [
+      14,
+      "Jake",
+      "Mintenko"
+     ],
+     [
+      12,
+      "Riley",
+      "Brown"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Tate",
+      "Hardacre"
+     ],
+     [
+      21,
+      "Darian",
+      "Rolsing"
+     ]
+    ],
+    [
+     [
+      16,
+      "Michal",
+      "Capos"
+     ],
+     [
+      29,
+      "Isaac",
+      "Poll"
+     ]
+    ],
+    [
+     [
+      7,
+      "Daniel",
+      "Vaillant"
+     ],
+     [
+      26,
+      "Jevin",
+      "Morrison"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Tobias",
+     "Tvrznik"
+    ],
+    [
+     35,
+     "Carsten",
+     "Leyerzapf"
+    ]
+   ]
+  },
+  "queued": "2026-12-04T20:08:16.986524-05:00"
  }
 ]
