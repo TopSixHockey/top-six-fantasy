@@ -467,6 +467,14 @@
   "done": true,
   "flipped": true
  },
+ "ohl:29275:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29275:home": {
+  "done": true,
+  "flipped": false
+ },
  "players_full": "2026-12-05T03:16:09.684795-05:00",
  "qmjhl:32662:away": {
   "done": true,
@@ -771,6 +779,14 @@
  "qmjhl:33082:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:33083:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33083:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33108:away": {
   "done": true,

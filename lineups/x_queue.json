@@ -1,1 +1,554 @@
-[]
+[
+ {
+  "id": "ohl:29275:home",
+  "lg": "ohl",
+  "key": "ottawa",
+  "team": "Ottawa 67's",
+  "opp": "Barrie Colts",
+  "vsat": "vs",
+  "start": "2026-12-05T15:00:00-05:00",
+  "local": "2026-12-05T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Spencer",
+      "Bowes"
+     ],
+     [
+      10,
+      "Nic",
+      "Whitehead"
+     ],
+     [
+      21,
+      "Matthew",
+      "Manza"
+     ]
+    ],
+    [
+     [
+      16,
+      "Chase",
+      "Yanni"
+     ],
+     [
+      11,
+      "Reid",
+      "Hayes"
+     ],
+     [
+      20,
+      "Lucas",
+      "Balanyk"
+     ]
+    ],
+    [
+     [
+      24,
+      "Teddy",
+      "Spitznagel"
+     ],
+     [
+      25,
+      "Zach",
+      "Houben"
+     ],
+     [
+      17,
+      "Brock",
+      "Chitaroni"
+     ]
+    ],
+    [
+     [
+      36,
+      "Theo",
+      "Avila"
+     ],
+     [
+      18,
+      "Brayden",
+      "Krawczyk"
+     ],
+     [
+      9,
+      "Andrew",
+      "Laurin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      13,
+      "Ondrej",
+      "Ruml"
+     ],
+     [
+      2,
+      "Justin",
+      "Handsor"
+     ]
+    ],
+    [
+     [
+      4,
+      "Kaleb",
+      "Dietsch"
+     ],
+     [
+      19,
+      "Kohyn",
+      "Eshkawkogan"
+     ]
+    ],
+    [
+     [
+      27,
+      "Nolan",
+      "Jackson"
+     ],
+     [
+      22,
+      "Jack",
+      "Johnson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Jaeden",
+     "Nelson"
+    ],
+    [
+     31,
+     "Noah",
+     "LaGambina"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T13:08:32.023035-05:00"
+ },
+ {
+  "id": "ohl:29275:away",
+  "lg": "ohl",
+  "key": "barrie",
+  "team": "Barrie Colts",
+  "opp": "Ottawa 67's",
+  "vsat": "at",
+  "start": "2026-12-05T15:00:00-05:00",
+  "local": "2026-12-05T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      85,
+      "Carter",
+      "Lowe"
+     ],
+     [
+      11,
+      "William",
+      "Schneid"
+     ],
+     [
+      37,
+      "Eamon",
+      "Edgar"
+     ]
+    ],
+    [
+     [
+      24,
+      "Ben",
+      "Lombardi"
+     ],
+     [
+      89,
+      "Dylan",
+      "Tsherna"
+     ],
+     [
+      19,
+      "Michael",
+      "Tang"
+     ]
+    ],
+    [
+     [
+      8,
+      "Sebastian",
+      "Mogull"
+     ],
+     [
+      2,
+      "Nicholas",
+      "Desiderio"
+     ],
+     [
+      39,
+      "Rocco",
+      "Olek"
+     ]
+    ],
+    [
+     [
+      83,
+      "Jonah",
+      "McCormick"
+     ],
+     [
+      81,
+      "Luca",
+      "Testa"
+     ],
+     [
+      98,
+      "Anthony",
+      "Figliomeni"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      74,
+      "Declan",
+      "McNally"
+     ],
+     [
+      22,
+      "Lucas",
+      "Matheson"
+     ]
+    ],
+    [
+     [
+      9,
+      "Luke",
+      "Howard"
+     ],
+     [
+      17,
+      "Patrick",
+      "Babin"
+     ]
+    ],
+    [
+     [
+      72,
+      "Aiden",
+      "Mowrey"
+     ],
+     [
+      6,
+      "Marc",
+      "Ruggere"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     70,
+     "Matvei",
+     "Nikonovich"
+    ],
+    [
+     33,
+     "Hagan",
+     "Bach"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T13:08:32.023035-05:00"
+ },
+ {
+  "id": "qmjhl:33083:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_saintjohn",
+  "team": "Saint John Sea Dogs",
+  "opp": "Baie-Comeau Drakkar",
+  "vsat": "vs",
+  "start": "2026-12-05T15:00:00-05:00",
+  "local": "2026-12-05T16:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      2,
+      "Torkel",
+      "Jennersjo"
+     ],
+     [
+      19,
+      "Alexis",
+      "Joseph"
+     ],
+     [
+      17,
+      "Jamie",
+      "Glance"
+     ]
+    ],
+    [
+     [
+      21,
+      "Matyas",
+      "Cancik"
+     ],
+     [
+      86,
+      "Olivier",
+      "Groulx"
+     ],
+     [
+      9,
+      "Alexander",
+      "Donovan"
+     ]
+    ],
+    [
+     [
+      12,
+      "Ryan",
+      "Howard"
+     ],
+     [
+      23,
+      "Jabez",
+      "Seymour"
+     ],
+     [
+      92,
+      "Olivier",
+      "Lemieux"
+     ]
+    ],
+    [
+     [
+      8,
+      "Dylan",
+      "Rozzi"
+     ],
+     [
+      10,
+      "Zachary",
+      "Morin"
+     ],
+     [
+      25,
+      "Logan",
+      "Roop"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      72,
+      "Julien",
+      "Lanthier"
+     ],
+     [
+      71,
+      "Olivier",
+      "Duhamel"
+     ]
+    ],
+    [
+     [
+      76,
+      "Brandon",
+      "Delarosbil"
+     ],
+     [
+      5,
+      "Cameron",
+      "Chartrand"
+     ]
+    ],
+    [
+     [
+      27,
+      "Thomas",
+      "Charbonneau"
+     ],
+     [
+      26,
+      "Bo",
+      "Damphousse"
+     ]
+    ],
+    [
+     [
+      18,
+      "Lawrence",
+      "Williams"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     37,
+     "Rafaël",
+     "Courchesne"
+    ],
+    [
+     31,
+     "Samuel",
+     "Meloche"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T13:08:32.023035-05:00"
+ },
+ {
+  "id": "qmjhl:33083:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_baiecomeau",
+  "team": "Baie-Comeau Drakkar",
+  "opp": "Saint John Sea Dogs",
+  "vsat": "at",
+  "start": "2026-12-05T15:00:00-05:00",
+  "local": "2026-12-05T16:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Matys",
+      "St-Gelais"
+     ],
+     [
+      22,
+      "Léo-Gabriel",
+      "Gosselin"
+     ],
+     [
+      17,
+      "Samuel",
+      "Brunet"
+     ]
+    ],
+    [
+     [
+      29,
+      "Aiden",
+      "Kirkwood"
+     ],
+     [
+      55,
+      "Tate",
+      "Collins"
+     ],
+     [
+      19,
+      "Liam",
+      "Armit"
+     ]
+    ],
+    [
+     [
+      72,
+      "Dominic",
+      "Pilote"
+     ],
+     [
+      15,
+      "Robin",
+      "Benoit"
+     ],
+     [
+      7,
+      "Jayden",
+      "Oleskiw"
+     ]
+    ],
+    [
+     "h",
+     [
+      11,
+      "Mavrick",
+      "Savard"
+     ],
+     [
+      42,
+      "Xavier",
+      "Sabourin"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      3,
+      "Drew",
+      "Allison"
+     ],
+     [
+      13,
+      "Mattias",
+      "Gilbert"
+     ]
+    ],
+    [
+     [
+      28,
+      "Ryan",
+      "Poirier"
+     ],
+     [
+      8,
+      "Biagio Jr",
+      "Daniele"
+     ]
+    ],
+    [
+     [
+      6,
+      "Zachary",
+      "Hachey"
+     ],
+     [
+      2,
+      "Nick",
+      "Evans"
+     ]
+    ],
+    [
+     [
+      25,
+      "Enzo",
+      "Roy"
+     ],
+     [
+      12,
+      "Jacob",
+      "Labranche"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     37,
+     "Kyle",
+     "Jones"
+    ],
+    [
+     33,
+     "Joseph",
+     "Poupart"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T13:08:32.023035-05:00"
+ }
+]
