@@ -3056,8 +3056,8 @@ var USHL_DATA = {"ushl_cedarrapids":{"game":"Last game: <b>vs Waterloo Black Haw
 function divOf(k) { return WJC_C[k] ? "WJC" : ECAC_ON && ECAC_C[k] ? "NCAA_ECAC" : CCHA_ON && CCHA_C[k] ? "NCAA_CCHA" : NCHC_ON && NCHC_C[k] ? "NCAA_NCHC" : (HE_C[k] ? "NCAA_HE" : leagueOf(k)); }
 function fillTeams(lg, pick) {
   sel.innerHTML = "";
-  Object.keys(C).filter(function (k) { return divOf(k) === lg; }).sort(function (a, b) { return C[a][0].localeCompare(C[b][0]); }).forEach(function (k) {
-    var o = document.createElement("option"); o.value = k; o.textContent = C[k][0] + (L[k] || /^wjc_/.test(k) ? "" : " (coming soon)"); if (typeof ECAC_DIS !== "undefined" && ECAC_DIS[k]) o.disabled = true; sel.appendChild(o);
+  Object.keys(C).filter(function (k) { return divOf(k) === lg; }).sort(function (a, b) { var da = (typeof ECAC_DIS !== "undefined" && ECAC_DIS[a]) ? 1 : 0, db = (typeof ECAC_DIS !== "undefined" && ECAC_DIS[b]) ? 1 : 0; return da - db || C[a][0].localeCompare(C[b][0]); }).forEach(function (k) {
+    var o = document.createElement("option"); o.value = k; var dis = (typeof ECAC_DIS !== "undefined" && ECAC_DIS[k]); o.textContent = C[k][0] + (dis || L[k] || /^wjc_/.test(k) ? "" : " (coming soon)"); if (dis) o.disabled = true; sel.appendChild(o);
   });
   sel.value = (pick && C[pick] && divOf(pick) === lg) ? pick : sel.options[0].value;
 }
