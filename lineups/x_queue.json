@@ -1,1 +1,542 @@
-[]
+[
+ {
+  "id": "qmjhl:32922:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_moncton",
+  "team": "Moncton Wildcats",
+  "opp": "Gatineau Olympiques",
+  "vsat": "vs",
+  "start": "2026-12-05T18:00:00-05:00",
+  "local": "2026-12-05T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      86,
+      "Niko",
+      "Tournas"
+     ],
+     [
+      9,
+      "Liam",
+      "Kilfoil"
+     ],
+     [
+      22,
+      "Rian",
+      "Chudzinski"
+     ]
+    ],
+    [
+     [
+      13,
+      "Noah",
+      "Survilas"
+     ],
+     [
+      2,
+      "Tommy",
+      "Coccaro"
+     ],
+     [
+      72,
+      "Liam",
+      "Bursaw"
+     ]
+    ],
+    [
+     [
+      10,
+      "William",
+      "Manchuso"
+     ],
+     [
+      15,
+      "Ethan",
+      "Dean"
+     ],
+     [
+      28,
+      "Marc",
+      "MacPhee"
+     ]
+    ],
+    [
+     [
+      26,
+      "Spencer",
+      "Thornborough"
+     ],
+     [
+      12,
+      "Jiko",
+      "Laitinen"
+     ],
+     [
+      27,
+      "Elliott",
+      "Mullen"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      3,
+      "Myles",
+      "Brosnan"
+     ],
+     [
+      24,
+      "Adam",
+      "Fortier-Gendron"
+     ]
+    ],
+    [
+     [
+      19,
+      "Shayne",
+      "Gould"
+     ],
+     [
+      33,
+      "Jake",
+      "Boguniecki"
+     ]
+    ],
+    [
+     [
+      6,
+      "Christopher",
+      "Baird-Gajdos"
+     ],
+     [
+      7,
+      "Jackson",
+      "Batchilder"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     50,
+     "Yegor",
+     "Rybkin"
+    ],
+    [
+     35,
+     "Jacoby",
+     "Weiner"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T16:03:47.834561-05:00"
+ },
+ {
+  "id": "qmjhl:32922:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_gatineau",
+  "team": "Gatineau Olympiques",
+  "opp": "Moncton Wildcats",
+  "vsat": "at",
+  "start": "2026-12-05T18:00:00-05:00",
+  "local": "2026-12-05T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Gabriel",
+      "Séguin"
+     ],
+     [
+      91,
+      "Simon-Xavier",
+      "Cyr"
+     ],
+     [
+      17,
+      "Finn",
+      "Barton"
+     ]
+    ],
+    [
+     [
+      7,
+      "Dylan",
+      "Allie"
+     ],
+     [
+      21,
+      "Vasily",
+      "Serov"
+     ],
+     [
+      61,
+      "Peter",
+      "Legostaev"
+     ]
+    ],
+    [
+     [
+      97,
+      "Artem",
+      "Glukhikh"
+     ],
+     [
+      93,
+      "Charles",
+      "Pigeon"
+     ],
+     [
+      71,
+      "Alex",
+      "Dagenais"
+     ]
+    ],
+    [
+     [
+      27,
+      "Zakary",
+      "Horvat-Edouard"
+     ],
+     [
+      72,
+      "Nicolas",
+      "Petrut"
+     ],
+     [
+      22,
+      "Noah",
+      "Florent"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Michel",
+      "Myloserdnyy"
+     ],
+     [
+      12,
+      "Justin",
+      "Blais"
+     ]
+    ],
+    [
+     [
+      14,
+      "Luke",
+      "Murphy"
+     ],
+     [
+      6,
+      "Jayden",
+      "Tillman"
+     ]
+    ],
+    [
+     [
+      44,
+      "Clément",
+      "Landry"
+     ],
+     [
+      11,
+      "Ryan",
+      "White"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Finn",
+     "Moffett"
+    ],
+    [
+     90,
+     "Danai",
+     "Shaiikov"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T16:03:47.834561-05:00"
+ },
+ {
+  "id": "whl:1023379:home",
+  "lg": "whl",
+  "key": "whl_brandon",
+  "team": "Brandon Wheat Kings",
+  "opp": "Swift Current Broncos",
+  "vsat": "vs",
+  "start": "2026-12-05T18:00:00-05:00",
+  "local": "2026-12-05T18:00:00",
+  "zone": "America/Winnipeg",
+  "entry": {
+   "F": [
+    [
+     [
+      13,
+      "Colin",
+      "Grubb"
+     ],
+     [
+      9,
+      "Jaxon",
+      "Jacobson"
+     ],
+     [
+      17,
+      "Joby",
+      "Baumuller"
+     ]
+    ],
+    [
+     [
+      16,
+      "Aiden",
+      "Foster"
+     ],
+     [
+      93,
+      "Levi",
+      "Ellingsen"
+     ],
+     [
+      89,
+      "Kris",
+      "Muissu"
+     ]
+    ],
+    [
+     [
+      11,
+      "Chase",
+      "Surkan"
+     ],
+     [
+      7,
+      "Brady",
+      "Turko"
+     ],
+     [
+      20,
+      "Hudson",
+      "Landmark"
+     ]
+    ],
+    [
+     "h",
+     [
+      19,
+      "Cole",
+      "Hunter"
+     ],
+     [
+      23,
+      "Gunnar",
+      "Gleasman"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      27,
+      "Ilari",
+      "Kapanen"
+     ],
+     [
+      6,
+      "Cameron",
+      "Allard"
+     ]
+    ],
+    [
+     [
+      12,
+      "Nigel",
+      "Boehm"
+     ],
+     [
+      2,
+      "Cole",
+      "Slobodian"
+     ]
+    ],
+    [
+     [
+      10,
+      "Connor",
+      "Schmidt"
+     ],
+     [
+      8,
+      "Cruz",
+      "Jim"
+     ]
+    ],
+    [
+     [
+      24,
+      "Ethan",
+      "Young"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Filip",
+     "Ruzicka"
+    ],
+    [
+     29,
+     "Ryley",
+     "Budd"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T16:03:47.834561-05:00"
+ },
+ {
+  "id": "whl:1023379:away",
+  "lg": "whl",
+  "key": "whl_swift",
+  "team": "Swift Current Broncos",
+  "opp": "Brandon Wheat Kings",
+  "vsat": "at",
+  "start": "2026-12-05T18:00:00-05:00",
+  "local": "2026-12-05T18:00:00",
+  "zone": "America/Winnipeg",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Carter",
+      "Moen"
+     ],
+     [
+      34,
+      "Zach",
+      "Pantelakis"
+     ],
+     [
+      38,
+      "Clarke",
+      "Schaefer"
+     ]
+    ],
+    [
+     [
+      91,
+      "Stepan",
+      "Farushev"
+     ],
+     [
+      32,
+      "Sawyer",
+      "Dingman"
+     ],
+     [
+      25,
+      "Oliver",
+      "Torkki"
+     ]
+    ],
+    [
+     [
+      29,
+      "Lincoln",
+      "Ayers Assad"
+     ],
+     [
+      16,
+      "Hudson",
+      "Kibblewhite"
+     ],
+     [
+      27,
+      "Brock",
+      "Burch"
+     ]
+    ],
+    [
+     [
+      21,
+      "Ashton",
+      "McCann"
+     ],
+     [
+      23,
+      "Luke",
+      "Huska"
+     ],
+     [
+      18,
+      "Gavin",
+      "Harrison"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      28,
+      "Daxon",
+      "Yerex"
+     ],
+     [
+      77,
+      "Yuri",
+      "Vlasenko"
+     ]
+    ],
+    [
+     [
+      37,
+      "Hudson",
+      "Kowalchuk"
+     ],
+     [
+      14,
+      "Kayd",
+      "Ruedig"
+     ]
+    ],
+    [
+     [
+      6,
+      "Hyde",
+      "Davidson"
+     ],
+     [
+      2,
+      "Colton",
+      "Alain"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Cal",
+     "Conway"
+    ],
+    [
+     30,
+     "Archer",
+     "Cooke"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T16:03:47.834561-05:00"
+ }
+]
