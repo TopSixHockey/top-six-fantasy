@@ -145,7 +145,8 @@ def goalie_gp(src, key, n):
         return 0
 
 def build_entry(card, roster_prev=None):
-    P = card["players"]
+    subs = card.get("subs", set())          # "?" on the sheet = substitute who is not in the lineup
+    P = {n: v for n, v in card["players"].items() if n not in subs}   # a sub listed in the pairings table is still a scratch
     def nm(n): return [n, P[n][0], P[n][1]]
     used = set()
     F = []
@@ -163,8 +164,7 @@ def build_entry(card, roster_prev=None):
         used.update(got)
         D.append([nm(n) for n in row if n is not None and n in P])
     # dressed skaters missing from the pairings table
-    left = [n for n in card["order"] if P[n][2] != "G" and n not in used]
-    subs = card.get("subs", set())          # "?" on the sheet = substitute who is not in the lineup
+    left = [n for n in card["order"] if n in P and P[n][2] != "G" and n not in used]
     left = [n for n in left if n not in subs]
     lf = [n for n in left if P[n][2] not in ("LD", "RD", "D")]
     ld = [n for n in left if P[n][2] in ("LD", "RD", "D")]
@@ -176,11 +176,11 @@ def build_entry(card, roster_prev=None):
         F.append([nm(n) for n in grp] if len(grp) == 3 else (["h"] + [nm(n) for n in grp] + ["h"] if len(grp) == 2 else [None, None, nm(grp[0])]))
     for n in ld: D.append([nm(n)])
     used.update(left)
-    gs = [n for n in card["order"] if P[n][2] == "G"]
+    gs = [n for n in card["order"] if n in P and P[n][2] == "G"]
     gs.sort(key=lambda n: (not P[n][3]))
     G = [nm(n) for n in gs]
     caps = {str(n): P[n][4] for n in P if P[n][4]}
-    return {"F": F, "D": D, "G": G}, caps, set(P) - subs
+    return {"F": F, "D": D, "G": G}, caps, set(P)
 
 # ------------------------------------------------- QMJHL combined game sheet
 def parse_qmjhl(text):
