@@ -3073,7 +3073,7 @@ var LOPTS = [].slice.call(lsel.options).map(function (o) { return { v: o.value, 
 function catOf(v) { return /^USHL/.test(v) ? "USHL" : /^NCAA/.test(v) ? "NCAA" : /^WJC/.test(v) ? "WJC 2027" : v; }
 ["OHL", "WHL", "QMJHL", "USHL", "NCAA", "WJC 2027"].forEach(function (c) { if (LOPTS.some(function (o) { return !o.d && catOf(o.v) === c; })) { var o = document.createElement("option"); o.value = c; o.textContent = c; csel.appendChild(o); } });
 lsel.parentNode.insertBefore(csel, lsel);
-var NORD = { NCAA_HE: 1, NCAA: 2, NCAA_NCHC: 3, NCAA_CCHA: 4, NCAA_ECAC: 5, NCAA_IP: 9 };
+var NORD = { NCAA: 1, NCAA_CCHA: 2, NCAA_ECAC: 3, NCAA_HE: 4, NCAA_NCHC: 5, NCAA_IP: 9 };
 function fillLeagues(c) {
   lsel.innerHTML = "";
   LOPTS.filter(function (o) { return catOf(o.v) === c; }).sort(function (a, b) { return c === "NCAA" ? (NORD[a.v] || 5) - (NORD[b.v] || 5) : 0; }).forEach(function (o) {
