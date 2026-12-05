@@ -54,6 +54,8 @@ class Shooter:
         self.page.add_init_script("try{localStorage.setItem('tsh_analytics_consent','denied')}catch(e){}")
         self.page.goto("http://127.0.0.1:%d/index.html" % self.httpd.server_address[1], wait_until="load")
         self.page.add_style_tag(content=HIDE)
+        # X posts and link cards always use the original rink background; arena photo backgrounds are website-only
+        self.page.evaluate("(()=>{try{BGS={};BGC={}}catch(e){}})()")
         self.page.evaluate("document.fonts.ready.then(()=>1)")
         return self
 
