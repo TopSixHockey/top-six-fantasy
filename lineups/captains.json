@@ -1,0 +1,4 @@
+{
+ "_about": "Manual captain overrides for the lineup updater. These always win over the game card and the sticky rules. Format: \"overrides\": {\"team key\": {\"jersey number\": \"C\" | \"A\" | \"\"}}. Use \"\" to remove a letter (e.g. a former captain who stays on the team). Example: \"kitchener\": {\"43\": \"C\"}",
+ "overrides": {}
+}

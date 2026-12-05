@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
 SCHED = os.path.join(ROOT, "lineups", "schedule.json")
 STATE = os.path.join(ROOT, "lineups", "state.json")
+CAPS_FILE = os.path.join(ROOT, "lineups", "captains.json")   # manual captain overrides (see merge_caps)
 XQUEUE = os.path.join(ROOT, "lineups", "x_queue.json")   # lineups waiting to be posted to X (see post_to_x.py)
 KEY = "f1aa699db3d81487"
 FEED = "https://lscluster.hockeytech.com/feed/index.php"
@@ -275,10 +276,61 @@ def set_game_text(src, key, text=None, prefix=None):
         blk = re.sub(r'game: "(Tonight|Last game):', 'game: "%s:' % prefix, blk, 1)
     return src[:b[0]] + blk + src[b[1]:]
 
-def update_cap(src, key, caps):
+def merge_caps(prev, caps, dressed, roster, official=None):
+    """Captain letters for one team after a new game card.
+    - Dressed players get the letter shown on the card.
+    - A player who had a C or A before, didn't dress, and is still on the roster keeps it, so injured or
+      scratched captains stay labelled. roster=None means the roster is unknown, so they all keep it.
+    - While a sticky captain is out, a dressed player wearing the C (a fill-in) is shown with an A.
+      Co-captains who were already C stay C.
+    - Sticky assistants are kept only while the team shows fewer than 3 A's.
+    - Overrides from lineups/captains.json always win: {"number": "C" | "A" | ""} ("" = no letter)."""
+    num = lambda x: int(x) if str(x).isdigit() else 0
+    prev = {str(k): v for k, v in (prev or {}).items()}
+    out = {str(k): v for k, v in (caps or {}).items()}
+    dressed = {str(n) for n in dressed}
+    roster = None if roster is None else {str(n) for n in roster}
+    keep = {n: l for n, l in prev.items() if n not in dressed and (roster is None or n in roster)}
+    if any(l == "C" for l in keep.values()):
+        for n in [n for n, l in out.items() if l == "C" and prev.get(n) != "C"]:
+            out[n] = "A"
+        for n, l in keep.items():
+            if l == "C": out[n] = "C"
+    for n in sorted(keep, key=num):
+        if keep[n] == "A" and sum(1 for v in out.values() if v == "A") < 3:
+            out[n] = "A"
+    for n, l in (official or {}).items():
+        n = str(n)
+        if not l:
+            out.pop(n, None); continue
+        if roster is not None and n not in roster and n not in dressed: continue
+        if l == "C":
+            for m in [m for m, v in out.items() if v == "C" and m != n]: out[m] = "A"
+        out[n] = l
+    return {n: out[n] for n in sorted(out, key=num)}
+
+def pl_numbers(src, key):
+    """Jersey numbers in a team's player pop-up data (PL) in index.html, or None if not found."""
+    try:
+        m = re.search(r'"%s":(\{"\d+":\{"pos")' % re.escape(key), src)
+        obj, _ = json.JSONDecoder().raw_decode(src[m.start(1):])
+        return {int(n) for n in obj if str(n).isdigit()}
+    except Exception:
+        return None
+
+def load_cap_overrides():
+    try:
+        return json.load(open(CAPS_FILE, encoding="utf-8")).get("overrides", {})
+    except Exception:
+        return {}
+
+def update_cap(src, key, caps, dressed=None, roster=None):
+    """Write a team's captains into CAP. dressed = jersey numbers on the card, roster = numbers still on the team
+    (None if unknown). Captains who did not dress keep their letter (see merge_caps)."""
     i = src.index("var CAP = ") + len("var CAP = ")
     obj, end = json.JSONDecoder().raw_decode(src[i:])
-    obj[key] = caps
+    obj[key] = merge_caps(obj.get(key), caps, caps.keys() if dressed is None else dressed, roster,
+                          load_cap_overrides().get(key))
     return src[:i] + js(obj) + src[i + end:]
 
 # ------------------------------------------------------------ injury reports
@@ -459,6 +511,7 @@ def main():
                     print("could not parse card:", tname, gid); continue
                 ent, caps, nums = build_entry(card)
                 scr = []
+                rnums = None                      # jersey numbers still on the roster (None = unknown)
                 gset = set()                      # roster goalies who are not on the card
                 try:
                     if cfg.get("combined"): raise StopIteration
@@ -469,10 +522,13 @@ def main():
                     scr = sorted([[int(r["tp_jersey_number"]), r["first_name"], r["last_name"]] for r in ros
                                   if r.get("active") == "1" and r.get("tp_jersey_number", "").isdigit()
                                   and int(r["tp_jersey_number"]) not in nums])
+                    rnums = set(nums) | {r[0] for r in scr}
                     gset = {int(r["tp_jersey_number"]) for r in ros if r.get("position") == "G" and r.get("active") == "1"
                             and r.get("tp_jersey_number", "").isdigit() and int(r["tp_jersey_number"]) not in nums}
                 except StopIteration:
                     scr = card["scratch"]
+                    pl = pl_numbers(src, key)      # the QMJHL card only lists that night's scratches, so use the full roster too
+                    rnums = None if pl is None else set(nums) | {r[0] for r in scr} | pl
                 except Exception as e:
                     print("roster fetch failed", tname, e)
                 # the card lists only one goalie but a second roster goalie is among the scratches -> he is the backup
@@ -497,7 +553,7 @@ def main():
                 b = find_block(src, key)
                 if not b: print("no block for", key); continue
                 src = src[:b[0]] + emit(game, fmt_date(d), note, ent, scr) + src[b[1]:]
-                src = update_cap(src, key, caps)
+                src = update_cap(src, key, caps, nums, rnums)
                 state[sk] = {"done": True, "flipped": final}; changed = True
                 print("updated", key, gid)
                 if not final:    # a lineup for a game still to be played -> queue it for the X account
