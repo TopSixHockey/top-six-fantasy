@@ -470,13 +470,15 @@ def main():
                             new = sorted({p2[0] for p2 in flat(lu)} - cur["roster"]) if cur["roster"] else []
                             row["new_numbers"] = new
                             row.pop("raw", None)
-                            row["status"] = "CHANGED" if diffs else "unchanged"
-                            row["detail"] = ("differs in: " + ", ".join(diffs)) if diffs else "matches the site"
+                            cd = parse_game_date(cur["game"])
+                            new_game = bool(cd) and pdate(p["created"]) > cd   # same lines as the site, but posted for a newer game: still update the game line (and post it)
+                            row["status"] = "CHANGED" if (diffs or new_game) else "unchanged"
+                            row["detail"] = ("differs in: " + ", ".join(diffs)) if diffs else ("same lines, new game" if new_game else "matches the site")
                             if new:
                                 row["detail"] += "; numbers not on the site roster: %s" % new
                             row["lineup"] = {k: lu.get(k) for k in ("F", "D", "G", "S", "C", "A")}
                             row["current_game"] = cur["game"]
-                            if diffs:
+                            if diffs or new_game:
                                 cands[key] = {"lu": lu, "cur": cur, "date": pdate(p["created"]), "row": row}
                             break
                 if row["status"] in ("CHANGED", "unchanged"):
