@@ -1941,6 +1941,14 @@ function ageOf(s) { var a = s.split("-"), t = new Date(), y = t.getFullYear() - 
 var USHL_ST = null;
 function ushlLoadStats() {
   if (USHL_ST) return; USHL_ST = { rows: {}, all: [] };
+  /* the numbers are a nightly snapshot (lineups/ushl_stats.json); the live feed is only a fallback */
+  fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/main/lineups/ushl_stats.json?v=" + Math.floor(Date.now() / 600000)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
+    (s.rows || []).forEach(function (r) { var key = scNorm(r.name); (USHL_ST.rows[key] = USHL_ST.rows[key] || []).push(r); USHL_ST.all.push(r); });
+    if (!USHL_ST.all.length) throw 0;
+  }).catch(function () { USHL_ST = null; ushlLive(); });
+}
+function ushlLive() {
+  USHL_ST = { rows: {}, all: [] };
   var mk = function (pos) { return "https://lscluster.hockeytech.com/feed/index.php?feed=statviewfeed&view=players&season=91&team=all&position=" + pos + "&rookie=0&statsType=standard&rookieOnly=0&league_id=1&limit=3000&sort=" + (pos === "skaters" ? "points" : "wins") + "&division=-1&conference=-1&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json"; };
   ["skaters", "goalies"].forEach(function (pos) {
     scJsonp(mk(pos)).then(function (d) {
