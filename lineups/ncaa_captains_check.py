@@ -51,6 +51,18 @@ EP = {
     "ncaa_lakesuperiorstate": "1792/lake-superior-state-univ",
     "ncaa_minnesotastate": "1520/minnesota-state-univ-mankato",
     "ncaa_northernmichigan": "925/northern-michigan-univ",
+    # ECAC (hidden preview on the site)
+    "ncaa_quinnipiac": "2078/quinnipiac-univ",
+    "ncaa_union": "1366/union-college",
+    "ncaa_dartmouth": "1917/dartmouth-college",
+    "ncaa_clarkson": "685/clarkson-univ",
+    "ncaa_rpi": "1758/rpi-rensselaer-polytech-inst",
+    "ncaa_yale": "786/yale-univ",
+    "ncaa_princeton": "1551/princeton-univ",
+    "ncaa_harvard": "1339/harvard-univ",
+    "ncaa_cornell": "840/cornell-univ",
+    "ncaa_stlawrence": "1772/st-lawrence-univ",
+    "ncaa_brown": "1320/brown-univ",
 }
 
 
