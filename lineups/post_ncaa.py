@@ -29,7 +29,7 @@ CCHA_KEYS = {"ncaa_augustana", "ncaa_bemidjistate", "ncaa_bowlinggreen", "ncaa_f
 # Hockey East teams (their posts get #HockeyEast).
 HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_umass", "ncaa_unh", "ncaa_northeastern",
            "ncaa_providence", "ncaa_vermont"}
-# ECAC teams (their posts get #ECAC). Private preview for now: never posted unless ECAC_PUBLIC=true is set.
+# ECAC teams (their posts get #ECAC). Public since Dec 5, 2026.
 ECAC_KEYS = {"ncaa_quinnipiac", "ncaa_union", "ncaa_dartmouth", "ncaa_clarkson", "ncaa_rpi", "ncaa_yale", "ncaa_princeton", "ncaa_harvard", "ncaa_cornell", "ncaa_stlawrence", "ncaa_brown"}
 # Team hashtags for the posts (after #NCAAHockey and #BigTen or #NCHC). Edit here to change them.
 TAGS = {
@@ -240,8 +240,7 @@ def main(argv):
         items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i]
         if os.environ.get("HE_PUBLIC", "").lower() != "true":   # Hockey East is private for now: never post it
             items = [i for i in items if i["key"] not in HE_KEYS]
-        if os.environ.get("ECAC_PUBLIC", "").lower() != "true":   # ECAC is private for now: never post it
-            items = [i for i in items if i["key"] not in ECAC_KEYS]
+        # ECAC is public (Dec 5, 2026): its lineups are posted like the other conferences.
         by_key = {i["key"]: i for i in items}
         state = X.load(STATE, None)
         mode = argv[0] if argv else ""
