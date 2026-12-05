@@ -26,7 +26,7 @@ NCHC_KEYS = {"ncaa_minnesotaduluth", "ncaa_miamioh", "ncaa_denver", "ncaa_northd
 # CCHA teams (their posts get #CCHA). Not posted until the CCHA pages are made public: this script reads the public page.
 CCHA_KEYS = {"ncaa_augustana", "ncaa_bemidjistate", "ncaa_bowlinggreen", "ncaa_ferrisstate", "ncaa_michigantech",
              "ncaa_lakesuperiorstate", "ncaa_minnesotastate", "ncaa_northernmichigan"}
-# Hockey East teams (their posts get #HockeyEast).
+# Hockey East teams (their posts get #HockeyEast). Public since Dec 5, 2026.
 HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_umass", "ncaa_unh", "ncaa_northeastern",
            "ncaa_providence", "ncaa_vermont"}
 # ECAC teams (their posts get #ECAC). Public since Dec 5, 2026.
@@ -238,8 +238,7 @@ def main(argv):
     shooter = shots.Shooter().__enter__()
     try:
         items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i]
-        if os.environ.get("HE_PUBLIC", "").lower() != "true":   # Hockey East is private for now: never post it
-            items = [i for i in items if i["key"] not in HE_KEYS]
+        # Hockey East is public (Dec 5, 2026): its lineups are posted like the other conferences.
         # ECAC is public (Dec 5, 2026): its lineups are posted like the other conferences.
         by_key = {i["key"]: i for i in items}
         state = X.load(STATE, None)
