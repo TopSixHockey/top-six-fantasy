@@ -3040,7 +3040,7 @@ if (!lsel.querySelector('option[value="' + divOf(start) + '"]')) start = "barrie
 var csel = document.createElement("select"); csel.id = "cat"; csel.setAttribute("aria-label", "Category");
 var LOPTS = [].slice.call(lsel.options).map(function (o) { return { v: o.value, t: o.textContent, d: o.disabled }; });
 function catOf(v) { return /^USHL/.test(v) ? "USHL" : /^NCAA/.test(v) ? "NCAA" : /^WJC/.test(v) ? "WJC 2027" : v; }
-["OHL", "WHL", "QMJHL", "NCAA", "USHL", "WJC 2027"].forEach(function (c) { if (LOPTS.some(function (o) { return !o.d && catOf(o.v) === c; })) { var o = document.createElement("option"); o.value = c; o.textContent = c; csel.appendChild(o); } });
+["OHL", "WHL", "QMJHL", "USHL", "NCAA", "WJC 2027"].forEach(function (c) { if (LOPTS.some(function (o) { return !o.d && catOf(o.v) === c; })) { var o = document.createElement("option"); o.value = c; o.textContent = c; csel.appendChild(o); } });
 lsel.parentNode.insertBefore(csel, lsel);
 var NORD = { NCAA_HE: 1, NCAA: 2, NCAA_NCHC: 3, NCAA_CCHA: 4, NCAA_IP: 9 };
 function fillLeagues(c) {
