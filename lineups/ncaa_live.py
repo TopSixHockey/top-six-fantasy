@@ -21,7 +21,10 @@ OURS = {"michigan", "michigan-st", "minnesota", "notre-dame", "ohio-st", "penn-s
 # NCHC teams: our own slug -> a piece of the school name (letters only) to look for in NCAA's slug, short name or full name,
 # so a different spelling on NCAA.com does not matter. The page uses the same slugs (NCSEO in index.html).
 NCHC = {"minnesota-duluth": "duluth", "miami-oh": "miami", "denver": "denver", "north-dakota": "northdakota", "western-michigan": "westernmich",
-        "colorado-college": "coloradoc", "omaha": "omaha", "arizona-state": "arizona", "st-thomas": "thomas", "st-cloud-state": "cloud"}
+        "colorado-college": "coloradoc", "omaha": "omaha", "arizona-state": "arizona", "st-thomas": "thomas", "st-cloud-state": "cloud",
+        # CCHA (hidden preview on the site): same idea, our slug -> a piece of the school name
+        "augustana": "augustana", "bemidji-state": "bemidji", "bowling-green": "bowling", "ferris-state": "ferris", "lake-superior-state": "lakesuperior",
+        "michigan-tech": "michigantech", "minnesota-state": "minnesotast", "northern-michigan": "northernmich"}
 OURS |= set(NCHC)
 
 
