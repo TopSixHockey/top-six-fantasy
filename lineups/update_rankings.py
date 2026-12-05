@@ -40,6 +40,10 @@ NCAA_OVERRIDES = {
     "lakesuperior": "ncaa_lakesuperiorstate",
     "mankato": "ncaa_minnesotastate",
     "northernmich": "ncaa_northernmichigan",
+    "rensselaer": "ncaa_rpi",
+    "rpi": "ncaa_rpi",
+    "stlawrence": "ncaa_stlawrence",
+    "union": "ncaa_union",
 }
 
 
