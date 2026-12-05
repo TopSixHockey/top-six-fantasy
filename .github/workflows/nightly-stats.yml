@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry = fetch and report only, the site does not change; apply = update the site now; probe = only test that Elite Prospects can be read from here"
+        description: "dry = fetch and report only, the site does not change; apply = update the site now; probe = only check that the NCAA.com box scores can be read from here"
         default: "dry"
         type: choice
         options: [dry, apply, probe]
@@ -30,9 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install headless browser support
-        run: python -c "import playwright" 2>/dev/null || pip install --quiet playwright
-      - name: Probe Elite Prospects
+      - name: Probe NCAA.com box scores
         if: ${{ github.event.inputs.mode == 'probe' }}
         timeout-minutes: 20
         run: python lineups/update_ncaa_stats.py --probe
@@ -43,9 +41,8 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'apply' }}
         run: |
           if [ "$MODE" = "dry" ]; then python lineups/update_ushl_stats.py --dry; else python lineups/update_ushl_stats.py; fi
-      # Elite Prospects refuses GitHub's servers (tested), so this step is OFF until a repository variable NCAA_STATS_ON is set to yes.
-      - name: NCAA stats (Elite Prospects)
-        if: ${{ github.event.inputs.mode != 'probe' && vars.NCAA_STATS_ON == 'yes' }}
+      - name: NCAA stats (NCAA.com box scores)
+        if: ${{ github.event.inputs.mode != 'probe' }}
         timeout-minutes: 25
         continue-on-error: true
         env:
