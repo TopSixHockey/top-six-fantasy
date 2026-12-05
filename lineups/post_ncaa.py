@@ -23,6 +23,9 @@ STATE = os.path.join(X.ROOT, "lineups", "ncaa_x_posted.json")
 # NCHC teams (their posts get #NCHC instead of #BigTen).
 NCHC_KEYS = {"ncaa_minnesotaduluth", "ncaa_miamioh", "ncaa_denver", "ncaa_northdakota", "ncaa_westernmichigan",
              "ncaa_coloradocollege", "ncaa_omaha", "ncaa_arizonastate", "ncaa_stthomas", "ncaa_stcloudstate"}
+# CCHA teams (their posts get #CCHA). Not posted until the CCHA pages are made public: this script reads the public page.
+CCHA_KEYS = {"ncaa_augustana", "ncaa_bemidjistate", "ncaa_bowlinggreen", "ncaa_ferrisstate", "ncaa_michigantech",
+             "ncaa_lakesuperiorstate", "ncaa_minnesotastate", "ncaa_northernmichigan"}
 # Hockey East teams (their posts get #HockeyEast).
 HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_umass", "ncaa_unh", "ncaa_northeastern",
            "ncaa_providence", "ncaa_vermont"}
@@ -48,7 +51,7 @@ def caption(item):
     if item.get("local"):
         when, ab = X.local_when(item)
         when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
-    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else "#BigTen")] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
+    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else "#BigTen"))] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
     if item["key"].startswith("ushl_"): tags = ["#USHL"]   # USHL posts: just #USHL
     return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
