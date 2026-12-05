@@ -1,0 +1,65 @@
+name: Nightly stats (USHL and NCAA)
+
+on:
+  schedule:
+    # Once a night, 4:40 AM Eastern in winter (09:40 UTC; 5:40 AM on the clock in summer), after the 3 AM CHL refresh.
+    - cron: "40 9 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = fetch and report only, the site does not change; apply = update the site now; probe = only test that Elite Prospects can be read from here"
+        default: "dry"
+        type: choice
+        options: [dry, apply, probe]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install headless browser support
+        run: python -c "import playwright" 2>/dev/null || pip install --quiet playwright
+      - name: Probe Elite Prospects
+        if: ${{ github.event.inputs.mode == 'probe' }}
+        run: python lineups/update_ncaa_stats.py --probe
+      - name: USHL snapshot
+        if: ${{ github.event.inputs.mode != 'probe' }}
+        continue-on-error: true   # one source failing must not stop the other
+        env:
+          MODE: ${{ github.event.inputs.mode || 'apply' }}
+        run: |
+          if [ "$MODE" = "dry" ]; then python lineups/update_ushl_stats.py --dry; else python lineups/update_ushl_stats.py; fi
+      - name: NCAA stats (Elite Prospects)
+        if: ${{ github.event.inputs.mode != 'probe' }}
+        continue-on-error: true
+        env:
+          MODE: ${{ github.event.inputs.mode || 'apply' }}
+        run: |
+          if [ "$MODE" = "dry" ]; then python lineups/update_ncaa_stats.py --dry; else python lineups/update_ncaa_stats.py; fi
+      - name: Commit changes
+        if: ${{ github.event.inputs.mode == 'apply' || github.event_name == 'schedule' }}
+        run: |
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add index.html
+            [ -f lineups/ushl_stats.json ] && git add lineups/ushl_stats.json
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "Nightly stats update (USHL, NCAA)"
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort || true
+            git reset --hard origin/main
+            python lineups/update_ushl_stats.py || true
+            python lineups/update_ncaa_stats.py || true
+          done
+          exit 1
