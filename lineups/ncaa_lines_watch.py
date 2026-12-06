@@ -88,6 +88,15 @@ def read_lineup(img, media_type, handle, text, key=""):
     if key.startswith("ushl_"):
         prompt = prompt.replace("a college hockey team's", "a junior (USHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
             'If the graphic shows a 13th forward, add him as a fifth forward line with one player. List every defenceman shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end. Also add "ntdp_team": "U17" or "U18" if the graphic says Under-17/U17 or Under-18/U18, otherwise null.')
+    if not key.startswith("ushl_"):  # NCAA: teams can dress 3 goalies, a 13th forward and 7-9 defencemen, all of which the site shows
+        prompt = prompt.replace('"F": up to 4 forward lines, each a list of 3 players in the order shown, each player [number, "First Last"],',
+            '"F": forward lines in the order shown, each a list of 3 players, each player [number, "First Last"]; if the graphic shows a 13th forward, add him as a fifth line that is a list with that one player,')
+        prompt = prompt.replace('"D": defence pairs, each a list of 2 players; a lone 7th defenceman goes last as a one-player list,',
+            '"D": every defenceman dressed (7, 8 or 9 is normal), as pairs of 2 in the order shown; an odd one out goes last as a one-player list,')
+        prompt = prompt.replace('"G": goalies in the order shown (starter first), each [number, "First Last"],',
+            '"G": every goalie the graphic shows as dressed for the game, in the order shown (starter first; dressing 3 goalies is normal), each [number, "First Last"]; a goalie the graphic lists as a scratch or non-dressing player goes in S instead,')
+        prompt = prompt.replace('If the graphic shows a 13th forward, put him in "S".',
+            'Never drop a dressed player: include a 13th forward, every defenceman and every goalie that the graphic shows as dressed.')
     payload = {"model": MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": base64.b64encode(img).decode()}},
         {"type": "text", "text": prompt}]}]}
@@ -109,7 +118,7 @@ def field(block, name):
     return json.loads((rest[:n.start()] if n else rest).strip().rstrip(","))
 
 
-def load_current(html, key):
+def _load_current(html, key):
     if key.startswith("ushl_"):
         i = html.find("var USHL_DATA = ")
         if i < 0:
@@ -141,8 +150,15 @@ def load_current(html, key):
     return {"F": field(b, "F"), "D": field(b, "D"), "G": field(b, "G"), "S": field(b, "S") or [], "game": g.group(1) if g else "", "roster": roster, "fmt": "a"}
 
 
+def load_current(html, key):
+    cur = _load_current(html, key)
+    if cur:  # a 13th forward is stored on a fifth line as [None, player, None]; keep only the players
+        cur["F"] = [[q for q in g if isinstance(q, list)] for g in cur["F"]]
+    return cur
+
+
 def nums(groups):
-    return [[p[0] for p in g] for g in groups]
+    return [[p[0] for p in g if isinstance(p, list)] for g in groups]
 
 
 def flat(lu):
@@ -200,13 +216,13 @@ def build_lines(lu, cur):
 
 
 def tline(g):
-    return ", ".join("%s %s" % (q[0], q[2] or q[1]) for q in g)
+    return ", ".join("%s %s" % (q[0], q[2] or q[1]) for q in g if isinstance(q, list))
 
 
 def diffs(old, new, label):
     out = []
     for i, (o, n) in enumerate(zip_longest(old, new)):
-        if [q[0] for q in o or []] != [q[0] for q in n or []]:
+        if [q[0] for q in o or [] if isinstance(q, list)] != [q[0] for q in n or [] if isinstance(q, list)]:
             out.append("- %s %d: %s -> %s" % (label, i + 1, tline(o) if o else "(none)", tline(n) if n else "(none)"))
     return out
 
@@ -275,6 +291,7 @@ def apply_changes(html, cands, today):
             if cd and pdt < cd:
                 raise ValueError("the post is older than the lines on the site")
             F, D, G, S, flagged = build_lines(lu, cur)
+            F = [[None, g[0], None] if len(g) == 1 else g for g in F]   # a lone 13th forward sits in the centre of a fifth line
             game = "Last game: <b>%s %s</b> \u00b7 %s" % (lu["home_away"], lu["opponent"], fmt_date(pdt))
             note = "Lines are from the team's lineup post on X for the %s game %s %s." % (fmt_date(pdt)[:-6], lu["home_away"], lu["opponent"])
             cap = {}
@@ -303,10 +320,10 @@ def apply_changes(html, cands, today):
     return html, done, text
 
 
-def normalize(lu):
-    """Site convention: two goalies in G; any extra goalie is listed with the scratches, which are sorted by number."""
+def normalize(lu, key=""):
+    """Site convention: NCAA teams may dress 3 goalies, all shown in G. USHL keeps two goalies in G and lists any extra goalie with the scratches."""
     G = list(lu.get("G") or [])
-    if len(G) > 2:
+    if len(G) > 2 and key.startswith("ushl_"):
         lu["S"] = sorted(list(lu.get("S") or []) + G[2:], key=lambda q: q[0] if isinstance(q[0], int) else 999)
         lu["G"] = G[:2]
     return lu
@@ -321,10 +338,10 @@ def check(lu, key=""):
                 bad.append("forwards are not 4 lines (plus optional extra forwards)")
             if not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2):
                 bad.append("defence is not 3-5 pairs")
-        if not key.startswith("ushl_") and (len(F) != 4 or any(len(x) != 3 for x in F)):
-            bad.append("forwards are not 4 lines of 3")
-        if not key.startswith("ushl_") and (len(D) not in (3, 4) or any(len(x) != 2 for x in D[:3]) or (len(D) == 4 and len(D[3]) != 1)):
-            bad.append("defence is not 3 pairs (+ optional lone 7th)")
+        if not key.startswith("ushl_") and (len(F) not in (4, 5) or any(len(x) != 3 for x in F[:4]) or (len(F) == 5 and len(F[4]) != 1)):
+            bad.append("forwards are not 4 lines of 3 (+ optional 13th forward)")
+        if not key.startswith("ushl_") and (not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2)):
+            bad.append("defence is not 3-5 rows of pairs (the last row may be one player)")
         if not 1 <= len(G) <= 3:
             bad.append("%d goalies" % len(G))
         ns = [p[0] for p in flat(lu)]
@@ -445,7 +462,7 @@ def main():
                     if lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
                         try:
                             fill_numbers(lu, cur)
-                            normalize(lu)
+                            normalize(lu, key)
                         except Exception:
                             pass
                         row["post"] = "https://x.com/%s/status/%s" % (handle, p["id"])
