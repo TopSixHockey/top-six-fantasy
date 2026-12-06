@@ -72,7 +72,7 @@ footer{font-size:.74rem;color:var(--mute);text-align:center;padding:0 12px 20px}
 .ijt{margin:10px 0 2px;font-weight:700;font-size:.88rem;color:#fff}
 .ijl{font-size:.82rem;color:#c9d1e0;margin:0 0 2px 8px}
 .ijl .inj{-webkit-text-stroke:0;margin:0 4px 0 0}
-.sus,.p svg.sus,.nm svg.sus{display:inline-block;width:1.05em;height:1.05em;max-width:none;vertical-align:-.17em;margin:0 0 0 4px;filter:none;cursor:help;overflow:visible}
+.sus,.p svg.sus,.nm svg.sus{display:inline-block;width:1.2em;height:1.2em;max-width:none;vertical-align:-.24em;margin:0 0 0 4px;filter:none;cursor:help;overflow:visible}
 .ns{text-align:center;color:#5a6577;font-size:.9rem;margin:6px 0 10px}
 .nm{text-transform:uppercase;font-size:.74rem;letter-spacing:.01em;margin-top:8px;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 0 2px #000,0 0 3px #000}
 .p svg{max-width:120px}
@@ -2283,7 +2283,7 @@ function injFor(k, p) {
 }
 function injMark(k, p) { var e = injFor(k, p); return e ? ' <span class="inj" title="' + injEsc("Injured: " + e[3] + " · " + e[4]) + '">\u271A</span>' : ""; }
 /* suspensions: OHL/WHL weekly reports (var SUSP, kept by the lineup bot) and QMJHL lineup cards ("U" tag on a scratch) */
-var SUS_ICON = '<svg class="sus" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="13"><circle cx="50" cy="50" r="41.7"/><line x1="79.5" y1="20.5" x2="20.5" y2="79.5"/></g><g fill="none" stroke="#da261d" stroke-width="8.5"><circle cx="50" cy="50" r="41.7"/><line x1="79.5" y1="20.5" x2="20.5" y2="79.5"/></g></svg>';
+var SUS_ICON = '<svg class="sus" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="22"><circle cx="50" cy="50" r="39"/><line x1="77.6" y1="22.4" x2="22.4" y2="77.6"/></g><g fill="none" stroke="#e0241b" stroke-width="15"><circle cx="50" cy="50" r="39"/><line x1="77.6" y1="22.4" x2="22.4" y2="77.6"/></g></svg>';
 function susDay(k) {
   var m = L[k] && L[k].game && String(L[k].game).match(/([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\s*$/), M = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   var d = m && M[m[1]] ? new Date(+m[3], M[m[1]] - 1, +m[2]) : new Date();
