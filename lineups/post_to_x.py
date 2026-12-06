@@ -361,9 +361,9 @@ def post_item(item, colors, caps, creds, prefix="", shooter=None):
         return "ok", tid
     return classify(st, j, "create post")
 
-# The follow-up reply with the topsixhockey.ca link. Off since Dec 6, 2026: X charges $0.20 for a post that contains a link
-# (vs $0.015 for a plain post), so the reply cost more than the lineup post itself. Set to True to bring it back.
-LINK_REPLY = False
+# The follow-up reply with the topsixhockey.ca link. Each reply is billed like any post on this account ($0.025); set to False to
+# stop the replies.
+LINK_REPLY = True
 
 
 def reply_league(item):
