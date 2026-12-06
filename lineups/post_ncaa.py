@@ -17,13 +17,16 @@ Posts only when the repository variable X_POSTING is "true" and the four X secre
 Every post must show the local puck-drop time: a team whose time cannot be found yet is held back and tried
 again on the next run (the workflow also runs every 15 minutes in the afternoon and evening for this).
 """
-import datetime, hashlib, json, os, re, sys, urllib.parse, urllib.request
+import datetime, hashlib, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import post_to_x as X
 
 STATE = os.path.join(X.ROOT, "lineups", "ncaa_x_posted.json")
+# X post id of each lineup posted (lineup id -> {"tweet", "sig", "backup"}), so a backup account's lineup can be replaced
+TWEETS = os.path.join(X.ROOT, "lineups", "ncaa_x_tweets.json")
+BACKUP_MARK = "not the team's own account"   # the watcher writes this in the note of lines read from a backup account
 # NCHC teams (their posts get #NCHC instead of #BigTen).
 NCHC_KEYS = {"ncaa_minnesotaduluth", "ncaa_miamioh", "ncaa_denver", "ncaa_northdakota", "ncaa_westernmichigan",
              "ncaa_coloradocollege", "ncaa_omaha", "ncaa_arizonastate", "ncaa_stthomas", "ncaa_stcloudstate"}
@@ -47,7 +50,7 @@ TAGS = {
 }
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 READ = """() => Object.keys(L).filter(k => k.indexOf('ncaa_') === 0 || k.indexOf('ushl_') === 0).map(k => ({
-  key: k, name: (C[k] || [k])[0], game: L[k].game || '',
+  key: k, name: (C[k] || [k])[0], game: L[k].game || '', note: L[k].note || '',
   F: L[k].F || [], D: L[k].D || [], G: L[k].G || []}))"""
 
 
@@ -328,7 +331,49 @@ def item_from(row):
     return {"id": game_id(row["key"], m.group(1), m.group(2), day.isoformat()), "lg": "ushl" if row["key"].startswith("ushl_") else "ncaa", "key": row["key"], "team": row["name"],
             "opp": m.group(2), "vsat": m.group(1), "date_only": day.isoformat(),
             "start": datetime.datetime.combine(day, datetime.time(19, 0), tzinfo=X.ET).isoformat(),
-            "entry": {"F": row["F"], "D": row["D"], "G": row["G"]}}
+            "entry": {"F": row["F"], "D": row["D"], "G": row["G"]}, "note": row.get("note") or "",
+            "sig": hashlib.sha1(json.dumps([row["F"], row["D"], row["G"]], sort_keys=True).encode("utf-8")).hexdigest()[:12]}
+
+
+def delete_post(tid, creds):
+    """Deletes one of our own X posts. True when it is gone."""
+    url = X.API + "/tweets/" + str(tid)
+    req = urllib.request.Request(url, method="DELETE", headers={"Authorization": X.oauth1_header("DELETE", url, *creds),
+                                                                "User-Agent": "TopSixHockey-lineup-bot"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status in (200, 204)
+    except urllib.error.HTTPError as e:
+        print("delete of post", tid, "failed:", e.code, e.read()[:200])
+        return e.code == 404
+    except Exception as e:
+        print("delete of post", tid, "failed:", e)
+        return False
+
+
+def fix_backups(items, state, tweets, colors, caps, creds, shooter):
+    """A lineup first posted from a team's backup account (e.g. Maine's @TilRaftersRing) and later corrected by the team's
+    own account: delete the old X post and post the team's own lineup. If the two match, nothing is posted again."""
+    for it in items:
+        rec = tweets.get(it["id"])
+        if not rec or not rec.get("backup") or it["id"] not in state or BACKUP_MARK in it["note"]:
+            continue
+        if rec.get("sig") == it["sig"]:
+            rec["backup"] = False          # the team's own lines match what was posted
+            continue
+        add_time(it)
+        if not it.get("zone"):
+            continue                       # no puck-drop time yet: try again next run
+        if not delete_post(rec["tweet"], creds):
+            continue
+        out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
+        print(it["team"], "-> replaced the backup account's post with the team's own lineup:", out, info)
+        if out == "ok":
+            tweets[it["id"]] = {"tweet": str(info), "sig": it["sig"], "backup": False}
+        else:                              # old post is gone: let the normal run post it again
+            tweets.pop(it["id"], None)
+            state.remove(it["id"])
+        X.time.sleep(X.PAUSE_S)
 
 
 def main(argv):
@@ -345,6 +390,7 @@ def main(argv):
         by_key = {i["key"]: i for i in items}
         NAME_KEY.update({i["team"]: i["key"] for i in items})
         state = X.load(STATE, None)
+        tweets = X.load(TWEETS, {})
         mode = argv[0] if argv else ""
 
         if mode == "--check-times":            # just report the puck-drop time found for each of today's teams
@@ -370,6 +416,10 @@ def main(argv):
         if state is None:                      # first ever run: remember what is there, post nothing
             X.save(STATE, [i["id"] for i in items]); print("baseline saved for", len(items), "teams"); return 0
 
+        if posting and creds:
+            fix_backups(items, state, tweets, colors, caps, creds, shooter)
+            X.save(TWEETS, dict(list(tweets.items())[-300:]))
+            X.save(STATE, state[-500:])
         todo = [i for i in items if i["id"] not in state]
         if not todo: print("Nothing new to post"); return 0
         if not posting or not creds:
@@ -388,9 +438,11 @@ def main(argv):
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
             print(it["team"], "->", out, info)
             if out in ("ok", "dup"): state.append(it["id"])
+            if out == "ok": tweets[it["id"]] = {"tweet": str(info), "sig": it["sig"], "backup": BACKUP_MARK in it["note"]}
             elif out in ("limit", "fatal"): break          # try again on the next run
             X.time.sleep(X.PAUSE_S)
         X.save(STATE, state[-500:])
+        X.save(TWEETS, dict(list(tweets.items())[-300:]))
         return 0
     finally:
         try: shooter.__exit__(None, None, None)
