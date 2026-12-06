@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Lineup watchdog: double-checks that lineups go on the site on time, get posted to X, and that the lineup bots are healthy.
+
+Runs every 15 minutes (.github/workflows/watchdog.yml). It never changes the site or posts anything. When it finds a
+problem it writes an alert, and the workflow opens a GitHub issue, which GitHub e-mails to the account owner.
+
+Checks
+  CHL (OHL, WHL, QMJHL)  every team playing today has its lineup on the site by 15 minutes before puck drop, and every
+                         lineup put on the site was posted to X (not dropped, not stuck in the queue).
+  NCAA                   every team the site covers that plays today (NCAA.com scoreboard) has that game's lineup on
+                         the site by 15 minutes before puck drop.
+  NCAA and USHL          every lineup on the site for today was posted to X within 30 minutes.
+  Bots                   the lineup workflows ran recently and are not failing, and their logs show no spending-cap,
+                         credit or posting-limit problems and no lineups waiting for review.
+
+  python lineups/watchdog.py             normal check
+  python lineups/watchdog.py --summary   nightly summary of the day that just ended (always opens an issue)
+
+Each problem is reported once; bot problems are reported again after 3 hours if they continue.
+Teams listed in lineups/watchdog_mute.json (e.g. ["ncaa_maine"]) are skipped by the "no lineup yet" check, for teams
+that never post full lines.
+"""
+import datetime, hashlib, json, os, re, subprocess, sys, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import update_lineups as U   # HockeyTech feed helpers and CHL team keys (its main() does not run on import)
+import ncaa_live              # canon(): NCAA.com team -> the slug the site uses
+
+ET = ZoneInfo("America/Toronto")
+STATE = os.path.join(ROOT, ".watchdog", "state.json")   # kept between runs by the workflow cache, never committed
+OUT = os.environ.get("RUNNER_TEMP") or "/tmp"
+REPO = os.environ.get("GITHUB_REPOSITORY", "TopSixHockey/top-six-fantasy")
+INDEX = os.path.join(ROOT, "index.html")
+MISSING_MIN = 15     # a lineup should be on the site this many minutes before puck drop
+POST_MIN = 30        # ... and posted to X within this many minutes of being on the site
+QUEUE_MIN = 30       # a CHL X-queue item older than this is stuck
+REALERT_H = 3        # bot problems are reported again after this many hours if they continue
+NCAA_HASH = "4bcb5e6432fa9da365c0c19af01b1f9015cc7eb5c21e7af2dba308784a166df7"   # NCAA.com scoreboard query (as in ncaa_live.py)
+MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+# workflow file -> (name used in alerts, longest normal gap between runs in minutes, Eastern hours when it should run)
+WORKFLOWS = {
+    "update-lineups.yml": ("CHL lineup bot (Update lineups)", 60, (0, 24)),
+    "ncaa-lines-watch.yml": ("NCAA lineup reader (NCAA lines watcher)", 25, (11, 24)),
+    "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", 45, (11, 24)),
+}
+# text in a bot's log -> what it means for you
+SIGNS = [
+    (r"spend[- ]cap", "The X API monthly spending cap was reached: nothing can be read from or posted to X until it is raised (X developer console)."),
+    (r"credit balance is too low", "Claude API credits ran out: the NCAA lineup reader cannot read lineup graphics until credits are added (console.anthropic.com)."),
+    (r"not permitted to access this feature|usage[- ]?cap(ped)?\b", "X refused to post (posting limit on the account)."),
+    (r"giving up on ", "The CHL X poster gave up on a post after several tries."),
+]
+
+
+# ---------------------------------------------------------------- helpers
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def t_et(dt):
+    return dt.astimezone(ET).strftime("%I:%M %p ET").lstrip("0")
+
+
+def ago(dt, now):
+    return int((now - dt).total_seconds() // 60)
+
+
+def game_id(key, vsat, opp, day):   # same id post_ncaa.py uses for its "already posted" list
+    return "ncaa:%s:%s" % (key, hashlib.sha1(("%s|%s|%s" % (vsat, opp, day)).encode("utf-8")).hexdigest()[:8])
+
+
+def parse_game(line):
+    """'Last game: <b>at Denver</b> · Dec 5, 2026' -> ("at", "Denver", date) or None."""
+    m = re.search(r"<b>(vs|at) (.*?)</b>\s*(?:·|\\u00b7|&middot;)\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", line or "")
+    if not m:
+        return None
+    return m.group(1), m.group(2), datetime.date(int(m.group(5)), MONTHS[m.group(3)], int(m.group(4)))
+
+
+def site_rows(src):
+    """team key -> (team name, game line) for every NCAA and USHL team on the page."""
+    names, games = {}, {}
+    for m in re.finditer(r'["\']?\b((?:ncaa|ushl)_[a-z0-9]+)["\']?\s*:\s*\[\s*"([^"]+)"', src):
+        names.setdefault(m.group(1), m.group(2))
+    for pat in (r'\bL\.((?:ncaa|ushl)_[a-z0-9]+) = \{ game: "([^"]*)"',                       # Big Ten
+                r'"((?:ncaa|ushl)_[a-z0-9]+)":\{"game":"([^"]*)"',                             # USHL
+                r'"k":"((?:ncaa|ushl)_[a-z0-9]+)",(?:"[a-z]+":"[^"]*",){0,4}"game":"([^"]*)"'):  # other conferences
+        for m in re.finditer(pat, src):
+            games.setdefault(m.group(1), m.group(2))
+    return {k: (names.get(k, k), g) for k, g in games.items()}
+
+
+def ncaa_contests(day):
+    q = "https://sdataprod.ncaa.com/?" + urllib.parse.urlencode({
+        "meta": "GetContests_web",
+        "extensions": json.dumps({"persistedQuery": {"version": 1, "sha256Hash": NCAA_HASH}}, separators=(",", ":")),
+        "queryName": "GetContests_web",
+        "variables": json.dumps({"sportCode": "MIH", "division": 1, "seasonYear": day.year if day.month >= 8 else day.year - 1,
+                                 "contestDate": day.strftime("%m/%d/%Y"), "week": None}, separators=(",", ":"))})
+    req = urllib.request.Request(q, headers={"User-Agent": "TopSixHockey-watchdog (topsixhockey.ca)", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return (json.loads(r.read()).get("data") or {}).get("contests") or []
+
+
+def ncseo(src):
+    """site key -> NCAA.com slug, from the page's own NCSEO map (the same one the live scores use)."""
+    m = re.search(r"var NCSEO = \{([^}]*)\}", src)
+    return dict(re.findall(r'(ncaa_[a-z0-9]+): "([^"]+)"', m.group(1))) if m else {}
+
+
+def gh_api(path):
+    req = urllib.request.Request("https://api.github.com/repos/%s/%s" % (REPO, path),
+                                 headers={"Authorization": "Bearer " + os.environ.get("GH_TOKEN", ""), "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def run_log(run_id):
+    try:
+        return subprocess.run(["gh", "run", "view", str(run_id), "--repo", REPO, "--log"], capture_output=True, text=True, timeout=120).stdout
+    except Exception as e:
+        print("could not read the log of run", run_id, e)
+        return ""
+
+
+def iso(s):
+    return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+# ---------------------------------------------------------------- the checks
+def check_chl(now, alerts, report):
+    st = load(os.path.join(HERE, "state.json"), {})
+    posted = set(load(os.path.join(HERE, "x_posted.json"), []))
+    queue = load(os.path.join(HERE, "x_queue.json"), [])
+    queued = {q.get("id"): q for q in queue}
+    for q in queue:
+        try:
+            age = ago(datetime.datetime.fromisoformat(q["queued"]), now)
+        except Exception:
+            continue
+        if age > QUEUE_MIN:
+            alerts.append(("queue:" + q.get("id", ""), "%s lineup has been waiting %d minutes to be posted to X (tries so far: %s)."
+                           % (q.get("team"), age, q.get("tries", 0))))
+    for lg, cfg in U.LEAGUES.items():
+        try:
+            games = U.feed(cfg["client"], "schedule", season_id=cfg["season"], team_id=0, league_id=cfg["league_id"])["Schedule"]
+        except Exception as e:
+            print(lg, "schedule fetch failed:", e)
+            continue
+        for g in games:
+            if g.get("date_played") != now.date().isoformat():
+                continue
+            start, final = U.game_start(g), g.get("final") == "1"
+            for side, tname, opp, vsat in (("home", g["home_team_name"], g["visiting_team_name"], "vs"),
+                                           ("away", g["visiting_team_name"], g["home_team_name"], "at")):
+                if not U.team_key(tname, lg):
+                    continue
+                sk = "%s:%s:%s" % (lg, g["game_id"], side)
+                done = (st.get(sk) or {}).get("done")
+                what = "%s %s %s (%s, %s)" % (tname, vsat, opp, cfg["label"], t_et(start))
+                report.append({"lg": cfg["label"], "team": tname, "game": what, "start": start.isoformat(), "on_site": bool(done),
+                               "posted": sk in posted, "final": final})
+                if not done and now >= start - datetime.timedelta(minutes=MISSING_MIN):
+                    alerts.append(("missing:" + sk, "No lineup on the site yet: %s. The league's lineup card has not been read." % what))
+                elif done and not final and sk not in posted and sk not in queued:
+                    alerts.append(("dropped:" + sk, "Lineup is on the site but was never posted to X (not in the queue either): %s." % what))
+
+
+def check_ncaa(now, alerts, report, state, mute):
+    src = open(INDEX, encoding="utf-8").read()
+    rows = site_rows(src)
+    posted = set(load(os.path.join(HERE, "ncaa_x_posted.json"), []))
+    today = now.date()
+    first = state.setdefault("first_unposted", {})
+    for key, (name, line) in rows.items():
+        g = parse_game(line)
+        if not g or g[2] != today:
+            continue
+        gid = game_id(key, g[0], g[1], g[2].isoformat())
+        if gid in posted:
+            first.pop(gid, None)
+            continue
+        seen = first.setdefault(gid, now.isoformat())
+        if ago(datetime.datetime.fromisoformat(seen), now) >= POST_MIN:
+            alerts.append(("unposted:" + gid, "%s lineup (%s %s) has been on the site %d+ minutes but is not posted to X yet."
+                           % (name, g[0], g[1], ago(datetime.datetime.fromisoformat(seen), now))))
+    try:
+        contests = ncaa_contests(today)
+    except Exception as e:
+        print("NCAA.com scoreboard failed:", e)
+        return
+    by_slug = {v: k for k, v in ncseo(src).items() if k in rows}
+    for c in contests:
+        if not str(c.get("startTimeEpoch") or "").isdigit():
+            continue
+        start = datetime.datetime.fromtimestamp(int(c["startTimeEpoch"]), datetime.timezone.utc).astimezone(ET)
+        ts = c.get("teams") or []
+        for t in ts:
+            key = by_slug.get(ncaa_live.canon(t))
+            if not key:
+                continue
+            opp = next((o.get("nameShort") for o in ts if o is not t), "?")
+            name, line = rows[key]
+            g = parse_game(line)
+            have = bool(g and g[2] == today)
+            gid = game_id(key, g[0], g[1], g[2].isoformat()) if have else None
+            report.append({"lg": "NCAA", "team": name, "game": "%s %s %s (%s)" % (name, "vs" if t.get("isHome") else "at", opp, t_et(start)),
+                           "start": start.isoformat(), "on_site": have, "posted": bool(gid and gid in posted), "final": c.get("gameState") == "F"})
+            if not have and key not in mute and now >= start - datetime.timedelta(minutes=MISSING_MIN):
+                alerts.append(("missing:%s:%s" % (key, today), "No lineup on the site yet: %s %s %s (%s). The team has not posted lines on X, or the reader missed them."
+                               % (name, "vs" if t.get("isHome") else "at", opp, t_et(start))))
+
+
+def check_bots(now, alerts, state):
+    scanned = set(state.get("scanned", []))
+    for wf, (label, gap, (h0, h1)) in WORKFLOWS.items():
+        try:
+            runs = gh_api("actions/workflows/%s/runs?per_page=6" % wf).get("workflow_runs", [])
+        except Exception as e:
+            print("could not list runs of", wf, e)
+            continue
+        if not runs:
+            continue
+        newest = iso(runs[0]["created_at"]).astimezone(ET)
+        warm = now.hour > h0 or now.minute >= 45        # give each bot time to start up in the morning
+        if h0 <= now.hour < h1 and warm and ago(newest, now) > gap:
+            alerts.append(("bot:stale:" + wf, "%s has not run for %d minutes (last run %s)." % (label, ago(newest, now), t_et(newest))))
+        done = [r for r in runs if r.get("status") == "completed"]
+        if len(done) >= 2 and all(r.get("conclusion") == "failure" for r in done[:2]):
+            alerts.append(("bot:failing:" + wf, "%s failed its last two runs: %s" % (label, done[0].get("html_url"))))
+        for r in done[:2]:
+            if r["id"] in scanned:
+                continue
+            scanned.add(r["id"])
+            log = run_log(r["id"])
+            for pat, meaning in SIGNS:
+                if re.search(pat, log, re.I):
+                    alerts.append(("bot:sign:%s:%s" % (wf, pat), "%s: %s (%s)" % (label, meaning, r.get("html_url"))))
+            for m in re.finditer(r"\b((?:ncaa|ushl)_[a-z0-9]+)\s+NEEDS REVIEW\s+(.+)", log):
+                alerts.append(("review:%s:%s" % (m.group(1), now.date()), "%s: lineup found but not put on the site (%s). It needs a person to check it."
+                               % (m.group(1), m.group(2).strip()[:120])))
+    state["scanned"] = sorted(scanned)[-200:]
+
+
+# ---------------------------------------------------------------- output
+def write_issue(title, body):
+    with open(os.path.join(OUT, "watchdog_title.txt"), "w", encoding="utf-8") as f:
+        f.write(title)
+    with open(os.path.join(OUT, "watchdog_body.md"), "w", encoding="utf-8") as f:
+        f.write(body)
+    print(title)
+    print(body)
+
+
+def main(argv):
+    now = datetime.datetime.now(ET)
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    state = load(STATE, {})
+    mute = set(load(os.path.join(HERE, "watchdog_mute.json"), []))
+
+    if argv and argv[0] == "--summary":
+        day = (now - datetime.timedelta(hours=6)).date()
+        log = [x for x in state.get("log", []) if x.get("day") == str(day)]
+        games = [g for g in state.get("games", {}).values() if g.get("day") == str(day)]
+        lines = ["Nightly lineup summary for **%s**." % day.strftime("%A, %B %-d"), ""]
+        if games:
+            for lg in sorted({g["lg"] for g in games}):
+                gl = sorted([g for g in games if g["lg"] == lg], key=lambda g: g["start"])
+                on, po = sum(g["on_site"] for g in gl), sum(g["posted"] for g in gl)
+                lines.append("### %s: %d of %d lineups on the site, %d posted to X" % (lg, on, len(gl), po))
+                for g in gl:
+                    mark = "posted" if g["posted"] else ("on the site, not posted" if g["on_site"] else "no lineup")
+                    lines.append("- %s: %s" % (g["game"], mark))
+                lines.append("")
+        else:
+            lines += ["No games were recorded for this day.", ""]
+        lines.append("### Problems reported during the day")
+        lines += ["- %s %s" % (x["t"], x["msg"]) for x in log] or ["- none"]
+        write_issue("Lineup watchdog: nightly summary for %s" % day.strftime("%b %-d"), "\n".join(lines) + "\n")
+        return 0
+
+    alerts, report = [], []
+    for name, fn, args in (("CHL", check_chl, (now, alerts, report)), ("NCAA", check_ncaa, (now, alerts, report, state, mute)),
+                           ("bots", check_bots, (now, alerts, state))):
+        try:
+            fn(*args)
+        except Exception as e:
+            print("%s check failed: %s" % (name, e))
+            alerts.append(("watchdog:%s:%s" % (name, now.date()), "The watchdog's own %s check failed: %s" % (name, str(e)[:200])))
+
+    # remember today's games for the nightly summary
+    gm = state.setdefault("games", {})
+    for r in report:
+        k = "%s|%s" % (r["game"], now.date())
+        old = gm.get(k, {})
+        gm[k] = dict(r, day=str(now.date()), on_site=r["on_site"] or old.get("on_site", False), posted=r["posted"] or old.get("posted", False))
+
+    # report each problem once (bot problems again after REALERT_H hours)
+    sent = state.setdefault("alerted", {})
+    new = []
+    for key, msg in alerts:
+        last = sent.get(key)
+        again = key.startswith("bot:") and last and ago(datetime.datetime.fromisoformat(last), now) >= REALERT_H * 60
+        if last and not again:
+            continue
+        sent[key] = now.isoformat()
+        new.append(msg)
+        state.setdefault("log", []).append({"day": str(now.date()), "t": now.strftime("%I:%M %p").lstrip("0"), "msg": msg})
+
+    # forget old things
+    cut = now - datetime.timedelta(days=3)
+    state["alerted"] = {k: v for k, v in sent.items() if datetime.datetime.fromisoformat(v) > cut}
+    state["first_unposted"] = {k: v for k, v in state.get("first_unposted", {}).items() if datetime.datetime.fromisoformat(v) > cut}
+    state["log"] = [x for x in state.get("log", []) if x["day"] >= str(cut.date())]
+    state["games"] = {k: v for k, v in gm.items() if v["day"] >= str(cut.date())}
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=1)
+
+    if new:
+        title = "Lineup watchdog: %s" % (new[0][:90] if len(new) == 1 else "%d problems" % len(new))
+        body = "Found at %s.\n\n%s\n\nThis issue was opened by the lineup watchdog (lineups/watchdog.py). Close it once it is sorted out.\n" % (
+            t_et(now), "\n".join("- " + m for m in new))
+        write_issue(title, body)
+    else:
+        print("All good: %d games checked, no new problems." % len(report))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
