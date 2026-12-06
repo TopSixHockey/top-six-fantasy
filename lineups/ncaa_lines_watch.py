@@ -380,6 +380,9 @@ def fill_numbers(lu, cur):
             if n is None and nm and not isinstance(q[0], int):
                 tok = nm.split(" ")[-1]
                 cand = [x for k, ns in last.items() if k == tok or k.endswith(" " + tok) for x in ns]
+                if len(cand) > 1 and " " in nm:   # two players with that last name: use the first name or initial ("G. Garry")
+                    first = nm.split(" ")[0]
+                    cand = [x for x in cand if nz(names[x][0]).startswith(first)]
                 n = cand[0] if len(cand) == 1 else None
             if n is not None:
                 q[0] = n
@@ -463,6 +466,8 @@ def main():
                         try:
                             fill_numbers(lu, cur)
                             normalize(lu, key)
+                            # a scratch listed without a number (and not on the site) is left out instead of holding up the whole lineup
+                            lu["S"] = [q for q in (lu.get("S") or []) if isinstance(q, list) and q and isinstance(q[0], int)]
                         except Exception:
                             pass
                         row["post"] = "https://x.com/%s/status/%s" % (handle, p["id"])
@@ -507,6 +512,7 @@ def main():
             row["status"], row["detail"] = "ERROR", str(e)[:300]
         print("%-24s %-14s %s" % (key, row["status"], row["detail"]))
     print("\nPhotos read: %d, Claude tokens: %d in / %d out" % (nimg, tin, tout))
+    print("X posts read: %d" % sum(v[1].get("posts", 0) for v in cache.values()))   # for the watchdog's daily cost estimate
     applied = set()
     if a.apply and cands:
         today = datetime.datetime.now(ET).date()
