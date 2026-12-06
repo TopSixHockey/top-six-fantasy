@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MODEL = os.environ.get("LINES_MODEL", "claude-sonnet-5-5")
+CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-opus-5-5")   # second, independent reading of every lineup put on the site
 ET = ZoneInfo("America/New_York")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 # Words that teams use in their lineup posts. Only matching posts are fetched, so X bills only for those.
@@ -83,7 +84,7 @@ def fetch_image(url):
     return body, ct if ct in ("image/jpeg", "image/png", "image/webp", "image/gif") else "image/jpeg"
 
 
-def read_lineup(img, media_type, handle, text, key=""):
+def read_lineup(img, media_type, handle, text, key="", model=None):
     prompt = PROMPT.replace("@@HANDLE@@", handle).replace("@@TEXT@@", re.sub(r"\s+", " ", text)[:200].replace('"', "'"))
     if key.startswith("ushl_"):
         prompt = prompt.replace("a college hockey team's", "a junior (USHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
@@ -97,7 +98,7 @@ def read_lineup(img, media_type, handle, text, key=""):
             '"G": every goalie the graphic shows as dressed for the game, in the order shown (starter first; dressing 3 goalies is normal), each [number, "First Last"]; a goalie the graphic lists as a scratch or non-dressing player goes in S instead,')
         prompt = prompt.replace('If the graphic shows a 13th forward, put him in "S".',
             'Never drop a dressed player: include a 13th forward, every defenceman and every goalie that the graphic shows as dressed.')
-    payload = {"model": MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": [
+    payload = {"model": model or MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": base64.b64encode(img).decode()}},
         {"type": "text", "text": prompt}]}]}
     body, _ = http("https://api.anthropic.com/v1/messages", {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"},
@@ -337,6 +338,55 @@ def write_team(html, key, fmt, F, D, G, S, game, updated, note, cap):
     blk = '\n    game: %s, updated: %s,\n    note: %s,\n    F: [\n%s\n    ],\n    D: %s,\n    G: %s,\n    S: %s' % (
         json.dumps(game, ensure_ascii=False), json.dumps(updated, ensure_ascii=False), json.dumps(note, ensure_ascii=False), rows, js(D), js(G), js(S))
     return html[:m.start(1)] + blk + html[m.end(1):]
+
+
+def second_read(c, key):
+    """A second, independent reading of the same graphic by a stronger model (CHECK_MODEL). The lineup has already gone on the
+    site; any disagreement is printed as SECOND READ MISMATCH for the watchdog to e-mail. -> (input tokens, output tokens)"""
+    try:
+        lu2, use = read_lineup(c["img"], c["mt"], "@" + c["handle"], c["text"], key, model=CHECK_MODEL)
+    except Exception as e:
+        print("SECOND READ ERROR %s | %s" % (key, str(e)[:200]))
+        return 0, 0
+    tin, tout = use.get("input_tokens", 0), use.get("output_tokens", 0)
+    if not (lu2 and lu2.get("is_lineup")):
+        print("SECOND READ MISMATCH %s | the second reading did not see a lineup in this graphic | %s" % (key, c["row"].get("post", "")))
+        return tin, tout
+    try:
+        fill_numbers(lu2, c["cur"])
+        normalize(lu2, key)
+        fill_scratch_numbers(lu2, key)
+        for grp in (lu2.get("F") or []) + (lu2.get("D") or []):
+            grp[:] = [q for q in grp if not (isinstance(q, list) and q and q[0] is None and not (q[1:] and q[1]))]
+    except Exception:
+        pass
+    a = c["lu"]
+
+    def lines(lu, k):   # each line or pair as a sorted list of numbers, in order
+        return [sorted(str(q[0]) for q in g if isinstance(q, list) and q) for g in (lu.get(k) or [])]
+
+    def dressed(lu):
+        return {str(q[0]) for g in (lu.get("F") or []) + (lu.get("D") or []) for q in g if isinstance(q, list) and q} | \
+               {str(q[0]) for q in (lu.get("G") or []) if isinstance(q, list) and q}
+
+    diffs = []
+    if lines(a, "F") != lines(lu2, "F"):
+        diffs.append("forward lines")
+    if lines(a, "D") != lines(lu2, "D"):
+        diffs.append("defence pairs")
+    if [str(q[0]) for q in (a.get("G") or [])] != [str(q[0]) for q in (lu2.get("G") or [])]:
+        diffs.append("goalies")
+    if {str(q[0]) for q in (a.get("S") or []) if q} != {str(q[0]) for q in (lu2.get("S") or []) if q}:
+        diffs.append("scratches")
+    only1, only2 = sorted(dressed(a) - dressed(lu2)), sorted(dressed(lu2) - dressed(a))
+    if only1 or only2:
+        diffs.append("dressed only in the first reading: %s; only in the second: %s" % (", ".join("#" + n for n in only1) or "none",
+                                                                                       ", ".join("#" + n for n in only2) or "none"))
+    if diffs:
+        print("SECOND READ MISMATCH %s | %s | %s" % (key, "; ".join(diffs), c["row"].get("post", "")))
+    else:
+        print("SECOND READ OK %s" % key)
+    return tin, tout
 
 
 def schedule_opponent(html, key, day):
@@ -605,7 +655,8 @@ def main():
                             row["lineup"] = {k: lu.get(k) for k in ("F", "D", "G", "S", "C", "A")}
                             row["current_game"] = cur["game"]
                             if diffs or new_game:
-                                cands[key] = {"lu": lu, "cur": cur, "date": pdate(p["created"]), "row": row, "src": handle if backup else None}
+                                cands[key] = {"lu": lu, "cur": cur, "date": pdate(p["created"]), "row": row, "src": handle if backup else None,
+                                              "img": img, "mt": mt, "handle": handle, "text": p["text"]}
                             break
                 if row["status"] in ("CHANGED", "unchanged"):
                     break
@@ -624,6 +675,12 @@ def main():
         today = datetime.datetime.now(ET).date()
         new_html, done, text = apply_changes(html, cands, today)
         applied = set(done)
+        if done:   # second, independent reading of every lineup that just went on the site
+            cin = cout = 0
+            for k in done:
+                i2, o2 = second_read(cands[k], k)
+                cin, cout = cin + i2, cout + o2
+            print("Second-read tokens (%s): %d in / %d out" % (CHECK_MODEL, cin, cout))
         print("\nApplied to index.html: %s" % (", ".join(done) or "nothing"))
         if done:
             open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\r\n" if b"\r\n" in open(os.path.join(ROOT, "index.html"), "rb").read(4096) else "\n").write(new_html)   # keep the page's own line endings
