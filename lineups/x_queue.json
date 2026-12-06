@@ -1,1 +1,270 @@
-[]
+[
+ {
+  "id": "whl:1023384:home",
+  "lg": "whl",
+  "key": "whl_portland",
+  "team": "Portland Winterhawks",
+  "opp": "Victoria Royals",
+  "vsat": "vs",
+  "start": "2026-12-05T21:00:00-05:00",
+  "local": "2026-12-05T18:00:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Jordan",
+      "Duguay"
+     ],
+     [
+      72,
+      "Reed",
+      "Brown"
+     ],
+     [
+      28,
+      "Nathan",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      81,
+      "Trevor",
+      "Toyne"
+     ],
+     [
+      96,
+      "Luke",
+      "Wilfley"
+     ],
+     [
+      27,
+      "Jake",
+      "Gustafson"
+     ]
+    ],
+    [
+     [
+      18,
+      "Kyle",
+      "McDonough"
+     ],
+     [
+      37,
+      "David",
+      "Hoy"
+     ],
+     [
+      92,
+      "Alessandro",
+      "Domenichelli"
+     ]
+    ],
+    [
+     [
+      8,
+      "Sam",
+      "Auld"
+     ],
+     [
+      19,
+      "Jordin",
+      "St. Louis"
+     ],
+     [
+      14,
+      "Ben",
+      "Miller"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Avery",
+      "Laliberte"
+     ],
+     [
+      13,
+      "Easton",
+      "Dozark"
+     ]
+    ],
+    [
+     [
+      4,
+      "Stevie",
+      "Grumley"
+     ],
+     [
+      24,
+      "Will",
+      "McLaughlin"
+     ]
+    ],
+    [
+     [
+      16,
+      "Liam",
+      "Reed"
+     ],
+     [
+      20,
+      "Luke",
+      "Christopherson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Ondřej",
+     "Štěbeták"
+    ],
+    [
+     32,
+     "Cruz",
+     "Chase"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T19:04:01.918006-05:00"
+ },
+ {
+  "id": "whl:1023384:away",
+  "lg": "whl",
+  "key": "whl_victoria",
+  "team": "Victoria Royals",
+  "opp": "Portland Winterhawks",
+  "vsat": "at",
+  "start": "2026-12-05T21:00:00-05:00",
+  "local": "2026-12-05T18:00:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Filip",
+      "Novak"
+     ],
+     [
+      19,
+      "Hayden",
+      "Moore"
+     ],
+     [
+      14,
+      "Savin",
+      "Virk"
+     ]
+    ],
+    [
+     [
+      11,
+      "Ludovic",
+      "Perreault"
+     ],
+     [
+      89,
+      "Miles",
+      "Cooper"
+     ],
+     [
+      88,
+      "Cameron",
+      "Schmidt"
+     ]
+    ],
+    [
+     [
+      17,
+      "Nolan",
+      "Stewart"
+     ],
+     [
+      9,
+      "Caleb",
+      "Matthews"
+     ],
+     [
+      23,
+      "Ashton",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      73,
+      "Marek",
+      "Peroutka"
+     ],
+     [
+      53,
+      "Drayden",
+      "Uhrina"
+     ],
+     [
+      91,
+      "Max",
+      "Silver"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      74,
+      "Landon",
+      "Young"
+     ],
+     [
+      44,
+      "Nate",
+      "Yellowaga"
+     ]
+    ],
+    [
+     [
+      24,
+      "Jonas",
+      "Kohn"
+     ],
+     [
+      7,
+      "Sam",
+      "Schulte"
+     ]
+    ],
+    [
+     [
+      22,
+      "Radoslav",
+      "Dimitrov"
+     ],
+     [
+      12,
+      "Ryland",
+      "Moore"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     59,
+     "Vladimir",
+     "Proskurin"
+    ],
+    [
+     1,
+     "Cole",
+     "Prelusky"
+    ]
+   ]
+  },
+  "queued": "2026-12-05T19:04:01.918006-05:00"
+ }
+]
