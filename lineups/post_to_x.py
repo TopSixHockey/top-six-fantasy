@@ -356,10 +356,15 @@ def post_item(item, colors, caps, creds, prefix="", shooter=None):
     st, j = api("POST", API + "/tweets", {"text": prefix + caption(item), "media": {"media_ids": ids}}, creds)
     if st in (200, 201):
         tid = (j.get("data") or {}).get("id", "")
-        if tid and not prefix:                     # test posts get no reply
+        if tid and not prefix and LINK_REPLY:      # test posts get no reply
             post_reply(item, tid, creds)
         return "ok", tid
     return classify(st, j, "create post")
+
+# The follow-up reply with the topsixhockey.ca link. Off since Dec 6, 2026: X charges $0.20 for a post that contains a link
+# (vs $0.015 for a plain post), so the reply cost more than the lineup post itself. Set to True to bring it back.
+LINK_REPLY = False
+
 
 def reply_league(item):
     """League named in the follow-up reply; None = no reply. post_ncaa.py swaps this for NCAA posts."""
