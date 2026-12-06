@@ -1,6 +1,6 @@
 {
- "inj:ohl": 1796561592.965923,
- "inj:whl": 1796561592.965923,
+ "inj:ohl": 1796581460.022397,
+ "inj:whl": 1796581460.022397,
  "ncaa_chn_fetched": "2026-12-06T17:45:25.377445+00:00",
  "ncaa_fetched": "2026-12-06T17:45:25.377445+00:00",
  "ohl:29211:away": {
@@ -1048,6 +1048,8 @@
   "done": true,
   "flipped": true
  },
+ "susp:ohl": true,
+ "susp:whl": true,
  "whl:1023314:away": {
   "done": true,
   "flipped": true
