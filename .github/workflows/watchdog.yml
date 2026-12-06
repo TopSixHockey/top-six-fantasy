@@ -1,0 +1,53 @@
+name: Lineup watchdog
+
+# Double-checks every 15 minutes that lineups go on the site on time, get posted to X, and that the lineup bots are
+# healthy (lineups/watchdog.py). It never changes the site or posts anything. A problem opens a GitHub issue, which
+# GitHub e-mails to you. Once a night it also opens a short summary of the day.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "41 6 * * *"     # nightly summary, about 1:40 AM Eastern
+  workflow_dispatch:
+    inputs:
+      summary:
+        description: "Send the nightly summary now instead of running the normal check"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore what was already reported
+        uses: actions/cache@v4
+        with:
+          path: .watchdog
+          key: watchdog-${{ github.run_id }}
+          restore-keys: watchdog-
+      - name: Check lineups and bots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ github.event.schedule == '41 6 * * *' || github.event.inputs.summary == 'true' }}
+        run: |
+          if [ "$SUMMARY" = "true" ]; then python lineups/watchdog.py --summary; else python lineups/watchdog.py; fi
+      - name: Open an issue (GitHub e-mails it to you)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "$RUNNER_TEMP/watchdog_title.txt" ]; then
+            gh issue create --title "$(cat "$RUNNER_TEMP/watchdog_title.txt")" --body-file "$RUNNER_TEMP/watchdog_body.md"
+          fi
