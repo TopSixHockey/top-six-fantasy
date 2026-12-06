@@ -1,1 +1,270 @@
-[]
+[
+ {
+  "id": "ohl:29283:away",
+  "lg": "ohl",
+  "key": "flint",
+  "team": "Flint Firebirds",
+  "opp": "Ottawa 67's",
+  "vsat": "at",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      88,
+      "Ryland",
+      "Cunningham"
+     ],
+     [
+      10,
+      "Jimmy",
+      "Lombardi"
+     ],
+     [
+      22,
+      "Darian",
+      "Anderson"
+     ]
+    ],
+    [
+     [
+      9,
+      "Cooper",
+      "Williams"
+     ],
+     [
+      4,
+      "Bryson",
+      "Morgan"
+     ],
+     [
+      27,
+      "Josh",
+      "Bonnyman"
+     ]
+    ],
+    [
+     [
+      44,
+      "Carter",
+      "Beauchesne"
+     ],
+     [
+      81,
+      "Xavier",
+      "Tessier"
+     ],
+     [
+      86,
+      "Charlie",
+      "Murata"
+     ]
+    ],
+    [
+     [
+      11,
+      "Brady",
+      "Smith"
+     ],
+     [
+      8,
+      "Martins",
+      "Klaucans"
+     ],
+     [
+      89,
+      "Charlie",
+      "Hotles"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Nick",
+      "Bogas"
+     ],
+     [
+      65,
+      "Rylan",
+      "Fellinger"
+     ]
+    ],
+    [
+     [
+      7,
+      "James",
+      "Paul"
+     ],
+     [
+      14,
+      "Luka",
+      "Graziano"
+     ]
+    ],
+    [
+     [
+      54,
+      "Jude",
+      "Bray"
+     ],
+     [
+      79,
+      "Lucas",
+      "Nutting"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     74,
+     "Trenten",
+     "Bennett"
+    ],
+    [
+     55,
+     "Mason",
+     "Courville"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:09:49.480577-05:00"
+ },
+ {
+  "id": "qmjhl:32987:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_quebec",
+  "team": "Québec Remparts",
+  "opp": "Victoriaville Tigres",
+  "vsat": "vs",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      26,
+      "Maddox",
+      "Dagenais"
+     ],
+     [
+      29,
+      "Nathan",
+      "Quinn"
+     ],
+     [
+      63,
+      "Mavrick",
+      "Rousseau-Hamel"
+     ]
+    ],
+    [
+     [
+      19,
+      "James",
+      "Scantlebury"
+     ],
+     [
+      43,
+      "Carter",
+      "Meyer"
+     ],
+     [
+      6,
+      "Egan",
+      "Beveridge"
+     ]
+    ],
+    [
+     [
+      15,
+      "Samuel",
+      "Sramaty"
+     ],
+     [
+      91,
+      "Alex",
+      "Desruisseaux"
+     ],
+     [
+      24,
+      "Charles-Antoine",
+      "Dubé"
+     ]
+    ],
+    [
+     [
+      17,
+      "Hunter",
+      "McKenzie"
+     ],
+     [
+      72,
+      "Louis-Thomas",
+      "Lapointe"
+     ],
+     [
+      13,
+      "Samuel",
+      "Huot"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      77,
+      "Alexandre",
+      "Taillefer"
+     ],
+     [
+      55,
+      "Étienne",
+      "Desjardins"
+     ]
+    ],
+    [
+     [
+      47,
+      "Maddox",
+      "Labre"
+     ],
+     [
+      14,
+      "Freddy",
+      "Meyer"
+     ]
+    ],
+    [
+     [
+      58,
+      "Zackary",
+      "Plamondon"
+     ],
+     [
+      2,
+      "Bastien",
+      "Michaud"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Patrick",
+     "Déniger"
+    ],
+    [
+     35,
+     "Timothy",
+     "Dubuc"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:09:49.480577-05:00"
+ }
+]
