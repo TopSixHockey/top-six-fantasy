@@ -46,6 +46,9 @@ WORKFLOWS = {
     "ncaa-lines-watch.yml": ("NCAA lineup reader (NCAA lines watcher)", 25, (11, 24)),
     "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", 45, (11, 24)),
 }
+# Prices for the nightly spending estimate (USD). X: docs.x.com/x-api/getting-started/pricing. Claude Sonnet 5.5: per million tokens.
+X_READ, X_POST, X_POST_URL = 0.005, 0.015, 0.200
+CLAUDE_IN, CLAUDE_OUT = 2.00, 10.00
 # text in a bot's log -> what it means for you
 SIGNS = [
     (r"spend[- ]cap", "The X API monthly spending cap was reached: nothing can be read from or posted to X until it is raised (X developer console)."),
@@ -226,7 +229,7 @@ def check_bots(now, alerts, state):
     scanned = set(state.get("scanned", []))
     for wf, (label, gap, (h0, h1)) in WORKFLOWS.items():
         try:
-            runs = gh_api("actions/workflows/%s/runs?per_page=6" % wf).get("workflow_runs", [])
+            runs = gh_api("actions/workflows/%s/runs?per_page=12" % wf).get("workflow_runs", [])
         except Exception as e:
             print("could not list runs of", wf, e)
             continue
@@ -239,18 +242,26 @@ def check_bots(now, alerts, state):
         done = [r for r in runs if r.get("status") == "completed"]
         if len(done) >= 2 and all(r.get("conclusion") == "failure" for r in done[:2]):
             alerts.append(("bot:failing:" + wf, "%s failed its last two runs: %s" % (label, done[0].get("html_url"))))
-        for r in done[:2]:
+        for r in done:
             if r["id"] in scanned:
                 continue
             scanned.add(r["id"])
             log = run_log(r["id"])
+            # what this run cost (for the nightly summary): X reads, X posts and link replies, Claude tokens
+            c = state.setdefault("cost", {}).setdefault(str(iso(r["created_at"]).astimezone(ET).date()), {})
+            for a, b in re.findall(r"Claude tokens: (\d+) in / (\d+) out", log):
+                c["tok_in"] = c.get("tok_in", 0) + int(a)
+                c["tok_out"] = c.get("tok_out", 0) + int(b)
+            c["x_reads"] = c.get("x_reads", 0) + sum(int(x) for x in re.findall(r"X posts read: (\d+)", log))
+            c["x_posts"] = c.get("x_posts", 0) + len(re.findall(r" -> ok \d+", log))
+            c["x_replies"] = c.get("x_replies", 0) + len(re.findall(r"reply -> \d+", log))
             for pat, meaning in SIGNS:
                 if re.search(pat, log, re.I):
                     alerts.append(("bot:sign:%s:%s" % (wf, pat), "%s: %s (%s)" % (label, meaning, r.get("html_url"))))
             for m in re.finditer(r"\b((?:ncaa|ushl)_[a-z0-9]+)\s+NEEDS REVIEW\s+(.+)", log):
                 alerts.append(("review:%s:%s" % (m.group(1), now.date()), "%s: lineup found but not put on the site (%s). It needs a person to check it."
                                % (m.group(1), m.group(2).strip()[:120])))
-    state["scanned"] = sorted(scanned)[-200:]
+    state["scanned"] = sorted(scanned)[-600:]
 
 
 # ---------------------------------------------------------------- output
@@ -285,6 +296,15 @@ def main(argv):
                 lines.append("")
         else:
             lines += ["No games were recorded for this day.", ""]
+        c = state.get("cost", {}).get(str(day), {})
+        xr, xp, xu = c.get("x_reads", 0) * X_READ, c.get("x_posts", 0) * X_POST, c.get("x_replies", 0) * X_POST_URL
+        ci, co = c.get("tok_in", 0) / 1e6 * CLAUDE_IN, c.get("tok_out", 0) / 1e6 * CLAUDE_OUT
+        lines += ["### Spending (estimated from the bots' logs)",
+                  "- **X: $%.2f**: %d lineup posts ($%.2f), %d link replies ($%.2f), %d team posts read ($%.2f)"
+                  % (xr + xp + xu, c.get("x_posts", 0), xp, c.get("x_replies", 0), xu, c.get("x_reads", 0), xr),
+                  "- **Claude: $%.2f**: %s tokens in, %s tokens out (reading lineup graphics)" % (ci + co, format(c.get("tok_in", 0), ","), format(c.get("tok_out", 0), ",")),
+                  "- **Total: $%.2f**" % (xr + xp + xu + ci + co),
+                  "", "Actual charges are in the X developer console and the Claude console.", ""]
         lines.append("### Problems reported during the day")
         lines += ["- %s %s" % (x["t"], x["msg"]) for x in log] or ["- none"]
         write_issue("Lineup watchdog: nightly summary for %s" % day.strftime("%b %-d"), "\n".join(lines) + "\n")
@@ -324,6 +344,7 @@ def main(argv):
     state["first_unposted"] = {k: v for k, v in state.get("first_unposted", {}).items() if datetime.datetime.fromisoformat(v) > cut}
     state["log"] = [x for x in state.get("log", []) if x["day"] >= str(cut.date())]
     state["games"] = {k: v for k, v in gm.items() if v["day"] >= str(cut.date())}
+    state["cost"] = {k: v for k, v in state.get("cost", {}).items() if k >= str(cut.date())}
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=1)
 
