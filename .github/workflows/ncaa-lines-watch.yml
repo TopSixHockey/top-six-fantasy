@@ -57,7 +57,9 @@ jobs:
           python-version: "3.12"
       - uses: actions/cache@v4
         with:
-          path: lineups/watch_state.json
+          path: |
+            lineups/watch_state.json
+            lineups/read_cache.json
           key: watch-state-${{ github.run_id }}
           restore-keys: watch-state-
       - name: Read lineup posts (dry run)
