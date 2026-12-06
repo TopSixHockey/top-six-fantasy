@@ -1,4 +1,202 @@
 {
+ "disc:qmjhl": 1796584966.037523,
+ "disc:qmjhl:done": [
+  "2026-10-23|Stefano Pietrantonio",
+  "2026-10-31|PJ Fagan",
+  "2026-11-05|Alexis Mathieu",
+  "2026-11-20|Teddy Drury",
+  "2026-11-22|Cohen Paquet",
+  "2026-11-27|Rafael Cloutier",
+  "2026-11-27|William Manchuso",
+  "2026-11-29|Mathieu Perron",
+  "2026-12-03|Ilya Kolmakov"
+ ],
+ "disc:qmjhl:rows": [
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "One game (Unsportsmanlike conduct. Inappropriate gesture)",
+   "games": 1,
+   "key": "qmjhl_victoriaville",
+   "name": "Simon Olivier"
+  },
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "2 games (Attempt to injure)",
+   "games": 2,
+   "key": "qmjhl_valdor",
+   "name": "Mathias Bourque"
+  },
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "3 games (Aggressor. Accumulation of code 2.2 (Fight))",
+   "games": 3,
+   "key": "qmjhl_valdor",
+   "name": "Maxim Leblanc"
+  },
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "2 games (Leaving the bench with the purpose of participating in an altercation)",
+   "games": 2,
+   "key": "qmjhl_gatineau",
+   "name": "Benson Hirst"
+  },
+  {
+   "after": "2026-12-04",
+   "date": "2026-12-03",
+   "desc": "One game (Cross checking)",
+   "games": 1,
+   "key": "qmjhl_sherbrooke",
+   "name": "Ilya Kolmakov"
+  },
+  {
+   "after": "2026-11-30",
+   "date": "2026-11-29",
+   "desc": "One game (Accumulation of code 2.2 (Fight))",
+   "games": 1,
+   "key": "qmjhl_victoriaville",
+   "name": "Mathieu Perron"
+  },
+  {
+   "after": "2026-11-28",
+   "date": "2026-11-27",
+   "desc": "One game (Taking off helmet (Fight))",
+   "games": 1,
+   "key": "qmjhl_moncton",
+   "name": "William Manchuso"
+  },
+  {
+   "after": "2026-11-28",
+   "date": "2026-11-27",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "qmjhl_rimouski",
+   "name": "Rafael Cloutier"
+  },
+  {
+   "after": "2026-11-23",
+   "date": "2026-11-22",
+   "desc": "2 games (Kneeing)",
+   "games": 2,
+   "key": "qmjhl_moncton",
+   "name": "Wyatt Blace"
+  },
+  {
+   "after": "2026-11-23",
+   "date": "2026-11-22",
+   "desc": "One game (Accumulation of code 2.2 (Fight))",
+   "games": 1,
+   "key": "qmjhl_victoriaville",
+   "name": "Cohen Paquet"
+  },
+  {
+   "after": "2026-11-21",
+   "date": "2026-11-20",
+   "desc": "One game (Accumulation of code 2.2 (Fight))",
+   "games": 1,
+   "key": "qmjhl_rimouski",
+   "name": "Teddy Drury"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "qmjhl_valdor",
+   "name": "Maxim Leblanc"
+  },
+  {
+   "after": "2026-11-06",
+   "date": "2026-11-05",
+   "desc": "One game (Kneeing)",
+   "games": 1,
+   "key": "qmjhl_newfoundland",
+   "name": "Alexis Mathieu"
+  },
+  {
+   "after": "2026-11-01",
+   "date": "2026-10-31",
+   "desc": "3 games (Boarding)",
+   "games": 3,
+   "key": "qmjhl_blainville",
+   "name": "PJ Fagan"
+  },
+  {
+   "after": "2026-10-24",
+   "date": "2026-10-23",
+   "desc": "2 games (Boarding)",
+   "games": 2,
+   "key": "qmjhl_blainville",
+   "name": "Stefano Pietrantonio"
+  },
+  {
+   "after": "2026-10-17",
+   "date": "2026-10-16",
+   "desc": "5 games (Inappropriate language)",
+   "games": 5,
+   "key": "qmjhl_shawinigan",
+   "name": "Petr Novozhilov"
+  },
+  {
+   "after": "2026-10-17",
+   "date": "2026-10-16",
+   "desc": "3 games (Cross checking)",
+   "games": 3,
+   "key": "qmjhl_blainville",
+   "name": "PJ Fagen"
+  },
+  {
+   "after": "2026-10-08",
+   "date": "2026-10-07",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "qmjhl_newfoundland",
+   "name": "Benjamin Girard"
+  },
+  {
+   "after": "2026-10-05",
+   "date": "2026-10-04",
+   "desc": "3 games (Aggressor. Fight in the final five minutes of a game with a two goal difference)",
+   "games": 3,
+   "key": "qmjhl_blainville",
+   "name": "Giovanni Collin"
+  },
+  {
+   "after": "2026-10-02",
+   "date": "2026-10-01",
+   "desc": "One game (Fight in the final five minutes of a game with a two goal difference)",
+   "games": 1,
+   "key": "qmjhl_chicoutimi",
+   "name": "Tobias Tilley"
+  },
+  {
+   "after": "2026-10-02",
+   "date": "2026-10-01",
+   "desc": "One game (Fight in the final five minutes of a game with a two goal difference)",
+   "games": 1,
+   "key": "qmjhl_charlottetown",
+   "name": "Cameron Haye"
+  },
+  {
+   "after": "2026-10-01",
+   "date": "2026-09-30",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "qmjhl_charlottetown",
+   "name": "Anthony Flanagan"
+  },
+  {
+   "after": "2026-09-28",
+   "date": "2026-09-27",
+   "desc": "5 games (Inappropriate language)",
+   "games": 5,
+   "key": "qmjhl_quebec",
+   "name": "Freddy Meyer"
+  }
+ ],
  "disc:whl": 1796582333.692317,
  "disc:whl:done": [
   "2026-10-24|Avery Laliberte",
