@@ -1,1 +1,274 @@
-[]
+[
+ {
+  "id": "whl:1023394:home",
+  "lg": "whl",
+  "key": "whl_wenatchee",
+  "team": "Wenatchee Wild",
+  "opp": "Vancouver Giants",
+  "vsat": "vs",
+  "start": "2026-12-06T19:00:00-05:00",
+  "local": "2026-12-06T16:00:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      15,
+      "Levi",
+      "Benson"
+     ],
+     [
+      22,
+      "Ty",
+      "Coupland"
+     ],
+     [
+      8,
+      "Rui",
+      "Han"
+     ]
+    ],
+    [
+     [
+      13,
+      "Mathias",
+      "Silaban"
+     ],
+     [
+      19,
+      "Kalen",
+      "Miles"
+     ],
+     [
+      23,
+      "Nolan",
+      "Caffey"
+     ]
+    ],
+    [
+     [
+      25,
+      "Grady",
+      "Wedman"
+     ],
+     [
+      14,
+      "Jake",
+      "Mintenko"
+     ],
+     [
+      6,
+      "Zane",
+      "Torre"
+     ]
+    ],
+    [
+     [
+      27,
+      "Caden",
+      "Leibel"
+     ],
+     [
+      20,
+      "Alexandre",
+      "Andre"
+     ],
+     [
+      12,
+      "Riley",
+      "Brown"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Tate",
+      "Hardacre"
+     ],
+     [
+      21,
+      "Darian",
+      "Rolsing"
+     ]
+    ],
+    [
+     [
+      16,
+      "Michal",
+      "Capos"
+     ],
+     [
+      29,
+      "Isaac",
+      "Poll"
+     ]
+    ],
+    [
+     [
+      7,
+      "Daniel",
+      "Vaillant"
+     ],
+     [
+      11,
+      "Drew",
+      "Smith"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Tobias",
+     "Tvrznik"
+    ],
+    [
+     35,
+     "Carsten",
+     "Leyerzapf"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T17:03:33.436302-05:00"
+ },
+ {
+  "id": "whl:1023394:away",
+  "lg": "whl",
+  "key": "whl_vancouver",
+  "team": "Vancouver Giants",
+  "opp": "Wenatchee Wild",
+  "vsat": "at",
+  "start": "2026-12-06T19:00:00-05:00",
+  "local": "2026-12-06T16:00:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      17,
+      "Cam",
+      "Parr"
+     ],
+     [
+      20,
+      "Jakob",
+      "Oreskovic"
+     ],
+     [
+      27,
+      "Mathis",
+      "Preston"
+     ]
+    ],
+    [
+     [
+      13,
+      "Tobias",
+      "Tomik"
+     ],
+     [
+      16,
+      "Blake",
+      "Chorney"
+     ],
+     [
+      43,
+      "Brogan",
+      "McNeil"
+     ]
+    ],
+    [
+     [
+      34,
+      "Dennis",
+      "Emesibe"
+     ],
+     [
+      29,
+      "Sam",
+      "Charko"
+     ],
+     [
+      22,
+      "Joe",
+      "Iginla"
+     ]
+    ],
+    [
+     "h",
+     [
+      36,
+      "Drew",
+      "Wilkinson"
+     ],
+     [
+      25,
+      "Gleb",
+      "Semenov"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      8,
+      "Derek",
+      "Thurston"
+     ],
+     [
+      6,
+      "Lance",
+      "McCloskey"
+     ]
+    ],
+    [
+     [
+      7,
+      "Kaleb",
+      "Hartmann"
+     ],
+     [
+      2,
+      "Sullivan",
+      "Humeniuk"
+     ]
+    ],
+    [
+     [
+      23,
+      "Crosby",
+      "Mateychuk"
+     ],
+     [
+      28,
+      "Tyson",
+      "Moss"
+     ]
+    ],
+    [
+     [
+      14,
+      "Nolen",
+      "Miller"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Burke",
+     "Hood"
+    ],
+    [
+     31,
+     "Oliver",
+     "Bryks"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T17:03:33.436302-05:00"
+ }
+]
