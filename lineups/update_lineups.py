@@ -508,6 +508,31 @@ def parse_whl_discipline(html):
         rows.append({"date": iso, "name": name, "key": key, "games": n, "desc": desc})
     return rows
 
+QMJHL_DISC_URL = "https://chl.ca/lhjmq/en/suspension-and-fines-2026-27/"
+
+def parse_qmjhl_discipline(html):
+    """QMJHL suspensions & fines table -> [{date, after, name, key, games, desc}] (fines without games are skipped).
+    The date there is the game the incident happened in, so a game counts as 'back' only from the next day on."""
+    import html as H
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S | re.I):
+        cell = {}
+        for lab, td in re.findall(r'<td[^>]*data-label="([^"]*)"[^>]*>(.*?)</td>', tr, re.S | re.I):
+            cell[H.unescape(lab)] = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", td)).replace("\xa0", " ")).strip()
+        get_ = lambda part: next((v for k, v in cell.items() if part in k), "")
+        d, team, name, n = get_("Game date"), get_("Team involved"), get_("Name of the player"), get_("games suspended")
+        desc = get_("Wording of the decision")
+        m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})$", d)
+        if not (m and name and n.isdigit() and int(n) > 0): continue
+        key = team_key(team, "qmjhl")
+        if not key: continue
+        try: gd = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError: continue
+        k = int(n)
+        rows.append({"date": gd.isoformat(), "after": (gd + datetime.timedelta(days=1)).isoformat(), "name": name, "key": key,
+                     "games": k, "desc": f"{'One game' if k == 1 else str(k) + ' games'}" + (f" ({desc.rstrip('.')})" if desc else "")})
+    return rows
+
 def _nrm(x):
     import unicodedata
     return re.sub(r"[^a-z]+", " ", unicodedata.normalize("NFD", x).encode("ascii", "ignore").decode().lower()).strip()
@@ -525,36 +550,41 @@ def lineup_info(src, key):
     dressed = blk.split("\n  S:")[0]
     return d, {_nrm(f + " " + l) for f, l in re.findall(r'\[\d+,"([^"]*)","([^"]*)"', dressed)}
 
-def whl_discipline(src, state, now, games):
-    """Active WHL suspensions, by team. A player listed on the discipline page counts as suspended until he has
-    dressed for one game on/after the announcement (seen in his team's posted lineup), or his team has played
+DISC = {"whl": (WHL_DISC_URL, parse_whl_discipline), "qmjhl": (QMJHL_DISC_URL, parse_qmjhl_discipline)}
+
+def league_discipline(lg, src, state, now, games):
+    """Active suspensions for the WHL / QMJHL, by team. A player listed on the league's discipline page counts as
+    suspended until he has dressed for one game after it (seen in his team's posted lineup), or his team has played
     clearly more games than the suspension length since then, or 45 days have passed."""
-    if now.timestamp() - state.get("disc:whl", 0) >= DISC_EVERY_H * 3600:
+    url, parse = DISC[lg]
+    if now.timestamp() - state.get("disc:" + lg, 0) >= DISC_EVERY_H * 3600:
         try:
-            rows = parse_whl_discipline(get(WHL_DISC_URL))
-            if rows: state["disc:whl:rows"] = rows; state["disc:whl"] = now.timestamp()
-            else: print("whl discipline: nothing parsed")
+            rows = parse(get(url))
+            if rows: state[f"disc:{lg}:rows"] = rows; state["disc:" + lg] = now.timestamp()
+            else: print(lg, "discipline: nothing parsed")
         except Exception as e:
-            print("whl discipline fetch failed:", e)
-    rows = state.get("disc:whl:rows") or []
-    done = set(state.get("disc:whl:done") or [])
+            print(lg, "discipline fetch failed:", e)
+    rows = state.get(f"disc:{lg}:rows") or []
+    done = set(state.get(f"disc:{lg}:done") or [])
     out = {}
     for r in rows:
         rid = r["date"] + "|" + r["name"]
         if rid in done: continue
-        sd = datetime.date.fromisoformat(r["date"])
+        after = r.get("after", r["date"])                      # first date a game can count as "back in the lineup"
+        sd = datetime.date.fromisoformat(after)
         if (now.date() - sd).days > 45: continue
         gd, dressed = lineup_info(src, r["key"])
         if gd and gd >= sd and _nrm(r["name"]) in dressed:          # back in the lineup -> suspension served
-            done.add(rid); print("whl suspension served:", r["name"]); continue
+            done.add(rid); print(lg, "suspension served:", r["name"]); continue
         if games is not None:
-            played = sum(1 for g in games if g.get("date_played", "") >= r["date"] and g["date_played"] <= str(now.date())
+            played = sum(1 for g in games if g.get("date_played", "") >= after and g["date_played"] <= str(now.date())
                          and (g.get("final") == "1" or g["date_played"] < str(now.date()))
-                         and r["key"] in (team_key(g["home_team_name"], "whl"), team_key(g["visiting_team_name"], "whl")))
+                         and r["key"] in (team_key(g["home_team_name"], lg), team_key(g["visiting_team_name"], lg)))
             if played > r["games"] + 2: continue
         first, _, last = r["name"].partition(" ")
+        if any(_nrm(e[0] + " " + e[1]) == _nrm(r["name"]) for e in out.get(r["key"], [])): continue
         out.setdefault(r["key"], []).append([first, last, "", r["desc"], "", None])
-    state["disc:whl:done"] = sorted(done)
+    state[f"disc:{lg}:done"] = sorted(done)
     return out
 
 # ------------------------------------------------------------------- the run
@@ -595,7 +625,7 @@ def main():
     src = open(INDEX, encoding="utf-8").read()
     sched_out, changed, cache = {}, False, {}
     new_posts = []
-    whl_games = None
+    lg_games = {}
     src, ch0 = refresh_injuries(src, state, now)
     changed = changed or ch0
     for lg, cfg in LEAGUES.items():
@@ -603,7 +633,7 @@ def main():
             games = feed(cfg["client"], "schedule", season_id=cfg["season"], team_id=0, league_id=cfg["league_id"])["Schedule"]
         except Exception as e:
             print(lg, "schedule fetch failed:", e); continue
-        if lg == "whl": whl_games = games
+        lg_games[lg] = games
         # tomorrow's times (anticipation)
         sched_out[lg] = [{"id": g["game_id"], "time": g["schedule_time"][:5], "et": game_start(g).astimezone(ET).strftime("%H:%M"),
                           "home": g["home_team_name"], "away": g["visiting_team_name"]}
@@ -690,11 +720,12 @@ def main():
                                       "vsat": vsat, "start": start.astimezone(ET).isoformat(),
                                       "local": local_stamp(g), "zone": g.get("timezone") or "",
                                       "entry": ent, "queued": now.isoformat()})
-    try:
-        src, ch = update_susp(src, "whl", "", whl_discipline(src, state, now, whl_games), WHL_DISC_URL)
-        if ch: print("whl suspensions updated"); changed = True
-    except Exception as e:
-        print("whl suspensions failed:", e)
+    for lg in DISC:
+        try:
+            src, ch = update_susp(src, lg, "", league_discipline(lg, src, state, now, lg_games.get(lg)), DISC[lg][0])
+            if ch: print(lg, "suspensions updated"); changed = True
+        except Exception as e:
+            print(lg, "suspensions failed:", e)
     if new_posts:
         try:
             q = json.load(open(XQUEUE)) if os.path.exists(XQUEUE) else []
