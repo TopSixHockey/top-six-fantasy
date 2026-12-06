@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
     paths: [index.html]
+  schedule:
+    - cron: "*/15 15-23,0-5 * * *"   # retries posts held back until their puck-drop time can be found
   workflow_dispatch:
     inputs:
       ncaa_test_team:
@@ -17,6 +19,10 @@ on:
         description: "Post this NCAA team's current lineup now, even if it was already posted (for example ncaa_michigan)."
         default: ""
         type: string
+      check_times:
+        description: "Only print the puck-drop time found for each of today's teams (posts nothing)."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,10 +48,12 @@ jobs:
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           NCAA_TEST: ${{ github.event.inputs.ncaa_test_team }}
           NCAA_FORCE: ${{ github.event.inputs.ncaa_force_team }}
+          CHECK_TIMES: ${{ github.event.inputs.check_times }}
         run: |
           [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core)
           python -c "import PIL" 2>/dev/null || pip install --quiet pillow
           python -c "import playwright" 2>/dev/null || pip install --quiet playwright
+          if [ "$CHECK_TIMES" = "true" ]; then python lineups/post_ncaa.py --check-times; exit $?; fi
           if [ -n "$NCAA_TEST" ]; then python lineups/post_ncaa.py --test "$NCAA_TEST"; exit $?; fi
           if [ -n "$NCAA_FORCE" ]; then python lineups/post_ncaa.py --force "$NCAA_FORCE"; else python lineups/post_ncaa.py; fi
           git config user.name "Top Six Hockey bot"
