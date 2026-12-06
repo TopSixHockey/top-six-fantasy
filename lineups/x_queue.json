@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29283:home",
+  "lg": "ohl",
+  "key": "ottawa",
+  "team": "Ottawa 67's",
+  "opp": "Flint Firebirds",
+  "vsat": "vs",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Spencer",
+      "Bowes"
+     ],
+     [
+      10,
+      "Nic",
+      "Whitehead"
+     ],
+     [
+      21,
+      "Matthew",
+      "Manza"
+     ]
+    ],
+    [
+     [
+      16,
+      "Chase",
+      "Yanni"
+     ],
+     [
+      11,
+      "Reid",
+      "Hayes"
+     ],
+     [
+      20,
+      "Lucas",
+      "Balanyk"
+     ]
+    ],
+    [
+     [
+      24,
+      "Teddy",
+      "Spitznagel"
+     ],
+     [
+      25,
+      "Zach",
+      "Houben"
+     ],
+     [
+      17,
+      "Brock",
+      "Chitaroni"
+     ]
+    ],
+    [
+     [
+      36,
+      "Theo",
+      "Avila"
+     ],
+     [
+      18,
+      "Brayden",
+      "Krawczyk"
+     ],
+     [
+      9,
+      "Andrew",
+      "Laurin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      13,
+      "Ondrej",
+      "Ruml"
+     ],
+     [
+      2,
+      "Justin",
+      "Handsor"
+     ]
+    ],
+    [
+     [
+      4,
+      "Kaleb",
+      "Dietsch"
+     ],
+     [
+      19,
+      "Kohyn",
+      "Eshkawkogan"
+     ]
+    ],
+    [
+     [
+      27,
+      "Nolan",
+      "Jackson"
+     ],
+     [
+      22,
+      "Jack",
+      "Johnson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Jaeden",
+     "Nelson"
+    ],
+    [
+     31,
+     "Noah",
+     "LaGambina"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:48:41.634310-05:00"
+ }
+]
