@@ -123,7 +123,13 @@ def _variants(name):
     """The name with and without its last one or two words, so "Augustana Vikings" also matches NCAA.com's "Augustana (SD)"
     and "RPI Engineers" matches "RPI"."""
     w = (name or "").split()
-    return {v for v in (_norm(" ".join(w[:k])) for k in range(max(1, len(w) - 2), len(w) + 1)) if len(v) >= 3}
+    out = {v for v in (_norm(" ".join(w[:k])) for k in range(max(1, len(w) - 2), len(w) + 1)) if len(v) >= 3}
+    return out | {NAME_ALIAS[v] for v in out if v in NAME_ALIAS}
+
+
+# Short names the site uses -> the name NCAA.com uses
+NAME_ALIAS = {"rpi": "rensselaer", "umass": "massachusetts", "unh": "newhampshire", "uconn": "connecticut", "uml": "umasslowell",
+              "und": "northdakota", "umd": "minnesotaduluth", "bu": "bostonu", "bc": "bostoncollege", "liu": "longisland"}
 
 
 def ncaa_time(item):
