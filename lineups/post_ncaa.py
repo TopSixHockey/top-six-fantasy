@@ -86,6 +86,8 @@ HOME_ZONE = {
     "ncaa_bostoncollege": "ET", "ncaa_bostonuniversity": "ET", "ncaa_maine": "ET", "ncaa_umass": "ET", "ncaa_unh": "ET",
     "ncaa_northeastern": "ET", "ncaa_providence": "ET", "ncaa_vermont": "ET",
     "ncaa_quinnipiac": "ET", "ncaa_union": "ET", "ncaa_dartmouth": "ET", "ncaa_clarkson": "ET", "ncaa_rpi": "ET", "ncaa_yale": "ET", "ncaa_princeton": "ET", "ncaa_harvard": "ET", "ncaa_cornell": "ET", "ncaa_stlawrence": "ET", "ncaa_brown": "ET",
+    "ncaa_augustana": "CT", "ncaa_bemidjistate": "CT", "ncaa_minnesotastate": "CT", "ncaa_bowlinggreen": "ET", "ncaa_ferrisstate": "ET",
+    "ncaa_michigantech": "ET", "ncaa_lakesuperiorstate": "ET", "ncaa_northernmichigan": "ET",
 }
 STATE_ZONE = {}
 for _z, _s in {
@@ -114,7 +116,14 @@ def _norm(s):
 NCAA_HASH = "4bcb5e6432fa9da365c0c19af01b1f9015cc7eb5c21e7af2dba308784a166df7"   # NCAA.com scoreboard query (same one ncaa_live.py uses)
 # Rinks outside Eastern time for teams the site does not cover (home team of an away game). Everything else is Eastern.
 OTHER_ZONE = {"airforce": "MT", "alaska": "AKT", "alaskaanchorage": "AKT", "alaskafairbanks": "AKT", "lindenwood": "CT"}
-NAME_KEY = {}   # normalized team name on the site -> team key (filled in by main)
+NAME_KEY = {}   # team name on the site -> team key (filled in by main)
+
+
+def _variants(name):
+    """The name with and without its last one or two words, so "Augustana Vikings" also matches NCAA.com's "Augustana (SD)"
+    and "RPI Engineers" matches "RPI"."""
+    w = (name or "").split()
+    return {v for v in (_norm(" ".join(w[:k])) for k in range(max(1, len(w) - 2), len(w) + 1)) if len(v) >= 3}
 
 
 def ncaa_time(item):
@@ -138,13 +147,13 @@ def ncaa_time(item):
             X.time.sleep(3)
     if not contests:
         return None
-    me, opp = _norm(item["team"]), _norm(item["opp"])
+    me, opp = _variants(item["team"]), _variants(item["opp"])
 
     def names(t):
-        return [n for n in (_norm(t.get(k)) for k in ("nameShort", "nameFull", "seoname")) if len(n) >= 4]
+        return [n for n in (_norm(t.get(k)) for k in ("nameShort", "nameFull", "seoname")) if len(n) >= 3]
 
-    def score(t, want):   # length of the longest name of t that matches want (0 = no match)
-        return max([len(n) for n in names(t) if want and (n in want or want in n)] or [0])
+    def score(t, wants):   # length of the longest name of t that matches one of wants (0 = no match)
+        return max([len(n) for n in names(t) for w in wants if n in w or w in n] or [0])
 
     best = None
     for c in contests:
@@ -165,7 +174,7 @@ def ncaa_time(item):
         if score(home, me) and not score(home, opp):
             lab = HOME_ZONE.get(item["key"])
         else:
-            hits = sorted(((score(home, nm), k) for nm, k in NAME_KEY.items() if k != item["key"]), reverse=True)
+            hits = sorted(((score(home, _variants(nm)), k) for nm, k in NAME_KEY.items() if k != item["key"]), reverse=True)
             if hits and hits[0][0]:
                 lab = HOME_ZONE.get(hits[0][1])
             if not lab:
@@ -328,7 +337,7 @@ def main(argv):
         # Hockey East is public (Dec 5, 2026): its lineups are posted like the other conferences.
         # ECAC is public (Dec 5, 2026): its lineups are posted like the other conferences.
         by_key = {i["key"]: i for i in items}
-        NAME_KEY.update({_norm(i["team"]): i["key"] for i in items})
+        NAME_KEY.update({i["team"]: i["key"] for i in items})
         state = X.load(STATE, None)
         mode = argv[0] if argv else ""
 
