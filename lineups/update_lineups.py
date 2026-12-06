@@ -237,12 +237,14 @@ def parse_qmjhl(text):
         if starter and int(starter.group(1)) in players: players[int(starter.group(1))][3] = True
         scratch = [int(x) for x in re.findall(r"#(\d+)\s+\D", tail)]
         sick = {int(m.group(1)) for m in re.finditer(r"#(\d+)\s+[^#(]*?\(\s*B\s*/\s*I\s*\)", tail)}
+        # suspended scratches: "(S / S)" (suspendu / suspended) or any tag spelling out SUSP
+        sus = {int(m.group(1)) for m in re.finditer(r"#(\d+)\s+[^#(]*?\(\s*(?:S\s*/\s*S|SUSP[^)]*|[^)]*/\s*SUSP[^)]*)\s*\)", tail, re.I)}
         lined = {n for row in F + D for n in row if n is not None}
         # a goalie listed under Scratches is not dressed: leave him out of the goalies and show him as a scratch
         scr = set(scratch)
         gk = [n for n in order if players[n][2] == "G" and n not in scr]
         keep = [n for n in order if n in lined or n in gk]
-        S = [[n, players[n][0], players[n][1]] + (["I"] if n in sick else []) for n in dict.fromkeys(scratch)
+        S = [[n, players[n][0], players[n][1]] + (["I"] if n in sick else ["U"] if n in sus else []) for n in dict.fromkeys(scratch)
              if n in players and n not in keep]
         card = {"players": {n: tuple(players[n]) for n in keep}, "order": keep, "F": F, "D": D, "scratch": S}
         out[name] = card
@@ -337,24 +339,46 @@ def update_cap(src, key, caps, dressed=None, roster=None):
 INJ_URL = {"ohl": "https://chl.ca/ohl/ohl-weekly-report/", "whl": "https://chl.ca/whl/whl-weekly-report/"}
 INJ_EVERY_H = 23    # re-read the weekly reports once a day (23h so the time of day does not drift later)
 
-def parse_injuries_html(html, lg="ohl"):
+MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
+                                       "September", "October", "November", "December"], 1)}
+
+def susp_date(txt, asof):
+    """'Eligible to return on December 4th' + report date -> '2026-12-04' ('' when TBD / unreadable)."""
+    m = re.search(r"([A-Z][a-z]+)\s+(\d{1,2})", txt or "")
+    a = re.search(r"([A-Z][a-z]+) \d{1,2}, (\d{4})", asof or "")
+    if not (m and a and m.group(1) in MONTHS and a.group(1) in MONTHS): return ""
+    y = int(a.group(2)) + (1 if MONTHS[m.group(1)] < MONTHS[a.group(1)] - 6 else 0)
+    try: return datetime.date(y, MONTHS[m.group(1)], int(m.group(2))).isoformat()
+    except ValueError: return ""
+
+def parse_injuries_html(html, lg="ohl", susp=None):
     """OHL weekly-report page -> (as-of text, {team key: [[first,last,pos,injury,status],..]}).
-    Day-to-day players are included (their status says so)."""
+    Day-to-day players are included (their status says so).
+    Suspensions go into `susp` (if given): {team key: [[first,last,pos,detail,return date ISO or ""],..]}."""
     import html as H
     html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
     m = re.search(r"As of ([A-Za-z]+ \d{1,2}, \d{4})", html)
     if not m: return "", {}
     t = re.sub(r"</(li|p|h\d|div|ul)>|<br\s*/?>", "\n", html[m.start():], flags=re.I)
     t = H.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
-    out, key, in_inj = {}, None, False
+    out, key, in_inj, in_sus = {}, None, False, False
     for ln in (x.strip() for x in t.splitlines()):
         if not ln: continue
         if ln.lower().startswith("recent news") or ln.startswith("HEADLINES"): break
         if re.match(r"^[A-Za-z ]+:$", ln):
-            in_inj = ln.lower() == "injuries:"; continue
+            in_inj = ln.lower() == "injuries:"; in_sus = ln.lower() in ("suspensions:", "suspension:"); continue
         if " – " not in ln:
             k = team_key(ln, lg)
-            if k: key, in_inj = k, False
+            if k: key, in_inj, in_sus = k, False, False
+            continue
+        if key and in_sus and susp is not None:
+            f = [x.strip() for x in re.split(r"\s+[–-]\s+", ln.lstrip("*").strip())]
+            if len(f) >= 2:
+                first, _, last = f[0].partition(" ")
+                det = (f[-1] if len(f) >= 4 else "").replace("Eligible to return on", "Eligible to return").strip()
+                det = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", det)
+                if re.search(r"\bTBD\b", det): det = "Return date TBD"
+                susp.setdefault(key, []).append([first, last, f[1], det or "Suspended", susp_date(det, m.group(1))])
             continue
         if not (key and in_inj): continue
         f = [x.strip() for x in re.split(r"\s+[–-]\s+", ln.lstrip("*").strip())]
@@ -367,11 +391,14 @@ def parse_injuries_html(html, lg="ohl"):
 WHL_SECTION = re.compile(r"^\s*(?:(\S.*?)\s{2,})?(Injuries|Injury|Returns?|Deletions?|Additions?|Suspensions?|Changes?)\s+(#.*)?$")
 WHL_ROW = re.compile(r"#(\S+)\s+(.+?),\s*(G|D|F|C|LW|RW),\s*([^,]+),\s*([A-Za-z\- ]+?)\s*$")
 
-def parse_injuries_whl(text):
-    """WHL weekly-report PDF text -> (as-of text, {team key: [[first,last,pos,injury,status,num],..]})."""
+WHL_SUS_ROW = re.compile(r"#(\S+)\s+(.+?),\s*(G|D|F|C|LW|RW)\b\s*,?\s*(.*?)\s*$")
+
+def parse_injuries_whl(text, susp=None):
+    """WHL weekly-report PDF text -> (as-of text, {team key: [[first,last,pos,injury,status,num],..]}).
+    Suspensions go into `susp` (if given): {team key: [[first,last,pos,detail,"",num],..]}."""
     m = re.search(r"([A-Z][a-z]+ \d{1,2}, \d{4})", text)
     asof = m.group(1) if m else ""
-    out, key, in_inj = {}, None, False
+    out, key, in_inj, in_sus = {}, None, False, False
     for ln in text.splitlines():
         if not ln.strip() or "WHL Weekly Report" in ln: continue
         sec = WHL_SECTION.match(ln)
@@ -380,12 +407,21 @@ def parse_injuries_whl(text):
                 k = team_key(sec.group(1), "whl")
                 if k: key = k
             in_inj = sec.group(2) in ("Injuries", "Injury")
+            in_sus = sec.group(2) in ("Suspension", "Suspensions")
             body = sec.group(3)
         else:
             if ln[:1] != " ":                       # a new team's name column
                 k = team_key(re.split(r"\s{2,}", ln.strip())[0], "whl")
-                if k: key, in_inj = k, False
+                if k: key, in_inj, in_sus = k, False, False
             body = ln
+        if key and in_sus and body and susp is not None:
+            r = WHL_SUS_ROW.search(body)
+            if r:
+                first, _, last = r.group(2).partition(" ")
+                det = r.group(4).strip(" ,")
+                susp.setdefault(key, []).append([first, last, r.group(3), (det[:1].upper() + det[1:]) if det else "Suspended", "",
+                                                 int(r.group(1)) if r.group(1).isdigit() else None])
+            continue
         if not (key and in_inj and body): continue
         r = WHL_ROW.search(body)
         if not r: continue
@@ -395,19 +431,29 @@ def parse_injuries_whl(text):
         out.setdefault(key, []).append([first, last, r.group(3), r.group(4).strip().capitalize(), "-".join("to" if w == "to" else w.capitalize() for w in status.split("-")), num])
     return asof, out
 
-def load_injuries(lg):
+def load_injuries(lg, susp=None):
     url = INJ_URL[lg]
     if lg == "ohl":
-        return parse_injuries_html(get(url), lg) + (url,)
+        return parse_injuries_html(get(url), lg, susp) + (url,)
     page = get(url)
     m = re.search(r'href="(https://media\.chl\.ca/[^"]*Weekly-Report[^"]*\.pdf)"', page)
     if not m: return "", {}, url
     text = pdf_text(m.group(1))
     if not text: return "", {}, url
-    return parse_injuries_whl(text) + (m.group(1),)
+    return parse_injuries_whl(text, susp) + (m.group(1),)
 
 def update_inj(src, lg, asof, data, url):
     i = src.index("var INJ = ") + len("var INJ = ")
+    obj, end = json.JSONDecoder().raw_decode(src[i:])
+    new = {"asof": asof, "url": url, "t": data}
+    if obj.get(lg.upper()) == new: return src, False
+    obj[lg.upper()] = new
+    return src[:i] + js(obj) + src[i + end:], True
+
+def update_susp(src, lg, asof, data, url):
+    """Suspensions from the same weekly report -> var SUSP in index.html (the site hides them once the return date arrives)."""
+    if "var SUSP = " not in src: return src, False
+    i = src.index("var SUSP = ") + len("var SUSP = ")
     obj, end = json.JSONDecoder().raw_decode(src[i:])
     new = {"asof": asof, "url": url, "t": data}
     if obj.get(lg.upper()) == new: return src, False
@@ -418,16 +464,19 @@ def refresh_injuries(src, state, now):
     changed = False
     for lg in INJ_URL:
         k = "inj:" + lg
-        if now.timestamp() - state.get(k, 0) < INJ_EVERY_H * 3600: continue
+        if now.timestamp() - state.get(k, 0) < INJ_EVERY_H * 3600 and state.get("susp:" + lg): continue
+        susp = {}
         try:
-            asof, data, url = load_injuries(lg)
+            asof, data, url = load_injuries(lg, susp)
         except Exception as e:
             print("injury report fetch failed:", lg, e); continue
         if not data:
             print("injury report not parsed:", lg); continue
-        state[k] = now.timestamp()
+        state[k] = now.timestamp(); state["susp:" + lg] = True
         src, ch = update_inj(src, lg, asof, data, url)
         if ch: print("injuries updated:", lg, asof); changed = True
+        src, ch = update_susp(src, lg, asof, susp, url)
+        if ch: print("suspensions updated:", lg, asof, sum(len(v) for v in susp.values())); changed = True
     return src, changed
 
 # ------------------------------------------------------------------- the run
