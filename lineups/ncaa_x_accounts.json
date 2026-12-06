@@ -21,7 +21,7 @@
  "ncaa_northeastern": "GoNUmhockey",
  "ncaa_bostonuniversity": "TerrierHockey",
  "ncaa_vermont": "UVMmhockey",
- "ncaa_maine": "mainemhockey",
+ "ncaa_maine": {"handle": "mainemhockey", "backup": "TilRaftersRing"},
  "ncaa_unh": "UNHMHOCKEY",
  "ncaa_bostoncollege": "BC_MHockey",
  "ncaa_umass": "UMassHockey",
