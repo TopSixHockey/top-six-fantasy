@@ -49,6 +49,7 @@ WORKFLOWS = {
 # Prices for the nightly spending estimate (USD). X: docs.x.com/x-api/getting-started/pricing. Claude Sonnet 5.5: per million tokens.
 X_READ, X_POST, X_POST_URL = 0.005, 0.015, 0.200
 CLAUDE_IN, CLAUDE_OUT = 2.00, 10.00
+OPUS_IN, OPUS_OUT = 4.00, 20.00   # second reading of each lineup (Claude Opus 5.5)
 # text in a bot's log -> what it means for you
 SIGNS = [
     (r"spend[- ]cap", "The X API monthly spending cap was reached: nothing can be read from or posted to X until it is raised (X developer console)."),
@@ -252,12 +253,19 @@ def check_bots(now, alerts, state):
             for a, b in re.findall(r"Claude tokens: (\d+) in / (\d+) out", log):
                 c["tok_in"] = c.get("tok_in", 0) + int(a)
                 c["tok_out"] = c.get("tok_out", 0) + int(b)
+            for a, b in re.findall(r"Second-read tokens \([^)]*\): (\d+) in / (\d+) out", log):
+                c["opus_in"] = c.get("opus_in", 0) + int(a)
+                c["opus_out"] = c.get("opus_out", 0) + int(b)
             c["x_reads"] = c.get("x_reads", 0) + sum(int(x) for x in re.findall(r"X posts read: (\d+)", log))
             c["x_posts"] = c.get("x_posts", 0) + len(re.findall(r" -> ok \d+", log))
             c["x_replies"] = c.get("x_replies", 0) + len(re.findall(r"reply -> \d+", log))
             for pat, meaning in SIGNS:
                 if re.search(pat, log, re.I):
                     alerts.append(("bot:sign:%s:%s" % (wf, pat), "%s: %s (%s)" % (label, meaning, r.get("html_url"))))
+            for m in re.finditer(r"SECOND READ MISMATCH ((?:ncaa|ushl)_[a-z0-9]+) \| (.*?) \| (\S*)", log):
+                alerts.append(("second:%s:%s" % (m.group(1), m.group(3) or now.date()),
+                               "%s: a second reading of the lineup graphic (Claude Opus) disagrees with what went on the site: %s. "
+                               "The lineup is already on the site and X; check it against the post: %s" % (m.group(1), m.group(2), m.group(3) or "(no link)")))
             for m in re.finditer(r"\b((?:ncaa|ushl)_[a-z0-9]+)\s+NEEDS REVIEW\s+(.+)", log):
                 alerts.append(("review:%s:%s" % (m.group(1), now.date()), "%s: lineup found but not put on the site (%s). It needs a person to check it."
                                % (m.group(1), m.group(2).strip()[:120])))
@@ -299,10 +307,13 @@ def main(argv):
         c = state.get("cost", {}).get(str(day), {})
         xr, xp, xu = c.get("x_reads", 0) * X_READ, c.get("x_posts", 0) * X_POST, c.get("x_replies", 0) * X_POST_URL
         ci, co = c.get("tok_in", 0) / 1e6 * CLAUDE_IN, c.get("tok_out", 0) / 1e6 * CLAUDE_OUT
+        ci += c.get("opus_in", 0) / 1e6 * OPUS_IN
+        co += c.get("opus_out", 0) / 1e6 * OPUS_OUT
         lines += ["### Spending (estimated from the bots' logs)",
                   "- **X: $%.2f**: %d lineup posts ($%.2f), %d link replies ($%.2f), %d team posts read ($%.2f)"
                   % (xr + xp + xu, c.get("x_posts", 0), xp, c.get("x_replies", 0), xu, c.get("x_reads", 0), xr),
-                  "- **Claude: $%.2f**: %s tokens in, %s tokens out (reading lineup graphics)" % (ci + co, format(c.get("tok_in", 0), ","), format(c.get("tok_out", 0), ",")),
+                  "- **Claude: $%.2f**: reading lineup graphics (%s tokens in, %s out) and second readings by Opus (%s in, %s out)"
+                  % (ci + co, format(c.get("tok_in", 0), ","), format(c.get("tok_out", 0), ","), format(c.get("opus_in", 0), ","), format(c.get("opus_out", 0), ",")),
                   "- **Total: $%.2f**" % (xr + xp + xu + ci + co),
                   "", "Actual charges are in the X developer console and the Claude console.", ""]
         lines.append("### Problems reported during the day")
