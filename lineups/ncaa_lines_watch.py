@@ -128,17 +128,17 @@ def _load_current(html, key):
         if not t:
             return None
         return {"F": [[q for q in g if isinstance(q, list)] for g in t["F"]], "D": t["D"], "G": t["G"], "S": t["S"], "game": t.get("game", ""),
-                "roster": {int(n) for n in t["p"] if str(n).isdigit()}, "fmt": "ushl"}
+                "roster": {int(n) for n in t["p"] if str(n).isdigit()}, "fmt": "ushl", "note": t.get("note", "")}
     i = html.find("var NCHC_DATA = ")
     if i >= 0:
         line = html[i + len("var NCHC_DATA = "):html.index("\n", i)].rstrip().rstrip(";")
         for t in json.loads(line).values():
             if t.get("k") == key:
-                return {"F": t["F"], "D": t["D"], "G": t["G"], "S": t["S"], "game": t.get("game", ""), "roster": {int(r[0]) for r in t["p"]}, "fmt": "nchc"}
+                return {"F": t["F"], "D": t["D"], "G": t["G"], "S": t["S"], "game": t.get("game", ""), "roster": {int(r[0]) for r in t["p"]}, "fmt": "nchc", "note": t.get("note", "")}
     mj = re.search(r'var K = "' + key + r'";\s*\n\s*L\[K\] = (\{.*\});\n[^\n]*\n([^\n]*)\n', html)
     if mj:
         o = json.loads(mj.group(1))
-        return {"F": o["F"], "D": o["D"], "G": o["G"], "S": o.get("S") or [], "game": o.get("game", ""), "roster": {int(x) for x in re.findall(r'\[(\d+),"[A-Z]{1,2}"', mj.group(2))}, "fmt": "b"}
+        return {"F": o["F"], "D": o["D"], "G": o["G"], "S": o.get("S") or [], "game": o.get("game", ""), "roster": {int(x) for x in re.findall(r'\[(\d+),"[A-Z]{1,2}"', mj.group(2))}, "fmt": "b", "note": o.get("note", "")}
     m = re.search(r"\n  L\." + key + r" = \{(.*?)\n  \};", html, re.S)
     if not m:
         return None
@@ -164,6 +164,68 @@ def nums(groups):
 def flat(lu):
     """every player [number, name] in a lineup (F and D are lists of groups; G and S are flat lists)"""
     return [p for grp in (lu.get("F") or []) + (lu.get("D") or []) for p in grp] + list(lu.get("G") or []) + list(lu.get("S") or [])
+
+
+def _nz(s):
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z ]", "", s.lower().replace(".", "")).strip()
+
+
+USHL_FEED = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json&"
+_USHL_ROSTERS = {}
+
+
+def ushl_roster(key):
+    """[(number, first, last)] for a USHL team from the league's own roster feed (the roster the team websites show)."""
+    if key in _USHL_ROSTERS:
+        return _USHL_ROSTERS[key]
+    out = []
+    try:
+        def get(q):
+            req = urllib.request.Request(USHL_FEED + q, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                t = r.read().decode("utf-8", "replace").strip()
+            return json.loads(t[1:-1] if t.startswith("(") else t)["SiteKit"]
+        sid = next(x["season_id"] for x in get("view=seasons")["Seasons"]
+                   if str(x.get("career")) == "1" and str(x.get("playoff")) == "0" and "pre" not in str(x.get("season_name", "")).lower())
+        slug = key[len("ushl_"):]
+        slug = "usahockeyntdp" if "ntdp" in slug else slug
+        team = next((t for t in get("view=teamsbyseason&season_id=%s" % sid)["Teamsbyseason"]
+                     if _nz(t.get("name")).replace(" ", "").startswith(slug)), None)
+        if team:
+            def walk(o):
+                if isinstance(o, list):
+                    for x in o:
+                        walk(x)
+                elif isinstance(o, dict):
+                    if "tp_jersey_number" in o:
+                        if str(o.get("tp_jersey_number", "")).isdigit():
+                            out.append((int(o["tp_jersey_number"]), o.get("first_name", ""), o.get("last_name", "")))
+                    else:
+                        for v in o.values():
+                            walk(v)
+            walk(get("view=roster&season_id=%s&team_id=%s" % (sid, team["id"]))["Roster"])
+    except Exception as e:
+        print("USHL roster lookup failed for", key, str(e)[:80])
+    _USHL_ROSTERS[key] = out
+    return out
+
+
+def fill_scratch_numbers(lu, key):
+    """A scratch listed without a number: take it from the team's roster (USHL league feed); if it is not there either, #0."""
+    for q in lu.get("S") or []:
+        if not (isinstance(q, list) and len(q) > 1) or isinstance(q[0], int):
+            continue
+        nm = _nz(q[1])
+        ros = ushl_roster(key) if key.startswith("ushl_") else []
+        hit = [n for n, f, l in ros if _nz("%s %s" % (f, l)) == nm]
+        if not hit and nm:
+            last = nm.split(" ")[-1]
+            hit = [n for n, f, l in ros if _nz(l) == last]
+            if len(hit) > 1 and " " in nm:
+                hit = [n for n, f, l in ros if _nz(l) == last and _nz(f).startswith(nm.split(" ")[0])]
+        q[0] = hit[0] if len(hit) == 1 else 0
 
 
 # ---------- writing lines into index.html (used only with --apply) ----------
@@ -294,6 +356,8 @@ def apply_changes(html, cands, today):
             F = [[None, g[0], None] if len(g) == 1 else g for g in F]   # a lone 13th forward sits in the centre of a fifth line
             game = "Last game: <b>%s %s</b> \u00b7 %s" % (lu["home_away"], lu["opponent"], fmt_date(pdt))
             note = "Lines are from the team's lineup post on X for the %s game %s %s." % (fmt_date(pdt)[:-6], lu["home_away"], lu["opponent"])
+            if c.get("src"):   # read from the team's backup account
+                note = "Lines are from @%s's lineup post on X for the %s game %s %s (not the team's own account)." % (c["src"], fmt_date(pdt)[:-6], lu["home_away"], lu["opponent"])
             cap = {}
             if lu.get("C") is not None:
                 cap[str(lu["C"])] = "C"
@@ -347,7 +411,7 @@ def check(lu, key=""):
         ns = [p[0] for p in flat(lu)]
         if any(not isinstance(n, int) for n in ns):
             bad.append("a jersey number is missing or unreadable")
-        elif len(set(ns)) != len(ns):
+        elif len(set(n for n in ns if n != 0)) != len([n for n in ns if n != 0]):   # several #0 scratches are fine
             bad.append("a jersey number appears twice")
     except (TypeError, IndexError, KeyError):
         bad.append("the result is not in the expected shape")
@@ -424,16 +488,25 @@ def main():
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
+    sources = []   # (team key, account, is_backup): each team's own account first, then its backup account if it has one
     for key, cfg in acc.items():
+        sources.append((key, cfg, False))
+        if isinstance(cfg, dict) and cfg.get("backup"):
+            sources.append((key, {"handle": cfg["backup"]}, True))
+    official_found = set()   # teams whose own account had a lineup in this run (their backup account is then not read)
+    for key, cfg, backup in sources:
         handle, tx = (cfg, None) if isinstance(cfg, str) else (cfg["handle"], cfg.get("extra"))
         if tx and not tx.lstrip().startswith("-"): tx = None   # keyword filters hid lineup posts that used other words; only exclusions (e.g. "-final") are kept
         ntdp = None if isinstance(cfg, str) else cfg.get("ntdp")  # the NTDP account posts lines for both its U17 and U18 teams
-        row = {"team": key, "handle": handle, "status": "", "detail": ""}
+        row = {"team": key, "handle": handle, "backup": backup, "status": "", "detail": ""}
         rep.append(row)
         try:
             cur = load_current(html, key)
             if not cur:
                 row["status"], row["detail"] = "ERROR", "team not found in index.html"
+                continue
+            if backup and key in official_found:
+                row["status"], row["detail"] = "skipped", "the team's own account had the lineup"
                 continue
             ck = (handle, a.extra or tx or DEFAULT_EXTRA, not isinstance(cfg, str) and bool(cfg.get("replies")))
             row["_ck"] = list(ck)
@@ -466,8 +539,7 @@ def main():
                         try:
                             fill_numbers(lu, cur)
                             normalize(lu, key)
-                            # a scratch listed without a number (and not on the site) is left out instead of holding up the whole lineup
-                            lu["S"] = [q for q in (lu.get("S") or []) if isinstance(q, list) and q and isinstance(q[0], int)]
+                            fill_scratch_numbers(lu, key)   # a scratch with no number: the team's roster, otherwise #0
                         except Exception:
                             pass
                         row["post"] = "https://x.com/%s/status/%s" % (handle, p["id"])
@@ -489,11 +561,13 @@ def main():
                                 diffs.append("goalies")
                             if lu.get("S") and {p2[0] for p2 in lu["S"]} != {p2[0] for p2 in cur["S"]}:
                                 diffs.append("scratches")
-                            new = sorted({p2[0] for p2 in flat(lu)} - cur["roster"]) if cur["roster"] else []
+                            new = sorted({p2[0] for p2 in flat(dict(lu, S=[]))} - cur["roster"]) if cur["roster"] else []   # scratches are not checked
                             row["new_numbers"] = new
                             row.pop("raw", None)
                             cd = parse_game_date(cur["game"])
                             new_game = bool(cd) and pdate(p["created"]) > cd   # same lines as the site, but posted for a newer game: still update the game line (and post it)
+                            if backup and cd and pdate(p["created"]) <= cd and "team's lineup post" in (cur.get("note") or ""):
+                                diffs, new_game = [], False   # the team's own lines for this game are already on the site: they win
                             row["status"] = "CHANGED" if (diffs or new_game) else "unchanged"
                             row["detail"] = ("differs in: " + ", ".join(diffs)) if diffs else ("same lines, new game" if new_game else "matches the site")
                             if new:
@@ -501,7 +575,7 @@ def main():
                             row["lineup"] = {k: lu.get(k) for k in ("F", "D", "G", "S", "C", "A")}
                             row["current_game"] = cur["game"]
                             if diffs or new_game:
-                                cands[key] = {"lu": lu, "cur": cur, "date": pdate(p["created"]), "row": row}
+                                cands[key] = {"lu": lu, "cur": cur, "date": pdate(p["created"]), "row": row, "src": handle if backup else None}
                             break
                 if row["status"] in ("CHANGED", "unchanged"):
                     break
@@ -510,7 +584,9 @@ def main():
                 row["detail"] = "read %d photo(s), none was a lineup (saw: %s)" % (seen, "; ".join(str(x) for x in row.get("saw", [])))
         except Exception as e:
             row["status"], row["detail"] = "ERROR", str(e)[:300]
-        print("%-24s %-14s %s" % (key, row["status"], row["detail"]))
+        if not backup and row["status"] in ("CHANGED", "unchanged"):
+            official_found.add(key)
+        print("%-24s %-14s %s" % (key + (" (backup @%s)" % handle if backup else ""), row["status"], row["detail"]))
     print("\nPhotos read: %d, Claude tokens: %d in / %d out" % (nimg, tin, tout))
     print("X posts read: %d" % sum(v[1].get("posts", 0) for v in cache.values()))   # for the watchdog's daily cost estimate
     applied = set()
