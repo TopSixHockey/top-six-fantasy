@@ -191,7 +191,7 @@ def main():
         if not dry:
             out = src[:m.start(2)] + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + src[m.end(2):]
             if out != src:
-                open(U.INDEX, "w", encoding="utf-8").write(out)
+                open(U.INDEX, "w", encoding="utf-8", newline="\r\n" if b"\r\n" in open(U.INDEX, "rb").read(4096) else "\n").write(out)   # keep the page's own line endings
     text = "\n".join(log) + "\n"
     open(REPORT, "w", encoding="utf-8").write(text)
     print(text)

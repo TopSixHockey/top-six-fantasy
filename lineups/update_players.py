@@ -338,7 +338,7 @@ def main():
         return
     out = src[:i] + U.js(PL) + src[end:]
     if out != src:
-        open(U.INDEX, "w", encoding="utf-8").write(out)
+        open(U.INDEX, "w", encoding="utf-8", newline="\r\n" if b"\r\n" in open(U.INDEX, "rb").read(4096) else "\n").write(out)   # keep the page's own line endings
     if done_full:
         state["players_full"] = now.isoformat()
         json.dump(state, open(U.STATE, "w"), indent=1, sort_keys=True)

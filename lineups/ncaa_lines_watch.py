@@ -626,7 +626,7 @@ def main():
         applied = set(done)
         print("\nApplied to index.html: %s" % (", ".join(done) or "nothing"))
         if done:
-            open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(new_html)
+            open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\r\n" if b"\r\n" in open(os.path.join(ROOT, "index.html"), "rb").read(4096) else "\n").write(new_html)   # keep the page's own line endings
             open(os.path.join(HERE, "_pr_body.md"), "w", encoding="utf-8").write(text)
         smp = os.environ.get("GITHUB_STEP_SUMMARY")
         if smp:

@@ -94,7 +94,7 @@ def main():
         i = src.rindex("</body>")
         new = src[:i] + blk + src[i:]
     if new != src:
-        open(INDEX, "w", encoding="utf-8").write(new); print("seo: lineup text refreshed")
+        open(INDEX, "w", encoding="utf-8", newline="\r\n" if b"\r\n" in open(INDEX, "rb").read(4096) else "\n").write(new); print("seo: lineup text refreshed")
     else: print("seo: no change")
 
 if __name__ == "__main__":

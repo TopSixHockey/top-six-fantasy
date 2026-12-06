@@ -571,7 +571,7 @@ def main():
         json.dump(q, open(XQUEUE, "w"), ensure_ascii=False, indent=1)
     json.dump(sched_out, open(SCHED, "w"), indent=1, sort_keys=True)
     json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
-    if changed: open(INDEX, "w", encoding="utf-8").write(src)
+    if changed: open(INDEX, "w", encoding="utf-8", newline="\r\n" if b"\r\n" in open(INDEX, "rb").read(4096) else "\n").write(src)   # keep the page's own line endings
 
 if __name__ == "__main__":
     main()
