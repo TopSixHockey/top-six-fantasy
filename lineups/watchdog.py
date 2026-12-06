@@ -47,7 +47,7 @@ WORKFLOWS = {
     "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", 45, (11, 24)),
 }
 # Prices for the nightly spending estimate (USD). X: docs.x.com/x-api/getting-started/pricing. Claude Sonnet 5.5: per million tokens.
-X_READ, X_POST, X_POST_URL = 0.005, 0.015, 0.200
+X_READ, X_POST, X_POST_URL = 0.005, 0.025, 0.025   # this account is billed $0.015 + $0.01 per post (replies too); reads $0.005 per post or image
 CLAUDE_IN, CLAUDE_OUT = 2.00, 10.00
 OPUS_IN, OPUS_OUT = 4.00, 20.00   # second reading of each lineup (Claude Opus 5.5)
 # text in a bot's log -> what it means for you
@@ -121,6 +121,19 @@ def ncseo(src):
     """site key -> NCAA.com slug, from the page's own NCSEO map (the same one the live scores use)."""
     m = re.search(r"var NCSEO = \{([^}]*)\}", src)
     return dict(re.findall(r'(ncaa_[a-z0-9]+): "([^"]+)"', m.group(1))) if m else {}
+
+
+def usd_cad():
+    """(rate, date) of the Bank of Canada's latest USD/CAD rate, or (None, None)."""
+    try:
+        req = urllib.request.Request("https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1",
+                                     headers={"User-Agent": "TopSixHockey-watchdog (topsixhockey.ca)", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            o = json.loads(r.read())["observations"][-1]
+        return float(o["FXUSDCAD"]["v"]), o["d"]
+    except Exception as e:
+        print("USD/CAD rate lookup failed:", e)
+        return None, None
 
 
 def gh_api(path):
@@ -256,7 +269,7 @@ def check_bots(now, alerts, state):
             for a, b in re.findall(r"Second-read tokens \([^)]*\): (\d+) in / (\d+) out", log):
                 c["opus_in"] = c.get("opus_in", 0) + int(a)
                 c["opus_out"] = c.get("opus_out", 0) + int(b)
-            c["x_reads"] = c.get("x_reads", 0) + sum(int(x) for x in re.findall(r"X posts read: (\d+)", log))
+            c["x_reads"] = c.get("x_reads", 0) + sum(int(x) for x in re.findall(r"X (?:posts|media) read: (\d+)", log))
             c["x_posts"] = c.get("x_posts", 0) + len(re.findall(r" -> ok \d+", log))
             c["x_replies"] = c.get("x_replies", 0) + len(re.findall(r"reply -> \d+", log))
             for pat, meaning in SIGNS:
@@ -309,13 +322,16 @@ def main(argv):
         ci, co = c.get("tok_in", 0) / 1e6 * CLAUDE_IN, c.get("tok_out", 0) / 1e6 * CLAUDE_OUT
         ci += c.get("opus_in", 0) / 1e6 * OPUS_IN
         co += c.get("opus_out", 0) / 1e6 * OPUS_OUT
+        rate, rdate = usd_cad()
+        cur, fx = ("C$", rate) if rate else ("US$", 1.0)   # amounts in Canadian dollars (both services bill in US dollars)
         lines += ["### Spending (estimated from the bots' logs)",
-                  "- **X: $%.2f**: %d lineup posts ($%.2f), %d link replies ($%.2f), %d team posts read ($%.2f)"
-                  % (xr + xp + xu, c.get("x_posts", 0), xp, c.get("x_replies", 0), xu, c.get("x_reads", 0), xr),
-                  "- **Claude: $%.2f**: reading lineup graphics (%s tokens in, %s out) and second readings by Opus (%s in, %s out)"
-                  % (ci + co, format(c.get("tok_in", 0), ","), format(c.get("tok_out", 0), ","), format(c.get("opus_in", 0), ","), format(c.get("opus_out", 0), ",")),
-                  "- **Total: $%.2f**" % (xr + xp + xu + ci + co),
-                  "", "Actual charges are in the X developer console and the Claude console.", ""]
+                  "- **X: %s%.2f**: %d lineup posts (%s%.2f), %d link replies (%s%.2f), %d team posts and images read (%s%.2f)"
+                  % (cur, (xr + xp + xu) * fx, c.get("x_posts", 0), cur, xp * fx, c.get("x_replies", 0), cur, xu * fx, c.get("x_reads", 0), cur, xr * fx),
+                  "- **Claude: %s%.2f**: reading lineup graphics (%s tokens in, %s out) and second readings by Opus (%s in, %s out)"
+                  % (cur, (ci + co) * fx, format(c.get("tok_in", 0), ","), format(c.get("tok_out", 0), ","), format(c.get("opus_in", 0), ","), format(c.get("opus_out", 0), ",")),
+                  "- **Total: %s%.2f**" % (cur, (xr + xp + xu + ci + co) * fx),
+                  "", ("Converted at the Bank of Canada rate of %.4f (%s). " % (rate, rdate) if rate else "The exchange rate could not be read, so these are US dollars. ")
+                  + "Actual charges are in the X developer console and the Claude console.", ""]
         lines.append("### Problems reported during the day")
         lines += ["- %s %s" % (x["t"], x["msg"]) for x in log] or ["- none"]
         write_issue("Lineup watchdog: nightly summary for %s" % day.strftime("%b %-d"), "\n".join(lines) + "\n")

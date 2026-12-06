@@ -71,7 +71,7 @@ def recent_photo_posts(handle, since, extra="", limit=20, replies=False, since_i
         imgs = [media[k]["url"] for k in keys if k in media and media[k].get("type") == "photo" and media[k].get("url")]
         if imgs:
             out.append({"id": t["id"], "created": t["created_at"], "text": t.get("text", ""), "images": imgs})
-    return out, {"posts": len(d.get("data", [])), "with_media": withmedia, "types": sorted({str(m.get("type")) for m in media.values()}), "newest_id": (d.get("meta") or {}).get("newest_id")}  # newest first
+    return out, {"posts": len(d.get("data", [])), "with_media": withmedia, "media": len(media), "types": sorted({str(m.get("type")) for m in media.values()}), "newest_id": (d.get("meta") or {}).get("newest_id")}  # newest first
 
 
 # ---------- Claude ----------
@@ -670,6 +670,7 @@ def main():
         print("%-24s %-14s %s" % (key + (" (backup @%s)" % handle if backup else ""), row["status"], row["detail"]))
     print("\nPhotos read: %d, Claude tokens: %d in / %d out" % (nimg, tin, tout))
     print("X posts read: %d" % sum(v[1].get("posts", 0) for v in cache.values()))   # for the watchdog's daily cost estimate
+    print("X media read: %d" % sum(v[1].get("media", 0) for v in cache.values()))   # X also bills each image returned
     applied = set()
     if a.apply and cands:
         today = datetime.datetime.now(ET).date()
