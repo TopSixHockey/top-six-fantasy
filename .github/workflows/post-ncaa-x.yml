@@ -58,7 +58,7 @@ jobs:
           if [ -n "$NCAA_FORCE" ]; then python lineups/post_ncaa.py --force "$NCAA_FORCE"; else python lineups/post_ncaa.py; fi
           git config user.name "Top Six Hockey bot"
           git config user.email "actions@users.noreply.github.com"
-          git add lineups/ncaa_x_posted.json
+          git add lineups/ncaa_x_posted.json lineups/ncaa_x_tweets.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "NCAA X posts"
           git pull --rebase origin main
