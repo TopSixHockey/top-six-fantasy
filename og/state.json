@@ -6,7 +6,7 @@
  "guelph": "a9e8873d58",
  "hamilton": "2c7e19cbf8",
  "kingston": "a694bbbfd2",
- "kitchener": "4675dd9973",
+ "kitchener": "0d3123a049",
  "london": "a3d25fb1ae",
  "niagara": "45c9a49c70",
  "northbay": "637683c08e",
@@ -45,11 +45,11 @@
  "whl_lethbridge": "118e3e827e",
  "whl_medhat": "7d03b2520e",
  "whl_moosejaw": "9a058b9531",
- "whl_pa": "a7c030eaf2",
+ "whl_pa": "0d334ef945",
  "whl_penticton": "010b2a3317",
  "whl_pg": "d9b78bfeb8",
  "whl_portland": "480e88ff40",
- "whl_reddeer": "adcc2c3a02",
+ "whl_reddeer": "2f90ca81ea",
  "whl_regina": "003e7d7ba4",
  "whl_saskatoon": "82e428f0ba",
  "whl_seattle": "1acc3fc917",
@@ -59,5 +59,5 @@
  "whl_vancouver": "a89383abec",
  "whl_victoria": "53cbed39f7",
  "whl_wenatchee": "9c9d790747",
- "windsor": "ea360b9774"
+ "windsor": "c6f7861461"
 }
