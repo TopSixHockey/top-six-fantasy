@@ -1,4 +1,252 @@
 {
+ "disc:whl": 1796582333.692317,
+ "disc:whl:done": [
+  "2026-10-24|Avery Laliberte",
+  "2026-10-24|Gage Nagel",
+  "2026-10-31|Tyler Deakos",
+  "2026-11-02|Cohen Klassen",
+  "2026-11-02|Reko Alanko",
+  "2026-11-05|Rhett Sather",
+  "2026-11-08|Grady Martin",
+  "2026-11-13|Nigel Boehm",
+  "2026-11-21|Ethan Hughes",
+  "2026-11-21|Jonas Vanicek",
+  "2026-11-22|Brock Burch",
+  "2026-11-28|Ben Oliverio"
+ ],
+ "disc:whl:rows": [
+  {
+   "date": "2026-12-03",
+   "desc": "Two games for charging major and gm at Everett on December 2",
+   "games": 2,
+   "key": "whl_spokane",
+   "name": "Chase Harrington"
+  },
+  {
+   "date": "2026-11-28",
+   "desc": "One game for butt-ending major and gm versus Penticton on November 27",
+   "games": 1,
+   "key": "whl_tricity",
+   "name": "Ben Oliverio"
+  },
+  {
+   "date": "2026-11-22",
+   "desc": "One game for gm at Red Deer on November 21",
+   "games": 1,
+   "key": "whl_swift",
+   "name": "Brock Burch"
+  },
+  {
+   "date": "2026-11-21",
+   "desc": "One game for cross-checking major and gm versus Victoria on November 20",
+   "games": 1,
+   "key": "whl_spokane",
+   "name": "Ethan Hughes"
+  },
+  {
+   "date": "2026-11-21",
+   "desc": "Two games for checking to the head major and gm at Calgary on November 20",
+   "games": 2,
+   "key": "whl_edmonton",
+   "name": "Jonas Vanicek"
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "Two games for major and gm versus Portland on November 11",
+   "games": 2,
+   "key": "whl_brandon",
+   "name": "Nigel Boehm"
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Two games for checking from behind major and gm versus Saskatoon on November 7",
+   "games": 2,
+   "key": "whl_brandon",
+   "name": "Prabh Bhathal"
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Three games for major and gm versus Medicine Hat on November 7",
+   "games": 3,
+   "key": "whl_seattle",
+   "name": "Ethan Creran"
+  },
+  {
+   "date": "2026-11-08",
+   "desc": "Four games for checking to the head major and gm at Victoria on November 7",
+   "games": 4,
+   "key": "whl_tricity",
+   "name": "Grady Martin"
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "One game for goaltender interference major and gm at Kelowna on November 4",
+   "games": 1,
+   "key": "whl_spokane",
+   "name": "Rhett Sather"
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "One game for checking to the head major and gm versus Lethbridge on November 1",
+   "games": 1,
+   "key": "whl_regina",
+   "name": "Cohen Klassen"
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "One game for cross-checking major and gm at Saskatoon on October 31",
+   "games": 1,
+   "key": "whl_seattle",
+   "name": "Reko Alanko"
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "One game for boarding major and gm at Edmonton on October 31",
+   "games": 1,
+   "key": "whl_kamloops",
+   "name": "Madden Tymchak"
+  },
+  {
+   "date": "2026-10-31",
+   "desc": "One game for goaltender interference major and gm versus Tri-Cities on October 30",
+   "games": 1,
+   "key": "whl_penticton",
+   "name": "Tyler Deakos"
+  },
+  {
+   "date": "2026-10-24",
+   "desc": "One game for major and gm at Spokane on October 23",
+   "games": 1,
+   "key": "whl_portland",
+   "name": "Avery Laliberte"
+  },
+  {
+   "date": "2026-10-24",
+   "desc": "One game for checking from behind major and gm at Regina on October 23",
+   "games": 1,
+   "key": "whl_moosejaw",
+   "name": "Gage Nagel"
+  },
+  {
+   "date": "2026-10-19",
+   "desc": "One game for checking to the head major and gm at Saskatoon on October 17",
+   "games": 1,
+   "key": "whl_moosejaw",
+   "name": "Gage Nagel"
+  },
+  {
+   "date": "2026-10-13",
+   "desc": "Two games for checking from behind major and gm versus Swift Current on October 11",
+   "games": 2,
+   "key": "whl_pg",
+   "name": "Aiden Foster"
+  },
+  {
+   "date": "2026-10-10",
+   "desc": "One game for boarding major and gm at Red Deer on October 9",
+   "games": 1,
+   "key": "whl_calgary",
+   "name": "Charlie Kresl"
+  },
+  {
+   "date": "2026-10-04",
+   "desc": "One game for crosschecking major and gm versus Wenatchee on October 3",
+   "games": 1,
+   "key": "whl_everett",
+   "name": "Dario Blengino"
+  },
+  {
+   "date": "2026-10-04",
+   "desc": "Two games for kneeing major and gm versus Calgary on October 3",
+   "games": 2,
+   "key": "whl_lethbridge",
+   "name": "Owen Berge"
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "Four games for kneeing major and gm versus Regina on October 2",
+   "games": 4,
+   "key": "whl_edmonton",
+   "name": "Dylan Dean"
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "One game for kneeing major and gm versus Kamloops on October 2",
+   "games": 1,
+   "key": "whl_kelowna",
+   "name": "Tomas Poletin"
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "Two games for boarding major and gm at Saskatoon on October 2",
+   "games": 2,
+   "key": "whl_reddeer",
+   "name": "Kalder Varga"
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "One game for crosschecking major and gm at Seattle on October 2",
+   "games": 1,
+   "key": "whl_wenatchee",
+   "name": "Levi Benson"
+  },
+  {
+   "date": "2026-09-27",
+   "desc": "One game for checking to the head major and gm at Red Deer on September 26",
+   "games": 1,
+   "key": "whl_medhat",
+   "name": "Shaeffer Gordon-Carroll"
+  },
+  {
+   "date": "2026-09-21",
+   "desc": "One game for kneeing major and gm versus Kelowna on September 19",
+   "games": 1,
+   "key": "whl_vancouver",
+   "name": "Derek Thurston"
+  },
+  {
+   "date": "2026-09-19",
+   "desc": "One game for kneeing major and gm versus Regina on September 18",
+   "games": 1,
+   "key": "whl_pa",
+   "name": "Cash Lanigan"
+  },
+  {
+   "date": "2026-09-13",
+   "desc": "One game for checking from behind major and gm at Vancouver on September 12",
+   "games": 1,
+   "key": "whl_victoria",
+   "name": "Cruz Waltze"
+  },
+  {
+   "date": "2026-09-13",
+   "desc": "One game for boarding major and gm versus Seattle on September 12",
+   "games": 1,
+   "key": "whl_portland",
+   "name": "Jordin St. Louis"
+  },
+  {
+   "date": "2026-09-08",
+   "desc": "Three games (two pre-season, one regular season) for fighting major and gm versus Edmonton on September 6",
+   "games": 3,
+   "key": "whl_pg",
+   "name": "Jack Finnegan"
+  },
+  {
+   "date": "2026-09-08",
+   "desc": "Three games (two pre-season, one regular season) for fighting major and gm versus Edmonton on September 6",
+   "games": 3,
+   "key": "whl_pg",
+   "name": "Cooper Bratton"
+  },
+  {
+   "date": "2026-09-08",
+   "desc": "One game for crosschecking major and gm versus Lethbridge on September 5",
+   "games": 1,
+   "key": "whl_medhat",
+   "name": "Luke Ruptash"
+  }
+ ],
  "inj:ohl": 1796581460.022397,
  "inj:whl": 1796581460.022397,
  "ncaa_chn_fetched": "2026-12-06T17:45:25.377445+00:00",
