@@ -540,6 +540,8 @@ def main():
                             fill_numbers(lu, cur)
                             normalize(lu, key)
                             fill_scratch_numbers(lu, key)   # a scratch with no number: the team's roster, otherwise #0
+                            for grp in (lu.get("F") or []) + (lu.get("D") or []):   # an empty slot on the card (e.g. no 4th-line centre) is not a player
+                                grp[:] = [q for q in grp if not (isinstance(q, list) and q and q[0] is None and not (q[1:] and q[1]))]
                         except Exception:
                             pass
                         row["post"] = "https://x.com/%s/status/%s" % (handle, p["id"])
@@ -562,6 +564,9 @@ def main():
                             if lu.get("S") and {p2[0] for p2 in lu["S"]} != {p2[0] for p2 in cur["S"]}:
                                 diffs.append("scratches")
                             new = sorted({p2[0] for p2 in flat(dict(lu, S=[]))} - cur["roster"]) if cur["roster"] else []   # scratches are not checked
+                            if new and key.startswith("ushl_"):   # a new number is fine when that player is on the league's roster (the team website)
+                                known = {_nz("%s %s" % (f, l)) for n, f, l in ushl_roster(key)}
+                                new = [n for n in new if not any(isinstance(q, list) and len(q) > 1 and q[0] == n and _nz(q[1]) in known for q in flat(lu))]
                             row["new_numbers"] = new
                             row.pop("raw", None)
                             cd = parse_game_date(cur["game"])
