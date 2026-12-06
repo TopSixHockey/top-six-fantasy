@@ -339,6 +339,27 @@ def write_team(html, key, fmt, F, D, G, S, game, updated, note, cap):
     return html[:m.start(1)] + blk + html[m.end(1):]
 
 
+def schedule_opponent(html, key, day):
+    """(home_away, opponent) for an NCAA team's game that day from NCAA.com's scoreboard, for graphics that do not name the opponent."""
+    if not key.startswith("ncaa_"):
+        return None
+    m = re.search(r"var NCSEO = \{([^}]*)\}", html)
+    slug = dict(re.findall(r'(ncaa_[a-z0-9]+): "([^"]+)"', m.group(1))).get(key) if m else None
+    if not slug:
+        return None
+    try:
+        import ncaa_live
+        for c in ncaa_live.fetch_day(day, day.year if day.month >= 8 else day.year - 1):
+            ts = c.get("teams") or []
+            me = [t for t in ts if ncaa_live.canon(t) == slug]
+            if me and len(ts) == 2:
+                opp = [t for t in ts if t is not me[0]][0]
+                return ("vs" if me[0].get("isHome") else "at"), opp.get("nameShort") or opp.get("nameFull")
+    except Exception as e:
+        print("schedule lookup failed for", key, str(e)[:80])
+    return None
+
+
 def apply_changes(html, cands, today):
     """Returns (new html, report text). Only teams whose lineup passed every check are written."""
     done, skipped, body = [], [], []
@@ -347,6 +368,10 @@ def apply_changes(html, cands, today):
         try:
             if row.get("new_numbers"):
                 raise ValueError("numbers not on the site roster: %s" % row["new_numbers"])
+            if not lu.get("opponent") or lu.get("home_away") not in ("vs", "at"):
+                got = schedule_opponent(html, key, pdt)   # some graphics (e.g. Union's) do not name the opponent
+                if got:
+                    lu["home_away"], lu["opponent"] = got
             if not lu.get("opponent") or lu.get("home_away") not in ("vs", "at"):
                 raise ValueError("opponent or home/away not readable")
             cd = parse_game_date(cur["game"])
