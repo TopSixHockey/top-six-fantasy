@@ -344,7 +344,8 @@ def second_read(c, key):
     """A second, independent reading of the same graphic by a stronger model (CHECK_MODEL). The lineup has already gone on the
     site; any disagreement is printed as SECOND READ MISMATCH for the watchdog to e-mail. -> (input tokens, output tokens)"""
     try:
-        lu2, use = read_lineup(c["img"], c["mt"], "@" + c["handle"], c["text"], key, model=CHECK_MODEL)
+        img, mt = (c["img"], c["mt"]) if c.get("img") else fetch_image(c["url"])
+        lu2, use = read_lineup(img, mt, "@" + c["handle"], c["text"], key, model=CHECK_MODEL)
     except Exception as e:
         print("SECOND READ ERROR %s | %s" % (key, str(e)[:200]))
         return 0, 0
@@ -494,6 +495,7 @@ def check(lu, key=""):
 
 
 STATE = os.path.join(HERE, "watch_state.json")   # newest post already read per account (kept between runs by the workflow cache)
+READS = os.path.join(HERE, "read_cache.json")   # what was read from each image (url|team), so a graphic is sent to Claude only once
 
 
 def skey(ck):
@@ -563,6 +565,10 @@ def main():
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
+    try:
+        reads = json.load(open(READS))
+    except Exception:
+        reads = {}
     sources = []   # (team key, account, is_backup): each team's own account first, then its backup account if it has one
     for key, cfg in acc.items():
         sources.append((key, cfg, False))
@@ -604,9 +610,15 @@ def main():
                     if seen >= a.max_images:
                         break
                     seen += 1
-                    img, mt = fetch_image(url)
-                    lu, use = read_lineup(img, mt, "@" + handle, p["text"], key)
-                    nimg += 1
+                    rk = "%s|%s" % (url, key)
+                    if rk in reads:                 # already read on an earlier run: no new Claude cost
+                        img, mt, use = None, None, {}
+                        lu = json.loads(json.dumps(reads[rk]))
+                    else:
+                        img, mt = fetch_image(url)
+                        lu, use = read_lineup(img, mt, "@" + handle, p["text"], key)
+                        nimg += 1
+                        reads[rk] = json.loads(json.dumps(lu))
                     row.setdefault("saw", []).append((lu or {}).get("what"))
                     tin += use.get("input_tokens", 0)
                     tout += use.get("output_tokens", 0)
@@ -656,7 +668,7 @@ def main():
                             row["current_game"] = cur["game"]
                             if diffs or new_game:
                                 cands[key] = {"lu": lu, "cur": cur, "date": pdate(p["created"]), "row": row, "src": handle if backup else None,
-                                              "img": img, "mt": mt, "handle": handle, "text": p["text"]}
+                                              "img": img, "mt": mt, "url": url, "handle": handle, "text": p["text"]}
                             break
                 if row["status"] in ("CHANGED", "unchanged"):
                     break
@@ -696,6 +708,7 @@ def main():
             if ck not in bad and val[1].get("newest_id"):
                 state[skey(ck)] = val[1]["newest_id"]
         json.dump(state, open(STATE, "w"))
+    json.dump(dict(list(reads.items())[-3000:]), open(READS, "w"))
     json.dump({"generated": datetime.datetime.utcnow().isoformat() + "Z", "model": MODEL, "photos_read": nimg, "tokens_in": tin, "tokens_out": tout, "teams": rep},
               open(os.path.join(HERE, "_watch_report.json"), "w"), indent=1)
     sm = os.environ.get("GITHUB_STEP_SUMMARY")
