@@ -1,1 +1,947 @@
-[]
+[
+ {
+  "id": "qmjhl:32987:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_victoriaville",
+  "team": "Victoriaville Tigres",
+  "opp": "Québec Remparts",
+  "vsat": "at",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Egor",
+      "Shilov"
+     ],
+     [
+      17,
+      "Thomas",
+      "Desruisseaux"
+     ],
+     [
+      71,
+      "Alexey",
+      "Vlasov"
+     ]
+    ],
+    [
+     [
+      22,
+      "Deryk",
+      "Lemaire"
+     ],
+     [
+      92,
+      "Xavier",
+      "Lebel"
+     ],
+     [
+      27,
+      "Alexis",
+      "Desroches"
+     ]
+    ],
+    [
+     [
+      21,
+      "Alexis",
+      "Guévin"
+     ],
+     [
+      37,
+      "Jakob",
+      "Royer"
+     ],
+     [
+      34,
+      "Enzo",
+      "Lottin"
+     ]
+    ],
+    [
+     [
+      19,
+      "Zack",
+      "Miller"
+     ],
+     [
+      26,
+      "Théo",
+      "Gravel"
+     ],
+     [
+      18,
+      "Mathieu",
+      "Perron"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      44,
+      "Mathéo",
+      "Lepage"
+     ],
+     [
+      8,
+      "Nathan",
+      "Nadeau"
+     ]
+    ],
+    [
+     [
+      5,
+      "Vincent",
+      "Boutet"
+     ],
+     [
+      14,
+      "Louis-Félix",
+      "Guay"
+     ]
+    ],
+    [
+     [
+      25,
+      "Dominik",
+      "Necak"
+     ],
+     [
+      72,
+      "Cohen",
+      "Paquet"
+     ]
+    ],
+    [
+     [
+      93,
+      "Maxime",
+      "Dodier"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Andrei",
+     "Nikolayev"
+    ],
+    [
+     31,
+     "Anthony",
+     "Catanzariti"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ },
+ {
+  "id": "qmjhl:32698:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_blainville",
+  "team": "Blainville-Boisbriand Armada",
+  "opp": "Val-d'Or Foreurs",
+  "vsat": "vs",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      26,
+      "Jacob",
+      "McKinnon"
+     ],
+     [
+      11,
+      "Matt",
+      "Gosselin"
+     ],
+     [
+      75,
+      "Andrei",
+      "Milyayev"
+     ]
+    ],
+    [
+     [
+      98,
+      "Oliver",
+      "Ozogany"
+     ],
+     [
+      10,
+      "Amelio",
+      "Santini"
+     ],
+     [
+      15,
+      "Stefano",
+      "Pietrantonio"
+     ]
+    ],
+    [
+     [
+      84,
+      "Ludovik",
+      "Grenier"
+     ],
+     [
+      44,
+      "Elliot",
+      "Dubé"
+     ],
+     [
+      90,
+      "Giovanni",
+      "Collin"
+     ]
+    ],
+    [
+     [
+      24,
+      "Liam",
+      "Campbell"
+     ],
+     [
+      61,
+      "Mikhail",
+      "Zakharov"
+     ],
+     [
+      92,
+      "Malyk",
+      "Côté"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Olivier",
+      "Filaj"
+     ],
+     [
+      5,
+      "Logan",
+      "Brennan"
+     ]
+    ],
+    [
+     [
+      21,
+      "Alexis",
+      "Bonin-Lallemand"
+     ],
+     [
+      29,
+      "Camden",
+      "Jackson"
+     ]
+    ],
+    [
+     [
+      7,
+      "PJ",
+      "Fagan"
+     ],
+     [
+      71,
+      "Charles-Isaac",
+      "Leroux"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     73,
+     "Benjamin",
+     "Lelièvre"
+    ],
+    [
+     39,
+     "Nicolas",
+     "Gillham-Cirka"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ },
+ {
+  "id": "qmjhl:32698:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_valdor",
+  "team": "Val-d'Or Foreurs",
+  "opp": "Blainville-Boisbriand Armada",
+  "vsat": "at",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      81,
+      "Nolann",
+      "Héroux"
+     ],
+     [
+      72,
+      "Nathan",
+      "Brisson"
+     ],
+     [
+      11,
+      "Charles-Antoine",
+      "Thériault"
+     ]
+    ],
+    [
+     [
+      44,
+      "Philippe",
+      "Veilleux"
+     ],
+     [
+      88,
+      "Maxime",
+      "Sauthier"
+     ],
+     [
+      89,
+      "Gabriel",
+      "Provencher"
+     ]
+    ],
+    [
+     [
+      23,
+      "Jordan",
+      "Labelle"
+     ],
+     [
+      27,
+      "Josef",
+      "Holejšovský"
+     ],
+     [
+      10,
+      "Benjamin",
+      "Olivier"
+     ]
+    ],
+    [
+     [
+      86,
+      "Alexis",
+      "Benoit"
+     ],
+     [
+      13,
+      "Mavrick",
+      "Ouellette"
+     ],
+     [
+      8,
+      "Mickael",
+      "Rhéaume"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Anthony",
+      "Paré"
+     ],
+     [
+      6,
+      "Jacob",
+      "Gouchie"
+     ]
+    ],
+    [
+     [
+      26,
+      "Noah",
+      "McKinnon"
+     ],
+     [
+      7,
+      "Benjamin",
+      "Cossette Ayotte"
+     ]
+    ],
+    [
+     [
+      2,
+      "Lou",
+      "Deslauriers"
+     ],
+     [
+      15,
+      "Hemrick",
+      "Carbonneau"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Vincent",
+     "Moreau"
+    ],
+    [
+     20,
+     "Arseni",
+     "Radkov"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ },
+ {
+  "id": "qmjhl:33148:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_sherbrooke",
+  "team": "Sherbrooke Phœnix",
+  "opp": "Rouyn-Noranda Huskies",
+  "vsat": "vs",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Mason",
+      "St-Louis"
+     ],
+     [
+      91,
+      "Thomas",
+      "Rousseau"
+     ],
+     [
+      16,
+      "Florent",
+      "Houle"
+     ]
+    ],
+    [
+     [
+      51,
+      "Samuel",
+      "Rochon"
+     ],
+     [
+      55,
+      "Ilya",
+      "Kuzminykh"
+     ],
+     [
+      15,
+      "Emrick",
+      "Nolette-Robidoux"
+     ]
+    ],
+    [
+     [
+      19,
+      "Ilya",
+      "Kolmakov"
+     ],
+     [
+      27,
+      "Damien",
+      "Leduc"
+     ],
+     [
+      18,
+      "Chad",
+      "Bellemare"
+     ]
+    ],
+    [
+     [
+      22,
+      "Jack",
+      "Fitzpatrick"
+     ],
+     [
+      26,
+      "Éloi",
+      "Bénard"
+     ],
+     [
+      23,
+      "Andrew",
+      "Martin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Kurt",
+      "Beck"
+     ],
+     [
+      14,
+      "Sydney",
+      "Gagnon"
+     ]
+    ],
+    [
+     [
+      72,
+      "Alexandre",
+      "Carbonneau"
+     ],
+     [
+      77,
+      "Louis-Alex",
+      "Tremblay"
+     ]
+    ],
+    [
+     [
+      8,
+      "Noah",
+      "Mazzola"
+     ],
+     [
+      57,
+      "Daniyar",
+      "Aibatov"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Parker",
+     "Stockseth"
+    ],
+    [
+     30,
+     "Kyan",
+     "Labbé"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ },
+ {
+  "id": "qmjhl:33148:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_rouyn",
+  "team": "Rouyn-Noranda Huskies",
+  "opp": "Sherbrooke Phœnix",
+  "vsat": "at",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      11,
+      "Samuel",
+      "Beauchemin"
+     ],
+     [
+      71,
+      "Thomas",
+      "Boisvert"
+     ],
+     [
+      15,
+      "Andreas",
+      "Straka"
+     ]
+    ],
+    [
+     [
+      12,
+      "Eliot",
+      "Ogonowski"
+     ],
+     [
+      20,
+      "Charles",
+      "Laforest"
+     ],
+     [
+      29,
+      "Jayden",
+      "Pominville"
+     ]
+    ],
+    [
+     [
+      21,
+      "Samuel",
+      "Rheault"
+     ],
+     [
+      26,
+      "Jérémy",
+      "Jarret"
+     ],
+     [
+      13,
+      "Cole",
+      "Renaud"
+     ]
+    ],
+    [
+     [
+      22,
+      "Charles-Étienne",
+      "Boulet"
+     ],
+     [
+      16,
+      "Malik",
+      "Tremblay"
+     ],
+     [
+      10,
+      "Niko",
+      "El Khouri"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      91,
+      "Mark",
+      "Pritchin"
+     ],
+     [
+      72,
+      "Alexis",
+      "Lemire"
+     ]
+    ],
+    [
+     [
+      8,
+      "Fedor",
+      "Andreev"
+     ],
+     [
+      23,
+      "Édouard",
+      "Thériault"
+     ]
+    ],
+    [
+     [
+      28,
+      "Liam",
+      "Connelly"
+     ],
+     [
+      7,
+      "Zachary",
+      "Petit"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Alexandre",
+     "Raymond"
+    ],
+    [
+     1,
+     "Zachary",
+     "Lainesse"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ },
+ {
+  "id": "whl:1023389:home",
+  "lg": "whl",
+  "key": "whl_calgary",
+  "team": "Calgary Hitmen",
+  "opp": "Prince George Cougars",
+  "vsat": "vs",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T14:00:00",
+  "zone": "America/Edmonton",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Carter",
+      "Sanderson"
+     ],
+     [
+      25,
+      "Charlie",
+      "Kresl"
+     ],
+     [
+      11,
+      "Artem",
+      "Katsuro"
+     ]
+    ],
+    [
+     [
+      27,
+      "Julien",
+      "Maze"
+     ],
+     [
+      24,
+      "Brett",
+      "Olson"
+     ],
+     [
+      15,
+      "Grady",
+      "Anaka"
+     ]
+    ],
+    [
+     [
+      21,
+      "Keaton",
+      "Jundt"
+     ],
+     [
+      8,
+      "Andrei",
+      "Molgachev"
+     ],
+     [
+      18,
+      "Blake",
+      "Vanek"
+     ]
+    ],
+    [
+     [
+      26,
+      "Shaun",
+      "Hildebrandt"
+     ],
+     [
+      29,
+      "Brennan",
+      "Brown"
+     ],
+     [
+      19,
+      "Rylan",
+      "Ng"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Hunter",
+      "Aura"
+     ],
+     [
+      5,
+      "Bode",
+      "Laylin"
+     ]
+    ],
+    [
+     [
+      2,
+      "Maden",
+      "Simard"
+     ],
+     [
+      12,
+      "Wyatt",
+      "Pisarczyk"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calder",
+      "Hamilton"
+     ],
+     [
+      6,
+      "Jakob",
+      "Leander"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Aidan",
+     "Hesse"
+    ],
+    [
+     31,
+     "Eric",
+     "Tu"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ },
+ {
+  "id": "whl:1023389:away",
+  "lg": "whl",
+  "key": "whl_pg",
+  "team": "Prince George Cougars",
+  "opp": "Calgary Hitmen",
+  "vsat": "at",
+  "start": "2026-12-06T15:00:00-05:00",
+  "local": "2026-12-06T14:00:00",
+  "zone": "America/Edmonton",
+  "entry": {
+   "F": [
+    [
+     [
+      37,
+      "Jett",
+      "Lajoie"
+     ],
+     [
+      16,
+      "Kash",
+      "Andresen"
+     ],
+     [
+      28,
+      "Kayden",
+      "Lemire"
+     ]
+    ],
+    [
+     [
+      17,
+      "Tre",
+      "Peck"
+     ],
+     [
+      23,
+      "Lee",
+      "Shurgot"
+     ],
+     [
+      29,
+      "Ryder",
+      "Riedel"
+     ]
+    ],
+    [
+     [
+      18,
+      "Dmitri",
+      "Yakutsenak"
+     ],
+     [
+      14,
+      "Townes",
+      "Kozicky"
+     ],
+     [
+      19,
+      "Riley",
+      "Ashe"
+     ]
+    ],
+    [
+     [
+      26,
+      "Koy",
+      "Funk"
+     ],
+     [
+      9,
+      "Cole",
+      "Hajt"
+     ],
+     [
+      11,
+      "Jonathan",
+      "Bitonti"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      15,
+      "Corbin",
+      "Vaughan"
+     ],
+     [
+      25,
+      "Kolten",
+      "Bridgeman"
+     ]
+    ],
+    [
+     [
+      8,
+      "Arsenii",
+      "Anisimov"
+     ],
+     [
+      24,
+      "Jace",
+      "McFaul"
+     ]
+    ],
+    [
+     [
+      6,
+      "Dermot",
+      "Johnston"
+     ],
+     [
+      4,
+      "Ethan",
+      "Popowich"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Kason",
+     "Kobelka"
+    ],
+    [
+     35,
+     "Peyton",
+     "Shore"
+    ]
+   ]
+  },
+  "queued": "2026-12-06T13:00:04.109104-05:00"
+ }
+]
