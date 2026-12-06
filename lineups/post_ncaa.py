@@ -12,8 +12,12 @@ Posts only when the repository variable X_POSTING is "true" and the four X secre
   python lineups/post_ncaa.py                 normal run (post every team with a new game line)
   python lineups/post_ncaa.py --test KEY      post ONE real test card ("TEST (please ignore)") for e.g. ncaa_michigan
   python lineups/post_ncaa.py --force KEY     post that team's current lineup now, even if it was posted before
+  python lineups/post_ncaa.py --check-times   only print the puck-drop time found for each team (posts nothing)
+
+Every post must show the local puck-drop time: a team whose time cannot be found yet is held back and tried
+again on the next run (the workflow also runs every 15 minutes in the afternoon and evening for this).
 """
-import datetime, hashlib, json, os, re, sys, urllib.request
+import datetime, hashlib, json, os, re, sys, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,7 +111,86 @@ def _norm(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
+NCAA_HASH = "4bcb5e6432fa9da365c0c19af01b1f9015cc7eb5c21e7af2dba308784a166df7"   # NCAA.com scoreboard query (same one ncaa_live.py uses)
+# Rinks outside Eastern time for teams the site does not cover (home team of an away game). Everything else is Eastern.
+OTHER_ZONE = {"airforce": "MT", "alaska": "AKT", "alaskaanchorage": "AKT", "alaskafairbanks": "AKT", "lindenwood": "CT"}
+NAME_KEY = {}   # normalized team name on the site -> team key (filled in by main)
+
+
+def ncaa_time(item):
+    """Backup for espn_time(): (puck drop in the rink's time zone, zone label) from NCAA.com's scoreboard, or None."""
+    day = datetime.date.fromisoformat(item["date_only"])
+    q = "https://sdataprod.ncaa.com/?" + urllib.parse.urlencode({
+        "meta": "GetContests_web",
+        "extensions": json.dumps({"persistedQuery": {"version": 1, "sha256Hash": NCAA_HASH}}, separators=(",", ":")),
+        "queryName": "GetContests_web",
+        "variables": json.dumps({"sportCode": "MIH", "division": 1, "seasonYear": day.year if day.month >= 8 else day.year - 1,
+                                 "contestDate": day.strftime("%m/%d/%Y"), "week": None}, separators=(",", ":"))})
+    contests = None
+    for _try in range(3):
+        try:
+            req = urllib.request.Request(q, headers={"User-Agent": "TopSixHockey-lineup-bot (topsixhockey.ca)", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                contests = (json.loads(r.read()).get("data") or {}).get("contests") or []
+            break
+        except Exception as e:
+            print("NCAA.com scoreboard lookup failed:", str(e)[:80])
+            X.time.sleep(3)
+    if not contests:
+        return None
+    me, opp = _norm(item["team"]), _norm(item["opp"])
+
+    def names(t):
+        return [n for n in (_norm(t.get(k)) for k in ("nameShort", "nameFull", "seoname")) if len(n) >= 4]
+
+    def score(t, want):   # length of the longest name of t that matches want (0 = no match)
+        return max([len(n) for n in names(t) if want and (n in want or want in n)] or [0])
+
+    best = None
+    for c in contests:
+        ts = c.get("teams") or []
+        if len(ts) != 2 or not str(c.get("startTimeEpoch") or "").isdigit():
+            continue
+        a, b = ts
+        s = max(min(score(a, me), score(b, opp)), min(score(b, me), score(a, opp)))
+        if s and (best is None or s > best[0]):
+            best = (s, c)
+    if not best:
+        return None
+    c = best[1]
+    utc = datetime.datetime.fromtimestamp(int(c["startTimeEpoch"]), datetime.timezone.utc)
+    home = next((t for t in c["teams"] if t.get("isHome")), None)
+    lab = None
+    if home is not None:
+        if score(home, me) and not score(home, opp):
+            lab = HOME_ZONE.get(item["key"])
+        else:
+            hits = sorted(((score(home, nm), k) for nm, k in NAME_KEY.items() if k != item["key"]), reverse=True)
+            if hits and hits[0][0]:
+                lab = HOME_ZONE.get(hits[0][1])
+            if not lab:
+                hn = names(home)
+                lab = next((z for n, z in OTHER_ZONE.items() if any(n == x or n in x for x in hn)), None)
+    lab = lab or "ET"
+    return utc.astimezone(ZoneInfo(ZONE_TZ[lab])), lab
+
+
 def game_time(item):
+    """Puck drop from ESPN, or from NCAA.com when ESPN's schedule cannot be read."""
+    got = None
+    try:
+        got = espn_time(item)
+    except Exception as e:
+        print("ESPN time lookup error:", str(e)[:80])
+    if not got:
+        try:
+            got = ncaa_time(item)
+        except Exception as e:
+            print("NCAA.com time lookup error:", str(e)[:80])
+    return got
+
+
+def espn_time(item):
     """(puck drop in the rink's own time zone, zone label) from ESPN's team schedule, or None if unknown."""
     tid = ESPN_ID.get(item["key"])
     if not tid:
@@ -191,7 +274,9 @@ def ushl_time(item):
     for g in games:
         if g.get("Date") != item["date_only"]:
             continue
-        if {_ushl_norm(g.get("HomeLongName")), _ushl_norm(g.get("VisitorLongName"))} != {me, opp}:
+        h, v = _ushl_norm(g.get("HomeLongName")), _ushl_norm(g.get("VisitorLongName"))
+        same = lambda x, y: bool(x) and bool(y) and (x in y or y in x)   # e.g. "Force" -> "Fargo Force"
+        if not ((same(me, h) and same(opp, v)) or (same(me, v) and same(opp, h))):
             continue
         try:
             utc = datetime.datetime.fromisoformat(g["GameDateISO8601"]).astimezone(datetime.timezone.utc)
@@ -203,10 +288,12 @@ def ushl_time(item):
 
 
 def add_time(it):
-    """Adds the real puck-drop time (local to the rink) so the post says e.g. 7:30 PM CT. No time found -> date only."""
-    got = ushl_time(it) if it["key"].startswith("ushl_") else game_time(it)
+    """Adds the real puck-drop time (local to the rink) so the post says e.g. 7:30 PM CT. No time found -> nothing added."""
+    got = ushl_time(it) if it["key"].startswith("ushl_") else None
     if not got:
-        print(it["team"], "-> game time not found, posting with the date only")
+        got = game_time(it)   # NCAA teams, and USHL teams playing an NCAA team (e.g. the NTDP)
+    if not got:
+        print(it["team"], "-> game time not found")
         return
     when, lab = got
     it["start"] = when.astimezone(datetime.timezone.utc).isoformat()
@@ -241,8 +328,16 @@ def main(argv):
         # Hockey East is public (Dec 5, 2026): its lineups are posted like the other conferences.
         # ECAC is public (Dec 5, 2026): its lineups are posted like the other conferences.
         by_key = {i["key"]: i for i in items}
+        NAME_KEY.update({_norm(i["team"]): i["key"] for i in items})
         state = X.load(STATE, None)
         mode = argv[0] if argv else ""
+
+        if mode == "--check-times":            # just report the puck-drop time found for each of today's teams
+            today = datetime.datetime.now(X.ET).date().isoformat()
+            for it in [i for i in items if i["date_only"] == today]:
+                add_time(it)
+                print("%-34s %s %s -> %s" % (it["team"], it["vsat"], it["opp"], ("%s %s" % (it["local"], it["zone"])) if it.get("zone") else "NOT FOUND"))
+            return 0
 
         if mode in ("--test", "--force"):
             it = by_key.get(argv[1])
@@ -265,8 +360,16 @@ def main(argv):
         if not posting or not creds:
             print("X posting is OFF (needs X_POSTING=true and the four X secrets). Would have posted:", ", ".join(i["team"] for i in todo))
             return 0
+        today = datetime.datetime.now(X.ET).date().isoformat()
         for it in todo:
             add_time(it)
+            if not it.get("zone"):           # every post must show the local puck-drop time: hold it and try again next run
+                if it["date_only"] < today:
+                    print(it["team"], "-> no puck-drop time found and the game day is over; not posting it")
+                    state.append(it["id"])
+                else:
+                    print(it["team"], "-> held back until its puck-drop time can be found (next run)")
+                continue
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
             print(it["team"], "->", out, info)
             if out in ("ok", "dup"): state.append(it["id"])
