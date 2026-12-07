@@ -2743,10 +2743,10 @@
  },
  "whl:1023394:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023394:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  }
 }
