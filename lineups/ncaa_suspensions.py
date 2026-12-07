@@ -99,7 +99,7 @@ def ask_claude(conf, title, body, pub, teams):
         "fines, warnings, reprimands, women's hockey, and players who were NOT given a suspension.\n"
         "For each player return: name (first and last, as written), team_key (pick the matching key from the list below, "
         "or \"\" if the school is not in it), games (whole number of games suspended in total), incident_date (YYYY-MM-DD "
-        "of the game where the incident happened; if not stated, the release date), reason (2-6 words, e.g. \"Checking to the head\").\n"
+        "of the game where the incident happened; if not stated, the release date), reason (the infraction named in the release, 2-6 words, e.g. \"Checking to the head\"; \"\" if no infraction is named).\n"
         "Answer with ONLY a JSON array, [] if there are none.\n\nTeams on the site:\n" + team_list +
         "\n\nRelease title: " + title + "\n\nRelease text:\n" + body[:7000])
     payload = {"model": MODEL, "max_tokens": 800, "messages": [{"role": "user", "content": prompt}]}
