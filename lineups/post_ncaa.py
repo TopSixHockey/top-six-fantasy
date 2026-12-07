@@ -38,6 +38,8 @@ HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_um
            "ncaa_providence", "ncaa_vermont"}
 # ECAC teams (their posts get #ECAC). Public since Dec 5, 2026.
 ECAC_KEYS = {"ncaa_quinnipiac", "ncaa_union", "ncaa_dartmouth", "ncaa_clarkson", "ncaa_rpi", "ncaa_yale", "ncaa_princeton", "ncaa_harvard", "ncaa_cornell", "ncaa_stlawrence", "ncaa_brown"}
+# Atlantic Hockey teams (their posts get #AtlanticHockey). Public since Dec 6, 2026.
+AHA_KEYS = {"ncaa_army", "ncaa_bentley", "ncaa_niagara", "ncaa_robertmorris", "ncaa_sacredheart", "ncaa_airforce", "ncaa_holycross", "ncaa_canisius"}
 # Team hashtags for the posts (after #NCAAHockey and #BigTen or #NCHC). Edit here to change them.
 TAGS = {
     "ncaa_michigan": "GoBlue",
@@ -60,7 +62,7 @@ def caption(item):
     if item.get("local"):
         when, ab = X.local_when(item)
         when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
-    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else ("#ECAC" if item["key"] in ECAC_KEYS else "#BigTen")))] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
+    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else ("#ECAC" if item["key"] in ECAC_KEYS else ("#AtlanticHockey" if item["key"] in AHA_KEYS else "#BigTen"))))] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
     if item["key"].startswith("ushl_"): tags = ["#USHL"]   # USHL posts: just #USHL
     return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
@@ -91,6 +93,8 @@ HOME_ZONE = {
     "ncaa_quinnipiac": "ET", "ncaa_union": "ET", "ncaa_dartmouth": "ET", "ncaa_clarkson": "ET", "ncaa_rpi": "ET", "ncaa_yale": "ET", "ncaa_princeton": "ET", "ncaa_harvard": "ET", "ncaa_cornell": "ET", "ncaa_stlawrence": "ET", "ncaa_brown": "ET",
     "ncaa_augustana": "CT", "ncaa_bemidjistate": "CT", "ncaa_minnesotastate": "CT", "ncaa_bowlinggreen": "ET", "ncaa_ferrisstate": "ET",
     "ncaa_michigantech": "ET", "ncaa_lakesuperiorstate": "ET", "ncaa_northernmichigan": "ET",
+    "ncaa_army": "ET", "ncaa_bentley": "ET", "ncaa_niagara": "ET", "ncaa_robertmorris": "ET", "ncaa_sacredheart": "ET",
+    "ncaa_airforce": "MT", "ncaa_holycross": "ET", "ncaa_canisius": "ET",
 }
 STATE_ZONE = {}
 for _z, _s in {
