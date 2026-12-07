@@ -533,12 +533,71 @@ def parse_qmjhl_discipline(html):
                      "games": k, "desc": f"{'One game' if k == 1 else str(k) + ' games'}" + (f" ({desc.rstrip('.')})" if desc else "")})
     return rows
 
+USHL_DISC_URL = "https://ushl.com/sports/2022/9/1/susptran.aspx"
+USHL_KEYS = {"Cedar Rapids": ["ushl_cedarrapids"], "Chicago": ["ushl_chicago"], "Des Moines": ["ushl_desmoines"],
+             "Dubuque": ["ushl_dubuque"], "Fargo": ["ushl_fargo"], "Green Bay": ["ushl_greenbay"], "Lincoln": ["ushl_lincoln"],
+             "Madison": ["ushl_madison"], "Muskegon": ["ushl_muskegon"], "Omaha": ["ushl_omaha"], "Sioux City": ["ushl_siouxcity"],
+             "Sioux Falls": ["ushl_siouxfalls"], "Tri-City": ["ushl_tricity"], "Waterloo": ["ushl_waterloo"],
+             "Youngstown": ["ushl_youngstown"], "NTDP": ["ushl_usntdp17", "ushl_usntdp18"]}
+
+def parse_ushl_discipline(html):
+    """ushl.com suspensions & transactions page -> [{date, after, name, key, games, desc}] from the SUSPENSIONS table.
+    Several rows for the same player on the same date are added together. USA NTDP rows go to both NTDP teams."""
+    import html as H
+    a = html.find("SUSPENSIONS"); b = html.find("TRANSACTIONS", a)
+    part = html[a:b if b > a else None] if a >= 0 else ""
+    merged = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", part, re.S | re.I):
+        tds = [re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", td)).replace("\xa0", " ")).strip()
+               for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        if len(tds) < 5: continue
+        d, name, team, inf, n = tds[:5]
+        m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{2,4})$", d)
+        if not (m and name and n.isdigit() and int(n) > 0): continue
+        keys = next((v for k, v in USHL_KEYS.items() if k.lower() in team.lower()), None)
+        if not keys: continue
+        y = int(m.group(3)); y += 2000 if y < 100 else 0
+        try: gd = datetime.date(y, int(m.group(1)), int(m.group(2)))
+        except ValueError: continue
+        for key in keys:
+            r = merged.setdefault((gd, name, key), {"date": gd.isoformat(), "after": (gd + datetime.timedelta(days=1)).isoformat(),
+                                                   "name": name, "key": key, "games": 0, "inf": []})
+            r["games"] += int(n)
+            inf = re.sub(r"\bLeavin\b", "Leaving", inf)
+            if inf and inf not in r["inf"]: r["inf"].append(inf)
+    rows = []
+    for r in merged.values():
+        k = r["games"]
+        r["desc"] = ("One game" if k == 1 else f"{k} games") + (f" ({', '.join(r.pop('inf'))})" if r["inf"] else "")
+        r.pop("inf", None); rows.append(r)
+    return rows
+
 def _nrm(x):
     import unicodedata
     return re.sub(r"[^a-z]+", " ", unicodedata.normalize("NFD", x).encode("ascii", "ignore").decode().lower()).strip()
 
 def lineup_info(src, key):
     """-> (date of the lineup's game, set of normalized names who dressed) from the team's block in index.html."""
+    if key.startswith("ushl_"):                      # USHL lineups live in var USHL_DATA (one JSON object)
+        try:
+            i = src.index("var USHL_DATA = ") + len("var USHL_DATA = ")
+            e = json.JSONDecoder().raw_decode(src[i:])[0].get(key) or {}
+        except Exception:
+            return None, set()
+        m = re.search(r"·\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\s*$", e.get("game", ""))
+        d = None
+        if m:
+            try: d = datetime.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %Y").date()
+            except ValueError: d = None
+        names = set()
+        def walk(x):
+            if isinstance(x, list):
+                if len(x) >= 3 and isinstance(x[0], int) and isinstance(x[1], str) and isinstance(x[2], str):
+                    names.add(_nrm(x[1] + " " + x[2]))
+                else:
+                    for y in x: walk(y)
+        for part in ("F", "D", "G"): walk(e.get(part))
+        return d, names
     b = find_block(src, key)
     if not b: return None, set()
     blk = src[b[0]:b[1]]
@@ -550,7 +609,8 @@ def lineup_info(src, key):
     dressed = blk.split("\n  S:")[0]
     return d, {_nrm(f + " " + l) for f, l in re.findall(r'\[\d+,"([^"]*)","([^"]*)"', dressed)}
 
-DISC = {"whl": (WHL_DISC_URL, parse_whl_discipline), "qmjhl": (QMJHL_DISC_URL, parse_qmjhl_discipline)}
+DISC = {"whl": (WHL_DISC_URL, parse_whl_discipline), "qmjhl": (QMJHL_DISC_URL, parse_qmjhl_discipline),
+        "ushl": (USHL_DISC_URL, parse_ushl_discipline)}
 
 def league_discipline(lg, src, state, now, games):
     """Active suspensions for the WHL / QMJHL, by team. A player listed on the league's discipline page counts as
@@ -573,6 +633,7 @@ def league_discipline(lg, src, state, now, games):
         after = r.get("after", r["date"])                      # first date a game can count as "back in the lineup"
         sd = datetime.date.fromisoformat(after)
         if (now.date() - sd).days > 45: continue
+        if games is None and (now.date() - sd).days > 7 * r["games"] + 14: continue   # no schedule feed (USHL): time limit instead
         gd, dressed = lineup_info(src, r["key"])
         if gd and gd >= sd and _nrm(r["name"]) in dressed:          # back in the lineup -> suspension served
             done.add(rid); print(lg, "suspension served:", r["name"]); continue
