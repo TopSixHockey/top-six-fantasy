@@ -80,6 +80,8 @@ ESPN_ID = {
     "ncaa_bostoncollege": 103, "ncaa_bostonuniversity": 104, "ncaa_maine": 311, "ncaa_umass": 113, "ncaa_unh": 160,
     "ncaa_northeastern": 111, "ncaa_providence": 2507, "ncaa_vermont": 261,
     "ncaa_quinnipiac": 2514, "ncaa_union": 2785, "ncaa_dartmouth": 159, "ncaa_clarkson": 2137, "ncaa_rpi": 2528, "ncaa_yale": 43, "ncaa_princeton": 163, "ncaa_harvard": 108, "ncaa_cornell": 172, "ncaa_stlawrence": 2779, "ncaa_brown": 225,
+    "ncaa_army": 349, "ncaa_bentley": 2060, "ncaa_niagara": 315, "ncaa_robertmorris": 2523, "ncaa_sacredheart": 2529,
+    "ncaa_airforce": 2005, "ncaa_holycross": 107, "ncaa_canisius": 2099,
 }
 # Time zone of each team's own rink (home games). Away and neutral games use the rink's state or province.
 HOME_ZONE = {
