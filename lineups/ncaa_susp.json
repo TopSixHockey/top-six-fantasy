@@ -1,1 +1,20 @@
-{}
+{
+ "checked": 1796608932.66479,
+ "done": [],
+ "seen": {
+  "https://www.hockeyeastonline.com/articles/2026/10/hockey-east-announces-supplemental-discipline.php": {
+   "conf": "Hockey East",
+   "pub": "2026-10-01",
+   "rows": [
+    {
+     "date": "2026-10-24",
+     "games": 1,
+     "key": "ncaa_bostonuniversity",
+     "name": "Kamil Bednarik",
+     "reason": "Supplemental discipline incident"
+    }
+   ],
+   "title": "Hockey East Announces Supplemental Discipline"
+  }
+ }
+}
