@@ -66,6 +66,11 @@ jobs:
       - name: Add NCAA commitments to player pop-ups
         continue-on-error: true   # reads lineups/ncaa_commitments.json; never stop the lineup updates
         run: python lineups/update_ncaa.py
+      - name: NCAA suspensions from conference news releases
+        continue-on-error: true   # reads the conferences' discipline releases (Claude reads each new one once); never stop the lineup updates
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python lineups/ncaa_suspensions.py
       - name: Refresh crawlable lineup text
         continue-on-error: true   # SEO text for search engines; never stop the lineup updates
         run: python lineups/seo_static.py
@@ -73,7 +78,7 @@ jobs:
         run: |
           git config user.name "Top Six Hockey bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html lineups/schedule.json lineups/state.json lineups/x_queue.json
+          git add index.html lineups/schedule.json lineups/state.json lineups/x_queue.json lineups/ncaa_susp.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Auto-update lineups"
           git pull --rebase origin main
