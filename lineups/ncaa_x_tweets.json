@@ -8,5 +8,45 @@
   "tweet": "2129685059091189832",
   "sig": "c58582535f05",
   "backup": false
+ },
+ "ncaa:ncaa_army:a1c738f8": {
+  "tweet": "2129764640913555672",
+  "sig": "783a7414e3b9",
+  "backup": false
+ },
+ "ncaa:ncaa_bentley:5f828a78": {
+  "tweet": "2129764695997342129",
+  "sig": "a9e0a474fbce",
+  "backup": false
+ },
+ "ncaa:ncaa_niagara:e7b89bfb": {
+  "tweet": "2129764752704282810",
+  "sig": "245af9b4bead",
+  "backup": false
+ },
+ "ncaa:ncaa_robertmorris:cdfaf9a9": {
+  "tweet": "2129764807507083407",
+  "sig": "058645a5bc0f",
+  "backup": false
+ },
+ "ncaa:ncaa_sacredheart:a6cb202a": {
+  "tweet": "2129764861940736275",
+  "sig": "379e47573833",
+  "backup": false
+ },
+ "ncaa:ncaa_airforce:072ec013": {
+  "tweet": "2129764916630364531",
+  "sig": "9fd42c437f8d",
+  "backup": false
+ },
+ "ncaa:ncaa_canisius:e553ace7": {
+  "tweet": "2129764972032864405",
+  "sig": "3b276d5fc86a",
+  "backup": false
+ },
+ "ncaa:ncaa_holycross:14ebadd7": {
+  "tweet": "2129765027208892652",
+  "sig": "3a0319e2ff53",
+  "backup": false
  }
 }
