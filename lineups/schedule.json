@@ -1,5 +1,57 @@
 {
- "ohl": [],
- "qmjhl": [],
- "whl": []
+ "ohl": [
+  {
+   "away": "Windsor Spitfires",
+   "et": "18:30",
+   "home": "London Knights",
+   "id": "29286",
+   "time": "18:30"
+  },
+  {
+   "away": "Sarnia Sting",
+   "et": "19:00",
+   "home": "Kitchener Rangers",
+   "id": "29285",
+   "time": "19:00"
+  }
+ ],
+ "qmjhl": [
+  {
+   "away": "Val-d'Or, Foreurs",
+   "et": "19:00",
+   "home": "Drummondville, Voltigeurs",
+   "id": "32819",
+   "time": "19:00"
+  }
+ ],
+ "whl": [
+  {
+   "away": "Portland Winterhawks",
+   "et": "20:35",
+   "home": "Penticton Vees",
+   "id": "1023396",
+   "time": "18:35"
+  },
+  {
+   "away": "Red Deer Rebels",
+   "et": "20:00",
+   "home": "Regina Pats",
+   "id": "1023397",
+   "time": "19:00"
+  },
+  {
+   "away": "Lethbridge Hurricanes",
+   "et": "20:00",
+   "home": "Saskatoon Blades",
+   "id": "1023398",
+   "time": "19:00"
+  },
+  {
+   "away": "Prince George Cougars",
+   "et": "20:00",
+   "home": "Edmonton Oil Kings",
+   "id": "1023395",
+   "time": "19:00"
+  }
+ ]
 }
