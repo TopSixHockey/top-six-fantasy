@@ -197,6 +197,583 @@
    "name": "Freddy Meyer"
   }
  ],
+ "disc:ushl": 1796607365.919911,
+ "disc:ushl:done": [
+  "2026-11-07|Cruz Waltze",
+  "2026-11-07|Ritter Coombs",
+  "2026-11-13|Logan Smith",
+  "2026-11-14|Adam Israilov",
+  "2026-11-14|Dexter Brooks",
+  "2026-11-20|Wade Weil",
+  "2026-11-21|Brock Stevenson",
+  "2026-11-21|Cruz Waltze",
+  "2026-11-21|Keegan Davis",
+  "2026-11-21|Tomas Malinek",
+  "2026-11-25|Jack Finnegan",
+  "2026-11-28|Max Lind"
+ ],
+ "disc:ushl:rows": [
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "2 games (Boarding)",
+   "games": 2,
+   "key": "ushl_tricity",
+   "name": "Aleksandr Sokolov"
+  },
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "2 games (Removing Opponent's Helmet, Staged Fight)",
+   "games": 2,
+   "key": "ushl_omaha",
+   "name": "Ryder Reynolds"
+  },
+  {
+   "after": "2026-12-05",
+   "date": "2026-12-04",
+   "desc": "One game (Staged Fight)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Dallas Potter"
+  },
+  {
+   "after": "2026-11-29",
+   "date": "2026-11-28",
+   "desc": "One game (Slew-Foot)",
+   "games": 1,
+   "key": "ushl_dubuque",
+   "name": "Max Lind"
+  },
+  {
+   "after": "2026-11-29",
+   "date": "2026-11-28",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_usntdp17",
+   "name": "Chase Schulberger"
+  },
+  {
+   "after": "2026-11-29",
+   "date": "2026-11-28",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_usntdp18",
+   "name": "Chase Schulberger"
+  },
+  {
+   "after": "2026-11-29",
+   "date": "2026-11-28",
+   "desc": "One game (Leaving Player's Bench)",
+   "games": 1,
+   "key": "ushl_usntdp17",
+   "name": "Will LoSauro"
+  },
+  {
+   "after": "2026-11-29",
+   "date": "2026-11-28",
+   "desc": "One game (Leaving Player's Bench)",
+   "games": 1,
+   "key": "ushl_usntdp18",
+   "name": "Will LoSauro"
+  },
+  {
+   "after": "2026-11-29",
+   "date": "2026-11-28",
+   "desc": "One game (Leaving Player's Bench)",
+   "games": 1,
+   "key": "ushl_greenbay",
+   "name": "Mack Diggins"
+  },
+  {
+   "after": "2026-11-26",
+   "date": "2026-11-25",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_desmoines",
+   "name": "Jack Finnegan"
+  },
+  {
+   "after": "2026-11-22",
+   "date": "2026-11-21",
+   "desc": "One game (Checking from Behind)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Brock Stevenson"
+  },
+  {
+   "after": "2026-11-22",
+   "date": "2026-11-21",
+   "desc": "One game (Cross-Checking)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Michael Bonkov"
+  },
+  {
+   "after": "2026-11-22",
+   "date": "2026-11-21",
+   "desc": "One game (Cross-Checking)",
+   "games": 1,
+   "key": "ushl_waterloo",
+   "name": "Tomas Malinek"
+  },
+  {
+   "after": "2026-11-22",
+   "date": "2026-11-21",
+   "desc": "One game (Fighting During Stoppage)",
+   "games": 1,
+   "key": "ushl_waterloo",
+   "name": "Keegan Davis"
+  },
+  {
+   "after": "2026-11-22",
+   "date": "2026-11-21",
+   "desc": "One game (Fighting During Stoppage)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Cruz Waltze"
+  },
+  {
+   "after": "2026-11-21",
+   "date": "2026-11-20",
+   "desc": "One game (Leaving Player's Bench)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Wade Weil"
+  },
+  {
+   "after": "2026-11-21",
+   "date": "2026-11-20",
+   "desc": "3 games (Cross-Checking)",
+   "games": 3,
+   "key": "ushl_siouxfalls",
+   "name": "Gavin Clark"
+  },
+  {
+   "after": "2026-11-15",
+   "date": "2026-11-14",
+   "desc": "One game (Head Contact)",
+   "games": 1,
+   "key": "ushl_omaha",
+   "name": "Adam Israilov"
+  },
+  {
+   "after": "2026-11-15",
+   "date": "2026-11-14",
+   "desc": "One game (Third Man In)",
+   "games": 1,
+   "key": "ushl_madison",
+   "name": "Dexter Brooks"
+  },
+  {
+   "after": "2026-11-14",
+   "date": "2026-11-13",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "ushl_omaha",
+   "name": "Jimmy Dodig"
+  },
+  {
+   "after": "2026-11-14",
+   "date": "2026-11-13",
+   "desc": "One game (Spearing)",
+   "games": 1,
+   "key": "ushl_dubuque",
+   "name": "Max Lind"
+  },
+  {
+   "after": "2026-11-14",
+   "date": "2026-11-13",
+   "desc": "3 games (Kneeing)",
+   "games": 3,
+   "key": "ushl_desmoines",
+   "name": "Logan Smith"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "2 games (Match Penalty)",
+   "games": 2,
+   "key": "ushl_siouxfalls",
+   "name": "Michael Bonkov"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "One game (Head Contact)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Wyatt Herres"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "One game (First to Intervene)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Gavin Clark"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "One game (First to Intervene)",
+   "games": 1,
+   "key": "ushl_fargo",
+   "name": "Fredrik Tunge Lunde"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "3 games (Aggressor, Instigator)",
+   "games": 3,
+   "key": "ushl_siouxfalls",
+   "name": "Cruz Waltze"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "2 games (Aggressor)",
+   "games": 2,
+   "key": "ushl_greenbay",
+   "name": "Ritter Coombs"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "One game (Checking from Behind)",
+   "games": 1,
+   "key": "ushl_greenbay",
+   "name": "Ethan Sturgis"
+  },
+  {
+   "after": "2026-11-08",
+   "date": "2026-11-07",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_greenbay",
+   "name": "Reece Gault"
+  },
+  {
+   "after": "2026-11-07",
+   "date": "2026-11-06",
+   "desc": "2 games (Roughing)",
+   "games": 2,
+   "key": "ushl_chicago",
+   "name": "Brian McFadden"
+  },
+  {
+   "after": "2026-11-07",
+   "date": "2026-11-06",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Wade Weil"
+  },
+  {
+   "after": "2026-11-07",
+   "date": "2026-11-06",
+   "desc": "One game (Cross-Checking)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Mason Stenger"
+  },
+  {
+   "after": "2026-11-01",
+   "date": "2026-10-31",
+   "desc": "2 games (Kneeing)",
+   "games": 2,
+   "key": "ushl_dubuque",
+   "name": "Joseph Covelluzzi"
+  },
+  {
+   "after": "2026-11-01",
+   "date": "2026-10-31",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "ushl_dubuque",
+   "name": "Sullivan Martin"
+  },
+  {
+   "after": "2026-10-31",
+   "date": "2026-10-30",
+   "desc": "3 games (Head Contact)",
+   "games": 3,
+   "key": "ushl_greenbay",
+   "name": "Gunnar Conboy"
+  },
+  {
+   "after": "2026-10-31",
+   "date": "2026-10-30",
+   "desc": "One game (Slew Foot)",
+   "games": 1,
+   "key": "ushl_greenbay",
+   "name": "Reece Gault"
+  },
+  {
+   "after": "2026-10-25",
+   "date": "2026-10-24",
+   "desc": "One game (Slew Foot)",
+   "games": 1,
+   "key": "ushl_youngstown",
+   "name": "Lukas Zajic"
+  },
+  {
+   "after": "2026-10-24",
+   "date": "2026-10-23",
+   "desc": "2 games (Removing Opponent's Helmet, Instigator)",
+   "games": 2,
+   "key": "ushl_madison",
+   "name": "Cooper Snee"
+  },
+  {
+   "after": "2026-10-24",
+   "date": "2026-10-23",
+   "desc": "One game (Slew Foot)",
+   "games": 1,
+   "key": "ushl_lincoln",
+   "name": "Will Kortan"
+  },
+  {
+   "after": "2026-10-24",
+   "date": "2026-10-23",
+   "desc": "One game (Butt-Ending)",
+   "games": 1,
+   "key": "ushl_cedarrapids",
+   "name": "Nathan Chorlton"
+  },
+  {
+   "after": "2026-10-21",
+   "date": "2026-10-20",
+   "desc": "One game (Butt-Ending)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Gavin Clark"
+  },
+  {
+   "after": "2026-10-18",
+   "date": "2026-10-17",
+   "desc": "2 games (Cross-Checking)",
+   "games": 2,
+   "key": "ushl_chicago",
+   "name": "Cole Peters"
+  },
+  {
+   "after": "2026-10-18",
+   "date": "2026-10-17",
+   "desc": "One game (Butt-Ending)",
+   "games": 1,
+   "key": "ushl_lincoln",
+   "name": "Will Prowse"
+  },
+  {
+   "after": "2026-10-17",
+   "date": "2026-10-16",
+   "desc": "2 games (Cross-Checking)",
+   "games": 2,
+   "key": "ushl_fargo",
+   "name": "Wilson Boumedienne"
+  },
+  {
+   "after": "2026-10-17",
+   "date": "2026-10-16",
+   "desc": "One game (Aggressor)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Wade Weil"
+  },
+  {
+   "after": "2026-10-17",
+   "date": "2026-10-16",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_muskegon",
+   "name": "Alex Smyth"
+  },
+  {
+   "after": "2026-10-13",
+   "date": "2026-10-12",
+   "desc": "2 games (Head Contact)",
+   "games": 2,
+   "key": "ushl_lincoln",
+   "name": "Brady Sloper"
+  },
+  {
+   "after": "2026-10-13",
+   "date": "2026-10-12",
+   "desc": "One game (Gross Misconduct)",
+   "games": 1,
+   "key": "ushl_lincoln",
+   "name": "Brady Cunningham"
+  },
+  {
+   "after": "2026-10-11",
+   "date": "2026-10-10",
+   "desc": "One game (Butt-Ending)",
+   "games": 1,
+   "key": "ushl_greenbay",
+   "name": "Oliver McKinney"
+  },
+  {
+   "after": "2026-10-11",
+   "date": "2026-10-10",
+   "desc": "One game (Leaving Player's Bench)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Max Davis"
+  },
+  {
+   "after": "2026-10-11",
+   "date": "2026-10-10",
+   "desc": "One game (Grabbing Face Mask)",
+   "games": 1,
+   "key": "ushl_tricity",
+   "name": "JP Messuri"
+  },
+  {
+   "after": "2026-10-10",
+   "date": "2026-10-09",
+   "desc": "2 games (Boarding)",
+   "games": 2,
+   "key": "ushl_youngstown",
+   "name": "Logan Anderson"
+  },
+  {
+   "after": "2026-10-04",
+   "date": "2026-10-03",
+   "desc": "One game (Spearing)",
+   "games": 1,
+   "key": "ushl_cedarrapids",
+   "name": "Joseph Fenton"
+  },
+  {
+   "after": "2026-10-04",
+   "date": "2026-10-03",
+   "desc": "One game (Obscene Gesture)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Dakotah Bailey"
+  },
+  {
+   "after": "2026-10-04",
+   "date": "2026-10-03",
+   "desc": "One game (Head Contact)",
+   "games": 1,
+   "key": "ushl_chicago",
+   "name": "Cole Peters"
+  },
+  {
+   "after": "2026-10-03",
+   "date": "2026-10-02",
+   "desc": "2 games (Head Contact)",
+   "games": 2,
+   "key": "ushl_lincoln",
+   "name": "Brady Cunningham"
+  },
+  {
+   "after": "2026-10-03",
+   "date": "2026-10-02",
+   "desc": "One game (Head Contact)",
+   "games": 1,
+   "key": "ushl_chicago",
+   "name": "Cole Bumgarner"
+  },
+  {
+   "after": "2026-10-03",
+   "date": "2026-10-02",
+   "desc": "One game (Checking from Behind)",
+   "games": 1,
+   "key": "ushl_fargo",
+   "name": "Danny Hussa"
+  },
+  {
+   "after": "2026-09-27",
+   "date": "2026-09-26",
+   "desc": "One game (Second Misconduct)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Mason Stenger"
+  },
+  {
+   "after": "2026-09-26",
+   "date": "2026-09-25",
+   "desc": "2 games (Fighting Under 5)",
+   "games": 2,
+   "key": "ushl_tricity",
+   "name": "Samuel Courtemanche"
+  },
+  {
+   "after": "2026-09-26",
+   "date": "2026-09-25",
+   "desc": "2 games (Fighting Under 5)",
+   "games": 2,
+   "key": "ushl_siouxfalls",
+   "name": "Gavin Clark"
+  },
+  {
+   "after": "2026-09-26",
+   "date": "2026-09-25",
+   "desc": "One game (Boarding)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Wade Weil"
+  },
+  {
+   "after": "2026-09-26",
+   "date": "2026-09-25",
+   "desc": "One game (Cross-Checking)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Matthew Portz"
+  },
+  {
+   "after": "2026-09-26",
+   "date": "2026-09-25",
+   "desc": "One game (Instigator)",
+   "games": 1,
+   "key": "ushl_omaha",
+   "name": "Tanner Morgan"
+  },
+  {
+   "after": "2026-09-26",
+   "date": "2026-09-25",
+   "desc": "One game (Head Contact)",
+   "games": 1,
+   "key": "ushl_fargo",
+   "name": "Danny Hussa"
+  },
+  {
+   "after": "2026-09-20",
+   "date": "2026-09-19",
+   "desc": "2 games (Boarding)",
+   "games": 2,
+   "key": "ushl_madison",
+   "name": "Rio Treharne"
+  },
+  {
+   "after": "2026-09-20",
+   "date": "2026-09-19",
+   "desc": "One game (Cross-Checking)",
+   "games": 1,
+   "key": "ushl_usntdp17",
+   "name": "Rocco Pelosi"
+  },
+  {
+   "after": "2026-09-20",
+   "date": "2026-09-19",
+   "desc": "One game (Cross-Checking)",
+   "games": 1,
+   "key": "ushl_usntdp18",
+   "name": "Rocco Pelosi"
+  },
+  {
+   "after": "2026-09-18",
+   "date": "2026-09-17",
+   "desc": "One game (Boarding)",
+   "games": 1,
+   "key": "ushl_dubuque",
+   "name": "Kristoper Richards"
+  }
+ ],
  "disc:whl": 1796604257.015533,
  "disc:whl:done": [
   "2026-10-24|Avery Laliberte",
@@ -2134,11 +2711,11 @@
  },
  "whl:1023390:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023390:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023391:away": {
   "done": true,
