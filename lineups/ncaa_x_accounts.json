@@ -43,5 +43,13 @@
   "ncaa_harvard": "HarvardMHockey",
   "ncaa_cornell": "CornellMHockey",
   "ncaa_stlawrence": "SkatingSaints",
-  "ncaa_brown": "BrownU_MHockey"
+  "ncaa_brown": "BrownU_MHockey",
+  "ncaa_army": "ArmyWP_Hockey",
+  "ncaa_bentley": "BentleyHockey",
+  "ncaa_niagara": "NiagaraMHKY",
+  "ncaa_robertmorris": "RMUMHockey",
+  "ncaa_sacredheart": "SHUHockey",
+  "ncaa_airforce": "AF_HKY",
+  "ncaa_holycross": "HCrossMHockey",
+  "ncaa_canisius": "Griffshockey"
 }
