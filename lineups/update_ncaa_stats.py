@@ -39,7 +39,9 @@ NCHC = {"duluth": "minn-duluth", "miami": "miami-oh", "denver": "denver", "north
         "michtech": "michigan-tech", "lakestate": "lake-superior-st", "mnstate": "minn-st-mankato", "nmu": "northern-mich",
         "ecac_quinnipiac": "quinnipiac", "ecac_union": "union-ny", "ecac_dartmouth": "dartmouth", "ecac_clarkson": "clarkson",
         "ecac_rpi": "rensselaer", "ecac_yale": "yale", "ecac_princeton": "princeton", "ecac_harvard": "harvard",
-        "ecac_cornell": "cornell", "ecac_stlawrence": "st-lawrence", "ecac_brown": "brown"}
+        "ecac_cornell": "cornell", "ecac_stlawrence": "st-lawrence", "ecac_brown": "brown",
+        "aha_army": "army", "aha_bentley": "bentley", "aha_niagara": "niagara", "aha_robertmorris": "robert-morris",
+        "aha_sacredheart": "sacred-heart", "aha_airforce": "air-force", "aha_holycross": "holy-cross", "aha_canisius": "canisius"}
 OURS = set(BIGTEN.values()) | set(NCHC.values())
 
 
