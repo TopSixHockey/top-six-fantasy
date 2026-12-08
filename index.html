@@ -3218,7 +3218,7 @@ function alumKey(e) { if (e.key === "Escape" && !histBox) closeAlum(); }
 function openAlum(k) {
   closeHist(); closeFut(); closeAlum(); alumCss();
   var list = alumList(k), short = injEsc(C[k][0].split(" ").slice(-1)[0]);
-  var body = '<div class="ht">' + list.length + (list.length === 1 ? " player" : " players") + '</div><div class="fcg">' + list.map(function (p) {
+  var body = '<div class="fcg" style="margin-top:24px">' + list.map(function (p) {
     var c = C[p[4]], hv = PL[p[4]] && PL[p[4]][p[0]];
     return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + injEsc(p[1] + " " + p[2]) + '" data-k="' + p[4] + '"' : "") + '>' + jersey(p[0], c, p[2]) + '<div class="nm">' + injEsc(p[1] + " " + p[2]) + '</div><div class="fcm">' + (p[3] ? injEsc(p[3]) + " &middot; " : "") + injEsc(c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(p[5])) + "</div></div>";
   }).join("") + '</div><div class="fcn">Players on an NCAA team&rsquo;s current lineup page who played at least one regular-season game for the ' + injEsc(C[k][0]) + ".</div>";
