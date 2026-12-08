@@ -2044,7 +2044,7 @@ function ushlStat(k, n, nm, d) {
     if (nx) {
       var z = function (v) { return v == null ? 0 : v; }, o2 = {}; for (var x2 in d) o2[x2] = d[x2];
       o2.st = ng ? (!nx[2] ? [0, "-", "-", 0, 0, 0, 0] : [nx[2], nx[3] == null ? "-" : (+nx[3]).toFixed(2), nx[4] == null ? "-" : (+nx[4]).toFixed(3).replace(/^0/, ""), z(nx[5]), z(nx[6]), z(nx[7]), z(nx[8])])
-                 : [z(nx[2]), z(nx[3]), z(nx[4]), z(nx[5]), z(nx[6]), z(nx[7])];
+                 : [z(nx[2]), z(nx[3]), z(nx[4]), z(nx[5]), nx[6] == null ? "–" : nx[6], z(nx[7])];
       return o2;
     }
   }
