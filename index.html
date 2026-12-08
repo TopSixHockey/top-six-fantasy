@@ -2038,6 +2038,16 @@ function ushlLive() {
   });
 }
 function ushlStat(k, n, nm, d) {
+  var nt = /^ushl_usntdp(1[78])$/.exec(k);
+  if (nt) {   // NTDP players: every U17 / U18 game, not only USHL games
+    var ng = d.pos === "G", nx = ntdpRows(nm, ntdpSeason(), "U" + nt[1]).filter(function (x) { return (x[1] === "G") === ng; })[0];
+    if (nx) {
+      var z = function (v) { return v == null ? 0 : v; }, o2 = {}; for (var x2 in d) o2[x2] = d[x2];
+      o2.st = ng ? (!nx[2] ? [0, "-", "-", 0, 0, 0, 0] : [nx[2], nx[3] == null ? "-" : (+nx[3]).toFixed(2), nx[4] == null ? "-" : (+nx[4]).toFixed(3).replace(/^0/, ""), z(nx[5]), z(nx[6]), z(nx[7]), z(nx[8])])
+                 : [z(nx[2]), z(nx[3]), z(nx[4]), z(nx[5]), z(nx[6]), z(nx[7])];
+      return o2;
+    }
+  }
   ushlLoadStats();
   var c = USHL_ST && USHL_ST.rows[scNorm(nm)];
   if (!c && USHL_ST) { var ln = scNorm(nm).split(" ").pop(); c = USHL_ST.all.filter(function (x) { return String(x.jersey_number) === String(n) && scNorm(x.name).split(" ").pop() === ln; }); }
@@ -2183,7 +2193,7 @@ function histEdge(im) {
     if (edge && near / edge > 0.5) im.classList.add("tlw");
   } catch (e) {}
 }
-var TLK = null, TLA = { "hamilton bulldogs": "hamilton", "soo greyhounds": "soo", "mississauga steelheads": "brampton", "sherbrooke phoenix": "qmjhl_sherbrooke", "newfoundland growlers": "qmjhl_newfoundland", "michigan state": "ncaa_michiganstate", "michigan": "ncaa_michigan", "minnesota": "ncaa_minnesota", "wisconsin": "ncaa_wisconsin", "notre dame": "ncaa_notredame", "ohio state": "ncaa_ohiostate", "penn state": "ncaa_pennstate" };
+var TLK = null, TLA = { "u s national u team": "ushl_usntdp17", "usa hockey ntdp": "ushl_usntdp17", "usntdp juniors": "ushl_usntdp17", "us ntdp juniors": "ushl_usntdp17", "hamilton bulldogs": "hamilton", "soo greyhounds": "soo", "mississauga steelheads": "brampton", "sherbrooke phoenix": "qmjhl_sherbrooke", "newfoundland growlers": "qmjhl_newfoundland", "michigan state": "ncaa_michiganstate", "michigan": "ncaa_michigan", "minnesota": "ncaa_minnesota", "wisconsin": "ncaa_wisconsin", "notre dame": "ncaa_notredame", "ohio state": "ncaa_ohiostate", "penn state": "ncaa_pennstate" };
 if (NCHC_ON) { [["Minnesota-Duluth", "ncaa_minnesotaduluth"], ["Miami", "ncaa_miamioh"], ["Miami (OH)", "ncaa_miamioh"], ["Miami (Ohio)", "ncaa_miamioh"], ["Omaha", "ncaa_omaha"], ["Denver", "ncaa_denver"], ["North Dakota", "ncaa_northdakota"], ["Western Michigan", "ncaa_westernmichigan"], ["Colorado College", "ncaa_coloradocollege"], ["Nebraska-Omaha", "ncaa_omaha"], ["Arizona State", "ncaa_arizonastate"], ["St. Thomas", "ncaa_stthomas"], ["St. Cloud State", "ncaa_stcloudstate"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; }); }
 if (typeof CCHA_ON !== "undefined" && CCHA_ON) { [["Augustana", "ncaa_augustana"], ["Bemidji State", "ncaa_bemidjistate"], ["Bowling Green", "ncaa_bowlinggreen"], ["Ferris State", "ncaa_ferrisstate"], ["Michigan Tech", "ncaa_michigantech"], ["Lake Superior State", "ncaa_lakesuperiorstate"], ["Minnesota State (Mankato)", "ncaa_minnesotastate"], ["Minnesota State", "ncaa_minnesotastate"], ["Northern Michigan", "ncaa_northernmichigan"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; }); }
 if (ECAC_ON) { [["Quinnipiac","ncaa_quinnipiac"],["Union","ncaa_union"],["Union College","ncaa_union"],["Dartmouth","ncaa_dartmouth"],["Clarkson","ncaa_clarkson"],["RPI","ncaa_rpi"],["Rensselaer","ncaa_rpi"],["Yale","ncaa_yale"],["Princeton","ncaa_princeton"],["Harvard","ncaa_harvard"],["Cornell","ncaa_cornell"],["St. Lawrence","ncaa_stlawrence"],["Brown","ncaa_brown"],["Colgate","ncaa_colgate"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; }); }
@@ -2193,6 +2203,14 @@ function histLogo(name) {
   if (!TLK) { TLK = {}; for (var k in C) TLK[injNrm(C[k][0])] = k; for (var a in TLA) TLK[a] = TLA[a]; }
   var k2 = TLK[injNrm(name)]; if (!k2 || !window.tsLogoSrc) return "";
   var s = window.tsLogoSrc(k2); return s ? '<img class="tl" data-k="' + k2 + '" src="' + s + '" alt="" onload="histEdge(this)">' : "";
+}
+/* full NTDP seasons (every U17 / U18 game, not only USHL games); source: Elite Prospects, nightly */
+var NTDP_EP = {};
+var histNm = "";
+function ntdpSeason() { var t = new Date(), y = t.getFullYear() - (t.getMonth() < 7 ? 1 : 0); return y + "-" + String(y + 1).slice(2); }
+function ntdpRows(nm, season, tag) {
+  var s = NTDP_EP[season]; var r = (s && s[injNrm(nm)]) || [];
+  return tag ? r.filter(function (x) { return x[0] === tag; }) : r;
 }
 function histUnified(reg, xr, g, lg) {
   var lab = g ? ["GP", "GAA", "SV%", "W", "L", "OTL", "SO"] : ["GP", "G", "A", "PTS", "+/-", "PIM"];
@@ -2210,6 +2228,20 @@ function histUnified(reg, xr, g, lg) {
     if (rows.some(function (o) { return o.y === r[1] && o.t === tn && o.l === r[0]; })) return;
     rows.push({ y: r[1], t: tn, l: r[0], c: r.slice(3), i: rows.length });
   });
+  if (histNm) {   // NTDP: the full NTDP season replaces the USHL-only line
+    var ny = {}, isNt = function (o) { return /ntdp|national u1[78]/i.test(o.t); };
+    rows.forEach(function (o) { if (isNt(o)) ny[o.y] = 1; });
+    if (/^ushl_usntdp1[78]$/.test(curKey || "")) for (var sy in NTDP_EP) if (ntdpRows(histNm, sy).length) ny[sy] = 1;
+    Object.keys(ny).forEach(function (y) {
+      var nr = ntdpRows(histNm, y).filter(function (x) { return (x[1] === "G") === !!g; });
+      if (!nr.length) return;
+      rows = rows.filter(function (o) { return !(o.y === y && isNt(o)); });
+      nr.forEach(function (x) {
+        var c = g ? [x[2], x[3] == null ? "-" : gaa(x[3]), x[4] == null ? "-" : sv(x[4]), x[5], x[6], x[7], x[8]] : [x[2], x[3], x[4], x[5], x[6] == null ? "-" : pm(x[6]), x[7]];
+        rows.push({ y: y, t: "U.S. National " + x[0] + " Team", l: "NTDP", c: c, i: rows.length });
+      });
+    });
+  }
   rows.sort(function (a, b) { return a.y < b.y ? 1 : a.y > b.y ? -1 : a.i - b.i; });
   var h = '<div class="tw"><table><thead><tr><th>Season</th><th>Team</th>' + lab.map(function (l) { return "<th>" + l + "</th>"; }).join("") + "</tr></thead><tbody>";
   rows.forEach(function (o) {
@@ -2219,7 +2251,7 @@ function histUnified(reg, xr, g, lg) {
 }
 async function openHist(el) {
   var k = el.getAttribute("data-k") || curKey, n = el.getAttribute("data-n"), nm = el.getAttribute("data-nm"), d = PL[k] && PL[k][n]; if (!d) return;
-  hidePop(); closeHist();
+  hidePop(); closeHist(); histNm = nm || "";
   if (!SCLG[leagueOf(k)] && leagueOf(k) !== "USHL") { if (d.st) openHistNcaa(k, n, nm, d); return; }   // CHL leagues load past seasons live; NCAA uses static data
   var lg = leagueOf(k), g = d.pos === "G";
   histBox = document.createElement("div"); histBox.id = "hist";
@@ -2872,7 +2904,7 @@ function popNcaaSt(d) {
 /* Past USHL seasons for NCAA players missing from the USHL stats feed (source: Elite Prospects) */
 var USHL_EP = {"ncaa_michiganstate|18":[["2024-25","USHL|Madison Capitols",58,31,37,68,9,18],["2023-24","USHL|Madison Capitols",2,1,1,2,0,2]],"ncaa_ohiostate|10":[["2022-23","USHL|Madison Capitols",9,2,2,4,-8,6],["2021-22","USHL|Fargo Force",62,5,15,20,-1,56],["2019-20","USHL|Madison Capitols",38,2,2,4,-15,20]],"ncaa_notredame|12":[["2022-23","USHL|Lincoln Stars",44,5,11,16,5,32],["2021-22","USHL|Lincoln Stars",52,4,10,14,-3,68],["2020-21","USHL|Lincoln Stars",6,1,1,2,-3,6]],"ncaa_stthomas|8":[["2025-26","USHL|Cedar Rapids RoughRiders",61,3,36,39,17,8],["2024-25","USHL|Cedar Rapids RoughRiders",21,2,4,6,4,4],["2024-25","USHL|Sioux Falls Stampede",35,0,4,4,2,4]],"ncaa_vermont|15":[["2025-26","USHL|Tri-City Storm",61,11,14,25,-7,8],["2024-25","USHL|Tri-City Storm",62,9,10,19,-2,12],["2023-24","USHL|Tri-City Storm",3,0,0,0,0,0]]};
 async function openHistNcaa(k, n, nm, d) {
-  var g = d.pos === "G";
+  var g = d.pos === "G"; histNm = nm || "";
   var nrows = ((NCAA_HIST[k] && NCAA_HIST[k][n]) || []).concat(USHL_EP[k + "|" + n] || []);
   var pm0 = /\((OHL|WHL|QMJHL)\)/.exec(d.prev || ""), lg0 = pm0 && pm0[1];
   var xr = nrows.filter(function (r) { var q = /^(OHL|WHL|QMJHL|USHL)\|/.exec(r[1]); return !(q && q[1] === lg0); }).map(function (r) { var q = /^(OHL|WHL|QMJHL|USHL)\|(.*)$/.exec(r[1]); return [q ? q[1] : "NCAA", r[0], q ? q[2] : r[1]].concat(r.slice(2).map(function (x, i) { return !g && i === 4 && x > 0 ? "+" + x : x; })); });
