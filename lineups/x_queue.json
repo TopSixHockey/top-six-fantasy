@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29286:away",
+  "lg": "ohl",
+  "key": "windsor",
+  "team": "Windsor Spitfires",
+  "opp": "London Knights",
+  "vsat": "at",
+  "start": "2026-12-08T18:30:00-05:00",
+  "local": "2026-12-08T18:30:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      77,
+      "Ethan",
+      "Garden"
+     ],
+     [
+      17,
+      "John",
+      "McLaughlin"
+     ],
+     [
+      44,
+      "Anthony",
+      "Cristoforo"
+     ]
+    ],
+    [
+     [
+      87,
+      "Bogdan",
+      "Yakushevsky"
+     ],
+     [
+      11,
+      "Caden",
+      "Harvey"
+     ],
+     [
+      22,
+      "Hamza",
+      "Havusic"
+     ]
+    ],
+    [
+     [
+      7,
+      "Ty",
+      "Bergeron"
+     ],
+     [
+      10,
+      "Shawn",
+      "Costello"
+     ],
+     [
+      42,
+      "Max",
+      "Brocklehurst"
+     ]
+    ],
+    [
+     "h",
+     [
+      88,
+      "Lauchlan",
+      "Whelan"
+     ],
+     [
+      29,
+      "Josh",
+      "Colosimo"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      28,
+      "Conor",
+      "Walton"
+     ],
+     [
+      5,
+      "Jonathan",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      27,
+      "Andrew",
+      "Robinson"
+     ],
+     [
+      13,
+      "Jesse",
+      "Debruyn"
+     ]
+    ],
+    [
+     [
+      89,
+      "Alexander",
+      "Karmanov"
+     ],
+     [
+      21,
+      "Grady",
+      "Spicer"
+     ]
+    ],
+    [
+     [
+      98,
+      "Sam",
+      "Wathier"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Michael",
+     "Newlove"
+    ],
+    [
+     34,
+     "Jake",
+     "Windbiel"
+    ]
+   ]
+  },
+  "queued": "2026-12-08T16:47:30.812922-05:00"
+ }
+]
