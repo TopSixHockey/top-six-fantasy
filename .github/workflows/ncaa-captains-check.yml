@@ -1,0 +1,46 @@
+name: NCAA captains check
+
+# Once a day, compares each NCAA team's captains and assistants on the site with EliteProspects (all conferences,
+# Atlantic Hockey included). It never edits the site: when EliteProspects differs, it opens (or updates) one GitHub
+# issue with the details so a person can decide, and closes that issue again once everything matches.
+# If no EliteProspects page can be read, the run fails (GitHub emails you).
+on:
+  schedule:
+    - cron: "40 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ncaa-captains-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare captains with EliteProspects
+        run: python lineups/ncaa_captains_check.py
+      - name: Open, update or close the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f lineups/_captains_report.md ] || exit 0
+          TITLE="NCAA captains: EliteProspects differs from the site"
+          NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -s lineups/_captains_flagged.txt ]; then
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file lineups/_captains_report.md
+            else
+              gh issue create --title "$TITLE" --body-file lineups/_captains_report.md
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "No differences in today's check."
+          fi
