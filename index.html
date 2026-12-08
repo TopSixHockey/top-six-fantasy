@@ -2213,7 +2213,7 @@ function histUnified(reg, xr, g, lg) {
   rows.sort(function (a, b) { return a.y < b.y ? 1 : a.y > b.y ? -1 : a.i - b.i; });
   var h = '<div class="tw"><table><thead><tr><th>Season</th><th>Team</th>' + lab.map(function (l) { return "<th>" + l + "</th>"; }).join("") + "</tr></thead><tbody>";
   rows.forEach(function (o) {
-    h += "<tr><td>" + injEsc(o.y) + '</td><td class="tm"><div class="tmw">' + histLogo(o.t) + '<span>' + injEsc(o.t) + " (" + injEsc(o.l) + ")" + '</span></div></td>' + o.c.map(function (x) { return "<td>" + injEsc(x == null ? "-" : x) + "</td>"; }).join("") + "</tr>";
+    h += "<tr><td>" + injEsc(o.y) + '</td><td class="tm"><div class="tmw">' + (histLogo(o.t) || (rows.some(function (q) { return histLogo(q.t); }) ? '<span style="flex:none;width:30px"></span>' : "")) + '<span>' + injEsc(o.t) + " (" + injEsc(o.l) + ")" + '</span></div></td>' + o.c.map(function (x) { return "<td>" + injEsc(x == null ? "-" : x) + "</td>"; }).join("") + "</tr>";
   });
   return h + "</tbody></table></div>";
 }
