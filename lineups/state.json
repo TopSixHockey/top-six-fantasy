@@ -197,7 +197,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1796752763.822418,
+ "disc:ushl": 1796760025.487386,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -213,6 +213,22 @@
   "2026-11-28|Max Lind"
  ],
  "disc:ushl:rows": [
+  {
+   "after": "2026-12-06",
+   "date": "2026-12-05",
+   "desc": "One game (Checking from Behind)",
+   "games": 1,
+   "key": "ushl_chicago",
+   "name": "Cam Caron"
+  },
+  {
+   "after": "2026-12-06",
+   "date": "2026-12-05",
+   "desc": "2 games (Kneeing)",
+   "games": 2,
+   "key": "ushl_omaha",
+   "name": "Jimmy Dodig"
+  },
   {
    "after": "2026-12-05",
    "date": "2026-12-04",
