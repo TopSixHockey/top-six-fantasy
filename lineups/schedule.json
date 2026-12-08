@@ -1,57 +1,57 @@
 {
  "ohl": [
   {
-   "away": "Windsor Spitfires",
-   "et": "18:30",
-   "home": "London Knights",
-   "id": "29286",
-   "time": "18:30"
+   "away": "Guelph Storm",
+   "et": "11:00",
+   "home": "Brampton Steelheads",
+   "id": "29287",
+   "time": "11:00"
   },
   {
-   "away": "Sarnia Sting",
+   "away": "Saginaw Spirit",
    "et": "19:00",
-   "home": "Kitchener Rangers",
-   "id": "29285",
+   "home": "Flint Firebirds",
+   "id": "29288",
    "time": "19:00"
+  },
+  {
+   "away": "Sudbury Wolves",
+   "et": "19:07",
+   "home": "Soo Greyhounds",
+   "id": "29289",
+   "time": "19:07"
   }
  ],
  "qmjhl": [
   {
-   "away": "Val-d'Or, Foreurs",
-   "et": "19:00",
-   "home": "Drummondville, Voltigeurs",
-   "id": "32819",
+   "away": "Newfoundland, Regiment",
+   "et": "18:00",
+   "home": "Saint John, Sea Dogs",
+   "id": "33084",
    "time": "19:00"
   }
  ],
  "whl": [
   {
-   "away": "Portland Winterhawks",
-   "et": "20:35",
-   "home": "Penticton Vees",
-   "id": "1023396",
-   "time": "18:35"
-  },
-  {
    "away": "Red Deer Rebels",
-   "et": "20:00",
-   "home": "Regina Pats",
-   "id": "1023397",
+   "et": "19:00",
+   "home": "Brandon Wheat Kings",
+   "id": "1023399",
    "time": "19:00"
   },
   {
    "away": "Lethbridge Hurricanes",
    "et": "20:00",
-   "home": "Saskatoon Blades",
-   "id": "1023398",
+   "home": "Prince Albert Raiders",
+   "id": "1023400",
    "time": "19:00"
   },
   {
-   "away": "Prince George Cougars",
-   "et": "20:00",
-   "home": "Edmonton Oil Kings",
-   "id": "1023395",
-   "time": "19:00"
+   "away": "Calgary Hitmen",
+   "et": "22:05",
+   "home": "Spokane Chiefs",
+   "id": "1023401",
+   "time": "19:05"
   }
  ]
 }
