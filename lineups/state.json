@@ -1,5 +1,5 @@
 {
- "disc:qmjhl": 1796718467.998316,
+ "disc:qmjhl": 1796730656.78876,
  "disc:qmjhl:done": [
   "2026-10-23|Stefano Pietrantonio",
   "2026-10-31|PJ Fagan",
@@ -197,7 +197,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1796718467.998316,
+ "disc:ushl": 1796730656.78876,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -774,7 +774,7 @@
    "name": "Kristoper Richards"
   }
  ],
- "disc:whl": 1796718467.998316,
+ "disc:whl": 1796730656.78876,
  "disc:whl:done": [
   "2026-10-24|Avery Laliberte",
   "2026-10-24|Gage Nagel",
@@ -1031,8 +1031,8 @@
  ],
  "inj:ohl": 1796664333.225814,
  "inj:whl": 1796664333.225814,
- "ncaa_chn_fetched": "2026-12-07T13:46:39.201681+00:00",
- "ncaa_fetched": "2026-12-07T13:46:39.201681+00:00",
+ "ncaa_chn_fetched": "2026-12-08T11:51:02.240097+00:00",
+ "ncaa_fetched": "2026-12-08T11:51:02.240097+00:00",
  "ohl:29211:away": {
   "done": true,
   "flipped": true
