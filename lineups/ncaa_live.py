@@ -29,7 +29,8 @@ OURS |= set(NCHC)
 # Hockey East and ECAC: NCAA.com's own slugs are used as they are (the page uses the same ones in NCSEO), so nothing to match by name.
 OURS |= {"boston-college", "boston-u", "maine", "massachusetts", "new-hampshire", "northeastern", "providence", "vermont",
          "quinnipiac", "union-ny", "dartmouth", "clarkson", "rensselaer", "yale", "princeton", "harvard", "cornell", "st-lawrence", "brown",
-         "army", "bentley", "niagara", "robert-morris", "sacred-heart", "air-force", "holy-cross", "canisius"}
+         "army", "bentley", "niagara", "robert-morris", "sacred-heart", "air-force", "holy-cross", "canisius",
+         "alas-fairbanks", "long-island", "lindenwood", "stonehill", "alas-anchorage"}   # Independents
 
 
 def canon(t):

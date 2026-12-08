@@ -545,7 +545,9 @@ USHL_NAMES = {"ushl_cedarrapids": ["cedarrapids"], "ushl_chicago": ["chicago"], 
 
 # Atlantic Hockey teams are not in the page's NCSEO list yet; these are their NCAA.com names (as in ncaa_live.OURS)
 ATLANTIC_SLUGS = {"ncaa_army": "army", "ncaa_bentley": "bentley", "ncaa_niagara": "niagara", "ncaa_robertmorris": "robert-morris",
-                  "ncaa_sacredheart": "sacred-heart", "ncaa_airforce": "air-force", "ncaa_holycross": "holy-cross", "ncaa_canisius": "canisius"}
+                  "ncaa_sacredheart": "sacred-heart", "ncaa_airforce": "air-force", "ncaa_holycross": "holy-cross", "ncaa_canisius": "canisius",
+                  # Independents (their NCSEO entries are also added after the NCSEO object on the page)
+                  "ncaa_alaska": "alas-fairbanks", "ncaa_liu": "long-island", "ncaa_lindenwood": "lindenwood"}
 
 
 def _plain(s):
