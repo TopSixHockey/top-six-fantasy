@@ -63,6 +63,15 @@ EP = {
     "ncaa_cornell": "840/cornell-univ",
     "ncaa_stlawrence": "1772/st-lawrence-univ",
     "ncaa_brown": "1320/brown-univ",
+    # Atlantic Hockey
+    "ncaa_army": "1273/army-u-s-military-academy",
+    "ncaa_bentley": "2319/bentley-univ",
+    "ncaa_niagara": "2110/niagara-univ",
+    "ncaa_robertmorris": "1543/robert-morris-univ",
+    "ncaa_sacredheart": "2299/sacred-heart-univ",
+    "ncaa_airforce": "2453/air-force-academy",
+    "ncaa_holycross": "1859/college-of-the-holy-cross",
+    "ncaa_canisius": "1583/canisius-univ",
 }
 
 
