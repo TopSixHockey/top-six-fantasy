@@ -9,7 +9,8 @@
   "2026-11-27|Rafael Cloutier",
   "2026-11-27|William Manchuso",
   "2026-11-29|Mathieu Perron",
-  "2026-12-03|Ilya Kolmakov"
+  "2026-12-03|Ilya Kolmakov",
+  "2026-12-04|Mathias Bourque"
  ],
  "disc:qmjhl:rows": [
   {
@@ -197,7 +198,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1796760025.487386,
+ "disc:ushl": 1796767327.798045,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -1609,6 +1610,14 @@
   "done": true,
   "flipped": true
  },
+ "ohl:29285:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29285:home": {
+  "done": true,
+  "flipped": false
+ },
  "ohl:29286:away": {
   "done": true,
   "flipped": false
@@ -1741,6 +1750,14 @@
  "qmjhl:32792:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:32819:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32819:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:32820:away": {
   "done": true,
