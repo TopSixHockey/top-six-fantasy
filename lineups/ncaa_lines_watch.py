@@ -528,6 +528,115 @@ STATE = os.path.join(HERE, "watch_state.json")   # newest post already read per 
 READS = os.path.join(HERE, "read_cache.json")   # what was read from each image (url|ncaa or url|ushl), so a graphic is sent to Claude only once
 
 
+# ---------- game-day window (automatic runs only) ----------
+# X bills for every post and image a search returns, so an account is only searched from 2 hours before its team's
+# puck drop until its lineup for that game is on the site (or 2 hours after puck drop). Teams that cannot be matched to
+# a schedule, or a schedule that cannot be read, fall back to the old behaviour: checked all day.
+GAMEDAY = os.path.join(HERE, "gameday.json")   # today's puck-drop times, re-read at most once an hour (kept by the workflow cache)
+BEFORE = datetime.timedelta(hours=float(os.environ.get("WINDOW_BEFORE_HOURS", "2")))
+AFTER = datetime.timedelta(hours=float(os.environ.get("WINDOW_AFTER_HOURS", "2")))
+LOOKBACK = datetime.timedelta(hours=8)   # first search of a game day looks back this far before puck drop (lineups posted early)
+USHL_NAMES = {"ushl_cedarrapids": ["cedarrapids"], "ushl_chicago": ["chicago"], "ushl_desmoines": ["desmoines"], "ushl_dubuque": ["dubuque"],
+              "ushl_fargo": ["fargo"], "ushl_greenbay": ["greenbay"], "ushl_lincoln": ["lincoln"], "ushl_madison": ["madison"],
+              "ushl_muskegon": ["muskegon"], "ushl_omaha": ["omaha"], "ushl_siouxcity": ["siouxcity"], "ushl_siouxfalls": ["siouxfalls"],
+              "ushl_tricity": ["tricity"], "ushl_waterloo": ["waterloo"], "ushl_youngstown": ["youngstown"],
+              "ushl_usntdp17": ["ntdp", "teamusa", "usahockey"], "ushl_usntdp18": ["ntdp", "teamusa", "usahockey"]}
+
+
+# Atlantic Hockey teams are not in the page's NCSEO list yet; these are their NCAA.com names (as in ncaa_live.OURS)
+ATLANTIC_SLUGS = {"ncaa_army": "army", "ncaa_bentley": "bentley", "ncaa_niagara": "niagara", "ncaa_robertmorris": "robert-morris",
+                  "ncaa_sacredheart": "sacred-heart", "ncaa_airforce": "air-force", "ncaa_holycross": "holy-cross", "ncaa_canisius": "canisius"}
+
+
+def _plain(s):
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    return re.sub(r"[^a-z]", "", "".join(c for c in s if not unicodedata.combining(c)).lower())
+
+
+def _ncaa_games(html, keys, day):
+    """{key: [puck drop epochs]} from NCAA.com's scoreboard, plus the keys that could not be matched. None if the scoreboard looks broken."""
+    m = re.search(r"var NCSEO = \{([^}]*)\}", html)
+    slugs = dict(re.findall(r'(ncaa_[a-z0-9]+): "([^"]+)"', m.group(1))) if m else {}
+    for k, v in ATLANTIC_SLUGS.items():
+        slugs.setdefault(k, v)
+    import ncaa_live
+    season = day.year if day.month >= 8 else day.year - 1
+    contests = ncaa_live.fetch_day(day, season)
+    if not contests:   # no games today, or the scoreboard stopped answering: a normal season has games within a week
+        if not any(ncaa_live.fetch_day(day + datetime.timedelta(days=i), season) for i in range(1, 7)):
+            return None
+    out = {}
+    for c in contests:
+        st = str(c.get("startTimeEpoch") or "")
+        if not st.isdigit():
+            continue
+        names = {ncaa_live.canon(t) for t in c.get("teams") or []}
+        for k in keys:
+            if slugs.get(k) in names:
+                out.setdefault(k, []).append(int(st))
+    return out, [k for k in keys if k not in slugs]
+
+
+def _ushl_games(keys, day):
+    """{key: [puck drop epochs]} from the USHL's HockeyTech scorebar, plus the keys that could not be matched."""
+    url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1"
+           "&numberofdaysback=1&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json")
+    body, _ = http(url, {"User-Agent": "TopSixHockey-lineup-bot"}, timeout=30)
+    d = json.loads(body)
+    games = (d.get("SiteKit") or d).get("Scorebar")
+    if games is None:
+        raise RuntimeError("no Scorebar in the USHL feed")
+    out = {}
+    for g in games:
+        if g.get("Date") != day.isoformat():
+            continue
+        try:
+            st = int(datetime.datetime.fromisoformat(g["GameDateISO8601"]).timestamp())
+        except Exception:
+            continue
+        teams = [_plain(g.get("HomeLongName")), _plain(g.get("VisitorLongName"))]
+        for k in keys:
+            if any(f in t for f in USHL_NAMES.get(k, []) for t in teams):
+                out.setdefault(k, []).append(st)
+    return out, [k for k in keys if k not in USHL_NAMES]
+
+
+def game_day_plan(html, keys, now):
+    """{"games": {key: [puck drop epochs]}, "all_day": [keys checked all day]} for today (Eastern date). Never raises."""
+    day = now.astimezone(ET).date()
+    try:
+        old = json.load(open(GAMEDAY))
+        if old.get("date") == day.isoformat() and now.timestamp() - old.get("fetched", 0) < 3600 and set(keys) <= set(old.get("keys", [])):
+            return old
+    except Exception:
+        pass
+    plan = {"date": day.isoformat(), "fetched": now.timestamp(), "keys": sorted(keys), "games": {}, "all_day": []}
+    nk, uk = [k for k in keys if k.startswith("ncaa_")], [k for k in keys if k.startswith("ushl_")]
+    for lg, ks, fn in (("NCAA", nk, lambda: _ncaa_games(html, nk, day)), ("USHL", uk, lambda: _ushl_games(uk, day))):
+        if not ks:
+            continue
+        try:
+            got = fn()
+            if got is None:
+                raise RuntimeError("no games found for the next 7 days")
+            plan["games"].update(got[0])
+            plan["all_day"] += got[1]
+        except Exception as e:
+            print("%s schedule could not be read (%s): checking every %s team all day" % (lg, str(e)[:100], lg))
+            plan["all_day"] += ks
+            plan["fetched"] = 0   # try the schedule again next run
+    try:
+        json.dump(plan, open(GAMEDAY, "w"))
+    except Exception:
+        pass
+    return plan
+
+
+def id_time(tweet_id):
+    """When an X post was made, from its id (X ids carry their own timestamp)."""
+    return datetime.datetime.fromtimestamp(((int(tweet_id) >> 22) + 1288834974657) / 1000, datetime.timezone.utc)
+
+
 def rkey(url, key):
     """Read-cache key. The reading only depends on the league's prompt, so teams sharing an account (U17/U18 NTDP) or a backup account share it."""
     return "%s|%s" % (url, "ushl" if key.startswith("ushl_") else "ncaa")
@@ -590,6 +699,7 @@ def main():
     ap.add_argument("--apply", action="store_true", help="write the changed lines into index.html (the workflow then opens a pull request)")
     ap.add_argument("--use-state", action="store_true", help="only read posts newer than the last run (state kept in watch_state.json)")
     ap.add_argument("--explore", action="store_true", help="only list each team's recent media posts (no Claude)")
+    ap.add_argument("--all-day", action="store_true", help="with --use-state: check every team, not only teams close to puck drop")
     a = ap.parse_args()
     acc = {k: v for k, v in json.load(open(os.path.join(HERE, "ncaa_x_accounts.json"))).items() if not k.startswith("_")}
     if os.path.exists(os.path.join(HERE, "ushl_x_accounts.json")):  # USHL teams (hidden preview on the site, never posted to X)
@@ -608,6 +718,11 @@ def main():
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
     sin, sout, nscreen, nskip = 0, 0, 0, 0
+    now = datetime.datetime.now(datetime.timezone.utc)
+    plan = None
+    if a.use_state and not a.all_day and os.environ.get("GAMEDAY", "on").lower() != "off":
+        plan = game_day_plan(html, list(acc), now)
+        print("Game-day window: %d teams play today, %d checked all day (schedule not matched)\n" % (len(plan["games"]), len(plan["all_day"])))
     try:
         reads = json.load(open(READS))
     except Exception:
@@ -632,10 +747,27 @@ def main():
             if backup and key in official_found:
                 row["status"], row["detail"] = "skipped", "the team's own account had the lineup"
                 continue
+            tsince, sid = since, None
             ck = (handle, a.extra or tx or DEFAULT_EXTRA, not isinstance(cfg, str) and bool(cfg.get("replies")))
+            if a.use_state:
+                sid = state.get(skey(ck))
+            if plan is not None and key not in plan["all_day"]:
+                starts = [datetime.datetime.fromtimestamp(t, datetime.timezone.utc) for t in plan["games"].get(key, [])]
+                live = [t for t in starts if t - BEFORE <= now <= t + AFTER]
+                if not live:
+                    row["status"] = "not game time"
+                    row["detail"] = ("puck drop %s ET" % ", ".join(t.astimezone(ET).strftime("%-I:%M %p") for t in starts)) if starts else "no game today"
+                    continue
+                gday = min(live).astimezone(ET).date()
+                if parse_game_date(cur["game"]) == gday and (backup or "not the team's own account" not in (cur.get("note") or "")):
+                    row["status"], row["detail"] = "done for today", "this game's lineup is already on the site"
+                    continue
+                tsince = max(since, min(live) - LOOKBACK)
+                if sid and id_time(sid) < tsince:
+                    sid = None   # last read was on an earlier day: start from this game day instead of paying for everything since then
             row["_ck"] = list(ck)
             if ck not in cache:
-                cache[ck] = recent_photo_posts(handle, since, ck[1], a.limit, ck[2], state.get(skey(ck)) if a.use_state else None)
+                cache[ck] = recent_photo_posts(handle, tsince, ck[1], a.limit, ck[2], sid)
             posts, stats = cache[ck]
             row["fetched"] = stats
             if a.explore:
@@ -737,6 +869,8 @@ def main():
             row["status"], row["detail"] = "ERROR", str(e)[:300]
         if not backup and row["status"] in ("CHANGED", "unchanged"):
             official_found.add(key)
+        if row["status"] in ("not game time", "done for today"):
+            continue   # keep the log short: only teams that were actually checked are listed
         print("%-24s %-14s %s" % (key + (" (backup @%s)" % handle if backup else ""), row["status"], row["detail"]))
     print("\nPhotos read: %d, Claude tokens: %d in / %d out" % (nimg, tin, tout))
     print("Quick checks: %d photos, %d were not lineups (full reading skipped)" % (nscreen, nskip))
