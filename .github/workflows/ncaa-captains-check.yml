@@ -1,12 +1,9 @@
 name: NCAA captains check
 
-# Once a day, compares each NCAA team's captains and assistants on the site with EliteProspects (all conferences,
-# Atlantic Hockey included). It never edits the site: when EliteProspects differs, it opens (or updates) one GitHub
-# issue with the details so a person can decide, and closes that issue again once everything matches.
-# If no EliteProspects page can be read, the run fails (GitHub emails you).
+# Compares each NCAA team's captains and assistants on the site with EliteProspects. EliteProspects blocks GitHub's
+# servers (HTTP 403), so this only works if run from somewhere it allows; the weekly check is done from a browser instead.
+# Manual run only. It never edits the site; when EliteProspects differs it opens (or updates) one GitHub issue.
 on:
-  schedule:
-    - cron: "40 10 * * *"
   workflow_dispatch:
 
 permissions:
