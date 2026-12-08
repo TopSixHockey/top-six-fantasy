@@ -254,7 +254,7 @@ def team_tag(key):
 
 def caption(item):
     tag = TAG.get(item["lg"], item["lg"].upper())
-    tags = " ".join(["#" + tag, "#CHL"] + [x for x in [team_tag(item.get("key", ""))] if x])
+    tags = " ".join(["#" + tag] + [x for x in [team_tag(item.get("key", ""))] if x])
     if item.get("date_only"):                      # catch-up posts: the date, no puck-drop time
         d = datetime.date.fromisoformat(item["date_only"])
         when_line = "%s %d" % (d.strftime("%b"), d.day)
