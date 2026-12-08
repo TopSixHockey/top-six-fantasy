@@ -41,14 +41,6 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'apply' }}
         run: |
           if [ "$MODE" = "dry" ]; then python lineups/update_ushl_stats.py --dry; else python lineups/update_ushl_stats.py; fi
-      - name: NTDP stat lines (Elite Prospects)
-        if: ${{ github.event.inputs.mode != 'probe' }}
-        timeout-minutes: 15
-        continue-on-error: true
-        env:
-          MODE: ${{ github.event.inputs.mode || 'apply' }}
-        run: |
-          if [ "$MODE" = "dry" ]; then python lineups/update_ntdp_ep.py --dry; else python lineups/update_ntdp_ep.py; fi
       - name: NCAA stats (NCAA.com box scores)
         if: ${{ github.event.inputs.mode != 'probe' }}
         timeout-minutes: 25
@@ -66,12 +58,11 @@ jobs:
             git add index.html
             [ -f lineups/ushl_stats.json ] && git add lineups/ushl_stats.json
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Nightly stats update (USHL, NTDP, NCAA)"
+            git commit -m "Nightly stats update (USHL, NCAA)"
             if git pull --rebase origin main && git push; then exit 0; fi
             git rebase --abort || true
             git reset --hard origin/main
             python lineups/update_ushl_stats.py || true
             python lineups/update_ncaa_stats.py || true
-            python lineups/update_ntdp_ep.py || true
           done
           exit 1
