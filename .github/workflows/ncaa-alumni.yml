@@ -1,0 +1,56 @@
+name: Alumni in the NCAA
+
+# Once a night: looks up every NCAA player on the site in the OHL, WHL, QMJHL and USHL feeds (each player only once,
+# kept in lineups/ncaa_alumni_cache.json) and refreshes var NCAA_ALUM in index.html, which builds each team's
+# "Alumni in the NCAA" list. The list itself follows the NCAA lineup pages as they change during the day.
+on:
+  schedule:
+    - cron: "20 10 * * *"   # 5:20 AM Eastern in winter, after the nightly stats
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = look players up and report only; apply = also update the site"
+        default: "apply"
+        type: choice
+        options: [dry, apply]
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+concurrency:
+  group: ncaa-alumni
+  cancel-in-progress: false
+
+jobs:
+  alumni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look up NCAA players' junior teams
+        env:
+          MODE: ${{ github.event.inputs.mode || 'apply' }}
+        run: |
+          python -c "import playwright" 2>/dev/null || pip install --quiet playwright
+          if [ "$MODE" = "dry" ]; then python lineups/ncaa_alumni.py --dry; else python lineups/ncaa_alumni.py; fi
+      - name: Commit changes
+        if: ${{ github.event.inputs.mode != 'dry' }}
+        run: |
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add index.html lineups/ncaa_alumni_cache.json
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "Alumni in the NCAA: refresh"
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort || true
+            git reset --hard origin/main
+            python lineups/ncaa_alumni.py || true
+          done
+          exit 1
