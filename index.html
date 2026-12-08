@@ -3221,7 +3221,7 @@ function openAlum(k) {
   var body = '<div class="fcg" style="margin-top:24px">' + list.map(function (p) {
     var c = C[p[4]], hv = PL[p[4]] && PL[p[4]][p[0]];
     return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + injEsc(p[1] + " " + p[2]) + '" data-k="' + p[4] + '"' : "") + '>' + jersey(p[0], c, p[2]) + '<div class="nm">' + injEsc(p[1] + " " + p[2]) + '</div><div class="fcm">' + (p[3] ? injEsc(p[3]) + " &middot; " : "") + injEsc(c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(p[5])) + "</div></div>";
-  }).join("") + '</div><div class="fcn">Players on an NCAA team&rsquo;s current lineup page who played at least one regular-season game for the ' + injEsc(C[k][0]) + ".</div>";
+  }).join("") + '</div>';
   alumBox = document.createElement("div"); alumBox.id = "hist";
   alumBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NCAA</span><span class="hm">' + injEsc(C[k][0]) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + body + '</div></div>';
   document.body.appendChild(alumBox);
