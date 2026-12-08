@@ -50,6 +50,7 @@ WORKFLOWS = {
 X_READ, X_POST, X_POST_URL = 0.005, 0.025, 0.025   # this account is billed $0.015 + $0.01 per post (replies too); reads $0.005 per post or image
 CLAUDE_IN, CLAUDE_OUT = 2.00, 10.00
 OPUS_IN, OPUS_OUT = 4.00, 20.00   # second reading of each lineup (Claude Opus 5.5)
+HAIKU_IN, HAIKU_OUT = 0.10, 0.50   # quick first look at each photo (Claude Haiku 5.5, prompts under 100K tokens)
 # text in a bot's log -> what it means for you
 SIGNS = [
     (r"spend[- ]cap", "The X API monthly spending cap was reached: nothing can be read from or posted to X until it is raised (X developer console)."),
@@ -266,6 +267,9 @@ def check_bots(now, alerts, state):
             for a, b in re.findall(r"Claude tokens: (\d+) in / (\d+) out", log):
                 c["tok_in"] = c.get("tok_in", 0) + int(a)
                 c["tok_out"] = c.get("tok_out", 0) + int(b)
+            for a, b in re.findall(r"Screen tokens \([^)]*\): (\d+) in / (\d+) out", log):
+                c["haiku_in"] = c.get("haiku_in", 0) + int(a)
+                c["haiku_out"] = c.get("haiku_out", 0) + int(b)
             for a, b in re.findall(r"Second-read tokens \([^)]*\): (\d+) in / (\d+) out", log):
                 c["opus_in"] = c.get("opus_in", 0) + int(a)
                 c["opus_out"] = c.get("opus_out", 0) + int(b)
@@ -322,6 +326,8 @@ def main(argv):
         ci, co = c.get("tok_in", 0) / 1e6 * CLAUDE_IN, c.get("tok_out", 0) / 1e6 * CLAUDE_OUT
         ci += c.get("opus_in", 0) / 1e6 * OPUS_IN
         co += c.get("opus_out", 0) / 1e6 * OPUS_OUT
+        ci += c.get("haiku_in", 0) / 1e6 * HAIKU_IN
+        co += c.get("haiku_out", 0) / 1e6 * HAIKU_OUT
         rate, rdate = usd_cad()
         cur, fx = ("C$", rate) if rate else ("US$", 1.0)   # amounts in Canadian dollars (both services bill in US dollars)
         lines += ["### Spending (estimated from the bots' logs)",

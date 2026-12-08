@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MODEL = os.environ.get("LINES_MODEL", "claude-sonnet-5-5")
 CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-opus-5-5")   # second, independent reading of every lineup put on the site
+SCREEN_MODEL = os.environ.get("SCREEN_MODEL", "claude-haiku-5-5")   # cheap first look at a small copy of each photo; "off" turns it off
 ET = ZoneInfo("America/New_York")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 # Words that teams use in their lineup posts. Only matching posts are fetched, so X bills only for those.
@@ -75,13 +76,42 @@ def recent_photo_posts(handle, since, extra="", limit=20, replies=False, since_i
 
 
 # ---------- Claude ----------
-def fetch_image(url):
-    for size in ("large", "medium"):
+def fetch_image(url, sizes=("large", "medium")):
+    for size in sizes:
         body, hdr = http(url + ("&" if "?" in url else "?") + "name=" + size, {"User-Agent": UA})
         if len(body) < 4900000:
             break
     ct = (hdr.get("Content-Type") or "image/jpeg").split(";")[0].strip()
     return body, ct if ct in ("image/jpeg", "image/png", "image/webp", "image/gif") else "image/jpeg"
+
+
+SCREEN_PROMPT = """This photo was posted on X by a hockey team's account @@HANDLE@@ (post text: "@@TEXT@@").
+Is it a game-day LINEUP graphic: a list of the forward lines, defence pairs and goalies dressing for a game (numbers and/or names laid out by line)?
+Final scores, stat graphics, schedules, promos, starting-six-only graphics, player photos and action shots are NOT lineups.
+If you are not sure, or the text is too small to tell, answer "maybe".
+Return ONLY a JSON object: {"lineup": "yes" or "no" or "maybe", "what": "a few words saying what the image is"}"""
+
+
+def screen_image(url, handle, text):
+    """Cheap first look (SCREEN_MODEL, small copy of the photo): ("no", what) when it is clearly not a lineup, otherwise ("yes"/"maybe", what).
+    Any problem counts as "maybe", so the full reading still happens. -> (answer, what, usage)"""
+    try:
+        img, mt = fetch_image(url, ("small", "medium"))
+        prompt = SCREEN_PROMPT.replace("@@HANDLE@@", handle).replace("@@TEXT@@", re.sub(r"\s+", " ", text)[:200].replace('"', "'"))
+        payload = {"model": SCREEN_MODEL, "max_tokens": 100, "messages": [{"role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": mt, "data": base64.b64encode(img).decode()}},
+            {"type": "text", "text": prompt}]}]}
+        body, _ = http("https://api.anthropic.com/v1/messages", {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                       json.dumps(payload).encode(), 60)
+        r = json.loads(body)
+        txt = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
+        m = re.search(r"\{.*\}", txt, re.S)
+        d = json.loads(m.group(0)) if m else {}
+        ans = str(d.get("lineup", "maybe")).strip().lower()
+        return (ans if ans in ("yes", "no") else "maybe"), d.get("what"), r.get("usage", {})
+    except Exception as e:
+        print("SCREEN ERROR %s | %s" % (handle, str(e)[:200]))
+        return "maybe", None, {}
 
 
 def read_lineup(img, media_type, handle, text, key="", model=None):
@@ -495,7 +525,19 @@ def check(lu, key=""):
 
 
 STATE = os.path.join(HERE, "watch_state.json")   # newest post already read per account (kept between runs by the workflow cache)
-READS = os.path.join(HERE, "read_cache.json")   # what was read from each image (url|team), so a graphic is sent to Claude only once
+READS = os.path.join(HERE, "read_cache.json")   # what was read from each image (url|ncaa or url|ushl), so a graphic is sent to Claude only once
+
+
+def rkey(url, key):
+    """Read-cache key. The reading only depends on the league's prompt, so teams sharing an account (U17/U18 NTDP) or a backup account share it."""
+    return "%s|%s" % (url, "ushl" if key.startswith("ushl_") else "ncaa")
+
+
+def save_reads(reads):
+    try:
+        json.dump(dict(list(reads.items())[-3000:]), open(READS, "w"))
+    except Exception as e:
+        print("could not save the read cache: %s" % str(e)[:200])
 
 
 def skey(ck):
@@ -565,6 +607,7 @@ def main():
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
+    sin, sout, nscreen, nskip = 0, 0, 0, 0
     try:
         reads = json.load(open(READS))
     except Exception:
@@ -610,15 +653,30 @@ def main():
                     if seen >= a.max_images:
                         break
                     seen += 1
-                    rk = "%s|%s" % (url, key)
+                    rk = rkey(url, key)
+                    old_rk = "%s|%s" % (url, key)   # key used before Dec 2026
+                    if rk not in reads and old_rk in reads:
+                        reads[rk] = reads[old_rk]
                     if rk in reads:                 # already read on an earlier run: no new Claude cost
                         img, mt, use = None, None, {}
                         lu = json.loads(json.dumps(reads[rk]))
                     else:
-                        img, mt = fetch_image(url)
-                        lu, use = read_lineup(img, mt, "@" + handle, p["text"], key)
-                        nimg += 1
+                        ans = "maybe"
+                        if SCREEN_MODEL.lower() != "off":   # cheap first look: most photos (promos, scores, action shots) stop here
+                            ans, what, suse = screen_image(url, "@" + handle, p["text"])
+                            nscreen += 1
+                            sin += suse.get("input_tokens", 0)
+                            sout += suse.get("output_tokens", 0)
+                        if ans == "no":
+                            img, mt, use = None, None, {}
+                            lu = {"is_lineup": False, "what": (what or "not a lineup") + " (quick check)"}
+                            nskip += 1
+                        else:
+                            img, mt = fetch_image(url)
+                            lu, use = read_lineup(img, mt, "@" + handle, p["text"], key)
+                            nimg += 1
                         reads[rk] = json.loads(json.dumps(lu))
+                        save_reads(reads)           # saved straight away, so a run that fails later never pays for this photo again
                     row.setdefault("saw", []).append((lu or {}).get("what"))
                     tin += use.get("input_tokens", 0)
                     tout += use.get("output_tokens", 0)
@@ -681,6 +739,8 @@ def main():
             official_found.add(key)
         print("%-24s %-14s %s" % (key + (" (backup @%s)" % handle if backup else ""), row["status"], row["detail"]))
     print("\nPhotos read: %d, Claude tokens: %d in / %d out" % (nimg, tin, tout))
+    print("Quick checks: %d photos, %d were not lineups (full reading skipped)" % (nscreen, nskip))
+    print("Screen tokens (%s): %d in / %d out" % (SCREEN_MODEL, sin, sout))
     print("X posts read: %d" % sum(v[1].get("posts", 0) for v in cache.values()))   # for the watchdog's daily cost estimate
     print("X media read: %d" % sum(v[1].get("media", 0) for v in cache.values()))   # X also bills each image returned
     applied = set()
@@ -708,7 +768,7 @@ def main():
             if ck not in bad and val[1].get("newest_id"):
                 state[skey(ck)] = val[1]["newest_id"]
         json.dump(state, open(STATE, "w"))
-    json.dump(dict(list(reads.items())[-3000:]), open(READS, "w"))
+    save_reads(reads)
     json.dump({"generated": datetime.datetime.utcnow().isoformat() + "Z", "model": MODEL, "photos_read": nimg, "tokens_in": tin, "tokens_out": tout, "teams": rep},
               open(os.path.join(HERE, "_watch_report.json"), "w"), indent=1)
     sm = os.environ.get("GITHUB_STEP_SUMMARY")
