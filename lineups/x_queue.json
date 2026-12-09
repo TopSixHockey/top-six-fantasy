@@ -1,1 +1,270 @@
-[]
+[
+ {
+  "id": "whl:1023399:home",
+  "lg": "whl",
+  "key": "whl_brandon",
+  "team": "Brandon Wheat Kings",
+  "opp": "Red Deer Rebels",
+  "vsat": "vs",
+  "start": "2026-12-09T19:00:00-05:00",
+  "local": "2026-12-09T19:00:00",
+  "zone": "America/Winnipeg",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Aiden",
+      "Foster"
+     ],
+     [
+      9,
+      "Jaxon",
+      "Jacobson"
+     ],
+     [
+      7,
+      "Brady",
+      "Turko"
+     ]
+    ],
+    [
+     [
+      11,
+      "Chase",
+      "Surkan"
+     ],
+     [
+      13,
+      "Colin",
+      "Grubb"
+     ],
+     [
+      89,
+      "Kris",
+      "Muissu"
+     ]
+    ],
+    [
+     [
+      93,
+      "Levi",
+      "Ellingsen"
+     ],
+     [
+      19,
+      "Cole",
+      "Hunter"
+     ],
+     [
+      20,
+      "Hudson",
+      "Landmark"
+     ]
+    ],
+    [
+     [
+      91,
+      "Ryan",
+      "Boyce"
+     ],
+     [
+      22,
+      "Brett",
+      "Wilson"
+     ],
+     [
+      23,
+      "Gunnar",
+      "Gleasman"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      27,
+      "Ilari",
+      "Kapanen"
+     ],
+     [
+      6,
+      "Cameron",
+      "Allard"
+     ]
+    ],
+    [
+     [
+      12,
+      "Nigel",
+      "Boehm"
+     ],
+     [
+      2,
+      "Cole",
+      "Slobodian"
+     ]
+    ],
+    [
+     [
+      96,
+      "Josh",
+      "McGregor"
+     ],
+     [
+      10,
+      "Connor",
+      "Schmidt"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Filip",
+     "Ruzicka"
+    ],
+    [
+     29,
+     "Ryley",
+     "Budd"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T17:02:15.075250-05:00"
+ },
+ {
+  "id": "whl:1023399:away",
+  "lg": "whl",
+  "key": "whl_reddeer",
+  "team": "Red Deer Rebels",
+  "opp": "Brandon Wheat Kings",
+  "vsat": "at",
+  "start": "2026-12-09T19:00:00-05:00",
+  "local": "2026-12-09T19:00:00",
+  "zone": "America/Winnipeg",
+  "entry": {
+   "F": [
+    [
+     [
+      29,
+      "Keets",
+      "Fawcett"
+     ],
+     [
+      21,
+      "Beckett",
+      "Hamilton"
+     ],
+     [
+      20,
+      "Patrick",
+      "Sopiarz"
+     ]
+    ],
+    [
+     [
+      19,
+      "Jake",
+      "Banicevic"
+     ],
+     [
+      9,
+      "Cameron",
+      "Kuzma"
+     ],
+     [
+      11,
+      "Poul",
+      "Andersen"
+     ]
+    ],
+    [
+     [
+      8,
+      "Cole",
+      "Temple"
+     ],
+     [
+      14,
+      "Kalder",
+      "Varga"
+     ],
+     [
+      18,
+      "Kohen",
+      "Lodge"
+     ]
+    ],
+    [
+     [
+      10,
+      "Grayden",
+      "Peterson"
+     ],
+     [
+      15,
+      "Owen",
+      "DeWitt"
+     ],
+     [
+      12,
+      "Chace",
+      "Turchak"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      24,
+      "Kaden",
+      "Meyer"
+     ],
+     [
+      2,
+      "Jiri",
+      "Kamas"
+     ]
+    ],
+    [
+     [
+      7,
+      "Zeb",
+      "Lindgren"
+     ],
+     [
+      4,
+      "Cameron",
+      "Dillard"
+     ]
+    ],
+    [
+     [
+      17,
+      "Matus",
+      "Lisy"
+     ],
+     [
+      28,
+      "Graeme",
+      "Pickering"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Matthew",
+     "Kondro"
+    ],
+    [
+     30,
+     "Nathan",
+     "Salisbury"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T17:02:15.075250-05:00"
+ }
+]
