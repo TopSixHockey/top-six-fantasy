@@ -12,6 +12,7 @@ script exits with an error so the GitHub Actions run shows as failed (you get an
 import datetime
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -95,6 +96,30 @@ def season_label(today):
 OSC_LISTS = ["https://www.oursportscentral.com/sports/quebec-maritimes-junior-hockey-league/l-112"]
 
 
+def chl_posted_week():
+    """Latest week number that @CHLHockey has announced on X ("Week 12 #CHLTop10 rankings are here"), or 0.
+    chl.ca and its article refuse automated readers, but the account's post says the list is out.
+    Uses the same X_BEARER_TOKEN secret as the NCAA lineup reader; without it this returns 0 (no check)."""
+    tok = os.environ.get("X_BEARER_TOKEN", "").strip()
+    if not tok:
+        return 0
+    q = urllib.parse.urlencode({"query": "from:CHLHockey #CHLTop10", "max_results": 10})
+    req = urllib.request.Request("https://api.x.com/2/tweets/search/recent?" + q,
+                                 headers={"Authorization": "Bearer " + tok, "User-Agent": "TopSixRankingsBot"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        data = json.loads(r.read())
+    return posted_week([t.get("text", "") for t in data.get("data", [])])
+
+
+def posted_week(texts):
+    weeks = []
+    for t in texts:
+        m = re.search(r"Weeks?\s+(\d{1,2})(?:\s*(?:&|and|-)\s*(\d{1,2}))?", t)
+        if m:
+            weeks += [int(x) for x in m.groups() if x]
+    return max(weeks) if weeks else 0
+
+
 def chl_update(today):
     prev = load(CHL_FILE)
     weeks = [int(x) for x in re.findall(r"\d+", prev.get("source", "").partition("Week")[2])]
@@ -110,6 +135,16 @@ def chl_update(today):
             if nums and max(nums) > last and (best is None or max(nums) > best[0]):
                 best = (max(nums), urllib.parse.urljoin(lst, href), nums)
     if not best:
+        posted = 0
+        if today.weekday() >= 1:   # the list is never out on a Monday, so skip the X check then
+            try:
+                posted = chl_posted_week()
+            except Exception as e:
+                print("CHL: could not check @CHLHockey on X:", e)
+        if posted > last:
+            raise RuntimeError("CHL: @CHLHockey has posted the Week %d Top 10, but the site is still on week %d and the "
+                               "OurSports Central copy has not appeared. Update lineups/chl_top10.json from "
+                               "https://chl.ca/article/%s-chl-top-10-rankings-week-%d" % (posted, last, season, posted))
         print("CHL: no newer ranking published yet (last was week %d)" % last)
         return False
     week, url, nums = best
