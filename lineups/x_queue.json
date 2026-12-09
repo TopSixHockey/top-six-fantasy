@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29287:home",
+  "lg": "ohl",
+  "key": "brampton",
+  "team": "Brampton Steelheads",
+  "opp": "Guelph Storm",
+  "vsat": "vs",
+  "start": "2026-12-09T11:00:00-05:00",
+  "local": "2026-12-09T11:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      13,
+      "Kieran",
+      "Witkowski"
+     ],
+     [
+      77,
+      "Troy",
+      "Patton"
+     ],
+     [
+      18,
+      "Stepan",
+      "Kuryachenkov"
+     ]
+    ],
+    [
+     [
+      29,
+      "Nathan",
+      "Amidovski"
+     ],
+     [
+      9,
+      "Geno",
+      "Carcone"
+     ],
+     [
+      10,
+      "Keaton",
+      "Ardagh"
+     ]
+    ],
+    [
+     [
+      97,
+      "Matej",
+      "Stankoven"
+     ],
+     [
+      71,
+      "Weston",
+      "Cameron"
+     ],
+     [
+      16,
+      "Tyler",
+      "Cooper"
+     ]
+    ],
+    [
+     [
+      42,
+      "Manuel",
+      "Amado"
+     ],
+     [
+      17,
+      "Lucas",
+      "DeMiglio"
+     ],
+     [
+      73,
+      "MacGregor",
+      "Richmond"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      64,
+      "Mason",
+      "Roy"
+     ],
+     [
+      4,
+      "Peter",
+      "Green"
+     ]
+    ],
+    [
+     [
+      6,
+      "Elliot",
+      "Arnett"
+     ],
+     [
+      58,
+      "Carter",
+      "Hicks"
+     ]
+    ],
+    [
+     [
+      8,
+      "Reed",
+      "Gee"
+     ],
+     [
+      24,
+      "Jared",
+      "Harding"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Oskari",
+     "Ahmajarvi"
+    ],
+    [
+     33,
+     "Neilan",
+     "Johnson"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T09:19:44.427410-05:00"
+ }
+]
