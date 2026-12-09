@@ -42,7 +42,8 @@ NCAA_HASH = "4bcb5e6432fa9da365c0c19af01b1f9015cc7eb5c21e7af2dba308784a166df7"  
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 # workflow file -> (name used in alerts, longest normal gap between runs in minutes, Eastern hours when it should run)
 WORKFLOWS = {
-    "update-lineups.yml": ("CHL lineup bot (Update lineups)", 60, (0, 24)),
+    # The CHL bot only runs every 10 minutes from about 6 AM to midnight ET (two runs overnight, which GitHub sometimes delays), so it is only checked from 7 AM.
+    "update-lineups.yml": ("CHL lineup bot (Update lineups)", 60, (7, 24)),
     "ncaa-lines-watch.yml": ("NCAA lineup reader (NCAA lines watcher)", 25, (11, 24)),
     "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", 45, (11, 24)),
 }
