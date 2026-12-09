@@ -1,1 +1,278 @@
-[]
+[
+ {
+  "id": "ohl:29288:away",
+  "lg": "ohl",
+  "key": "saginaw",
+  "team": "Saginaw Spirit",
+  "opp": "Flint Firebirds",
+  "vsat": "at",
+  "start": "2026-12-09T19:00:00-05:00",
+  "local": "2026-12-09T19:00:00",
+  "zone": "America/New_York",
+  "entry": {
+   "F": [
+    [
+     [
+      71,
+      "Dima",
+      "Zhilkin"
+     ],
+     [
+      92,
+      "Parker",
+      "Vaughan"
+     ],
+     [
+      98,
+      "Nikita",
+      "Klepov"
+     ]
+    ],
+    [
+     [
+      62,
+      "Brody",
+      "Pepoy"
+     ],
+     [
+      66,
+      "Braidy",
+      "Wassilyn"
+     ],
+     [
+      42,
+      "Jacob",
+      "Cloutier"
+     ]
+    ],
+    [
+     [
+      88,
+      "Ryan",
+      "Hanrahan"
+     ],
+     [
+      95,
+      "Gensen",
+      "Geldart"
+     ],
+     [
+      12,
+      "Hudson",
+      "Leenders"
+     ]
+    ],
+    [
+     "h",
+     [
+      90,
+      "Sawyer",
+      "Schmidt"
+     ],
+     [
+      18,
+      "Drew",
+      "Bate"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      24,
+      "Tyler",
+      "Martyniuk"
+     ],
+     [
+      4,
+      "Levi",
+      "Harper"
+     ]
+    ],
+    [
+     [
+      5,
+      "Josh",
+      "Glavin"
+     ],
+     [
+      11,
+      "Drew",
+      "Roscoe"
+     ]
+    ],
+    [
+     [
+      7,
+      "Gordei",
+      "Khotkov"
+     ],
+     [
+      2,
+      "Kade",
+      "Meyer"
+     ]
+    ],
+    [
+     [
+      17,
+      "Xander",
+      "Velliaris"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Brady",
+     "Knowling"
+    ],
+    [
+     63,
+     "Stepan",
+     "Shurygin"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T17:31:33.501097-05:00"
+ },
+ {
+  "id": "ohl:29289:home",
+  "lg": "ohl",
+  "key": "soo",
+  "team": "Soo Greyhounds",
+  "opp": "Sudbury Wolves",
+  "vsat": "vs",
+  "start": "2026-12-09T19:07:00-05:00",
+  "local": "2026-12-09T19:07:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      91,
+      "Noah",
+      "Laus"
+     ],
+     [
+      24,
+      "Quinn",
+      "McKenzie"
+     ],
+     [
+      77,
+      "Colin",
+      "Fitzgerald"
+     ]
+    ],
+    [
+     [
+      28,
+      "Christopher",
+      "Brown"
+     ],
+     [
+      83,
+      "Trevor",
+      "Daley Jr"
+     ],
+     [
+      13,
+      "Travis",
+      "Hayes"
+     ]
+    ],
+    [
+     "h",
+     [
+      89,
+      "Ryan",
+      "Kaczynski"
+     ],
+     [
+      93,
+      "Jeremy",
+      "Martin"
+     ],
+     "h"
+    ],
+    [
+     [
+      15,
+      "Karsten",
+      "Barbeau"
+     ],
+     [
+      11,
+      "Nolan",
+      "Long"
+     ],
+     [
+      20,
+      "Cam",
+      "Anderson"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      16,
+      "Spencer",
+      "Evans"
+     ],
+     [
+      21,
+      "Jakub",
+      "Winkelhofer"
+     ]
+    ],
+    [
+     [
+      8,
+      "Charlie",
+      "Ashcroft"
+     ],
+     [
+      14,
+      "Callum",
+      "Croskery"
+     ]
+    ],
+    [
+     [
+      74,
+      "Jaden",
+      "Licastro"
+     ],
+     [
+      6,
+      "Lukas",
+      "Moore"
+     ]
+    ],
+    [
+     [
+      3,
+      "Oliver",
+      "Turner"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     2,
+     "David",
+     "Vermirovsky"
+    ],
+    [
+     30,
+     "William",
+     "Camputaro"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T17:31:33.501097-05:00"
+ }
+]
