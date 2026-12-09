@@ -1,1 +1,274 @@
-[]
+[
+ {
+  "id": "qmjhl:33084:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_saintjohn",
+  "team": "Saint John Sea Dogs",
+  "opp": "Newfoundland Regiment",
+  "vsat": "vs",
+  "start": "2026-12-09T18:00:00-05:00",
+  "local": "2026-12-09T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      2,
+      "Torkel",
+      "Jennersjo"
+     ],
+     [
+      19,
+      "Alexis",
+      "Joseph"
+     ],
+     [
+      17,
+      "Jamie",
+      "Glance"
+     ]
+    ],
+    [
+     [
+      21,
+      "Matyas",
+      "Cancik"
+     ],
+     [
+      86,
+      "Olivier",
+      "Groulx"
+     ],
+     [
+      9,
+      "Alexander",
+      "Donovan"
+     ]
+    ],
+    [
+     [
+      12,
+      "Ryan",
+      "Howard"
+     ],
+     [
+      23,
+      "Jabez",
+      "Seymour"
+     ],
+     [
+      92,
+      "Olivier",
+      "Lemieux"
+     ]
+    ],
+    [
+     "h",
+     [
+      8,
+      "Dylan",
+      "Rozzi"
+     ],
+     [
+      10,
+      "Zachary",
+      "Morin"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      72,
+      "Julien",
+      "Lanthier"
+     ],
+     [
+      71,
+      "Olivier",
+      "Duhamel"
+     ]
+    ],
+    [
+     [
+      76,
+      "Brandon",
+      "Delarosbil"
+     ],
+     [
+      5,
+      "Cameron",
+      "Chartrand"
+     ]
+    ],
+    [
+     [
+      27,
+      "Thomas",
+      "Charbonneau"
+     ],
+     [
+      26,
+      "Bo",
+      "Damphousse"
+     ]
+    ],
+    [
+     [
+      7,
+      "Jesse",
+      "Dunlap"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Samuel",
+     "Meloche"
+    ],
+    [
+     37,
+     "Rafaël",
+     "Courchesne"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T16:03:45.450818-05:00"
+ },
+ {
+  "id": "qmjhl:33084:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_newfoundland",
+  "team": "Newfoundland Regiment",
+  "opp": "Saint John Sea Dogs",
+  "vsat": "at",
+  "start": "2026-12-09T18:00:00-05:00",
+  "local": "2026-12-09T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      72,
+      "Nikita",
+      "Bloch"
+     ],
+     [
+      18,
+      "Louis-François",
+      "Bélanger"
+     ],
+     [
+      95,
+      "Alexis",
+      "Michaud"
+     ]
+    ],
+    [
+     [
+      13,
+      "Liam",
+      "Arsenault"
+     ],
+     [
+      29,
+      "Tyson",
+      "Goguen"
+     ],
+     [
+      88,
+      "Benjamin",
+      "Veitch"
+     ]
+    ],
+    [
+     [
+      14,
+      "Matthew",
+      "Frost"
+     ],
+     [
+      98,
+      "Maddex",
+      "Marmulak"
+     ],
+     [
+      7,
+      "Dmitry",
+      "Kubantsev"
+     ]
+    ],
+    [
+     [
+      23,
+      "Phenwick",
+      "MacLean"
+     ],
+     [
+      27,
+      "Damian",
+      "Norris"
+     ],
+     [
+      15,
+      "Ty",
+      "Hymovitz"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      12,
+      "Kingsley",
+      "Austin"
+     ],
+     [
+      71,
+      "Will",
+      "Reynolds"
+     ]
+    ],
+    [
+     [
+      77,
+      "Alexis",
+      "Mathieu"
+     ],
+     [
+      91,
+      "Quinn",
+      "Norman"
+     ]
+    ],
+    [
+     [
+      58,
+      "William",
+      "Lundqvist"
+     ],
+     [
+      55,
+      "Benjamin",
+      "Girard"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Louis-Antoine",
+     "Denault"
+    ],
+    [
+     35,
+     "Antoine",
+     "Proulx"
+    ]
+   ]
+  },
+  "queued": "2026-12-09T16:03:45.450818-05:00"
+ }
+]
