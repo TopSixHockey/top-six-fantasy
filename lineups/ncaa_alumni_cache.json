@@ -149,6 +149,11 @@
 ]
 ]
 },
+"Adam Raesler|2003-06-23": {
+"at": 1796817449,
+"ok": true,
+"t": []
+},
 "Adam Valentini|2008-04-11": {
 "at": 1796697900,
 "ok": true,
@@ -889,6 +894,48 @@
 "ok": true,
 "t": []
 },
+"Alexis Bourque|2005-05-26": {
+"at": 1796817429,
+"ok": true,
+"t": [
+[
+"QMJHL",
+"Victoriaville, Tigres",
+"2025-26",
+57
+],
+[
+"QMJHL",
+"Victoriaville, Tigres",
+"2024-25",
+64
+],
+[
+"QMJHL",
+"Victoriaville, Tigres",
+"2023-24",
+31
+],
+[
+"QMJHL",
+"Blainville-Boisbriand, Armada",
+"2023-24",
+35
+],
+[
+"QMJHL",
+"Blainville-Boisbriand, Armada",
+"2022-23",
+57
+],
+[
+"QMJHL",
+"Blainville-Boisbriand, Armada",
+"2021-22",
+42
+]
+]
+},
 "Alexis Cournoyer|2005-12-13": {
 "at": 1796697940,
 "ok": true,
@@ -1133,6 +1180,11 @@
 ]
 ]
 },
+"Andrew LeBlanc|2004-06-03": {
+"at": 1796817436,
+"ok": true,
+"t": []
+},
 "Andrew ONeill|2007-02-07": {
 "at": 1796698272,
 "ok": true,
@@ -1192,6 +1244,11 @@
 ]
 ]
 },
+"Andy Earl|2005-08-19": {
+"at": 1796817441,
+"ok": true,
+"t": []
+},
 "Andy Moore|2002-01-21": {
 "at": 1796698384,
 "ok": true,
@@ -1220,13 +1277,35 @@
 "ok": true,
 "t": []
 },
+"Anselmo Rego|2005-06-01": {
+"at": 1796817432,
+"ok": true,
+"t": []
+},
 "Anthony Biakabutuka|2006-06-20": {
 "at": 1796698139,
 "ok": true,
 "t": []
 },
+"Anthony Calafiore|2002-04-06": {
+"at": 1796817417,
+"ok": true,
+"t": [
+[
+"USHL",
+"Cedar Rapids RoughRiders",
+"2019-20",
+4
+]
+]
+},
 "Anthony Carone|2003-07-30": {
 "at": 1796698142,
+"ok": true,
+"t": []
+},
+"Anthony Lucarelli|2003-10-16": {
+"at": 1796817412,
 "ok": true,
 "t": []
 },
@@ -1474,6 +1553,11 @@
 ]
 ]
 },
+"August Classon|2004-08-03": {
+"at": 1796817420,
+"ok": true,
+"t": []
+},
 "August Falloon|2004-02-23": {
 "at": 1796698579,
 "ok": true,
@@ -1682,6 +1766,11 @@
 },
 "Bauer Dumanski|2005-01-05": {
 "at": 1796698203,
+"ok": true,
+"t": []
+},
+"Beau Courtney|2004-01-12": {
+"at": 1796817408,
 "ok": true,
 "t": []
 },
@@ -2159,6 +2248,11 @@
 "ok": true,
 "t": []
 },
+"Blake Matheson|2005-06-06": {
+"at": 1796817426,
+"ok": true,
+"t": []
+},
 "Blake Steenerson|2005-04-29": {
 "at": 1796698411,
 "ok": true,
@@ -2188,6 +2282,11 @@
 41
 ]
 ]
+},
+"Bo Cosman|2002-01-18": {
+"at": 1796817415,
+"ok": true,
+"t": []
 },
 "Bobby Cowan|2006-06-12": {
 "at": 1796698213,
@@ -2367,6 +2466,11 @@
 62
 ]
 ]
+},
+"Brady McIsaac|2004-12-16": {
+"at": 1796817436,
+"ok": true,
+"t": []
 },
 "Brady Milburn|2005-03-03": {
 "at": 1796698192,
@@ -2811,6 +2915,11 @@
 ]
 ]
 },
+"Brennan Nelson|2003-03-21": {
+"at": 1796817418,
+"ok": true,
+"t": []
+},
 "Brent Keefer|2001-09-28": {
 "at": 1796698006,
 "ok": true,
@@ -3035,6 +3144,11 @@
 "ok": true,
 "t": []
 },
+"Brody Mortensen|2004-09-07": {
+"at": 1796817444,
+"ok": true,
+"t": []
+},
 "Brody Waters|2002-04-09": {
 "at": 1796698458,
 "ok": true,
@@ -3160,6 +3274,11 @@
 3
 ]
 ]
+},
+"Caden Brown|2005-03-22": {
+"at": 1796817435,
+"ok": true,
+"t": []
 },
 "Caeden Herrington|2006-01-26": {
 "at": 1796697985,
@@ -3346,6 +3465,24 @@
 "Brantford Bulldogs",
 "2023-24",
 60
+]
+]
+},
+"Calvin Vachon|2005-07-19": {
+"at": 1796817404,
+"ok": true,
+"t": [
+[
+"USHL",
+"Waterloo Black Hawks",
+"2024-25",
+30
+],
+[
+"USHL",
+"Waterloo Black Hawks",
+"2023-24",
+38
 ]
 ]
 },
@@ -3699,6 +3836,18 @@
 "USA Hockey NTDP",
 "2022-23",
 3
+]
+]
+},
+"Carson Reed|2004-04-20": {
+"at": 1796817402,
+"ok": true,
+"t": [
+[
+"USHL",
+"Waterloo Black Hawks",
+"2023-24",
+56
 ]
 ]
 },
@@ -4361,6 +4510,24 @@
 ]
 ]
 },
+"Chase LaPinta|2004-02-10": {
+"at": 1796817448,
+"ok": true,
+"t": [
+[
+"USHL",
+"Sioux Falls Stampede",
+"2023-24",
+14
+],
+[
+"USHL",
+"Dubuque Fighting Saints",
+"2023-24",
+35
+]
+]
+},
 "Chase Pirtle|2005-03-08": {
 "at": 1796698702,
 "ok": true,
@@ -4483,6 +4650,42 @@
 "Omaha Lancers",
 "2022-23",
 20
+]
+]
+},
+"Chris Thibodeau|2005-10-13": {
+"at": 1796817449,
+"ok": true,
+"t": [
+[
+"OHL",
+"Flint Firebirds",
+"2025-26",
+52
+],
+[
+"OHL",
+"Flint Firebirds",
+"2024-25",
+57
+],
+[
+"OHL",
+"Kingston Frontenacs",
+"2023-24",
+68
+],
+[
+"OHL",
+"Kingston Frontenacs",
+"2022-23",
+66
+],
+[
+"OHL",
+"Kingston Frontenacs",
+"2021-22",
+51
 ]
 ]
 },
@@ -4697,6 +4900,18 @@
 "at": 1796698691,
 "ok": true,
 "t": []
+},
+"Cody Butikis|2005-03-18": {
+"at": 1796817447,
+"ok": true,
+"t": [
+[
+"USHL",
+"Madison Capitols",
+"2025-26",
+1
+]
+]
 },
 "Cody Croal|2003-06-17": {
 "at": 1796698195,
@@ -5054,6 +5269,30 @@
 "ok": true,
 "t": []
 },
+"Conner Brown|2003-12-23": {
+"at": 1796817424,
+"ok": true,
+"t": [
+[
+"USHL",
+"Fargo Force",
+"2021-22",
+32
+],
+[
+"USHL",
+"Chicago Steel",
+"2021-22",
+4
+],
+[
+"USHL",
+"Chicago Steel",
+"2020-21",
+1
+]
+]
+},
 "Conner De Haro|2005-10-17": {
 "at": 1796698371,
 "ok": true,
@@ -5105,6 +5344,11 @@
 1
 ]
 ]
+},
+"Connor Gengle|2005-02-16": {
+"at": 1796817444,
+"ok": true,
+"t": []
 },
 "Connor Gourley|2004-07-28": {
 "at": 1796698068,
@@ -5489,6 +5733,29 @@
 "ok": true,
 "t": []
 },
+"Dalton Andrew|2003-08-05": {
+"at": 1796817419,
+"ok": true,
+"t": []
+},
+"Dane Callaway|2005-12-04": {
+"at": 1796817425,
+"ok": true,
+"t": [
+[
+"USHL",
+"Waterloo Black Hawks",
+"2025-26",
+24
+],
+[
+"USHL",
+"Fargo Force",
+"2024-25",
+16
+]
+]
+},
 "Dane Dowiak|2002-03-27": {
 "at": 1796697979,
 "ok": true,
@@ -5529,6 +5796,11 @@
 5
 ]
 ]
+},
+"Daniel Duris|2003-08-15": {
+"at": 1796817430,
+"ok": true,
+"t": []
 },
 "Daniel Hauser|2004-01-29": {
 "at": 1796697941,
@@ -5890,6 +6162,36 @@
 ]
 ]
 },
+"Davis Borozinskis|2004-10-26": {
+"at": 1796817393,
+"ok": true,
+"t": [
+[
+"USHL",
+"Omaha Lancers",
+"2024-25",
+39
+],
+[
+"USHL",
+"Muskegon Lumberjacks",
+"2024-25",
+21
+],
+[
+"USHL",
+"Des Moines Buccaneers",
+"2023-24",
+49
+],
+[
+"USHL",
+"Des Moines Buccaneers",
+"2022-23",
+54
+]
+]
+},
 "Davis Codd|2003-08-19": {
 "at": 1796698057,
 "ok": true,
@@ -5964,6 +6266,11 @@
 2
 ]
 ]
+},
+"Dean Spak|2003-02-21": {
+"at": 1796817395,
+"ok": true,
+"t": []
 },
 "Deivs Rolovs|2004-05-08": {
 "at": 1796698051,
@@ -6041,6 +6348,18 @@
 "Cedar Rapids RoughRiders",
 "2021-22",
 48
+]
+]
+},
+"Dominik Bartecko|2003-12-09": {
+"at": 1796817391,
+"ok": true,
+"t": [
+[
+"USHL",
+"Green Bay Gamblers",
+"2021-22",
+55
 ]
 ]
 },
@@ -6428,6 +6747,11 @@
 ]
 ]
 },
+"Dylan Kinch|2004-12-25": {
+"at": 1796817416,
+"ok": true,
+"t": []
+},
 "Dylan Krick|2005-06-19": {
 "at": 1796698109,
 "ok": true,
@@ -6456,6 +6780,11 @@
 9
 ]
 ]
+},
+"Dylan Sydor|2003-04-07": {
+"at": 1796817395,
+"ok": true,
+"t": []
 },
 "Dylan Wegner|2004-06-01": {
 "at": 1796698009,
@@ -6951,6 +7280,36 @@
 ]
 ]
 },
+"Ethan Elias|2003-04-03": {
+"at": 1796817442,
+"ok": true,
+"t": [
+[
+"USHL",
+"Madison Capitols",
+"2023-24",
+53
+],
+[
+"USHL",
+"Madison Capitols",
+"2022-23",
+52
+],
+[
+"USHL",
+"Omaha Lancers",
+"2021-22",
+57
+],
+[
+"USHL",
+"Tri-City Storm",
+"2020-21",
+8
+]
+]
+},
 "Ethan Eskit|2006-01-07": {
 "at": 1796698355,
 "ok": true,
@@ -7122,6 +7481,11 @@
 44
 ]
 ]
+},
+"Ethan Zielke|2003-08-03": {
+"at": 1796817435,
+"ok": true,
+"t": []
 },
 "Etienne Lessard|2004-03-22": {
 "at": 1796698572,
@@ -7784,6 +8148,11 @@
 "ok": true,
 "t": []
 },
+"Garrett Valk|2002-10-20": {
+"at": 1796817429,
+"ok": true,
+"t": []
+},
 "Gavin Bryant|2004-07-24": {
 "at": 1796698090,
 "ok": true,
@@ -8161,6 +8530,11 @@
 57
 ]
 ]
+},
+"Grady Gallatin|2004-06-07": {
+"at": 1796817399,
+"ok": true,
+"t": []
 },
 "Graham Gamache|2002-06-11": {
 "at": 1796698406,
@@ -8579,6 +8953,11 @@
 "ok": true,
 "t": []
 },
+"Heath Armstrong|2002-05-12": {
+"at": 1796817427,
+"ok": true,
+"t": []
+},
 "Heath Nelson|2006-03-22": {
 "at": 1796698426,
 "ok": true,
@@ -8950,6 +9329,11 @@
 "ok": true,
 "t": []
 },
+"Isaac Lambert|2003-08-28": {
+"at": 1796817413,
+"ok": true,
+"t": []
+},
 "Isaac Tremblay|2004-09-24": {
 "at": 1796698717,
 "ok": true,
@@ -9018,6 +9402,18 @@
 "at": 1796698072,
 "ok": true,
 "t": []
+},
+"J.R. Perdion|2003-06-25": {
+"at": 1796817410,
+"ok": true,
+"t": [
+[
+"USHL",
+"Sioux Falls Stampede",
+"2022-23",
+1
+]
+]
 },
 "JJ Cataldo|2003-02-20": {
 "at": 1796698015,
@@ -9094,6 +9490,30 @@
 "Cedar Rapids RoughRiders",
 "2022-23",
 38
+]
+]
+},
+"JT Veney|2005-08-02": {
+"at": 1796817421,
+"ok": true,
+"t": [
+[
+"USHL",
+"Youngstown Phantoms",
+"2025-26",
+27
+],
+[
+"USHL",
+"Omaha Lancers",
+"2024-25",
+28
+],
+[
+"USHL",
+"Omaha Lancers",
+"2023-24",
+35
 ]
 ]
 },
@@ -9609,6 +10029,11 @@
 ]
 ]
 },
+"Jack Plandowski|2005-04-13": {
+"at": 1796817395,
+"ok": true,
+"t": []
+},
 "Jack Pridham|2005-10-08": {
 "at": 1796698182,
 "ok": true,
@@ -9659,6 +10084,11 @@
 },
 "Jack Richard|2002-12-13": {
 "at": 1796698044,
+"ok": true,
+"t": []
+},
+"Jack Rogers|2002-09-23": {
+"at": 1796817396,
 "ok": true,
 "t": []
 },
@@ -9799,6 +10229,18 @@
 "Omaha Lancers",
 "2021-22",
 3
+]
+]
+},
+"Jackson Anderson|2004-02-26": {
+"at": 1796817401,
+"ok": true,
+"t": [
+[
+"USHL",
+"Des Moines Buccaneers",
+"2022-23",
+1
 ]
 ]
 },
@@ -10212,6 +10654,11 @@
 ]
 ]
 },
+"Jaden Dyke|2004-08-06": {
+"at": 1796817415,
+"ok": true,
+"t": []
+},
 "Jaden Lipinski|2004-12-02": {
 "at": 1796698332,
 "ok": true,
@@ -10244,6 +10691,30 @@
 "at": 1796698081,
 "ok": true,
 "t": []
+},
+"Jake Delaney|2004-09-16": {
+"at": 1796817446,
+"ok": true,
+"t": [
+[
+"USHL",
+"Sioux City Musketeers",
+"2024-25",
+50
+],
+[
+"USHL",
+"Sioux Falls Stampede",
+"2023-24",
+11
+],
+[
+"USHL",
+"Waterloo Black Hawks",
+"2023-24",
+29
+]
+]
 },
 "Jake Fisher|2005-03-27": {
 "at": 1796698185,
@@ -10312,6 +10783,11 @@
 },
 "Jake Lammens|2002-10-03": {
 "at": 1796698717,
+"ok": true,
+"t": []
+},
+"Jake LeBlanc|2004-06-03": {
+"at": 1796817444,
 "ok": true,
 "t": []
 },
@@ -11045,6 +11521,11 @@
 ]
 ]
 },
+"Jhett Larson|2004-02-03": {
+"at": 1796817404,
+"ok": true,
+"t": []
+},
 "Jimmy Clark|2004-09-24": {
 "at": 1796697919,
 "ok": true,
@@ -11246,6 +11727,11 @@
 ]
 ]
 },
+"Joel Lehtinen|2003-11-12": {
+"at": 1796817408,
+"ok": true,
+"t": []
+},
 "Joel Plante|2005-06-26": {
 "at": 1796698248,
 "ok": true,
@@ -11378,6 +11864,11 @@
 14
 ]
 ]
+},
+"John McMahon|2004-05-25": {
+"at": 1796817428,
+"ok": true,
+"t": []
 },
 "John McNelis|2006-01-08": {
 "at": 1796698349,
@@ -11587,6 +12078,11 @@
 ]
 ]
 },
+"Jonathan Wong|2004-12-08": {
+"at": 1796817449,
+"ok": true,
+"t": []
+},
 "Joona Väisänen|2004-07-29": {
 "at": 1796698215,
 "ok": true,
@@ -11761,6 +12257,42 @@
 "Barrie Colts",
 "2025-26",
 59
+]
+]
+},
+"Joseph Serpa|2002-03-23": {
+"at": 1796817391,
+"ok": true,
+"t": [
+[
+"OHL",
+"Kitchener Rangers",
+"2022-23",
+25
+],
+[
+"OHL",
+"Oshawa Generals",
+"2022-23",
+38
+],
+[
+"OHL",
+"Kitchener Rangers",
+"2021-22",
+62
+],
+[
+"OHL",
+"Kitchener Rangers",
+"2019-20",
+50
+],
+[
+"OHL",
+"Kitchener Rangers",
+"2018-19",
+9
 ]
 ]
 },
@@ -12391,6 +12923,24 @@
 ]
 ]
 },
+"Kian Bell|2003-09-12": {
+"at": 1796817440,
+"ok": true,
+"t": [
+[
+"QMJHL",
+"Cape Breton, Eagles",
+"2021-22",
+55
+],
+[
+"QMJHL",
+"Cape Breton, Eagles",
+"2020-21",
+9
+]
+]
+},
 "Kieran Cebrian|2003-03-31": {
 "at": 1796698180,
 "ok": true,
@@ -12433,6 +12983,11 @@
 ]
 ]
 },
+"Kim Elfving|2005-07-19": {
+"at": 1796817440,
+"ok": true,
+"t": []
+},
 "Klavs Veinbergs|2003-03-27": {
 "at": 1796698225,
 "ok": true,
@@ -12442,6 +12997,30 @@
 "Lincoln Stars",
 "2022-23",
 50
+]
+]
+},
+"Klayton Knapp|2003-10-07": {
+"at": 1796817447,
+"ok": true,
+"t": [
+[
+"USHL",
+"Green Bay Gamblers",
+"2022-23",
+8
+],
+[
+"USHL",
+"Green Bay Gamblers",
+"2021-22",
+1
+],
+[
+"USHL",
+"Tri-City Storm",
+"2020-21",
+1
 ]
 ]
 },
@@ -12582,6 +13161,54 @@
 "Youngstown Phantoms",
 "2025-26",
 24
+]
+]
+},
+"Kyle Powers|2005-02-17": {
+"at": 1796817391,
+"ok": true,
+"t": [
+[
+"QMJHL",
+"Baie-Comeau, Drakkar",
+"2025-26",
+52
+],
+[
+"QMJHL",
+"Charlottetown, Islanders",
+"2025-26",
+2
+],
+[
+"QMJHL",
+"Charlottetown, Islanders",
+"2024-25",
+61
+],
+[
+"QMJHL",
+"Charlottetown, Islanders",
+"2023-24",
+67
+]
+]
+},
+"Kyle Rohrer|2005-01-26": {
+"at": 1796817451,
+"ok": true,
+"t": [
+[
+"USHL",
+"Cedar Rapids RoughRiders",
+"2025-26",
+1
+],
+[
+"USHL",
+"Sioux City Musketeers",
+"2022-23",
+6
 ]
 ]
 },
@@ -13014,6 +13641,24 @@
 ]
 ]
 },
+"Liam Beerman|2004-09-30": {
+"at": 1796817444,
+"ok": true,
+"t": [
+[
+"USHL",
+"Dubuque Fighting Saints",
+"2024-25",
+23
+],
+[
+"USHL",
+"Omaha Lancers",
+"2022-23",
+2
+]
+]
+},
 "Liam Chapman|2004-03-11": {
 "at": 1796698012,
 "ok": true,
@@ -13113,6 +13758,11 @@
 35
 ]
 ]
+},
+"Linden Burrett|2006-02-06": {
+"at": 1796817397,
+"ok": true,
+"t": []
 },
 "Logan Hensler|2006-10-14": {
 "at": 1796697938,
@@ -13267,6 +13917,11 @@
 ]
 ]
 },
+"Luc Bydal|2005-07-17": {
+"at": 1796817412,
+"ok": true,
+"t": []
+},
 "Luc Pelletier|2003-09-07": {
 "at": 1796698654,
 "ok": true,
@@ -13318,6 +13973,11 @@
 "ok": true,
 "t": []
 },
+"Luca Leighton|2003-08-13": {
+"at": 1796817413,
+"ok": true,
+"t": []
+},
 "Luca Primerano|2005-03-17": {
 "at": 1796698065,
 "ok": true,
@@ -13330,6 +13990,11 @@
 },
 "Lucas Buzziol|2004-04-05": {
 "at": 1796698579,
+"ok": true,
+"t": []
+},
+"Lucas Lemieux|2005-09-29": {
+"at": 1796817422,
 "ok": true,
 "t": []
 },
@@ -13433,6 +14098,18 @@
 "ok": true,
 "t": []
 },
+"Lukas Klemm|2004-04-20": {
+"at": 1796817405,
+"ok": true,
+"t": [
+[
+"USHL",
+"Youngstown Phantoms",
+"2020-21",
+3
+]
+]
+},
 "Lukas McCloskey|2005-03-25": {
 "at": 1796698012,
 "ok": true,
@@ -13455,6 +14132,11 @@
 41
 ]
 ]
+},
+"Lukas Renaud|2004-01-06": {
+"at": 1796817425,
+"ok": true,
+"t": []
 },
 "Lukas Sawchyn|2007-02-27": {
 "at": 1796698260,
@@ -13558,6 +14240,11 @@
 2
 ]
 ]
+},
+"Luke Hause|2004-03-24": {
+"at": 1796817428,
+"ok": true,
+"t": []
 },
 "Luke Marshall|2004-04-04": {
 "at": 1796698131,
@@ -14994,6 +15681,30 @@
 ]
 ]
 },
+"Max Rud|2003-09-17": {
+"at": 1796817399,
+"ok": true,
+"t": [
+[
+"USHL",
+"Sioux Falls Stampede",
+"2022-23",
+60
+],
+[
+"USHL",
+"Sioux Falls Stampede",
+"2021-22",
+62
+],
+[
+"USHL",
+"Sioux Falls Stampede",
+"2020-21",
+9
+]
+]
+},
 "Max Scott|2002-10-11": {
 "at": 1796698332,
 "ok": true,
@@ -15311,6 +16022,36 @@
 "Dubuque Fighting Saints",
 "2022-23",
 7
+]
+]
+},
+"Michael Bevilacqua|2003-01-26": {
+"at": 1796817440,
+"ok": true,
+"t": [
+[
+"USHL",
+"Des Moines Buccaneers",
+"2022-23",
+59
+],
+[
+"USHL",
+"Des Moines Buccaneers",
+"2021-22",
+49
+],
+[
+"USHL",
+"Des Moines Buccaneers",
+"2020-21",
+48
+],
+[
+"USHL",
+"Des Moines Buccaneers",
+"2019-20",
+2
 ]
 ]
 },
@@ -15818,6 +16559,30 @@
 "ok": true,
 "t": []
 },
+"Misha Danylov|2004-08-01": {
+"at": 1796817390,
+"ok": true,
+"t": [
+[
+"USHL",
+"Green Bay Gamblers",
+"2024-25",
+38
+],
+[
+"USHL",
+"Green Bay Gamblers",
+"2023-24",
+58
+],
+[
+"USHL",
+"Green Bay Gamblers",
+"2022-23",
+59
+]
+]
+},
 "Mitch Young|2005-04-29": {
 "at": 1796698050,
 "ok": true,
@@ -15904,6 +16669,42 @@
 "at": 1796698424,
 "ok": true,
 "t": []
+},
+"Nate Benoit|2002-11-26": {
+"at": 1796817421,
+"ok": true,
+"t": [
+[
+"USHL",
+"Waterloo Black Hawks",
+"2022-23",
+21
+],
+[
+"USHL",
+"Omaha Lancers",
+"2022-23",
+37
+],
+[
+"USHL",
+"Omaha Lancers",
+"2021-22",
+20
+],
+[
+"USHL",
+"Tri-City Storm",
+"2021-22",
+39
+],
+[
+"USHL",
+"Tri-City Storm",
+"2020-21",
+3
+]
+]
 },
 "Nate Krawchuk|2005-07-04": {
 "at": 1796698627,
@@ -16058,6 +16859,11 @@
 },
 "Nathan Pilling|2004-06-22": {
 "at": 1796698275,
+"ok": true,
+"t": []
+},
+"Nathan Rickey|2003-11-20": {
+"at": 1796817397,
 "ok": true,
 "t": []
 },
@@ -16422,6 +17228,11 @@
 },
 "Nils Wallstrom|2003-10-15": {
 "at": 1796698087,
+"ok": true,
+"t": []
+},
+"Noah Dziver|2005-05-15": {
+"at": 1796817431,
 "ok": true,
 "t": []
 },
@@ -18342,6 +19153,36 @@
 ]
 ]
 },
+"Ryan Abraham|2004-04-05": {
+"at": 1796817433,
+"ok": true,
+"t": [
+[
+"OHL",
+"Windsor Spitfires",
+"2024-25",
+66
+],
+[
+"OHL",
+"Windsor Spitfires",
+"2023-24",
+64
+],
+[
+"OHL",
+"Windsor Spitfires",
+"2022-23",
+29
+],
+[
+"OHL",
+"Windsor Spitfires",
+"2021-22",
+64
+]
+]
+},
 "Ryan Botterill|2003-07-23": {
 "at": 1796697934,
 "ok": true,
@@ -18777,6 +19618,11 @@
 ]
 ]
 },
+"Rylen Roersma|2004-07-25": {
+"at": 1796817389,
+"ok": true,
+"t": []
+},
 "Salvatore Guzzo|2005-04-17": {
 "at": 1796698682,
 "ok": true,
@@ -18866,6 +19712,11 @@
 58
 ]
 ]
+},
+"Sam Elliott|2005-03-14": {
+"at": 1796817394,
+"ok": true,
+"t": []
 },
 "Sam Frandina|2004-04-08": {
 "at": 1796698711,
@@ -19050,6 +19901,36 @@
 ]
 ]
 },
+"Sam Ranallo|2004-11-17": {
+"at": 1796817413,
+"ok": true,
+"t": [
+[
+"USHL",
+"Cedar Rapids RoughRiders",
+"2024-25",
+22
+],
+[
+"USHL",
+"Youngstown Phantoms",
+"2024-25",
+4
+],
+[
+"USHL",
+"Youngstown Phantoms",
+"2023-24",
+61
+],
+[
+"USHL",
+"Youngstown Phantoms",
+"2022-23",
+10
+]
+]
+},
 "Sam Stitz|2003-06-18": {
 "at": 1796698108,
 "ok": true,
@@ -19111,6 +19992,42 @@
 "Green Bay Gamblers",
 "2025-26",
 58
+]
+]
+},
+"Samuel Rousseau|2005-06-08": {
+"at": 1796817431,
+"ok": true,
+"t": [
+[
+"QMJHL",
+"Halifax, Mooseheads",
+"2025-26",
+34
+],
+[
+"QMJHL",
+"Rouyn-Noranda, Huskies",
+"2024-25",
+62
+],
+[
+"QMJHL",
+"Rouyn-Noranda, Huskies",
+"2023-24",
+48
+],
+[
+"QMJHL",
+"Rouyn-Noranda, Huskies",
+"2022-23",
+47
+],
+[
+"QMJHL",
+"Rouyn-Noranda, Huskies",
+"2021-22",
+2
 ]
 ]
 },
@@ -19397,6 +20314,11 @@
 ]
 ]
 },
+"Seth Fryer|2006-06-23": {
+"at": 1796817404,
+"ok": true,
+"t": []
+},
 "Shaan Kingwell|2007-02-07": {
 "at": 1796698648,
 "ok": true,
@@ -19507,6 +20429,24 @@
 "ok": true,
 "t": []
 },
+"Simon Binkley|2006-02-14": {
+"at": 1796817408,
+"ok": true,
+"t": [
+[
+"QMJHL",
+"Moncton, Wildcats",
+"2025-26",
+60
+],
+[
+"QMJHL",
+"Moncton, Wildcats",
+"2024-25",
+11
+]
+]
+},
 "Simon Houge|2004-09-24": {
 "at": 1796698102,
 "ok": true,
@@ -19541,6 +20481,11 @@
 34
 ]
 ]
+},
+"Sixten Jennersjö|2003-04-18": {
+"at": 1796817409,
+"ok": true,
+"t": []
 },
 "Spencer Sova|2004-01-10": {
 "at": 1796698249,
@@ -19628,6 +20573,11 @@
 18
 ]
 ]
+},
+"Taisetsu Ushio|2005-12-05": {
+"at": 1796817389,
+"ok": true,
+"t": []
 },
 "Talan Blanck|2005-09-28": {
 "at": 1796697942,
@@ -20268,6 +21218,11 @@
 ]
 ]
 },
+"Trent Powell|2004-03-09": {
+"at": 1796817421,
+"ok": true,
+"t": []
+},
 "Trent Wiemken|2004-03-23": {
 "at": 1796698454,
 "ok": true,
@@ -20509,6 +21464,11 @@
 ]
 ]
 },
+"Ty Nash|2003-05-22": {
+"at": 1796817436,
+"ok": true,
+"t": []
+},
 "Tyler Borgula|2005-10-06": {
 "at": 1796698555,
 "ok": true,
@@ -20656,6 +21616,11 @@
 "ok": true,
 "t": []
 },
+"Tyler Loughman|2003-11-04": {
+"at": 1796817437,
+"ok": true,
+"t": []
+},
 "Tyler MacKenzie|2004-06-06": {
 "at": 1796698212,
 "ok": true,
@@ -20677,6 +21642,18 @@
 "at": 1796698466,
 "ok": true,
 "t": []
+},
+"Tyler Shea|2001-08-03": {
+"at": 1796817403,
+"ok": true,
+"t": [
+[
+"USHL",
+"Madison Capitols",
+"2021-22",
+1
+]
+]
 },
 "Tyler Wallace|2002-05-19": {
 "at": 1796698603,
@@ -21145,6 +22122,30 @@
 "ok": true,
 "t": []
 },
+"Will Schumacher|2004-05-04": {
+"at": 1796817440,
+"ok": true,
+"t": [
+[
+"USHL",
+"Sioux Falls Stampede",
+"2023-24",
+5
+],
+[
+"USHL",
+"Waterloo Black Hawks",
+"2022-23",
+4
+],
+[
+"USHL",
+"Waterloo Black Hawks",
+"2021-22",
+1
+]
+]
+},
 "Will Skahan|2006-05-14": {
 "at": 1796698525,
 "ok": true,
@@ -21227,6 +22228,11 @@
 "ok": true,
 "t": []
 },
+"Will Winemaster|2003-11-17": {
+"at": 1796817449,
+"ok": true,
+"t": []
+},
 "Will Zellers|2006-04-04": {
 "at": 1796698192,
 "ok": true,
@@ -21289,6 +22295,18 @@
 "Sherbrooke, Phœnix",
 "2021-22",
 52
+]
+]
+},
+"William Fleet|2004-04-19": {
+"at": 1796817399,
+"ok": true,
+"t": [
+[
+"USHL",
+"Youngstown Phantoms",
+"2024-25",
+2
 ]
 ]
 },
@@ -21650,6 +22668,11 @@
 "ok": true,
 "t": []
 },
+"Zach Howard|2005-03-12": {
+"at": 1796817408,
+"ok": true,
+"t": []
+},
 "Zach Nehring|2005-03-07": {
 "at": 1796698210,
 "ok": true,
@@ -21701,6 +22724,11 @@
 5
 ]
 ]
+},
+"Zachary Benayon|2005-01-25": {
+"at": 1796817419,
+"ok": true,
+"t": []
 },
 "Zachary Wagnon|2004-03-26": {
 "at": 1796698634,
@@ -21784,6 +22812,11 @@
 7
 ]
 ]
+},
+"Zak Brice|2003-01-25": {
+"at": 1796817408,
+"ok": true,
+"t": []
 },
 "Zam Plante|2004-08-24": {
 "at": 1796698149,
