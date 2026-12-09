@@ -198,7 +198,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1796796588.742703,
+ "disc:ushl": 1796806931.576712,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -1048,8 +1048,8 @@
  ],
  "inj:ohl": 1796747153.115258,
  "inj:whl": 1796747153.115258,
- "ncaa_chn_fetched": "2026-12-08T11:51:02.240097+00:00",
- "ncaa_fetched": "2026-12-08T11:51:02.240097+00:00",
+ "ncaa_chn_fetched": "2026-12-09T09:02:48.905363+00:00",
+ "ncaa_fetched": "2026-12-09T09:02:48.905363+00:00",
  "ohl:29211:away": {
   "done": true,
   "flipped": true
@@ -1626,7 +1626,7 @@
   "done": true,
   "flipped": true
  },
- "players_full": "2026-12-08T03:28:26.469028-05:00",
+ "players_full": "2026-12-09T04:02:14.242167-05:00",
  "qmjhl:32662:away": {
   "done": true,
   "flipped": true
