@@ -2111,7 +2111,7 @@ function popHtml(k, n, nm) {
     "#hist .hs{padding:14px 0;text-align:center;color:rgba(255,255,255,.8)}" +
     "#hist .tw{overflow-x:auto}" +
     "#hist .tl{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:8px}" +
-    "#hist .hh .tl{width:26px;height:26px;margin:0 0 0 -4px;align-self:center;position:relative;top:-4px}" +
+    "#hist .hh .tl{width:26px;height:26px;margin:0 0 0 -4px;align-self:center;position:relative;top:-4px}#hist .hh img.tl.wrapped{width:30px;height:30px;margin:4px 0 0 0!important;top:0!important}" +
     "#hist .tmw{display:flex;align-items:center}" +
     "#hist .tmw .tl{flex:none}" +
     "#hist .hm .fl{margin-left:6px}" +
@@ -2194,7 +2194,7 @@ function histAlign(im){try{if(!im.closest||!im.closest("#hist .tmw")||!im.natura
 function hdrAlign(im) {
   try {
     var hh = im.closest && im.closest("#hist .hb.alum .hh, #hist .hb.fut .hh"), tx = hh && hh.querySelector(".hm");
-    if (!tx || !im.naturalWidth) return;
+    if (!tx || !im.naturalWidth) return; im.classList.remove("wrapped"); im.style.position = "relative"; im.style.top = "0px"; if (im.offsetTop > tx.offsetTop + tx.offsetHeight * 0.6) { im.classList.add("wrapped"); return; }   /* logo wrapped onto its own line (narrow phones): leave it under the title instead of lifting it onto the title */
     var S = 96, cv = document.createElement("canvas"); cv.width = cv.height = S;
     var cx = cv.getContext("2d"), sc = Math.min(S / im.naturalWidth, S / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
     cx.drawImage(im, (S - dw) / 2, (S - dh) / 2, dw, dh);   // same as object-fit:contain
