@@ -40,6 +40,8 @@ HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_um
 ECAC_KEYS = {"ncaa_quinnipiac", "ncaa_union", "ncaa_dartmouth", "ncaa_clarkson", "ncaa_rpi", "ncaa_yale", "ncaa_princeton", "ncaa_harvard", "ncaa_cornell", "ncaa_stlawrence", "ncaa_brown"}
 # Atlantic Hockey teams (their posts get #AtlanticHockey). Public since Dec 6, 2026.
 AHA_KEYS = {"ncaa_army", "ncaa_bentley", "ncaa_niagara", "ncaa_robertmorris", "ncaa_sacredheart", "ncaa_airforce", "ncaa_holycross", "ncaa_canisius"}
+# Independent teams (their posts get just #NCAAHockey, no conference tag). Public since Dec 8, 2026.
+IND_KEYS = {"ncaa_alaska", "ncaa_liu", "ncaa_lindenwood"}
 # Team hashtags for the posts (after #NCAAHockey and #BigTen or #NCHC). Edit here to change them.
 TAGS = {
     "ncaa_michigan": "GoBlue",
@@ -62,7 +64,7 @@ def caption(item):
     if item.get("local"):
         when, ab = X.local_when(item)
         when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
-    tags = ["#NCAAHockey", "#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else ("#ECAC" if item["key"] in ECAC_KEYS else ("#AtlanticHockey" if item["key"] in AHA_KEYS else "#BigTen"))))] + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
+    tags = ["#NCAAHockey"] + ([] if item["key"] in IND_KEYS else ["#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else ("#ECAC" if item["key"] in ECAC_KEYS else ("#AtlanticHockey" if item["key"] in AHA_KEYS else "#BigTen"))))]) + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
     if item["key"].startswith("ushl_"): tags = ["#USHL"]   # USHL posts: just #USHL
     return "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, " ".join(tags))
 
@@ -82,6 +84,7 @@ ESPN_ID = {
     "ncaa_quinnipiac": 2514, "ncaa_union": 2785, "ncaa_dartmouth": 159, "ncaa_clarkson": 2137, "ncaa_rpi": 2528, "ncaa_yale": 43, "ncaa_princeton": 163, "ncaa_harvard": 108, "ncaa_cornell": 172, "ncaa_stlawrence": 2779, "ncaa_brown": 225,
     "ncaa_army": 349, "ncaa_bentley": 2060, "ncaa_niagara": 315, "ncaa_robertmorris": 2523, "ncaa_sacredheart": 2529,
     "ncaa_airforce": 2005, "ncaa_holycross": 107, "ncaa_canisius": 2099,
+    "ncaa_alaska": 298, "ncaa_liu": 110133, "ncaa_lindenwood": 2815,
 }
 # Time zone of each team's own rink (home games). Away and neutral games use the rink's state or province.
 HOME_ZONE = {
@@ -97,6 +100,7 @@ HOME_ZONE = {
     "ncaa_michigantech": "ET", "ncaa_lakesuperiorstate": "ET", "ncaa_northernmichigan": "ET",
     "ncaa_army": "ET", "ncaa_bentley": "ET", "ncaa_niagara": "ET", "ncaa_robertmorris": "ET", "ncaa_sacredheart": "ET",
     "ncaa_airforce": "MT", "ncaa_holycross": "ET", "ncaa_canisius": "ET",
+    "ncaa_alaska": "AKT", "ncaa_liu": "ET", "ncaa_lindenwood": "CT",
 }
 STATE_ZONE = {}
 for _z, _s in {

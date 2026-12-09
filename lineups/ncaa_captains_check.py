@@ -72,6 +72,10 @@ EP = {
     "ncaa_airforce": "2453/air-force-academy",
     "ncaa_holycross": "1859/college-of-the-holy-cross",
     "ncaa_canisius": "1583/canisius-univ",
+    # Independent
+    "ncaa_alaska": "2071/univ-of-alaska-fairbanks",
+    "ncaa_liu": "30556/long-island-univ",
+    "ncaa_lindenwood": "35273/lindenwood-univ",
 }
 
 
