@@ -1,57 +1,70 @@
 {
  "ohl": [
   {
-   "away": "Guelph Storm",
-   "et": "11:00",
-   "home": "Brampton Steelheads",
-   "id": "29287",
-   "time": "11:00"
-  },
-  {
-   "away": "Saginaw Spirit",
+   "away": "Owen Sound Attack",
    "et": "19:00",
-   "home": "Flint Firebirds",
-   "id": "29288",
+   "home": "Barrie Colts",
+   "id": "29290",
    "time": "19:00"
   },
   {
-   "away": "Sudbury Wolves",
-   "et": "19:07",
-   "home": "Soo Greyhounds",
-   "id": "29289",
-   "time": "19:07"
+   "away": "Kingston Frontenacs",
+   "et": "19:00",
+   "home": "North Bay Battalion",
+   "id": "29292",
+   "time": "19:00"
+  },
+  {
+   "away": "Brantford Bulldogs",
+   "et": "19:00",
+   "home": "Niagara IceDogs",
+   "id": "29291",
+   "time": "19:00"
+  },
+  {
+   "away": "Oshawa Generals",
+   "et": "19:05",
+   "home": "Peterborough Petes",
+   "id": "29293",
+   "time": "19:05"
+  },
+  {
+   "away": "Ottawa 67's",
+   "et": "19:05",
+   "home": "Windsor Spitfires",
+   "id": "29294",
+   "time": "19:05"
   }
  ],
  "qmjhl": [
   {
-   "away": "Newfoundland, Regiment",
+   "away": "Halifax, Mooseheads",
    "et": "18:00",
-   "home": "Saint John, Sea Dogs",
-   "id": "33084",
+   "home": "Cape Breton, Eagles",
+   "id": "32726",
+   "time": "19:00"
+  },
+  {
+   "away": "Qu\u00e9bec, Remparts",
+   "et": "19:00",
+   "home": "Baie-Comeau, Drakkar",
+   "id": "32664",
+   "time": "19:00"
+  },
+  {
+   "away": "Chicoutimi, Saguen\u00e9ens",
+   "et": "19:00",
+   "home": "Rouyn-Noranda, Huskies",
+   "id": "33050",
+   "time": "19:00"
+  },
+  {
+   "away": "Moncton, Wildcats",
+   "et": "19:00",
+   "home": "Gatineau, Olympiques",
+   "id": "32858",
    "time": "19:00"
   }
  ],
- "whl": [
-  {
-   "away": "Red Deer Rebels",
-   "et": "19:00",
-   "home": "Brandon Wheat Kings",
-   "id": "1023399",
-   "time": "19:00"
-  },
-  {
-   "away": "Lethbridge Hurricanes",
-   "et": "20:00",
-   "home": "Prince Albert Raiders",
-   "id": "1023400",
-   "time": "19:00"
-  },
-  {
-   "away": "Calgary Hitmen",
-   "et": "22:05",
-   "home": "Spokane Chiefs",
-   "id": "1023401",
-   "time": "19:05"
-  }
- ]
+ "whl": []
 }
