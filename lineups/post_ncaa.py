@@ -40,7 +40,7 @@ HE_KEYS = {"ncaa_bostoncollege", "ncaa_bostonuniversity", "ncaa_maine", "ncaa_um
 ECAC_KEYS = {"ncaa_quinnipiac", "ncaa_union", "ncaa_dartmouth", "ncaa_clarkson", "ncaa_rpi", "ncaa_yale", "ncaa_princeton", "ncaa_harvard", "ncaa_cornell", "ncaa_stlawrence", "ncaa_brown"}
 # Atlantic Hockey teams (their posts get #AtlanticHockey). Public since Dec 6, 2026.
 AHA_KEYS = {"ncaa_army", "ncaa_bentley", "ncaa_niagara", "ncaa_robertmorris", "ncaa_sacredheart", "ncaa_airforce", "ncaa_holycross", "ncaa_canisius"}
-# Independent teams (their posts get just #NCAAHockey, no conference tag). Public since Dec 8, 2026.
+# Independent teams. Public on the website since Dec 8, 2026, but NOT posted to X (owner decision: the division is too small).
 IND_KEYS = {"ncaa_alaska", "ncaa_liu", "ncaa_lindenwood"}
 # Team hashtags for the posts (after #NCAAHockey and #BigTen or #NCHC). Edit here to change them.
 TAGS = {
@@ -394,7 +394,7 @@ def main(argv):
     import shots
     shooter = shots.Shooter().__enter__()
     try:
-        items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i]
+        items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i and i["key"] not in IND_KEYS]   # Independent: website only, no X posts (owner decision, Dec 8, 2026)
         # Hockey East is public (Dec 5, 2026): its lineups are posted like the other conferences.
         # ECAC is public (Dec 5, 2026): its lineups are posted like the other conferences.
         by_key = {i["key"]: i for i in items}
