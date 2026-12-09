@@ -53,5 +53,15 @@
   "tweet": "2130451249124286747",
   "sig": "ea08de17c055",
   "backup": false
+ },
+ "ncaa:ncaa_liu:4772fecd": {
+  "tweet": "2130468629963809161",
+  "sig": "08f5c74b01e2",
+  "backup": false
+ },
+ "ncaa:ncaa_lindenwood:82b58698": {
+  "tweet": "2130468744883478898",
+  "sig": "48376b116bd5",
+  "backup": false
  }
 }
