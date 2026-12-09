@@ -4,6 +4,7 @@ name: Update rankings
 # and the USCHO.com Division I Men's Poll (published Monday).
 # Runs Monday to Thursday, twice a day (1 PM and 7 PM EST); it only commits when a new ranking was actually found.
 # If a page cannot be read, the run fails (GitHub emails you) and the old ranking stays on the site.
+# It also fails (and emails you) on Tuesday to Thursday if @CHLHockey has posted a newer CHL Top 10 week than the site shows.
 on:
   schedule:
     - cron: "0 18 * * 1-4"   # 1:00 PM EST (2:00 PM during daylight saving time)
@@ -27,6 +28,8 @@ jobs:
           python-version: "3.12"
       - name: Read the latest rankings
         id: run
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}   # lets the script see when @CHLHockey has posted a new Top 10
         run: |
           rc=0
           python lineups/update_rankings.py || rc=$?
