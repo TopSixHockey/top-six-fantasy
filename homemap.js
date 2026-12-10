@@ -426,7 +426,7 @@
     });
   }
   function gameList(list) {
-    if (!list.length) return '<p class="none">No lineups posted for tonight yet.</p>';
+    if (!list.length) return '<p class="none">No lineups posted for today yet.</p>';
     return "<ul>" + list.slice(0, LK.panel === "bar" && wide() ? 4 : 6).map(function (t) {
       var lg = window.tsLG && window.tsLG[t.k];
       return '<li><button type="button" data-k="' + t.k + '">' + (lg ? '<img alt="" src="' + lg + '">' : "") + "<span>" + t.txt + "</span></button></li>";
@@ -444,7 +444,7 @@
       var lg = LOGO[logoKey(o)];
       html = '<div class="pm"><div class="pl">' + (lg ? '<img alt="' + esc(o.name) + '" src="' + lg + '">' : "") + "</div><h3>" + esc(o.name) + '</h3><p class="sub">' + esc(o.full || (isConf ? "NCAA Division I conference" : "")) + "</p>" +
         '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + list.length + "</b><span>Games Today</span></div></div></div>" +
-        '<div class="pb"><h4>Tonight&rsquo;s lineups</h4>' + gameList(list) + "</div>" +
+        '<div class="pb"><h4>Today&rsquo;s lineups</h4>' + gameList(list) + "</div>" +
         (canEnter ? '<button type="button" class="go">Enter ' + esc(o.name) + " &rarr;</button>" : "");
     }
     panel.innerHTML = html;
