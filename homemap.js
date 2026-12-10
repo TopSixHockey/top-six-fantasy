@@ -894,7 +894,7 @@
     "#tsCard .tcrec{font-size:14px;color:#fff;margin:0 0 6px;font-weight:600}#tsCard .tcrec span{color:#a9b8c8;font-weight:400}#tsCard .tcrec b{font-weight:800}" +
     "@media (min-width:601px){#tsCard{transform:scale(1.2);transform-origin:top left}}" +
     /* preview (?card=center): the card centred over the lineup, lined up with the Forwards bar */
-    "html.tscardc #tsCard{left:50%!important;transform:translateX(-50%);box-sizing:border-box;max-width:none}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
+    "html.tscardc #tsCard{left:50%!important;transform:translateX(-50%);box-sizing:border-box;max-width:none}html.tscardc #tsCard .tctop,html.tscardc #tsCard .tcbtns{justify-content:center}html.tscardc #tsCard .tctxt,html.tscardc #tsCard .tcrec,html.tscardc #tsCard .game,html.tscardc #tsCard .score{text-align:center!important}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
     "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
     "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
