@@ -89,7 +89,7 @@
     classic: { name: "Classic", tilt: [0, 0], curve: null, stars: 0, panel: null, badge: null, grid: 1 }
   };
   var LOOK = "orbit", LK = LOOKS.orbit;
-  try { var lq = (location.search.match(/[?&]look=(\w+)/) || [])[1] || localStorage.getItem("tsMapLook"); if (LOOKS[lq]) { LOOK = lq; LK = LOOKS[lq]; } } catch (e) {}
+  try { var lq = (location.search.match(/[?&]look=(\w+)/) || [])[1]; if (LOOKS[lq]) { LOOK = lq; LK = LOOKS[lq]; } } catch (e) {}
 
   var M, P, LOGO = {}, root, box, planet, stage, svg, landG, lines, ov, tip, crumb, chips, panel, looksEl, backBtn;
   var cur, W = 0, H = 0, SX = 0, SY = 0, BW = 0, BH = 0, PERS = 1100, ORX = 0, ORY = 0;
@@ -125,8 +125,8 @@
   /* ---------- CSS ---------- */
   var CSS =
     "html.maphome main,html.maphome #contactUs{display:none!important}" +
-    "#tsMap{position:relative;max-width:1240px;margin:14px auto 22px;padding:0 12px;color:#e9f1f8;font-family:inherit}" +
-    "#tsMap .mbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid #1d3349;background:#061226;height:min(74vh,740px);min-height:430px;box-shadow:0 10px 40px rgba(0,0,0,.5)}" +
+    "#tsMap{position:relative;max-width:none;margin:0 0 22px;padding:0;color:#e9f1f8;font-family:inherit}" +
+    "#tsMap .mbox{position:relative;border-radius:0;overflow:hidden;border:0;border-bottom:1px solid #1d3349;background:#061226;height:calc(100vh - var(--hdrH,140px));min-height:540px;max-height:1100px}" +
     "#tsMap.stars .mbox{background:#02060d var(--stars) repeat}" +
     "#tsMap .planet{position:absolute;inset:0;overflow:hidden}" +
     "#tsMap .stage{position:absolute;inset:0;transform-origin:50% 75%;background:#061226}" +
@@ -207,7 +207,8 @@
     "#tsMap .looks button{border:1px solid #2f4a64;background:none;color:#cfe0ee;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}#tsMap .looks button.on{background:#e9f1f8;color:#08121f;border-color:#e9f1f8;font-weight:700}" +
     "#tsMap .skip{display:block;text-align:center;margin:10px auto 0;color:#9fb6ca;font-size:14px;background:none;border:0;cursor:pointer;font:inherit;text-decoration:underline}" +
     "#tsMap .credit{position:absolute;right:10px;bottom:6px;font-size:10px;color:#5d7891;pointer-events:none;z-index:5}" +
-    "@media (max-width:760px){#tsMap{padding:0 8px}#tsMap .mbox{height:66vh;min-height:380px}#tsMap .lab small{display:none}#tsMap .lab .bdn{font-size:11px}#tsMap .lab.b-round.cf .bdn,#tsMap .lab.b-tile.cf .bdn,#tsMap .lab.b-glass.cf .bdn{display:none}}";
+    "#tsMap .panel.p-below{margin:12px 10px 0}#tsMap .top{left:24px;right:24px;top:18px}" +
+    "@media (max-width:760px){#tsMap{padding:0}#tsMap .mbox{height:72vh;min-height:400px}#tsMap .top{left:12px;right:12px;top:12px}#tsMap .lab small{display:none}#tsMap .lab .bdn{font-size:11px}#tsMap .lab.b-round.cf .bdn,#tsMap .lab.b-tile.cf .bdn,#tsMap .lab.b-glass.cf .bdn{display:none}}";
 
   function addCss() { var o = document.getElementById("tsMapCss"); if (o) o.remove(); var s = el("style", { id: "tsMapCss" }); s.textContent = CSS; document.head.appendChild(s); }
   function starsURL() {
@@ -262,7 +263,7 @@
       b.addEventListener("click", function () { setLook(id); });
       looksEl.appendChild(b);
     });
-    root.appendChild(looksEl);
+    if (/[?&]look=/.test(location.search)) root.appendChild(looksEl);
     var skip = el("button", { class: "skip", type: "button" }, "Skip the map and go to lineups");
     root.appendChild(skip);
     var hdr = document.querySelector("header");
@@ -300,6 +301,7 @@
 
   /* ---------- geometry ---------- */
   function measure() {
+    var hd = document.querySelector("header"); if (hd) root.style.setProperty("--hdrH", hd.offsetHeight + "px");
     BW = box.clientWidth; BH = box.clientHeight;
     placePanel();
     W = stage.offsetWidth; H = stage.offsetHeight; SX = stage.offsetLeft; SY = stage.offsetTop;
