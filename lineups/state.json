@@ -10,6 +10,7 @@
   "2026-11-27|William Manchuso",
   "2026-11-29|Mathieu Perron",
   "2026-12-03|Ilya Kolmakov",
+  "2026-12-04|Benson Hirst",
   "2026-12-04|Mathias Bourque"
  ],
  "disc:qmjhl:rows": [
@@ -1651,6 +1652,14 @@
   "done": true,
   "flipped": true
  },
+ "ohl:29290:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29292:away": {
+  "done": true,
+  "flipped": false
+ },
  "players_full": "2026-12-10T04:07:37.579271-05:00",
  "qmjhl:32662:away": {
   "done": true,
@@ -1667,6 +1676,14 @@
  "qmjhl:32663:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:32664:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32664:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:32696:away": {
   "done": true,
@@ -1856,6 +1873,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:32858:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32858:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:32886:away": {
   "done": true,
   "flipped": true
@@ -2035,6 +2060,14 @@
  "qmjhl:33049:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:33050:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33050:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33081:away": {
   "done": true,
