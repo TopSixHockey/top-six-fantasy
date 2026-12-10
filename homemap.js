@@ -443,7 +443,7 @@
       list = tonightFor(o, isConf);
       var lg = LOGO[logoKey(o)];
       html = '<div class="pm"><div class="pl">' + (lg ? '<img alt="' + esc(o.name) + '" src="' + lg + '">' : "") + "</div><h3>" + esc(o.name) + '</h3><p class="sub">' + esc(o.full || (isConf ? "NCAA Division I conference" : "")) + "</p>" +
-        '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + list.length + "</b><span>Tonight</span></div></div></div>" +
+        '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + list.length + "</b><span>Games Today</span></div></div></div>" +
         '<div class="pb"><h4>Tonight&rsquo;s lineups</h4>' + gameList(list) + "</div>" +
         (canEnter ? '<button type="button" class="go">Enter ' + esc(o.name) + " &rarr;</button>" : "");
     }
