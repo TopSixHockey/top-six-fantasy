@@ -893,7 +893,7 @@
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
     "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
     "#tsCard .tcrank{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}#tsCard .tcrank img{height:14px;width:auto}" +
-    "#tsCard .tcbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}" +
+    "#tsCard .tcbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}#tsCard .tcbtns .tcrank{margin-top:0}" +
     "#tsCard .tcbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:12px;line-height:1;cursor:pointer}#tsCard .tcbtns button:hover{background:rgba(255,255,255,.18)}" +
     "@media (max-width:600px){#tsCard{padding:8px 10px}#tsCard .tctop{gap:9px}#tsCard .tclogo{width:50px;height:50px;flex-basis:50px}#tsCard .game{font-size:11.5px}#tsCard .score{font-size:13px}#tsCard .tcbtns{margin-top:8px}#tsCard .tcbtns button{padding:5px 10px;font-size:11px}}";
   /* ---------- league / share / map row up in the header (wide desktop) ---------- */
@@ -940,8 +940,9 @@
       var src = lg && lg.getAttribute("src");
       var html = '<div class="tctop">' + (src ? '<img class="tclogo" alt="' + esc(lg.getAttribute("alt") || "") + '" src="' + src + '">' : "") +
         '<div class="tctxt">' + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
-      if (rb && rb.style.display !== "none" && rb.innerHTML) html += '<div class="tcrank">' + rb.innerHTML + "</div>";
-      if (tabs.length) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + "</div>";
+      // buttons (Alumni in the NCAA / Future Commitments) and, to their right, the CHL Top 10 / USCHO Top 20 badge
+      var rank = rb && rb.style.display !== "none" && rb.innerHTML ? '<div class="tcrank">' + rb.innerHTML + "</div>" : "";
+      if (tabs.length || rank) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + rank + "</div>";
       place();
       if (card.innerHTML !== html) {
         card.innerHTML = html;
