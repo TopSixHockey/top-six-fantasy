@@ -438,7 +438,7 @@
       list = tonightFor(null);
       html = '<div class="pm"><h3>Tonight</h3><p class="sub">' + (list.length ? list.length + " game" + (list.length === 1 ? "" : "s") + " with lineups posted" : "Line combinations for every team") + '</p></div><div class="pb"><h4>Lineups posted</h4>' + gameList(list) + '</div><p class="sub" style="margin:10px 0 0">' + (wide() ? "Hover over a league to see more." : "Tap a league on the map.") + "</p>";
     } else {
-      var teams = isConf ? teamsOf(o.id, true) : teamsOf(o.id), act = teams.filter(function (k) { return !dis(k); }).length;
+      var teams = isConf ? teamsOf(o.id, true) : teamsOf(o.id), act = teams.filter(function (k) { return !dis(k) && k !== "ushl_usntdp18"; }).length; /* U17 + U18 NTDP count as one USHL team */
       list = tonightFor(o, isConf);
       var lg = LOGO[logoKey(o)];
       html = '<div class="pm"><div class="pl">' + (lg ? '<img alt="' + esc(o.name) + '" src="' + lg + '">' : "") + "</div><h3>" + esc(o.name) + '</h3><p class="sub">' + esc(o.full || (isConf ? "NCAA Division I conference" : "")) + "</p>" +
