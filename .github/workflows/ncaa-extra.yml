@@ -1,0 +1,40 @@
+name: NCAA standings and recent scores
+
+# Saves the NCAA conference standings and each team's most recent final score to ncaa_extra.json on the separate
+# "ncaa-extra" branch, which the team cards on the lineup pages read. A separate branch means updates never rebuild the site.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ncaa-extra
+  cancel-in-progress: false
+
+jobs:
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and publish ncaa_extra.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=$(mktemp -d)
+          curl -sf "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/ncaa-extra/ncaa_extra.json" -o "$d/ncaa_extra.json" || rm -f "$d/ncaa_extra.json"
+          rc=0
+          python lineups/ncaa_extra.py "$d/ncaa_extra.json" || rc=$?
+          if [ "$rc" = "0" ]; then
+            cd "$d" && git init -q -b ncaa-extra && git add ncaa_extra.json \
+              && git -c user.name="Top Six Hockey bot" -c user.email="actions@users.noreply.github.com" commit -qm "NCAA standings and recent scores" \
+              && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" ncaa-extra
+          elif [ "$rc" = "1" ]; then
+            exit 1
+          fi
