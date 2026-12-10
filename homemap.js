@@ -747,7 +747,7 @@
   var LIVE_CSS =
     "#tsRow{flex:1 0 100%;display:flex;align-items:flex-start;gap:20px;width:100%;margin:10px 0 6px;box-sizing:border-box}" +
     "#tsRow #tsTeams{flex:1 1 auto;min-width:0;margin:0;justify-content:flex-start!important;align-content:flex-start}" +
-    "#tsRow #tsTeams .tt{bottom:auto;top:calc(100% + 6px);z-index:30}" +   /* team-name tooltip below the logo so the header never covers it */
+    "#tsRow #tsTeams .tt{bottom:auto;top:calc(100% + 6px);z-index:30}#tsRow #tsTeams button:hover,#tsRow #tsTeams button:focus-visible{z-index:6}#tsRow #tsTeams button.ttl .tt{left:0;transform:none}#tsRow #tsTeams button.ttup .tt{top:auto;bottom:calc(100% + 6px)}" +   /* team-name tooltip below the logo so the header never covers it */
     "#tsLive{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:#0f1a27;border:1px solid #2c4258;border-radius:12px;overflow:hidden;text-align:left;color:#e9f1f8}" +
     "#tsLive[hidden]{display:none}" +
     "#tsLive .lvh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 12px 7px;border-bottom:1px solid #22364a}" +
@@ -867,6 +867,10 @@
       var wide = window.matchMedia && matchMedia("(min-width:901px)").matches;
       // wide: logos in two rows; the games sit in one row that scrolls sideways when there are more than fit
       strip.style.setProperty("--tc", Math.max(1, Math.ceil(strip.children.length / 2)));
+      // names under the logos in the first column start at the logo instead of centring, so they never run off the left edge
+      // and names for the bottom row go above the logo, so the photo below never covers them
+      var top0 = strip.children[0] ? strip.children[0].offsetTop : 0;
+      [].forEach.call(strip.children, function (b) { b.classList.toggle("ttl", wide && b.offsetLeft - strip.offsetLeft < 60); b.classList.toggle("ttup", wide && b.offsetTop > top0 + 4); });
       l.style.maxHeight = wide ? "" : "260px";
       if (!l.__wh) { l.__wh = 1; l.addEventListener("wheel", function (e) { if (l.scrollWidth > l.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { l.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); }
     }
