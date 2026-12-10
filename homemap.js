@@ -737,6 +737,47 @@
     }
     [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(render, 0); }); });
     render();
+    cardInit();
+  }
+
+  /* ---------- team info card on the arena photo ---------- */
+  var CARD_CSS =
+    "html.tscard .rink>#teamLogo,html.tscard .rink>button[id$=Tab],html.tscard #rankBadge{visibility:hidden!important;pointer-events:none!important}" +
+    "html.tscard main .bar .gwrap{display:none!important}" +
+    "#tsCard{position:absolute;top:12px;left:12px;z-index:5;background:rgba(11,29,58,.96);color:#e9f1f8;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:min(380px,calc(100% - 24px));text-align:left}" +
+    "#tsCard .tctop{display:flex;gap:12px;align-items:center}" +
+    "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
+    "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
+    "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
+    "#tsCard .tcrank{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}#tsCard .tcrank img{height:14px;width:auto}" +
+    "#tsCard .tcbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}" +
+    "#tsCard .tcbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:12px;line-height:1;cursor:pointer}#tsCard .tcbtns button:hover{background:rgba(255,255,255,.18)}" +
+    "@media (max-width:600px){#tsCard{padding:8px 10px}#tsCard .tctop{gap:9px}#tsCard .tclogo{width:50px;height:50px;flex-basis:50px}#tsCard .game{font-size:11.5px}#tsCard .score{font-size:13px}#tsCard .tcbtns{margin-top:8px}#tsCard .tcbtns button{padding:5px 10px;font-size:11px}}";
+  function cardInit() {
+    var rk = document.querySelector(".rink"); if (!rk || document.getElementById("tsCard")) return;
+    var st = el("style", { id: "tsCardCss" }); st.textContent = CARD_CSS; document.head.appendChild(st);
+    document.documentElement.classList.add("tscard");
+    var card = el("div", { id: "tsCard" }); rk.appendChild(card);
+    function sync() {
+      var lg = document.getElementById("teamLogo"), g = document.getElementById("game"), s = document.getElementById("score"), rb = document.getElementById("rankBadge");
+      var tabs = [].slice.call(rk.children).filter(function (e) { return e.tagName === "BUTTON" && /Tab$/.test(e.id); });
+      var src = lg && lg.getAttribute("src");
+      var html = '<div class="tctop">' + (src ? '<img class="tclogo" alt="' + esc(lg.getAttribute("alt") || "") + '" src="' + src + '">' : "") +
+        '<div class="tctxt">' + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
+      if (rb && rb.style.display !== "none" && rb.innerHTML) html += '<div class="tcrank">' + rb.innerHTML + "</div>";
+      if (tabs.length) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + "</div>";
+      if (card.innerHTML !== html) {
+        card.innerHTML = html;
+        [].forEach.call(card.querySelectorAll(".tcbtns button"), function (b) { b.addEventListener("click", function () { var t = document.getElementById(b.getAttribute("data-id")); if (t) t.click(); }); });
+      }
+    }
+    var tmr = 0, mo = new MutationObserver(function (ms) {
+      if (ms.every(function (m) { return card.contains(m.target); })) return;
+      clearTimeout(tmr); tmr = setTimeout(sync, 40);
+    });
+    mo.observe(rk, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "style"] });
+    var gw = document.querySelector("main .bar .gwrap"); if (gw) mo.observe(gw, { childList: true, subtree: true, characterData: true });
+    sync();
   }
 
   function init() {
