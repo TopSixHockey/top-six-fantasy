@@ -2377,7 +2377,7 @@ var popFor = null;
 function hidePop() { pop.style.display = "none"; popFor = null; }
 function showPop(el) {
   var pk = el.getAttribute("data-k") || curKey, html = popHtml(pk, el.getAttribute("data-n"), el.getAttribute("data-nm")); if (!html) return;
-  pop.innerHTML = html; pop.style.background = (C[pk] && C[pk][1]) || "#232f5a"; pop.style.display = "block"; popFor = el;
+  pop.innerHTML = html; pop.style.background = (pk === "wjc_sweden" ? "#005293" : (C[pk] && C[pk][1])) || "#232f5a"; pop.style.display = "block"; popFor = el;
   var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   var x = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2));
   var y = r.bottom + 6; if (y + h > window.innerHeight - 6) y = Math.max(6, r.top - h - 6);
