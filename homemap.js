@@ -971,8 +971,49 @@
       }
       return c ? c.rows : null;
     }
+    /* NCAA: conference standings (College Hockey News) and recent final scores (NCAA.com scoreboard), gathered every few hours
+       by lineups/ncaa_extra.py into ncaa_extra.json on the "ncaa-extra" branch */
+    var NCX = null, CHN_ALIAS = { ncaa_umass: "Massachusetts", ncaa_umasslowell: "Mass.-Lowell", ncaa_uconn: "Connecticut", ncaa_liu: "Long Island" };
+    var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    function ymd(s) { var m = /([A-Z][a-z]{2}) (\d{1,2}), (\d{4})/.exec(String(s || "").replace(/<[^>]*>/g, "")); return m && MON[m[1]] ? m[3] + "-" + p2(MON[m[1]]) + "-" + p2(+m[2]) : ""; }
+    function byPrefix(list, name, field) {   // the entry whose name is the longest start of ours ("Arizona State" -> "Arizona State Sun Devils")
+      var me = nrm(name), best = null, bl = 0;
+      list.forEach(function (r) { var n = nrm(r[field]); if (n && me.indexOf(n) === 0 && n.length > bl) { best = r; bl = n.length; } });
+      return best;
+    }
+    function ncStand(k, name) {
+      var rows = NCX && NCX.standings; if (!rows) return null;
+      if (CHN_ALIAS[k]) return rows.filter(function (r) { return r.name === CHN_ALIAS[k]; })[0] || null;
+      return byPrefix(rows, name, "name");
+    }
+    function ncLast(k, name) {
+      var last = NCX && NCX.last; if (!last) return null;
+      var seo = (window.NCSEO || {})[k]; if (seo && last[seo]) return last[seo];
+      return byPrefix(Object.keys(last).map(function (x) { return last[x]; }), name, "name");
+    }
+    function teamName(k) { var tmS = document.getElementById("team"), o = tmS && [].filter.call(tmS.options, function (x) { return x.value === k; })[0]; return o ? o.textContent : ""; }
+    function fillScores() {   // a last game with no score saved: take it from the recent results when the date matches
+      var L = window.L, cur = (document.getElementById("team") || {}).value, hit = false; if (!L || !NCX) return false;
+      Object.keys(L).forEach(function (k) {
+        var e = L[k]; if (!/^ncaa_/.test(k) || !e || e.score || !/^Last game/.test(e.game || "")) return;
+        var g = ncLast(k, teamName(k) || k); if (!g || g.us == null || g.them == null || g.date !== ymd(e.game)) return;
+        e.score = [+g.us, +g.them]; if (k === cur) hit = true;
+      });
+      return hit;
+    }
+    fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/ncaa-extra/ncaa_extra.json?t=" + Math.floor(Date.now() / 300000)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return; NCX = j;
+      if (fillScores()) { var tmS = document.getElementById("team"); if (tmS) tmS.dispatchEvent(new Event("change", { bubbles: true })); } else sync();
+    }).catch(function () {});
     function recHtml() {
-      var lgS = document.getElementById("league"), tmS = document.getElementById("team"); if (!lgS || !tmS || !HTS[lgS.value]) return "";
+      var lgS = document.getElementById("league"), tmS = document.getElementById("team"); if (!lgS || !tmS) return "";
+      if (/^NCAA/.test(lgS.value)) {
+        var ok = tmS.options[tmS.selectedIndex], r = ok && ncStand(tmS.value, ok.textContent); if (!r) return "";
+        var ind = /independ/i.test(r.conf);
+        return '<div class="tcrec"><span>Season record:</span> <b>' + r.w + "-" + r.l + "-" + r.t + "</b>" + (!ind && r.rank ? " (" + ordn(r.rank) + " in " + esc(r.conf) + ")" : "") + "</div>";
+      }
+      if (!HTS[lgS.value]) return "";
       var o = tmS.options[tmS.selectedIndex]; if (!o) return "";
       var rows = standRows(lgS.value); if (!rows) return "";
       var me = nrm(o.textContent), hit = null;
