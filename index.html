@@ -2533,7 +2533,7 @@ function ncPaint(k, g, opp, seo) {
   if (pre) {
     var tz = NCTZ[me.home ? seo : ot.seo] || "America/Toronto", tm = "";
     try { tm = new Date(g.start * 1000).toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }); } catch (e) {}
-    el.innerHTML = esc2(mn) + (me.home ? " vs " : " at ") + esc2(opp) + '<span class="st">Puck drop ' + esc2(tm) + (tz === "America/Chicago" ? " CT" : tz === "America/Denver" ? " MT" : tz === "America/Phoenix" ? " MST" : " ET") + "</span>";
+    el.innerHTML = esc2(mn) + (me.home ? " vs " : " at ") + esc2(opp) + '<span class="st">Puck drop ' + (locTime(g.start * 1000) ? esc2(locTime(g.start * 1000)) : esc2(tm) + (tz === "America/Chicago" ? " CT" : tz === "America/Denver" ? " MT" : tz === "America/Phoenix" ? " MST" : " ET")) + "</span>";
     return (g.start * 1000 - Date.now() < 3.6e6) ? 60000 : 300000;
   }
   var html = nameHtml(mn, mg, og) + " – " + nameHtml(opp, og, mg);
@@ -2568,6 +2568,8 @@ var fin = scPaint(g);
 if (!fin) scLater(k, g.GameStatus === "1" ? 120000 : 20000);
 } catch (e) { scLater(k, 60000); }
 }
+/* Game times in the visitor's own time zone (from their device settings) */
+function locTime(ms) { if (!ms) return ""; try { return new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) { return ""; } }
 function scPaint(g) {
 var el = document.getElementById("score"), home = g._meHome;
 var mn = home ? g.HomeLongName : g.VisitorLongName, on = home ? g.VisitorLongName : g.HomeLongName;
@@ -2578,7 +2580,7 @@ var nameHtml = function (n, a, b) { return (fin && a > b ? '<span class="w">' + 
 var scoreHtml = nameHtml(mn, mg, og) + " – " + nameHtml(on, og, mg);
 var pill, clock = "";
 if (fin) { var ps = g.PeriodNameShort; pill = '<span class="st">Final' + (ps === "OT" || ps === "SO" ? "/" + ps : "") + "</span>"; }
-else if (g.GameStatus === "1") { pill = '<span class="st">Puck drop ' + esc2(g.ScheduledFormattedTime || "") + esc2(({ "America/Toronto": " ET", "America/New_York": " ET", "America/Winnipeg": " CT", "America/Chicago": " CT", "America/Detroit": " ET", "America/Denver": " MT", "America/Regina": " CT", "America/Edmonton": " MT", "America/Vancouver": " PT", "America/Los_Angeles": " PT", "America/Halifax": " AT", "America/St_Johns": " NT" })[g.Timezone] || "") + "</span>"; scoreHtml = esc2(mn) + (home ? " vs " : " at ") + esc2(on); }
+else if (g.GameStatus === "1") { var lt = locTime(Date.parse(g.GameDateISO8601 || "") || 0); pill = '<span class="st">Puck drop ' + (lt ? esc2(lt) : esc2(g.ScheduledFormattedTime || "") + esc2(({ "America/Toronto": " ET", "America/New_York": " ET", "America/Winnipeg": " CT", "America/Chicago": " CT", "America/Detroit": " ET", "America/Denver": " MT", "America/Regina": " CT", "America/Edmonton": " MT", "America/Vancouver": " PT", "America/Los_Angeles": " PT", "America/Halifax": " AT", "America/St_Johns": " NT" })[g.Timezone] || "")) + "</span>"; scoreHtml = esc2(mn) + (home ? " vs " : " at ") + esc2(on); }
 else {
 var p = { 1: "1st", 2: "2nd", 3: "3rd", 4: "OT", 5: "SO" }[g.Period] || (g.PeriodNameShort || ""), c = String(g.GameClock || "").replace(/^0/, "");
 pill = '<span class="st live">Live</span>';
