@@ -1099,7 +1099,8 @@
         var cvn = +(sessionStorage.getItem("tsCardV") || 2), tx = card.querySelector(".tctxt"), bt = card.querySelector(".tcbtns"), tp = card.querySelector(".tctop");
         if (cvn && bt && tx && tp) { if (bt.parentNode !== tx) tx.appendChild(bt); }   // the buttons share the text's left edge
         var ink = inkShift(lgo, place);   // centre what is actually drawn, not the image's (often uneven) transparent margins
-        lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2 + (cvn ? 16 : 0) + ink[0]) + "px";
+        var mid = cvn && tx && tx.offsetLeft > 0 ? tx.offsetLeft / 2 : card.offsetHeight / 2;   // halfway between the card's left edge and the divider
+        lgo.style.left = Math.round(mid - lgo.offsetWidth / 2 + ink[0]) + "px";
         lgo.style.top = Math.round((card.clientHeight - lgo.offsetHeight) / 2 + ink[1]) + "px";   // clientHeight: inside the border, like the logo's position
       } else if (card.style.paddingLeft) card.style.paddingLeft = "";
       // centred preview: push the lineup down so the gap under the card equals the gap above it
