@@ -986,6 +986,7 @@
   function WJD() {
     return WJD.d || (WJD.d = {
       T: { CAN: ["wjc_canada", "Canada"], CZE: ["wjc_czechia", "Czechia"], FIN: ["wjc_finland", "Finland"], GER: ["wjc_germany", "Germany"], LAT: ["wjc_latvia", "Latvia"], SVK: ["wjc_slovakia", "Slovakia"], SWE: ["wjc_sweden", "Sweden"], SUI: ["wjc_switzerland", "Switzerland"], USA: ["wjc_usa", "United States"], NOR: [null, "Norway", "https://flagcdn.com/w80/no.png"] },
+      R: { SWE: 1, CZE: 2, CAN: 3, FIN: 4, USA: 5, SUI: 6, LAT: 7, SVK: 8, GER: 9 },   // 2026 World Juniors final placing (Norway was promoted from Division I)
       G: { FIN: "Group A", GER: "Group A", SVK: "Group A", SWE: "Group A", USA: "Group A", CAN: "Group B", CZE: "Group B", LAT: "Group B", NOR: "Group B", SUI: "Group B" },
       S: [["2026-12-26","14:00","CZE","NOR"],["2026-12-26","16:30","SWE","FIN"],["2026-12-26","19:00","CAN","SUI"],["2026-12-26","21:30","USA","GER"],["2026-12-27","14:00","LAT","CZE"],["2026-12-27","16:30","SVK","SWE"],["2026-12-27","19:00","SUI","NOR"],["2026-12-27","21:30","GER","FIN"],["2026-12-28","16:30","SVK","USA"],["2026-12-28","19:00","CAN","LAT"],["2026-12-29","14:00","SUI","CZE"],["2026-12-29","16:30","FIN","USA"],["2026-12-29","19:00","NOR","CAN"],["2026-12-29","21:30","SWE","GER"],["2026-12-30","15:00","NOR","LAT"],["2026-12-30","18:30","GER","SVK"],["2026-12-31","14:00","LAT","SUI"],["2026-12-31","16:30","FIN","SVK"],["2026-12-31","19:00","CZE","CAN"],["2026-12-31","21:30","USA","SWE"],["2027-01-02","14:00","","","Quarterfinal 1"],["2027-01-02","16:30","","","Quarterfinal 2"],["2027-01-02","19:00","","","Quarterfinal 3"],["2027-01-02","21:30","","","Quarterfinal 4"],["2027-01-04","17:30","","","Semifinal 1"],["2027-01-04","21:30","","","Semifinal 2"],["2027-01-05","17:30","","","Bronze medal game"],["2027-01-05","21:30","","","Gold medal game"]]
     });
@@ -1002,6 +1003,12 @@
       else if (!nx && t0 > now - 3 * 3600000) nx = [x, t0];
     });
     var txt = '<div class="tcrec"><span>Record:</span> <b>' + w + "-" + l + "-" + o + "</b> (" + esc(D.G[code] || "") + ")</div>";
+    var pr = D.R[code];
+    if (pr) {
+      var MC = { 1: ["#f5c542", "#b8860b"], 2: ["#d9dde3", "#8a929c"], 3: ["#d08a4e", "#8b5a2b"] }[pr], ord = pr + ([, "st", "nd", "rd"][pr] || "th");
+      var md = MC ? ' <svg class="wjmd" width="15" height="19" viewBox="0 0 15 19" aria-label="' + ["", "Gold", "Silver", "Bronze"][pr] + ' medal" style="vertical-align:-3px;margin-left:3px"><path d="M2 0h4l2.5 6.5L11 0h2l-3.5 8.5h-5z" fill="#c8102e"/><path d="M6 0h3l-1.5 4z" fill="#1f4fa8"/><circle cx="7.5" cy="12.5" r="5.6" fill="' + MC[0] + '" stroke="' + MC[1] + '" stroke-width="1.3"/><text x="7.5" y="15.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + MC[1] + '" font-family="Arial,sans-serif">' + pr + "</text></svg>" : "";
+      txt += '<div class="game">2026 result: <b>' + ord + "</b>" + md + "</div>";
+    }
     if (nx) {
       var op = D.T[nx[0][2] === code ? nx[0][3] : nx[0][2]], d = new Date(nx[1]), dt = "", tm = "";
       try { dt = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); tm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) {}
