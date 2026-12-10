@@ -832,8 +832,7 @@
       });
     }
     /* World Juniors 2027 (Edmonton & Red Deer): schedule in Eastern Time (IIHF, Sept 22, 2026); playoff matchups are filled in once they're set */
-    var WJ_T = { CAN: ["wjc_canada", "Canada"], CZE: ["wjc_czechia", "Czechia"], FIN: ["wjc_finland", "Finland"], GER: ["wjc_germany", "Germany"], LAT: ["wjc_latvia", "Latvia"], SVK: ["wjc_slovakia", "Slovakia"], SWE: ["wjc_sweden", "Sweden"], SUI: ["wjc_switzerland", "Switzerland"], USA: ["wjc_usa", "United States"], NOR: [null, "Norway", "https://flagcdn.com/w80/no.png"] };
-    var WJ_S = [["2026-12-26","14:00","CZE","NOR"],["2026-12-26","16:30","SWE","FIN"],["2026-12-26","19:00","CAN","SUI"],["2026-12-26","21:30","USA","GER"],["2026-12-27","14:00","LAT","CZE"],["2026-12-27","16:30","SVK","SWE"],["2026-12-27","19:00","SUI","NOR"],["2026-12-27","21:30","GER","FIN"],["2026-12-28","16:30","SVK","USA"],["2026-12-28","19:00","CAN","LAT"],["2026-12-29","14:00","SUI","CZE"],["2026-12-29","16:30","FIN","USA"],["2026-12-29","19:00","NOR","CAN"],["2026-12-29","21:30","SWE","GER"],["2026-12-30","15:00","NOR","LAT"],["2026-12-30","18:30","GER","SVK"],["2026-12-31","14:00","LAT","SUI"],["2026-12-31","16:30","FIN","SVK"],["2026-12-31","19:00","CZE","CAN"],["2026-12-31","21:30","USA","SWE"],["2027-01-02","14:00","","","Quarterfinal 1"],["2027-01-02","16:30","","","Quarterfinal 2"],["2027-01-02","19:00","","","Quarterfinal 3"],["2027-01-02","21:30","","","Quarterfinal 4"],["2027-01-04","17:30","","","Semifinal 1"],["2027-01-04","21:30","","","Semifinal 2"],["2027-01-05","17:30","","","Bronze medal game"],["2027-01-05","21:30","","","Gold medal game"]];
+    var WJ_T = WJD().T, WJ_S = WJD().S;
     function wjSide(c, rnd) {
       var t = WJ_T[c]; if (!t) return { k: null, n: rnd || "TBD", logo: null, g: 0 };
       var src = t[2] || null; if (!src && typeof WJC_FLAG !== "undefined" && WJC_FLAG[t[0]]) { var fm = String(WJC_FLAG[t[0]]).match(/src="([^"]+)"/); if (fm) src = fm[1]; }
@@ -983,6 +982,33 @@
     fit(); setTimeout(fit, 600);
   }
 
+  /* World Juniors 2027: teams, groups and schedule (Eastern Time; IIHF, Sept 22, 2026). A result goes in as [..., visitorGoals, homeGoals, "OT"/"SO"] */
+  function WJD() {
+    return WJD.d || (WJD.d = {
+      T: { CAN: ["wjc_canada", "Canada"], CZE: ["wjc_czechia", "Czechia"], FIN: ["wjc_finland", "Finland"], GER: ["wjc_germany", "Germany"], LAT: ["wjc_latvia", "Latvia"], SVK: ["wjc_slovakia", "Slovakia"], SWE: ["wjc_sweden", "Sweden"], SUI: ["wjc_switzerland", "Switzerland"], USA: ["wjc_usa", "United States"], NOR: [null, "Norway", "https://flagcdn.com/w80/no.png"] },
+      G: { FIN: "Group A", GER: "Group A", SVK: "Group A", SWE: "Group A", USA: "Group A", CAN: "Group B", CZE: "Group B", LAT: "Group B", NOR: "Group B", SUI: "Group B" },
+      S: [["2026-12-26","14:00","CZE","NOR"],["2026-12-26","16:30","SWE","FIN"],["2026-12-26","19:00","CAN","SUI"],["2026-12-26","21:30","USA","GER"],["2026-12-27","14:00","LAT","CZE"],["2026-12-27","16:30","SVK","SWE"],["2026-12-27","19:00","SUI","NOR"],["2026-12-27","21:30","GER","FIN"],["2026-12-28","16:30","SVK","USA"],["2026-12-28","19:00","CAN","LAT"],["2026-12-29","14:00","SUI","CZE"],["2026-12-29","16:30","FIN","USA"],["2026-12-29","19:00","NOR","CAN"],["2026-12-29","21:30","SWE","GER"],["2026-12-30","15:00","NOR","LAT"],["2026-12-30","18:30","GER","SVK"],["2026-12-31","14:00","LAT","SUI"],["2026-12-31","16:30","FIN","SVK"],["2026-12-31","19:00","CZE","CAN"],["2026-12-31","21:30","USA","SWE"],["2027-01-02","14:00","","","Quarterfinal 1"],["2027-01-02","16:30","","","Quarterfinal 2"],["2027-01-02","19:00","","","Quarterfinal 3"],["2027-01-02","21:30","","","Quarterfinal 4"],["2027-01-04","17:30","","","Semifinal 1"],["2027-01-04","21:30","","","Semifinal 2"],["2027-01-05","17:30","","","Bronze medal game"],["2027-01-05","21:30","","","Gold medal game"]]
+    });
+  }
+  /* World Juniors team card: flag, tournament record (group) and next game */
+  function wjCard(k) {
+    var D = WJD(), code = null; Object.keys(D.T).forEach(function (c) { if (D.T[c][0] === k) code = c; }); if (!code) return null;
+    var src = null; if (typeof WJC_FLAG !== "undefined" && WJC_FLAG[k]) { var fm = String(WJC_FLAG[k]).match(/src="([^"]+)"/); if (fm) src = fm[1]; }
+    var w = 0, l = 0, o = 0, nx = null, now = Date.now();
+    D.S.forEach(function (x) {
+      if (x[2] !== code && x[3] !== code) return;
+      var t0 = Date.parse(x[0] + "T" + x[1] + ":00-05:00") || 0, me = x[2] === code ? 5 : 6, them = me === 5 ? 6 : 5;
+      if (x[5] != null && x[6] != null) { if (+x[me] > +x[them]) w++; else if (x[7]) o++; else l++; }
+      else if (!nx && t0 > now - 3 * 3600000) nx = [x, t0];
+    });
+    var txt = '<div class="tcrec"><span>Record:</span> <b>' + w + "-" + l + "-" + o + "</b> (" + esc(D.G[code] || "") + ")</div>";
+    if (nx) {
+      var op = D.T[nx[0][2] === code ? nx[0][3] : nx[0][2]], d = new Date(nx[1]), dt = "", tm = "";
+      try { dt = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); tm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) {}
+      if (op) txt += '<div class="game">Next game: <b>vs ' + esc(op[1]) + "</b> &middot; " + esc(dt) + (tm ? " &middot; " + esc(tm) : "") + "</div>";
+    }
+    return { src: src, txt: txt };
+  }
   function cardInit() {
     var rk = document.querySelector(".rink"); if (!rk || document.getElementById("tsCard")) return;
     var st = el("style", { id: "tsCardCss" }); st.textContent = CARD_CSS; document.head.appendChild(st);
@@ -1067,9 +1093,9 @@
     function sync() {
       var lg = document.getElementById("teamLogo"), g = document.getElementById("game"), s = document.getElementById("score"), rb = document.getElementById("rankBadge");
       var tabs = [].slice.call(rk.children).filter(function (e) { return e.tagName === "BUTTON" && /Tab$/.test(e.id); });
-      var src = lg && lg.getAttribute("src");
-      var html = '<div class="tctop">' + (src ? '<img class="tclogo" alt="' + esc(lg.getAttribute("alt") || "") + '" src="' + src + '">' : "") +
-        '<div class="tctxt">' + recHtml() + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
+      var src = lg && lg.getAttribute("src"), wjk = (document.getElementById("team") || {}).value || "", wj = /^wjc_/.test(wjk) ? wjCard(wjk) : null; if (wj) src = wj.src;
+      var html = '<div class="tctop">' + (src ? '<img class="tclogo" alt="' + esc((lg && lg.getAttribute("alt")) || "") + '" src="' + src + '">' : "") +
+        '<div class="tctxt">' + (wj ? wj.txt : recHtml()) + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
       // buttons (Alumni in the NCAA / Future Commitments) and, to their right, the CHL Top 10 / USCHO Top 20 badge
       var rank = rb && rb.style.display !== "none" && rb.innerHTML ? '<div class="tcrank">' + rb.innerHTML + "</div>" : "";
       if (tabs.length || rank) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + rank + "</div>";
