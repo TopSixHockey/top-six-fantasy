@@ -104,7 +104,7 @@
     "#tsMap .ov{position:absolute;inset:0;pointer-events:none}" +
     "#tsMap .lab{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;background:none;border:0;padding:6px 10px;color:#fff;text-align:center;font:inherit;transition:opacity .3s,transform .2s}" +
     "#tsMap .lab .ring{display:block;width:16px;height:16px;margin:0 auto 4px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(255,255,255,.12),0 0 14px var(--hc);background:radial-gradient(circle,var(--hc) 0 35%,transparent 40%)}" +
-    "#tsMap .lab b{display:block;font-weight:800;font-style:italic;letter-spacing:.06em;font-size:clamp(15px,2vw,24px);text-shadow:0 2px 6px rgba(0,0,0,.8);text-transform:uppercase}" +
+    "#tsMap .lab b{display:block;white-space:nowrap;font-weight:800;font-style:italic;letter-spacing:.06em;font-size:clamp(15px,2vw,24px);text-shadow:0 2px 6px rgba(0,0,0,.8);text-transform:uppercase}" +
     "#tsMap .lab small{display:block;font-size:11px;opacity:0;letter-spacing:.04em;color:#cfe0ee;text-shadow:0 1px 4px #000;transition:opacity .2s;white-space:nowrap}" +
     "#tsMap .lab.hot{transform:translate(-50%,-50%) scale(1.08)}#tsMap .lab.hot small{opacity:1}#tsMap .lab.hot .ring{border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 22px var(--hc)}" +
     "#tsMap .lab.c b{font-size:clamp(13px,1.6vw,19px)}" +
@@ -275,7 +275,7 @@
   function showTop(ms) {
     state = { lv: 0, lg: null, cf: null };
     clearOv(); soft([]); highlight(null);
-    setCrumb("Choose a league", "Hover over a region, then click to zoom in");
+    setCrumb("Choose a league", window.matchMedia && matchMedia("(hover:hover)").matches ? "Hover over a region, then click to zoom in" : "Tap a league to zoom in");
     setChips(L, false);
     setView(target(), ms, function () {
       addDots(Object.keys(T));
@@ -307,10 +307,10 @@
 
   function logoSrc(k) { return (window.tsLG && window.tsLG[k]) || null; }
   function addTeams(ks) {
-    var S = W < 600 ? 34 : (W < 900 ? 40 : 48);
+    var S = W < 600 ? 34 : (W < 900 ? 42 : 54);
     var nodes = ks.map(function (k) { var p = proj(T[k][0], T[k][1]), s = scr(p[0], p[1]); return { k: k, x: p[0], y: p[1], sx: s[0], sy: s[1], px: s[0], py: s[1] }; });
     // spread overlapping logos
-    var min = S * 1.02;
+    var min = S * 1.08;
     for (var it = 0; it < 220; it++) {
       for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
         var a = nodes[i], b = nodes[j], dx = b.px - a.px, dy = b.py - a.py, d = Math.hypot(dx, dy);
