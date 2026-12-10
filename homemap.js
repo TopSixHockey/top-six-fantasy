@@ -981,7 +981,7 @@
     "html.tscardc.tscv4 #tsCard .tctxt{display:flex;flex-direction:column}html.tscardc.tscv4 #tsCard .score{order:-1;font-size:19px;margin:0 0 6px}html.tscardc.tscv4 #tsCard .game{order:0;margin:0}html.tscardc.tscv4 #tsCard .tcrec{order:1;margin:2px 0 0;font-size:13px}html.tscardc.tscv4 #tsCard .tctxt .tcbtns{order:2}html.tscardc #tsCard .tctxt,html.tscardc #tsCard .tcrec,html.tscardc #tsCard .game,html.tscardc #tsCard .score{text-align:center!important}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
     "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
-    "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
+    "#tsCard .score{font-size:13px;font-weight:700;margin:0;text-align:left;color:#fff!important;white-space:nowrap}#tsCard .score .st{font-size:10.5px}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
     "#tsCard .tcrank{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}#tsCard .tcrank img{height:14px;width:auto}" +
     "#tsCard .tcbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}#tsCard .tcbtns .tcrank{margin-top:0}" +
     "#tsCard .tcrank .t{color:#fff}#tsCard .tcrank .n{color:#ff9a1f;font-size:14px;font-weight:800;line-height:1}#tsCard .tcrank img.lg{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}#tsCard .tcrank img.lg2{height:9px}" +
@@ -1148,8 +1148,17 @@
         card.__h = html; card.innerHTML = html;
         [].forEach.call(card.querySelectorAll(".tcbtns button"), function (b) { b.addEventListener("click", function () { var t = document.getElementById(b.getAttribute("data-id")); if (t) t.click(); }); });
       }
-      place();
+      place(); fitScore();
     }
+    /* the score line stays on one line: shrink it a little if a long matchup would wrap (down to 10px), and only then let it wrap */
+    function fitScore() {
+      var sc = card.querySelector(".score"); if (!sc) return;
+      sc.style.fontSize = ""; sc.style.whiteSpace = "";
+      var fs = parseFloat(getComputedStyle(sc).fontSize) || 13;
+      while (sc.scrollWidth > sc.clientWidth + 1 && fs > 10) { fs -= 0.5; sc.style.fontSize = fs + "px"; }
+      if (sc.scrollWidth > sc.clientWidth + 1) { sc.style.fontSize = ""; sc.style.whiteSpace = "normal"; }
+    }
+    window.addEventListener("resize", fitScore);
     /* how far to move a logo so its visible part (non-transparent pixels) is centred in its box; measured once per image */
     var INK = {};
     function inkShift(img, again) {
