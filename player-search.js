@@ -80,9 +80,19 @@
     (function look() {
       var out = document.getElementById("out"), el = out && out.querySelector('.hv[data-n="' + n + '"]');
       if (!el || !el.offsetParent) { if (++tries < 40) setTimeout(look, 150); return; }
+      /* the site closes pop-ups on scroll, so open it only once scrolling has stopped (re-centring if the page shifted while loading) */
       el.scrollIntoView({ block: "center" });
-      var svg = el.querySelector("svg"); if (svg) { svg.classList.remove("tspsHi"); void svg.offsetWidth; svg.classList.add("tspsHi"); }
-      setTimeout(function () { if (typeof showPop !== "function") return; showPop(el); hold(); }, 450);
+      var last = Date.now(), again = 0;
+      function onS() { last = Date.now(); }
+      window.addEventListener("scroll", onS, { passive: true });
+      (function settle() {
+        if (Date.now() - last < 400) { setTimeout(settle, 100); return; }
+        var r = el.getBoundingClientRect(), off = r.top + r.height / 2 - window.innerHeight / 2;
+        if (Math.abs(off) > 60 && again++ < 3) { el.scrollIntoView({ block: "center" }); last = Date.now(); setTimeout(settle, 100); return; }
+        window.removeEventListener("scroll", onS);
+        var svg = el.querySelector("svg"); if (svg) { svg.classList.remove("tspsHi"); void svg.offsetWidth; svg.classList.add("tspsHi"); }
+        if (typeof showPop === "function") { showPop(el); hold(); }
+      })();
     })();
   }
   var m = /[?&]pl=(\d+)/.exec(location.search);
