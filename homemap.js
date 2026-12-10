@@ -759,21 +759,24 @@
     if (!sels || !wrap || document.getElementById("tsHdrCss")) return;
     var st = el("style", { id: "tsHdrCss" });
     st.textContent = "header.tshdrOn{position:relative;z-index:40}" +
-      "header .sels.tshdr{position:absolute!important;top:50%;transform:translateY(-50%);margin:0!important;width:auto!important;max-width:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;z-index:41}header .sels.tshdr>select{display:none!important}";
+      "header .sels.tshdr{position:absolute!important;top:50%;transform:translateY(-50%);margin:0!important;width:auto!important;max-width:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;z-index:41}header .sels.tshdr>select,header .sels.tshdr2>select{display:none!important}" +
+      "header .sels.tshdr2{position:static!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:2px 12px 14px!important;box-sizing:border-box}";
     document.head.appendChild(st);
     var home = sels.parentNode, mark = document.createComment("sels"); home.insertBefore(mark, sels);
-    function back() { if (sels.parentNode !== home) { home.insertBefore(sels, mark.nextSibling); } sels.classList.remove("tshdr"); sels.style.left = ""; hd.classList.remove("tshdrOn"); }
+    function back() { if (sels.parentNode !== home) { home.insertBefore(sels, mark.nextSibling); } sels.classList.remove("tshdr", "tshdr2"); sels.style.left = ""; hd.classList.remove("tshdrOn"); }
+    function below() { sels.classList.remove("tshdr"); sels.classList.add("tshdr2"); sels.style.left = ""; }
     function fit() {
       var de = document.documentElement;
-      var ok = !de.classList.contains("maphome") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)").matches;
-      if (!ok) return back();
+      if (de.classList.contains("maphome") || !(window.matchMedia && matchMedia("(min-width:600px)").matches)) return back();
       if (sels.parentNode !== hd) hd.appendChild(sels);
-      sels.classList.add("tshdr"); hd.classList.add("tshdrOn");
+      hd.classList.add("tshdrOn");
+      if (!(window.matchMedia && matchMedia("(min-width:900px)").matches)) return below();
+      sels.classList.remove("tshdr2"); sels.classList.add("tshdr");
       var hb = hd.getBoundingClientRect(), w = sels.offsetWidth;
       var txt = wrap.querySelector(":scope>div:not(.hdrR)"), r = wrap.querySelector(".hdrR");
       var lo = (txt ? txt.getBoundingClientRect().right : hb.left) - hb.left + 24;
       var hi = (r ? r.getBoundingClientRect().left : hb.right) - hb.left - 24;
-      if (hi - lo < w) return back();
+      if (hi - lo < w) return below();
       var x = Math.min(Math.max(hb.width / 2 - w / 2, lo), hi - w);
       sels.style.left = Math.round(x) + "px";
     }
