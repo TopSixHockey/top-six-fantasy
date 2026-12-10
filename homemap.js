@@ -894,6 +894,7 @@
     "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
     "#tsCard .tcrank{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}#tsCard .tcrank img{height:14px;width:auto}" +
     "#tsCard .tcbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}#tsCard .tcbtns .tcrank{margin-top:0}" +
+    "#tsCard .tcrank .t{color:#fff}#tsCard .tcrank .n{color:#ff9a1f;font-size:14px;font-weight:800;line-height:1}#tsCard .tcrank img.lg{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}#tsCard .tcrank img.lg2{height:9px}" +
     "#tsCard .tcbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:12px;line-height:1;cursor:pointer}#tsCard .tcbtns button:hover{background:rgba(255,255,255,.18)}" +
     "@media (max-width:600px){#tsCard{padding:8px 10px}#tsCard .tctop{gap:9px}#tsCard .tclogo{width:50px;height:50px;flex-basis:50px}#tsCard .game{font-size:11.5px}#tsCard .score{font-size:13px}#tsCard .tcbtns{margin-top:8px}#tsCard .tcbtns button{padding:5px 10px;font-size:11px}}";
   /* ---------- league / share / map row up in the header (wide desktop) ---------- */
