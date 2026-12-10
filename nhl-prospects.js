@@ -479,14 +479,12 @@
   document.head.appendChild(st);
   var sec = document.createElement("section"); sec.id = "nhlp";
   sec.innerHTML = '<div class="np-in"><div class="np-top"><a class="sharebtn np-home" href="/">Home</a></div><h1>NHL Prospects</h1><p class="np-sub">Every NHL team’s prospects playing in the OHL, WHL, QMJHL, USHL and NCAA, based on current NHL rights (signed or unsigned).</p>' +
-    '<div class="np-selw"><select id="npSel" aria-label="Choose an NHL team"><option value="">Choose an NHL team…</option>' + NT.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + "</option>"; }).join("") + "</select></div>" +
     '<div class="np-grid">' + NT.map(function (t) { return '<button type="button" class="np-b" data-a="' + t[0] + '" title="' + esc(t[1]) + '"><img src="' + src(t[0]) + '" alt="">' + esc(t[1].replace(/^(New York|Los Angeles|San Jose|Tampa Bay|St\. Louis|New Jersey|Vegas|Utah|Columbus|Montréal|Detroit|Toronto|Winnipeg|Washington|Vancouver|Seattle|Pittsburgh|Philadelphia|Ottawa|Nashville|Minnesota|Florida|Edmonton|Dallas|Colorado|Chicago|Carolina|Calgary|Buffalo|Boston|Anaheim) /, "")) + "</button>"; }).join("") + "</div>" +
     '<div id="npOut"></div><div class="np-note">NHL rights as of ' + AS_OF + ".</div></div>";
   var hdr = document.querySelector("header"); hdr.parentNode.insertBefore(sec, hdr.nextSibling);
-  var out = sec.querySelector("#npOut"), sel = sec.querySelector("#npSel");
+  var out = sec.querySelector("#npOut");
   function show(a, scroll) {
     if (!NM[a]) a = "";
-    sel.value = a;
     [].forEach.call(sec.querySelectorAll(".np-b"), function (b) { b.classList.toggle("on", b.getAttribute("data-a") === a); });
     try { history.replaceState(null, "", "?nhl" + (a ? "=" + a : "")); } catch (e) {}
     document.title = (a ? NM[a] + " Prospects" : "NHL Prospects") + " | Top Six Hockey";
@@ -511,7 +509,6 @@
     out.innerHTML = html;
     if (scroll) { var hd = out.querySelector(".np-hd"); if (hd) window.scrollTo({ top: hd.getBoundingClientRect().top + window.pageYOffset - 12, behavior: "smooth" }); }
   }
-  sel.addEventListener("change", function () { show(sel.value, true); });
   sec.querySelector(".np-grid").addEventListener("click", function (e) { var b = e.target.closest(".np-b"); if (b) show(b.getAttribute("data-a"), true); });
   var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
   function tgt(e) { var t = e.target; while (t && t !== out) { if (t.classList && t.classList.contains("hv")) return t; t = t.parentNode; } return null; }
