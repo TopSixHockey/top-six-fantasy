@@ -902,6 +902,7 @@
     "html.tscard main .bar .gwrap{display:none!important}" +
     "#tsCard{position:absolute;top:12px;left:12px;z-index:5;background:rgba(11,29,58,.96);color:#e9f1f8;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:min(380px,calc(100% - 24px));text-align:left}" +
     "#tsCard .tctop{display:flex;gap:12px;align-items:center}" +
+    "html.tscard main{padding-bottom:0!important}html.tscard #contactUs{margin-top:16px!important}" +
     "#tsCard .tcrec{font-size:14px;color:#fff;margin:0 0 6px;font-weight:600}#tsCard .tcrec span{color:#a9b8c8;font-weight:400}#tsCard .tcrec b{font-weight:800}" +
     "@media (min-width:601px){#tsCard{transform:scale(1.2);transform-origin:top left}}" +
     /* preview (?card=center): the card centred over the lineup, lined up with the Forwards bar */
