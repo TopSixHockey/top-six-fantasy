@@ -915,7 +915,7 @@
     "#tsCard .tcrec{font-size:14px;color:#fff;margin:0 0 6px;font-weight:600}#tsCard .tcrec span{color:#a9b8c8;font-weight:400}#tsCard .tcrec b{font-weight:800}" +
     "@media (min-width:601px){#tsCard{transform:scale(1.2);transform-origin:top left}}" +
     /* preview (?card=center): the card centred over the lineup, lined up with the Forwards bar */
-    "html.tscardc #tsCard{left:50%!important;transform:translateX(-50%);box-sizing:border-box;max-width:none}html.tscardc #tsCard .tctop,html.tscardc #tsCard .tcbtns{justify-content:center}html.tscardc #tsCard .tctxt,html.tscardc #tsCard .tcrec,html.tscardc #tsCard .game,html.tscardc #tsCard .score{text-align:center!important}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
+    "html.tscardc #tsCard{left:50%!important;transform:translateX(-50%);box-sizing:border-box;max-width:none}html.tscardc #tsCard .tctop,html.tscardc #tsCard .tcbtns{justify-content:center}html.tscardc #tsCard .tclogo{position:absolute;margin:0}html.tscardc #tsCard .tctxt,html.tscardc #tsCard .tcrec,html.tscardc #tsCard .game,html.tscardc #tsCard .score{text-align:center!important}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
     "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
     "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
@@ -1045,11 +1045,11 @@
       // buttons (Alumni in the NCAA / Future Commitments) and, to their right, the CHL Top 10 / USCHO Top 20 badge
       var rank = rb && rb.style.display !== "none" && rb.innerHTML ? '<div class="tcrank">' + rb.innerHTML + "</div>" : "";
       if (tabs.length || rank) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + rank + "</div>";
-      place();
-      if (card.innerHTML !== html) {
-        card.innerHTML = html;
+      if (card.__h !== html) {   // compare with what was last drawn (place() adds inline styles, so the live HTML differs)
+        card.__h = html; card.innerHTML = html;
         [].forEach.call(card.querySelectorAll(".tcbtns button"), function (b) { b.addEventListener("click", function () { var t = document.getElementById(b.getAttribute("data-id")); if (t) t.click(); }); });
       }
+      place();
     }
     function place() {
       var wide = document.documentElement.classList.contains("wideprev") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -1057,6 +1057,18 @@
       // centred preview: as wide as the "Forwards" bar (the card is drawn 20% larger on desktop, so divide that back out)
       var sec = document.documentElement.classList.contains("tscardc") && document.querySelector("#out .sec");
       card.style.width = sec ? Math.round(sec.getBoundingClientRect().width / (window.matchMedia && matchMedia("(min-width:601px)").matches ? 1.2 : 1)) + "px" : "";
+      // centred preview: the team logo sits centred in a square at the card's left end (as tall as the card is);
+      // the text and buttons are centred in the space to its right
+      var lgo = sec && card.querySelector(".tclogo");
+      if (lgo && card.offsetHeight) {
+        for (var it = 0; it < 3; it++) {
+          var sq = card.offsetHeight, pl = sq + "px";
+          if (card.style.paddingLeft === pl) break;
+          card.style.paddingLeft = pl;
+        }
+        lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2) + "px";
+        lgo.style.top = Math.round((card.offsetHeight - lgo.offsetHeight) / 2) + "px";
+      } else if (card.style.paddingLeft) card.style.paddingLeft = "";
       // centred preview: push the lineup down so the gap under the card equals the gap above it
       var out = document.getElementById("out");
       if (out) {
