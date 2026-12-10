@@ -737,7 +737,8 @@
       render();
     }
     var liveUpd = liveInit(row, strip, lg, tm, function (k) { if (k === tm.value) return; tm.value = k; fire(tm); try { history.replaceState(history.state, "", "/?team=" + k); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-    [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(function () { render(); liveUpd(); }, 0); }); });
+    [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(function () { render(); liveUpd(); boardFit(); }, 0); }); });
+    window.addEventListener("resize", boardFit); setTimeout(boardFit, 800); boardFit();
     render(); liveUpd();
     cardInit(); hdrInit();
   }
@@ -883,6 +884,16 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
     var last = "";
     return function () { if (lg.value !== last) { last = lg.value; tick(true); } else fitH(); };
+  }
+
+  /* message board: stretched almost edge to edge on wide screens (24px in from each side, like the header) */
+  function boardFit() {
+    var b = document.getElementById("board"); if (!b) return;
+    b.style.marginLeft = ""; b.style.width = ""; b.style.maxWidth = "";
+    if (!(window.matchMedia && matchMedia("(min-width:901px)").matches) || !b.offsetWidth) return;
+    var cw = document.documentElement.clientWidth, l = b.getBoundingClientRect().left;
+    b.style.boxSizing = "border-box"; b.style.maxWidth = "none";
+    b.style.marginLeft = Math.round(24 - l) + "px"; b.style.width = (cw - 48) + "px";
   }
 
   /* ---------- team info card on the arena photo ---------- */
