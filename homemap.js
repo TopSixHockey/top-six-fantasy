@@ -634,6 +634,7 @@
   function isHome(q) { return location.pathname === "/" && !/[?&]team=/.test(q) && !/lineups/.test(q); }
 
   function init() {
+    document.documentElement.classList.add("wideprev"); /* full-width arena photo behind lineups */
     Promise.all([
       fetch("/homemap.json?v=1").then(function (r) { return r.json(); }),
       fetch("/homemap-logos.json?v=1").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
