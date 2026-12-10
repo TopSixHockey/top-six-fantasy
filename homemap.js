@@ -62,10 +62,10 @@
   };
   var NCAA_STATES = ["MN", "MI", "IN", "OH", "PA", "NY", "NJ", "CT", "RI", "MA", "VT", "NH", "ME", "CO", "AZ", "AK", "MO", "WI", "ND", "NE", "SD"];
   var L = [
-    { id: "OHL", name: "OHL", full: "Ontario Hockey League", col: "#e8424a", at: [48.3, -84.5], own: ["ON"], foot: ["ON", "MI", "PA"] },
-    { id: "WHL", name: "WHL", full: "Western Hockey League", col: "#f4b223", at: [55.2, -117], own: ["BC", "AB", "SK", "MB", "WA", "OR"], foot: ["BC", "AB", "SK", "MB", "WA", "OR"] },
-    { id: "QMJHL", name: "QMJHL", full: "Quebec Maritimes Junior Hockey League", col: "#3d8bfd", at: [50.6, -70.5], own: ["QC", "NB", "NS", "PE", "NL"], foot: ["QC", "NB", "NS", "PE", "NL"] },
-    { id: "USHL", name: "USHL", full: "United States Hockey League", col: "#2fbf71", at: [42.6, -97.4], own: ["IA", "IL", "NE", "ND", "SD", "WI"], foot: ["IA", "IL", "NE", "ND", "SD", "WI", "MI", "OH"] },
+    { id: "OHL", name: "OHL", full: "Ontario Hockey League", col: "#3d8bfd", at: [48.3, -84.5], own: ["ON"], foot: ["ON", "MI", "PA"] },
+    { id: "WHL", name: "WHL", full: "Western Hockey League", col: "#e8424a", at: [55.2, -117], own: ["BC", "AB", "SK", "MB", "WA", "OR"], foot: ["BC", "AB", "SK", "MB", "WA", "OR"] },
+    { id: "QMJHL", name: "QMJHL", full: "Quebec Maritimes Junior Hockey League", col: "#2fbf71", at: [50.6, -70.5], own: ["QC", "NB", "NS", "PE", "NL"], foot: ["QC", "NB", "NS", "PE", "NL"] },
+    { id: "USHL", name: "USHL", full: "United States Hockey League", col: "#f4b223", at: [42.6, -97.4], own: ["IA", "IL", "NE", "ND", "SD", "WI"], foot: ["IA", "IL", "NE", "ND", "SD", "WI", "MI", "OH"] },
     { id: "NCAA", name: "NCAA", full: "NCAA Division I", col: "#a77bff", at: [40.6, -79.6], own: ["MN", "MI", "IN", "OH", "PA", "NY", "NJ", "CT", "RI", "MA", "VT", "NH", "ME", "CO", "AZ", "AK", "MO"], foot: NCAA_STATES }
   ];
   var CONF = [
