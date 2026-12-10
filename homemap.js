@@ -200,7 +200,7 @@
     "#tsMap .panel .go{margin-top:12px;width:100%;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:800;font-size:15px;color:#08121f;background:var(--hc,#ffcf6b);cursor:pointer;box-shadow:0 0 18px var(--hc)}#tsMap .panel .go:hover{filter:brightness(1.1)}" +
     "#tsMap .panel.p-bar .go{width:auto;margin:0;white-space:nowrap}#tsMap .panel.p-bar ul{display:flex;flex-wrap:wrap;gap:2px 14px}#tsMap .panel.p-bar h4{margin-top:0}" +
     /* chips + looks */
-    "#tsMap .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}" +
+    "#tsMap .chips{display:none!important;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}" +
     "#tsMap .chips button{border:1px solid #2f4a64;background:#0f1d2c;color:#e9f1f8;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}" +
     "#tsMap .chips button i{width:9px;height:9px;border-radius:50%;background:var(--hc);box-shadow:0 0 8px var(--hc)}" +
     "#tsMap .chips button:hover,#tsMap .chips button.hot{border-color:var(--hc);background:#15283c}" +
