@@ -1,1 +1,535 @@
-[]
+[
+ {
+  "id": "ohl:29292:home",
+  "lg": "ohl",
+  "key": "northbay",
+  "team": "North Bay Battalion",
+  "opp": "Kingston Frontenacs",
+  "vsat": "vs",
+  "start": "2026-12-10T19:00:00-05:00",
+  "local": "2026-12-10T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      14,
+      "Cam",
+      "Warren"
+     ],
+     [
+      18,
+      "Evgeny",
+      "Dubrovtsev"
+     ],
+     [
+      11,
+      "Ryder",
+      "Carey"
+     ]
+    ],
+    [
+     [
+      20,
+      "Arseny",
+      "Pronin"
+     ],
+     [
+      8,
+      "Dmitry",
+      "Savin"
+     ],
+     [
+      24,
+      "Shamar",
+      "Moses"
+     ]
+    ],
+    [
+     [
+      22,
+      "Jax",
+      "Pereira"
+     ],
+     [
+      19,
+      "Nolan",
+      "Laird"
+     ],
+     [
+      9,
+      "George",
+      "Lovell"
+     ]
+    ],
+    [
+     [
+      27,
+      "Lincoln",
+      "Edwards"
+     ],
+     [
+      17,
+      "Rene",
+      "Van Bommel"
+     ],
+     [
+      21,
+      "Kam",
+      "Hodgson"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Aaron",
+      "Enright"
+     ],
+     [
+      5,
+      "Kent",
+      "Greer"
+     ]
+    ],
+    [
+     [
+      15,
+      "Carter",
+      "Kunopaski"
+     ],
+     [
+      13,
+      "Hayden",
+      "Barch"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jean-Samuel",
+      "Daigneault"
+     ],
+     [
+      10,
+      "Zach",
+      "Nyman"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     34,
+     "Mike",
+     "McIvor"
+    ],
+    [
+     32,
+     "Cole",
+     "Vreugdenhil"
+    ]
+   ]
+  },
+  "queued": "2026-12-10T17:06:38.193321-05:00"
+ },
+ {
+  "id": "ohl:29293:home",
+  "lg": "ohl",
+  "key": "peterborough",
+  "team": "Peterborough Petes",
+  "opp": "Oshawa Generals",
+  "vsat": "vs",
+  "start": "2026-12-10T19:05:00-05:00",
+  "local": "2026-12-10T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Adam",
+      "Novotný"
+     ],
+     [
+      10,
+      "Adam",
+      "Levac"
+     ],
+     [
+      29,
+      "Braydon",
+      "McCallum"
+     ]
+    ],
+    [
+     [
+      24,
+      "Cooper",
+      "Dennis"
+     ],
+     [
+      17,
+      "Lucas",
+      "Karmiris"
+     ],
+     [
+      27,
+      "Mason",
+      "Minsky"
+     ]
+    ],
+    [
+     [
+      21,
+      "James",
+      "McMurray"
+     ],
+     [
+      26,
+      "Aiden",
+      "Young"
+     ],
+     [
+      35,
+      "Landon",
+      "Roulston"
+     ]
+    ],
+    [
+     "h",
+     [
+      13,
+      "Jack",
+      "Clarke"
+     ],
+     [
+      18,
+      "Francis",
+      "Parish"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      76,
+      "Camron",
+      "Hankai"
+     ],
+     [
+      15,
+      "Carson",
+      "Cameron"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calum",
+      "Hartnell"
+     ],
+     [
+      72,
+      "Matthew",
+      "Perreault"
+     ]
+    ],
+    [
+     [
+      9,
+      "Jacob",
+      "Xu"
+     ],
+     [
+      7,
+      "Holden",
+      "Carter"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     78,
+     "Aleksei",
+     "Medvedev"
+    ],
+    [
+     31,
+     "Matthew",
+     "Koprowski"
+    ]
+   ]
+  },
+  "queued": "2026-12-10T17:06:38.193321-05:00"
+ },
+ {
+  "id": "ohl:29293:away",
+  "lg": "ohl",
+  "key": "oshawa",
+  "team": "Oshawa Generals",
+  "opp": "Peterborough Petes",
+  "vsat": "at",
+  "start": "2026-12-10T19:05:00-05:00",
+  "local": "2026-12-10T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      78,
+      "Onni",
+      "Kalto"
+     ],
+     [
+      12,
+      "Harrison",
+      "Franssen"
+     ],
+     [
+      4,
+      "Jacob",
+      "Therrien"
+     ]
+    ],
+    [
+     [
+      37,
+      "Ryan",
+      "Hedley"
+     ],
+     [
+      98,
+      "Kane",
+      "Cloutier"
+     ],
+     [
+      10,
+      "Brooks",
+      "Rogowski"
+     ]
+    ],
+    [
+     [
+      23,
+      "Mark",
+      "Pape"
+     ],
+     [
+      21,
+      "Tyler",
+      "Hinde"
+     ],
+     [
+      79,
+      "Aiden",
+      "O'Donnell"
+     ]
+    ],
+    [
+     [
+      89,
+      "Cole",
+      "Mazzoni"
+     ],
+     [
+      28,
+      "Brennan",
+      "Huyck"
+     ],
+     [
+      81,
+      "Jakub",
+      "Kuklinski"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      86,
+      "Leo",
+      "Laschon"
+     ],
+     [
+      7,
+      "Linus",
+      "Funck"
+     ]
+    ],
+    [
+     [
+      18,
+      "Jackson",
+      "Marthaler"
+     ],
+     [
+      43,
+      "Cody",
+      "Costello"
+     ]
+    ],
+    [
+     [
+      11,
+      "Anthony",
+      "Timmerman"
+     ],
+     [
+      5,
+      "Luca",
+      "Diplacido"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     72,
+     "Cruz",
+     "Reznik"
+    ],
+    [
+     32,
+     "Matthew",
+     "Humphries"
+    ]
+   ]
+  },
+  "queued": "2026-12-10T17:06:38.193321-05:00"
+ },
+ {
+  "id": "ohl:29294:away",
+  "lg": "ohl",
+  "key": "ottawa",
+  "team": "Ottawa 67's",
+  "opp": "Windsor Spitfires",
+  "vsat": "at",
+  "start": "2026-12-10T19:05:00-05:00",
+  "local": "2026-12-10T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Spencer",
+      "Bowes"
+     ],
+     [
+      10,
+      "Nic",
+      "Whitehead"
+     ],
+     [
+      21,
+      "Matthew",
+      "Manza"
+     ]
+    ],
+    [
+     [
+      16,
+      "Chase",
+      "Yanni"
+     ],
+     [
+      11,
+      "Reid",
+      "Hayes"
+     ],
+     [
+      20,
+      "Lucas",
+      "Balanyk"
+     ]
+    ],
+    [
+     [
+      24,
+      "Teddy",
+      "Spitznagel"
+     ],
+     [
+      25,
+      "Zach",
+      "Houben"
+     ],
+     [
+      17,
+      "Brock",
+      "Chitaroni"
+     ]
+    ],
+    [
+     [
+      18,
+      "Brayden",
+      "Krawczyk"
+     ],
+     [
+      8,
+      "Jaiden",
+      "Newton"
+     ],
+     [
+      9,
+      "Andrew",
+      "Laurin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      13,
+      "Ondrej",
+      "Ruml"
+     ],
+     [
+      2,
+      "Justin",
+      "Handsor"
+     ]
+    ],
+    [
+     [
+      4,
+      "Kaleb",
+      "Dietsch"
+     ],
+     [
+      19,
+      "Kohyn",
+      "Eshkawkogan"
+     ]
+    ],
+    [
+     [
+      27,
+      "Nolan",
+      "Jackson"
+     ],
+     [
+      22,
+      "Jack",
+      "Johnson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Noah",
+     "LaGambina"
+    ],
+    [
+     32,
+     "Jaeden",
+     "Nelson"
+    ]
+   ]
+  },
+  "queued": "2026-12-10T17:06:38.193321-05:00"
+ }
+]
