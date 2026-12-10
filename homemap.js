@@ -143,7 +143,7 @@
       var p = sel("path", { class: "r", d: M.regions[k], "data-r": k });
       landG.appendChild(p);
     }
-    var nimg = sel("image", { href: "/homemap-night.webp?v=1", x: 0, y: 0, width: M.proj.W, height: M.proj.H, preserveAspectRatio: "none" }); svg.appendChild(nimg); svg.appendChild(landG);
+    var nimg = sel("image", { href: "/homemap-night.webp?v=2", x: -500, y: -300, width: M.proj.W + 1000, height: M.proj.H + 700, preserveAspectRatio: "none" }); svg.appendChild(nimg); svg.appendChild(landG);
     lines = sel("svg", { class: "lines" });
     ov = el("div", { class: "ov" });
     var tip = el("div", { class: "tip" }); ov.appendChild(tip);
