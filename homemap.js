@@ -914,6 +914,20 @@
     return function () { if (lg.value !== last) { last = lg.value; tick(true); } else fitH(); };
   }
 
+  /* team logo (or flag) beside the message board heading; added once the logos have loaded, and again whenever the board redraws */
+  (function () {
+    function fix() {
+      var b = document.getElementById("board"), h2 = b && b.querySelector("h2"); if (!h2 || h2.querySelector(".bd-logo") || typeof BD === "undefined" || !BD) return;
+      var k = BD.key, s = window.tsLG && window.tsLG[k];
+      if (!s && typeof WJC_FLAG !== "undefined" && WJC_FLAG[k]) { var m = String(WJC_FLAG[k]).match(/src="([^"]+)"/); if (m) s = m[1]; }
+      if (!s) { var t = document.getElementById("teamLogo"); if (t && t.getAttribute("src") && typeof curKey !== "undefined" && curKey === k) s = t.getAttribute("src"); }
+      if (!s) return;
+      var im = document.createElement("img"); im.className = "bd-logo"; im.alt = ""; im.src = s; im.style.cssText = "height:36px;width:auto;max-width:60px;object-fit:contain;flex:none";
+      h2.style.display = "flex"; h2.style.alignItems = "center"; h2.style.gap = "12px"; h2.insertBefore(im, h2.firstChild);
+    }
+    function start() { var b = document.getElementById("board"); if (!b) { setTimeout(start, 500); return; } new MutationObserver(fix).observe(b, { childList: true, subtree: true }); fix(); setTimeout(fix, 1500); setTimeout(fix, 4000); }
+    start();
+  })();
   /* message board: stretched almost edge to edge on wide screens (24px in from each side, like the header) */
   function boardFit() {
     var b = document.getElementById("board"); if (!b) return;
