@@ -655,12 +655,12 @@
     "#tsTeams button:hover,#tsTeams button:focus-visible{opacity:1;background:rgba(255,255,255,.09);transform:translateY(-2px);outline:none}" +
     "#tsTeams button.on{opacity:1;border-color:rgba(233,241,248,.85);background:rgba(255,255,255,.12);box-shadow:0 0 14px rgba(150,195,255,.35)}" +
     "#tsTeams button.off{filter:grayscale(1);opacity:.28;cursor:default;transform:none}" +
-    "#tsTeams img{width:100%;height:100%;object-fit:contain;display:block}" +
+    "#tsTeams img{width:100%;height:100%;object-fit:contain;display:block}#tsTeams img.flag{height:66%;margin:17% 0;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}" +
     "#tsTeams .ini{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:800;color:#fff;background:#2a3b4e}" +
     "#tsTeams .tt{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(6,14,24,.95);border:1px solid #2c4760;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:600;color:#e9f1f8;pointer-events:none;opacity:0;transition:opacity .12s;z-index:20}" +
     "#tsTeams button:hover .tt,#tsTeams button:focus-visible .tt{opacity:1}" +
     "@media (max-width:600px){#tsTeams button{width:40px;height:40px}.tsnavw .lgdd button{width:76px}}";
-  var NAV_LOGO = { __NCAA: "NCAA", OHL: "OHL", WHL: "WHL", QMJHL: "QMJHL", USHL: "USHL", NCAA: "NCAA_B", NCAA_NCHC: "NCAA_NCHC", NCAA_HE: "NCAA_HE", NCAA_ECAC: "NCAA_ECAC", NCAA_CCHA: "NCAA_CCHA", NCAA_AHA: "NCAA_AHA" };
+  var NAV_LOGO = { __NCAA: "NCAA", OHL: "OHL", WHL: "WHL", QMJHL: "QMJHL", USHL: "USHL", NCAA: "NCAA_B", NCAA_NCHC: "NCAA_NCHC", NCAA_HE: "NCAA_HE", NCAA_ECAC: "NCAA_ECAC", NCAA_CCHA: "NCAA_CCHA", NCAA_AHA: "NCAA_AHA", WJC: "WJC" };
   function navLabel(o) { return String(o.t || o.v).replace(/^NCAA - /, ""); }
   function navTile(v, label) {
     var src = NAV_LOGO[v] && LOGO[NAV_LOGO[v]];
@@ -719,9 +719,10 @@
       var teams = [].slice.call(tm.options).map(function (o) { return { k: o.value, n: o.textContent, off: o.disabled }; })
         .sort(function (a, b) { return a.n.localeCompare(b.n); });
       strip.innerHTML = teams.map(function (t) {
-        var src = window.tsLG && window.tsLG[t.k];
+        var src = window.tsLG && window.tsLG[t.k], fl = false;
+        if (!src && typeof WJC_FLAG !== "undefined" && WJC_FLAG[t.k]) { var fm = String(WJC_FLAG[t.k]).match(/src="([^"]+)"/); if (fm) { src = fm[1]; fl = true; } }
         return '<button type="button" role="listitem" data-k="' + esc(t.k) + '" class="' + (t.k === tm.value ? "on" : "") + (t.off ? " off" : "") + '" aria-label="' + esc(t.n) + (t.off ? " (coming soon)" : "") + '"' + (t.k === tm.value ? ' aria-current="true"' : "") + ">" +
-          (src ? '<img alt="" src="' + src + '">' : '<span class="ini">' + esc(t.n.replace(/[^A-Z]/g, "").slice(0, 3)) + "</span>") + '<span class="tt">' + esc(t.n) + (t.off ? " &middot; coming soon" : "") + "</span></button>";
+          (src ? '<img alt="" src="' + src + '"' + (fl ? ' class="flag"' : "") + ">" : '<span class="ini">' + esc(t.n.replace(/[^A-Z]/g, "").slice(0, 3)) + "</span>") + '<span class="tt">' + esc(t.n) + (t.off ? " &middot; coming soon" : "") + "</span></button>";
       }).join("");
       [].forEach.call(strip.querySelectorAll("button"), function (b) {
         if (b.classList.contains("off")) return;
