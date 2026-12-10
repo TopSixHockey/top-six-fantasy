@@ -1124,7 +1124,7 @@
       if (/^NCAA/.test(lgS.value)) {
         var ok = tmS.options[tmS.selectedIndex], r = ok && ncStand(tmS.value, ok.textContent); if (!r) return "";
         var ind = /independ/i.test(r.conf);
-        return '<div class="tcrec"><span>Season record:</span> <b>' + r.w + "-" + r.l + "-" + r.t + "</b>" + (!ind && r.rank ? " (" + ordn(r.rank) + " in " + esc(r.conf) + ")" : "") + "</div>";
+        return '<div class="tcrec"><span>Season record:</span> <b>' + r.w + "-" + r.l + "-" + r.t + "</b>" + (!ind && r.rank ? " (" + ordn(r.rank) + " in " + esc(/^Atlantic Hockey/i.test(r.conf) ? "AHA" : r.conf) + ")" : "") + "</div>";
       }
       if (!HTS[lgS.value]) return "";
       var o = tmS.options[tmS.selectedIndex]; if (!o) return "";
