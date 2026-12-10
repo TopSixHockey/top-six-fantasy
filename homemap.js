@@ -524,7 +524,7 @@
   function showTop(ms) {
     state = { lv: 0, lg: null, cf: null };
     clearOv(); soft([]); highlight(null);
-    setCrumb("Choose a league", window.matchMedia && matchMedia("(hover:hover)").matches ? "Hover over a league, then click to zoom in" : "Tap a league to zoom in");
+    setCrumb("", "");
     setChips(L, false); setPanel(null);
     setView(target(), ms, function () {
       addDots(Object.keys(T));
