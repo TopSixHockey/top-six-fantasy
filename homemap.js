@@ -922,7 +922,7 @@
       if (!s && typeof WJC_FLAG !== "undefined" && WJC_FLAG[k]) { var m = String(WJC_FLAG[k]).match(/src="([^"]+)"/); if (m) s = m[1]; }
       if (!s) { var t = document.getElementById("teamLogo"); if (t && t.getAttribute("src") && typeof curKey !== "undefined" && curKey === k) s = t.getAttribute("src"); }
       if (!s) return;
-      var im = document.createElement("img"); im.className = "bd-logo"; im.alt = ""; im.src = s; im.style.cssText = "height:36px;width:auto;max-width:60px;object-fit:contain;flex:none";
+      var im = document.createElement("img"); im.className = "bd-logo"; im.alt = ""; im.src = s; im.style.cssText = (/^wjc_/.test(k) ? "border:1.5px solid #fff;border-radius:3px;" : "") + "height:36px;width:auto;max-width:60px;object-fit:contain;flex:none";
       h2.style.display = "flex"; h2.style.alignItems = "center"; h2.style.gap = "12px"; h2.insertBefore(im, h2.firstChild);
     }
     function start() { var b = document.getElementById("board"); if (!b) { setTimeout(start, 500); return; } new MutationObserver(fix).observe(b, { childList: true, subtree: true }); fix(); setTimeout(fix, 1500); setTimeout(fix, 4000); }
