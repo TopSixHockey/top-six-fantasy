@@ -2688,7 +2688,10 @@ function bdPaint() {
     return h + '</div></div>';
   }
   var team = (typeof C !== "undefined" && C[BD.key] && C[BD.key][0]) || "Team";
-  var h = '<h2>' + bdEsc(team) + ' message board</h2>';
+  var bl = window.tsLG && window.tsLG[BD.key];   // team logo (or flag) beside the heading
+  if (!bl && typeof WJC_FLAG !== "undefined" && WJC_FLAG[BD.key]) { var bfm = String(WJC_FLAG[BD.key]).match(/src="([^"]+)"/); if (bfm) bl = bfm[1]; }
+  if (!bl) { var btl = document.getElementById("teamLogo"); if (btl && btl.getAttribute("src") && typeof curKey !== "undefined" && curKey === BD.key) bl = btl.getAttribute("src"); }
+  var h = '<h2 style="display:flex;align-items:center;gap:12px">' + (bl ? '<img class="bd-logo" alt="" src="' + bdEsc(bl) + '" style="height:36px;width:auto;max-width:60px;object-fit:contain;flex:none">' : '') + '<span>' + bdEsc(team) + ' message board</span></h2>';
   if (!BD.sb) h += '<p class="bd-note">The message board is unavailable right now.</p>';
   else if (BD.user) {
     var av = BD.me && BD.me.avatar_url;
