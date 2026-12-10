@@ -65,6 +65,15 @@
   });
   res.addEventListener("mousedown", function (e) { var it = e.target.closest(".it"); if (it) { e.preventDefault(); go(hits[+it.getAttribute("data-i")]); } });
   document.addEventListener("mousedown", function (e) { if (!w.contains(e.target)) res.classList.remove("on"); });
+  /* keep the pop-up open after the jump: scrolling moves the page under a still mouse, which would otherwise close it at once; it closes normally after a real mouse move or a tap */
+  function hold() {
+    if (typeof hidePop !== "function" || window.__tspsHold) return;
+    var orig = hidePop, dist = 0; window.__tspsHold = 1;
+    window.hidePop = hidePop = function () { if (window.__tspsHold) return; orig.apply(this, arguments); };
+    function mv(e) { dist += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0); if (dist > 40) done(); }
+    function done() { window.__tspsHold = 0; window.hidePop = hidePop = orig; document.removeEventListener("mousemove", mv, true); document.removeEventListener("pointerdown", done, true); }
+    document.addEventListener("mousemove", mv, true); document.addEventListener("pointerdown", done, true);
+  }
   /* arriving from a search: scroll to the player and open his pop-up */
   function focusP(n) {
     var tries = 0;
@@ -73,7 +82,7 @@
       if (!el || !el.offsetParent) { if (++tries < 40) setTimeout(look, 150); return; }
       el.scrollIntoView({ block: "center" });
       var svg = el.querySelector("svg"); if (svg) { svg.classList.remove("tspsHi"); void svg.offsetWidth; svg.classList.add("tspsHi"); }
-      setTimeout(function () { if (typeof showPop === "function") showPop(el); }, 350);
+      setTimeout(function () { if (typeof showPop !== "function") return; showPop(el); hold(); }, 450);
     })();
   }
   var m = /[?&]pl=(\d+)/.exec(location.search);
