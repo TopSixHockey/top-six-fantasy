@@ -915,7 +915,13 @@
     "#tsCard .tcrec{font-size:14px;color:#fff;margin:0 0 6px;font-weight:600}#tsCard .tcrec span{color:#a9b8c8;font-weight:400}#tsCard .tcrec b{font-weight:800}" +
     "@media (min-width:601px){#tsCard{transform:scale(1.2);transform-origin:top left}}" +
     /* preview (?card=center): the card centred over the lineup, lined up with the Forwards bar */
-    "html.tscardc #tsCard{left:50%!important;transform:translateX(-50%);box-sizing:border-box;max-width:none}html.tscardc #tsCard .tctop,html.tscardc #tsCard .tcbtns{justify-content:center}html.tscardc #tsCard .tclogo{position:absolute;margin:0}html.tscardc #tsCard .tctxt,html.tscardc #tsCard .tcrec,html.tscardc #tsCard .game,html.tscardc #tsCard .score{text-align:center!important}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
+    "html.tscardc #tsCard{left:50%!important;transform:translateX(-50%);box-sizing:border-box;max-width:none}html.tscardc #tsCard .tctop,html.tscardc #tsCard .tcbtns{justify-content:center}html.tscardc #tsCard .tclogo{position:absolute;margin:0}" +
+    /* layout options for the centred card (?cardv=1..4): every line of text starts at the same left edge, the block sits centred */
+    "html.tscardc.tscv #tsCard .tctxt,html.tscardc.tscv #tsCard .tcrec,html.tscardc.tscv #tsCard .game,html.tscardc.tscv #tsCard .score{text-align:left!important}" +
+    "html.tscardc.tscv #tsCard .tctxt .tcbtns{justify-content:flex-start;margin-top:10px}" +
+    "html.tscardc.tscv2 #tsCard .tctxt{border-left:2px solid rgba(255,255,255,.16);padding-left:20px}html.tscardc.tscv2 #tsCard .tcrec{font-size:15px}" +
+    "html.tscardc.tscv3 #tsCard .tclogo{width:94px;height:94px}html.tscardc.tscv3 #tsCard .score{font-size:19px}html.tscardc.tscv3 #tsCard .tcrec{font-size:15px}" +
+    "html.tscardc.tscv4 #tsCard .tctxt{display:flex;flex-direction:column}html.tscardc.tscv4 #tsCard .score{order:-1;font-size:19px;margin:0 0 6px}html.tscardc.tscv4 #tsCard .game{order:0;margin:0}html.tscardc.tscv4 #tsCard .tcrec{order:1;margin:2px 0 0;font-size:13px}html.tscardc.tscv4 #tsCard .tctxt .tcbtns{order:2}html.tscardc #tsCard .tctxt,html.tscardc #tsCard .tcrec,html.tscardc #tsCard .game,html.tscardc #tsCard .score{text-align:center!important}@media (min-width:601px){html.tscardc #tsCard{transform:translateX(-50%) scale(1.2);transform-origin:top center}}" +
     "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
     "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
@@ -961,7 +967,9 @@
     var rk = document.querySelector(".rink"); if (!rk || document.getElementById("tsCard")) return;
     var st = el("style", { id: "tsCardCss" }); st.textContent = CARD_CSS; document.head.appendChild(st);
     document.documentElement.classList.add("tscard");
-    try { var cq = location.search; if (/[?&]card=center/.test(cq)) sessionStorage.setItem("tsCardC", "1"); else if (/[?&]card=left/.test(cq)) sessionStorage.removeItem("tsCardC"); if (sessionStorage.getItem("tsCardC")) document.documentElement.classList.add("tscardc"); } catch (e) {}
+    try { var cq = location.search; if (/[?&]card=center/.test(cq)) sessionStorage.setItem("tsCardC", "1"); else if (/[?&]card=left/.test(cq)) sessionStorage.removeItem("tsCardC"); if (sessionStorage.getItem("tsCardC")) document.documentElement.classList.add("tscardc");
+      var vq = /[?&]cardv=(\w+)/.exec(cq); if (vq) { if (/^[1-4]$/.test(vq[1])) sessionStorage.setItem("tsCardV", vq[1]); else sessionStorage.removeItem("tsCardV"); }
+      var cv = sessionStorage.getItem("tsCardV"); if (cv) document.documentElement.classList.add("tscv", "tscv" + cv); } catch (e) {}
     var card = el("div", { id: "tsCard" }); rk.appendChild(card);
     /* season record + league rank, from the league's standings (HockeyTech leagues only), cached for 10 minutes */
     var STAND = {}, HTS = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
@@ -1066,7 +1074,9 @@
           if (card.style.paddingLeft === pl) break;
           card.style.paddingLeft = pl;
         }
-        lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2) + "px";
+        var cvn = +(sessionStorage.getItem("tsCardV") || 0), tx = card.querySelector(".tctxt"), bt = card.querySelector(".tcbtns"), tp = card.querySelector(".tctop");
+        if (cvn && bt && tx && tp) { if (bt.parentNode !== tx) tx.appendChild(bt); }   // the buttons share the text's left edge
+        lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2 + (cvn ? 16 : 0)) + "px";
         lgo.style.top = Math.round((card.offsetHeight - lgo.offsetHeight) / 2) + "px";
       } else if (card.style.paddingLeft) card.style.paddingLeft = "";
       // centred preview: push the lineup down so the gap under the card equals the gap above it
