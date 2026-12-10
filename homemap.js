@@ -117,8 +117,17 @@
       var opp = m[2].trim(), me = nm(k), away = /^at/i.test(m[1]);
       var key = [me.split(" ").pop().toLowerCase(), opp.split(" ").pop().toLowerCase()].sort().join("|");
       if (seen[key]) return; seen[key] = 1;
-      TON.push({ k: k, g: T[k][2], lg: lgOf(k), txt: away ? me + " <i>at</i> " + esc(opp) : esc(opp) + " <i>at</i> " + me });
+      var ok2 = oppKey(opp, lgOf(k)), A = away ? [k, me] : [ok2, opp], Hm = away ? [ok2, opp] : [k, me];
+      TON.push({ k: k, g: T[k][2], lg: lgOf(k), a: A, h: Hm, txt: away ? me + " <i>at</i> " + esc(opp) : esc(opp) + " <i>at</i> " + me });
     });
+  }
+  function oppKey(name, lg) {
+    var ks = Object.keys(T).filter(function (k) { return lgOf(k) === lg; }), n = String(name).toLowerCase().trim();
+    for (var i = 0; i < ks.length; i++) if (nm(ks[i]).toLowerCase() === n) return ks[i];
+    var last = n.split(" ").pop(), hit = ks.filter(function (k) { return nm(k).toLowerCase().split(" ").pop() === last; });
+    if (hit.length === 1) return hit[0];
+    var first = n.split(" ")[0]; hit = hit.filter(function (k) { return nm(k).toLowerCase().indexOf(first) >= 0; });
+    return hit.length === 1 ? hit[0] : null;
   }
   function tonightFor(o, isConf) { return TON.filter(function (t) { return !o ? true : isConf ? t.g === o.id : t.lg === o.id; }); }
 
@@ -196,6 +205,7 @@
     "#tsMap .panel h4{margin:6px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffcf6b}" +
     "#tsMap .panel ul{list-style:none;margin:0;padding:0}#tsMap .panel li button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:#e9f1f8;font:inherit;font-size:13.5px;padding:6px 6px;cursor:pointer}" +
     "#tsMap .panel li button:hover{background:rgba(255,255,255,.07)}#tsMap .panel li img{width:24px;height:24px;object-fit:contain}#tsMap .panel li i{color:#8fa6ba;font-style:normal}" +
+    "#tsMap .panel li button.gm{display:block;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);border-radius:8px}#tsMap .panel li:last-child button.gm{border-bottom:0}#tsMap .panel .gr{display:flex;align-items:center;gap:9px;line-height:1.25;padding:2px 0}#tsMap .panel .gr .nl{width:24px;height:24px;flex:0 0 24px}#tsMap .panel .gr img{flex:0 0 24px}#tsMap .panel .gr i{font-size:12px;margin-right:2px}" +
     "#tsMap .panel .none{color:#8fa6ba;font-size:13px;margin:4px 0 8px}" +
     "#tsMap .panel .go{margin-top:12px;width:100%;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:800;font-size:15px;color:#08121f;background:var(--hc,#ffcf6b);cursor:pointer;box-shadow:0 0 18px var(--hc)}#tsMap .panel .go:hover{filter:brightness(1.1)}" +
     "#tsMap .panel.p-bar .go{width:auto;margin:0;white-space:nowrap}#tsMap .panel.p-bar ul{display:flex;flex-wrap:wrap;gap:2px 14px}#tsMap .panel.p-bar h4{margin-top:0}" +
@@ -428,8 +438,8 @@
   function gameList(list) {
     if (!list.length) return '<p class="none">No lineups posted for today yet.</p>';
     return "<ul>" + list.map(function (t) {
-      var lg = window.tsLG && window.tsLG[t.k];
-      return '<li><button type="button" data-k="' + t.k + '">' + (lg ? '<img alt="" src="' + lg + '">' : "") + "<span>" + t.txt + "</span></button></li>";
+      var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + "<span>" + (at ? "<i>at</i> " : "") + esc(p[0] ? nm(p[0]) : p[1]) + "</span></span>"; };
+      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
   }
   function setPanel(o, isConf, canEnter) {
