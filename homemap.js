@@ -625,7 +625,7 @@
   }
   function addMapBtn() {
     var bar = document.querySelector("main .bar"); if (!bar || document.getElementById("mapBtn")) return;
-    var b = el("button", { type: "button", id: "mapBtn" }, "&#127757; Home");
+    var b = el("button", { type: "button", id: "mapBtn" }, "Home");
     var sh = bar.querySelector("button"); if (sh) b.className = sh.className;
     b.style.cssText = "order:-1;margin-left:0;margin-right:4px";
     var sw = bar.querySelector(".shwrap"); if (sw && sw.parentNode) sw.parentNode.insertBefore(b, sw.nextSibling); else bar.appendChild(b);
