@@ -681,7 +681,8 @@
     nav2.appendChild(btn2); nav2.appendChild(dd2);
     var sels = bar.querySelector(".sels") || bar; sels.insertBefore(nav, sels.firstChild); sels.insertBefore(nav2, nav.nextSibling);
     var strip = el("div", { id: "tsTeams", role: "list", "aria-label": "Teams" });
-    var gw = bar.querySelector(".gwrap"); if (gw) bar.insertBefore(strip, gw); else bar.parentNode.insertBefore(strip, bar.nextSibling);
+    var row = el("div", { id: "tsRow" }); row.appendChild(strip);
+    var gw = bar.querySelector(".gwrap"); if (gw) bar.insertBefore(row, gw); else bar.parentNode.insertBefore(row, bar.nextSibling);
     var opts = LOPTS.filter(function (o) { return !o.d && o.v !== "NCAA_IP"; });
     var confs = opts.filter(function (o) { return /^NCAA/.test(o.v); });
     var leagues = opts.filter(function (o) { return !/^NCAA|^WJC/.test(o.v); });
@@ -735,9 +736,144 @@
       try { history.replaceState(history.state, "", "/?team=" + tm.value); } catch (e) {}
       render();
     }
-    [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(render, 0); }); });
-    render();
+    var liveUpd = liveInit(row, strip, lg, tm, function (k) { if (k === tm.value) return; tm.value = k; fire(tm); try { history.replaceState(history.state, "", "/?team=" + k); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(function () { render(); liveUpd(); }, 0); }); });
+    render(); liveUpd();
     cardInit(); hdrInit();
+  }
+
+  /* ---------- live scores panel beside the team logos ---------- */
+  var LIVE_CSS =
+    "#tsRow{flex:1 0 100%;display:flex;align-items:flex-start;gap:20px;width:100%;margin:10px 0 6px;box-sizing:border-box}" +
+    "#tsRow #tsTeams{flex:1 1 auto;min-width:0;margin:0;justify-content:flex-start!important;align-content:flex-start}" +
+    "#tsLive{flex:0 0 340px;display:flex;flex-direction:column;background:#0f1a27;border:1px solid #2c4258;border-radius:12px;overflow:hidden;text-align:left;color:#e9f1f8}" +
+    "#tsLive[hidden]{display:none}" +
+    "#tsLive .lvh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 12px 7px;border-bottom:1px solid #22364a}" +
+    "#tsLive .lvh b{font-size:13px;letter-spacing:.08em;text-transform:uppercase}#tsLive .lvh span{font-size:12px;color:#8fa6ba}" +
+    "#tsLive .lvl{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a4a5c transparent}" +
+    "#tsLive .lvg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.05)}#tsLive .lvg:last-child{border-bottom:0}" +
+    "#tsLive .lvt{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#cfdbe6;grid-column:1}" +
+    "#tsLive .lvt img,#tsLive .lvt .ini{width:22px;height:22px;flex:0 0 22px;object-fit:contain}#tsLive .lvt .ini{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#2a3b4e;font-size:8px;font-weight:800;color:#fff}" +
+    "#tsLive .lvt .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tsLive .lvt b{font-size:14px;min-width:16px;text-align:right;color:#e9f1f8}" +
+    "#tsLive .lvt.w{color:#fff;font-weight:700}#tsLive .lvt.l{opacity:.7}" +
+    "#tsLive .lvt[data-k]{cursor:pointer}#tsLive .lvt[data-k]:hover .n{text-decoration:underline}" +
+    "#tsLive .lvs{grid-column:2;grid-row:1/span 2;text-align:right;font-size:12px;color:#9fb6ca;white-space:nowrap;line-height:1.35}" +
+    "#tsLive .lvs .lv{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:999px;background:#d7263d;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em}" +
+    "#tsLive .lvs .fin{color:#e9f1f8;font-weight:700}" +
+    "#tsLive .lve{padding:16px 12px;font-size:13px;color:#8fa6ba}" +
+    "@media (max-width:900px){#tsRow{flex-direction:column;align-items:stretch}#tsRow #tsTeams{justify-content:center!important}#tsLive{flex:none;width:100%}}";
+  function liveInit(row, strip, lg, tm, pick) {
+    var st = el("style", { id: "tsLiveCss" }); st.textContent = LIVE_CSS; document.head.appendChild(st);
+    var box = el("section", { id: "tsLive", "aria-label": "Scores" }); row.appendChild(box);
+    var timer = 0, cur = "", seq = 0;
+    function etDay(ms) { var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }
+    // the scoreboard day switches over at 10 am Eastern: before then it still shows the previous day's games
+    function sbDay() { return etDay(Date.now() - 10 * 3600 * 1000); }
+    function dayLabel(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+    function hm(ms) { try { return new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) { return ""; } }
+    function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z]/g, ""); }
+    function teamsNow() { return [].slice.call(tm.options).map(function (o) { return { k: o.value, n: o.textContent }; }); }
+    function findKey(list, names) {
+      var ns = names.map(norm).filter(Boolean);
+      for (var i = 0; i < list.length; i++) if (ns.indexOf(norm(list[i].n)) >= 0) return list[i].k;
+      for (i = 0; i < list.length; i++) { var n = norm(list[i].n); if (ns.some(function (x) { return x.length > 3 && (n.indexOf(x) >= 0 || x.indexOf(n) >= 0); })) return list[i].k; }
+      return null;
+    }
+    function jsonp(url) {
+      if (typeof window.scJsonp === "function") return window.scJsonp(url);
+      return new Promise(function (res, rej) {
+        var cb = "__tsl" + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement("script"), to;
+        function done() { clearTimeout(to); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); }
+        window[cb] = function (d) { done(); res(d); }; s.onerror = function () { done(); rej(new Error("load")); };
+        to = setTimeout(function () { done(); rej(new Error("timeout")); }, 10000);
+        s.src = url + "&callback=" + cb; document.head.appendChild(s);
+      });
+    }
+    var HT = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
+    function ord(p) { return { 1: "1st", 2: "2nd", 3: "3rd" }[p] || p; }
+    async function loadHT(code, day) {
+      var d = await jsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=1&key=" + code[1] + "&client_code=" + code[0] + "&lang=en&fmt=json");
+      var list = ((d.SiteKit || d).Scorebar) || [], ts = teamsNow();
+      return list.filter(function (x) { return x.Date === day; }).map(function (x) {
+        var fin = x.GameStatus === "4" || /final/i.test(x.GameStatusString || ""), pre = x.GameStatus === "1" && !fin;
+        var t0 = Date.parse(x.GameDateISO8601 || "") || 0, ps = x.PeriodNameShort, s;
+        if (fin) s = { c: "F", t: "Final" + (ps === "OT" || ps === "SO" || /OT/.test(ps) ? "/" + ps : "") };
+        else if (pre) s = { c: "P", t: t0 ? hm(t0) : (x.ScheduledFormattedTime || "") };
+        else { var p = { 1: "1st", 2: "2nd", 3: "3rd", 4: "OT", 5: "SO" }[x.Period] || ps || "", c = String(x.GameClock || "").replace(/^0/, ""); s = { c: "L", t: x.Intermission === "1" ? "End " + p : p + (c && c !== "0:00" ? " · " + c : "") }; }
+        function side(h) {
+          var P = h ? "Home" : "Visitor", nm = String(x[P + "LongName"] || "").replace(/,/g, "");
+          return { k: findKey(ts, [nm, x[P + "City"] + " " + x[P + "Nickname"]]), n: nm, logo: x[P + "Logo"], g: +x[P + "Goals"] || 0 };
+        }
+        return { t0: t0, s: s, a: side(false), h: side(true) };
+      });
+    }
+    async function loadNC(day) {
+      var j = await (await fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live/ncaa_live.json?t=" + Date.now(), { cache: "no-store" })).json();
+      var map = window.NCSEO || {}, rev = {}, mine = {};
+      Object.keys(map).forEach(function (k) { rev[map[k]] = k; });
+      teamsNow().forEach(function (t) { if (map[t.k]) mine[map[t.k]] = 1; });
+      return (j.games || []).filter(function (g) { return g.date === day && (g.teams || []).some(function (t) { return mine[t.seo]; }); }).map(function (g) {
+        var per = String(g.period || ""), s;
+        if (g.state === "F") { var o = /(\d?OT|SO)/i.exec(per); s = { c: "F", t: "Final" + (o ? "/" + o[1].toUpperCase() : "") }; }
+        else if (g.state === "P" || !g.state) s = { c: "P", t: g.start ? hm(g.start * 1000) : "" };
+        else { per = per.replace(/^(\d)(ST|ND|RD|TH)\b/i, function (_, n, x) { return n + x.toLowerCase(); }); var ck = String(g.clock || "").replace(/^0/, ""); s = { c: "L", t: per + (ck ? " · " + ck : "") }; }
+        function side(h) { var t = (g.teams || []).filter(function (x) { return !!x.home === h; })[0] || {}; var k = rev[t.seo] || null; return { k: k, n: t.name || "", logo: null, g: +t.score || 0 }; }
+        return { t0: (g.start || 0) * 1000, s: s, a: side(false), h: side(true) };
+      });
+    }
+    function teamHtml(t, o, fin) {
+      var src = (t.k && window.tsLG && window.tsLG[t.k]) || t.logo, cls = fin ? (t.g > o.g ? " w" : " l") : "";
+      return '<div class="lvt' + cls + '"' + (t.k ? ' data-k="' + esc(t.k) + '"' : "") + ">" + (src ? '<img alt="" src="' + esc(src) + '">' : '<span class="ini">' + esc(String(t.n).replace(/[^A-Z]/g, "").slice(0, 3)) + "</span>") +
+        '<span class="n">' + esc(t.n) + "</span>" + (fin || cls !== "" || o.__live ? "<b>" + t.g + "</b>" : "") + "</div>";
+    }
+    function paint(day, games) {
+      games.sort(function (a, b) { return (a.s.c === "L" ? 0 : 1) - (b.s.c === "L" ? 0 : 1) || a.t0 - b.t0; });
+      var live = games.some(function (g) { return g.s.c === "L"; });
+      var html = '<div class="lvh"><b>' + (live ? "Live scores" : "Scores") + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
+      html += '<div class="lvl">' + (games.length ? games.map(function (g) {
+        var fin = g.s.c === "F", lv = g.s.c === "L", show = fin || lv;
+        var A = g.a, H = g.h; A.__live = H.__live = show;
+        var stat = fin ? '<span class="fin">' + esc(g.s.t) + "</span>" : lv ? esc(g.s.t) + '<br><span class="lv">LIVE</span>' : esc(g.s.t);
+        return '<div class="lvg">' + teamHtml(A, H, fin) + teamHtml(H, A, fin) + '<div class="lvs">' + stat + "</div></div>";
+      }).join("") : '<div class="lve">No games ' + (day === etDay(Date.now()) ? "today" : "on " + esc(dayLabel(day))) + ".</div>") + "</div>";
+      box.innerHTML = html;
+      [].forEach.call(box.querySelectorAll(".lvt[data-k]"), function (n) { n.addEventListener("click", function () { pick(n.getAttribute("data-k")); }); });
+      fitH();
+      if (live) return 30000;
+      var soon = games.some(function (g) { return g.s.c === "P" && g.t0 && g.t0 - Date.now() < 30 * 60000; });
+      return soon ? 60000 : 300000;
+    }
+    function place() {
+      // stretch the logos + scores row across the whole dark band, lined up with the header's logo (24px in from the edge)
+      var wide = window.matchMedia && matchMedia("(min-width:901px)").matches;
+      row.style.marginLeft = ""; row.style.width = "";
+      if (!wide || box.hidden) return;
+      var cw = document.documentElement.clientWidth, left = row.getBoundingClientRect().left;
+      row.style.marginLeft = Math.round(24 - left) + "px"; row.style.width = (cw - 48) + "px";
+    }
+    function fitH() {
+      place();
+      var l = box.querySelector(".lvl"); if (!l) return;
+      var wide = window.matchMedia && matchMedia("(min-width:901px)").matches;
+      l.style.maxHeight = (wide ? Math.max(strip.offsetHeight, 240) - 38 : 260) + "px";
+    }
+    async function tick(force) {
+      clearTimeout(timer);
+      var v = lg.value, my = ++seq, day = sbDay();
+      var code = HT[v], nc = /^NCAA/.test(v);
+      if (!code && !nc) { box.hidden = true; place(); return; }
+      box.hidden = false;
+      if (force || v !== cur) { cur = v; box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Loading&hellip;</div>'; }
+      if (document.hidden && !force) { timer = setTimeout(tick, 15000); return; }
+      var next = 120000;
+      try { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; next = paint(day, games); }
+      catch (e) { if (my !== seq) return; if (!box.querySelector(".lvg")) box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Scores aren&rsquo;t available right now.</div>'; }
+      timer = setTimeout(tick, next);
+    }
+    window.addEventListener("resize", fitH);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+    var last = "";
+    return function () { if (lg.value !== last) { last = lg.value; tick(true); } else fitH(); };
   }
 
   /* ---------- team info card on the arena photo ---------- */
