@@ -987,17 +987,19 @@
       if (CHN_ALIAS[k]) return rows.filter(function (r) { return r.name === CHN_ALIAS[k]; })[0] || null;
       return byPrefix(rows, name, "name");
     }
-    function ncLast(k, name) {
+    function ncLast(k, name, date) {   // this team's final on that date (NCX.last: slug -> newest-first list of recent finals)
       var last = NCX && NCX.last; if (!last) return null;
-      var seo = (window.NCSEO || {})[k]; if (seo && last[seo]) return last[seo];
-      return byPrefix(Object.keys(last).map(function (x) { return last[x]; }), name, "name");
+      var seo = (window.NCSEO || {})[k], list = seo && last[seo];
+      if (!list) { var all = Object.keys(last).map(function (x) { var v = last[x]; return { name: (Array.isArray(v) ? v[0] : v || {}).name, list: v }; }); var b = byPrefix(all, name, "name"); list = b && b.list; }
+      if (!list) return null; if (!Array.isArray(list)) list = [list];
+      return list.filter(function (g) { return g && g.date === date; })[0] || null;
     }
     function teamName(k) { var tmS = document.getElementById("team"), o = tmS && [].filter.call(tmS.options, function (x) { return x.value === k; })[0]; return o ? o.textContent : ""; }
     function fillScores() {   // a last game with no score saved: take it from the recent results when the date matches
       var L = window.L, cur = (document.getElementById("team") || {}).value, hit = false; if (!L || !NCX) return false;
       Object.keys(L).forEach(function (k) {
         var e = L[k]; if (!/^ncaa_/.test(k) || !e || e.score || !/^Last game/.test(e.game || "")) return;
-        var g = ncLast(k, teamName(k) || k); if (!g || g.us == null || g.them == null || g.date !== ymd(e.game)) return;
+        var g = ncLast(k, teamName(k) || k, ymd(e.game)); if (!g || g.us == null || g.them == null) return;
         e.score = [+g.us, +g.them]; if (k === cur) hit = true;
       });
       return hit;
