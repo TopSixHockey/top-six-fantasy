@@ -1059,6 +1059,28 @@
       }
       place();
     }
+    /* how far to move a logo so its visible part (non-transparent pixels) is centred in its box; measured once per image */
+    var INK = {};
+    function inkShift(img, again) {
+      var src = img.currentSrc || img.src; if (!src) return [0, 0];
+      if (!img.complete || !img.naturalWidth) { if (!img.__ink) { img.__ink = 1; img.addEventListener("load", function () { again(); }); } return [0, 0]; }
+      var b = INK[src];
+      if (b === undefined) {
+        b = null;
+        try {
+          var nw = img.naturalWidth, nh = img.naturalHeight, k = Math.min(1, 300 / Math.max(nw, nh)), cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k));
+          var cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+          var cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, cw, ch);
+          var d = cx.getImageData(0, 0, cw, ch).data, x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+          for (var y = 0; y < ch; y++) for (var x = 0; x < cw; x++) if (d[(y * cw + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          if (x1 >= 0) b = { x: (x0 + x1 + 1) / 2 / cw, y: (y0 + y1 + 1) / 2 / ch, r: nw / nh };
+        } catch (e) { b = null; }   // an image from another site can't be read; leave it as is
+        INK[src] = b;
+      }
+      if (!b) return [0, 0];
+      var W = img.offsetWidth, H = img.offsetHeight, s = Math.min(W / b.r, H), rw = s * b.r, rh = s;   // object-fit: contain
+      return [W / 2 - ((W - rw) / 2 + b.x * rw), H / 2 - ((H - rh) / 2 + b.y * rh)];
+    }
     function place() {
       var wide = document.documentElement.classList.contains("wideprev") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
       card.style.left = wide ? Math.round(16 - rk.getBoundingClientRect().left) + "px" : "";
@@ -1076,8 +1098,9 @@
         }
         var cvn = +(sessionStorage.getItem("tsCardV") || 2), tx = card.querySelector(".tctxt"), bt = card.querySelector(".tcbtns"), tp = card.querySelector(".tctop");
         if (cvn && bt && tx && tp) { if (bt.parentNode !== tx) tx.appendChild(bt); }   // the buttons share the text's left edge
-        lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2 + (cvn ? 16 : 0)) + "px";
-        lgo.style.top = Math.round((card.offsetHeight - lgo.offsetHeight) / 2) + "px";
+        var ink = inkShift(lgo, place);   // centre what is actually drawn, not the image's (often uneven) transparent margins
+        lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2 + (cvn ? 16 : 0) + ink[0]) + "px";
+        lgo.style.top = Math.round((card.clientHeight - lgo.offsetHeight) / 2 + ink[1]) + "px";   // clientHeight: inside the border, like the logo's position
       } else if (card.style.paddingLeft) card.style.paddingLeft = "";
       // centred preview: push the lineup down so the gap under the card equals the gap above it
       var out = document.getElementById("out");
