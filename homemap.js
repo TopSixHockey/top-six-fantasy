@@ -747,6 +747,7 @@
   var LIVE_CSS =
     "#tsRow{flex:1 0 100%;display:flex;align-items:flex-start;gap:20px;width:100%;margin:10px 0 6px;box-sizing:border-box}" +
     "#tsRow #tsTeams{flex:1 1 auto;min-width:0;margin:0;justify-content:flex-start!important;align-content:flex-start}" +
+    "#tsRow #tsTeams .tt{bottom:auto;top:calc(100% + 6px);z-index:30}" +   /* team-name tooltip below the logo so the header never covers it */
     "#tsLive{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:#0f1a27;border:1px solid #2c4258;border-radius:12px;overflow:hidden;text-align:left;color:#e9f1f8}" +
     "#tsLive[hidden]{display:none}" +
     "#tsLive .lvh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 12px 7px;border-bottom:1px solid #22364a}" +
