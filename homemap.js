@@ -889,6 +889,7 @@
     "html.tscard main .bar .gwrap{display:none!important}" +
     "#tsCard{position:absolute;top:12px;left:12px;z-index:5;background:rgba(11,29,58,.96);color:#e9f1f8;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:min(380px,calc(100% - 24px));text-align:left}" +
     "#tsCard .tctop{display:flex;gap:12px;align-items:center}" +
+    "@media (min-width:601px){#tsCard{transform:scale(1.2);transform-origin:top left}}" +
     "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
     "#tsCard .score{font-size:15px;font-weight:700;margin:0;text-align:left;color:#fff!important}#tsCard .score .w{color:#fff!important}#tsCard .game{color:#a9b8c8!important}" +
