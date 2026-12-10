@@ -746,12 +746,16 @@
   var LIVE_CSS =
     "#tsRow{flex:1 0 100%;display:flex;align-items:flex-start;gap:20px;width:100%;margin:10px 0 6px;box-sizing:border-box}" +
     "#tsRow #tsTeams{flex:1 1 auto;min-width:0;margin:0;justify-content:flex-start!important;align-content:flex-start}" +
-    "#tsLive{flex:0 0 340px;display:flex;flex-direction:column;background:#0f1a27;border:1px solid #2c4258;border-radius:12px;overflow:hidden;text-align:left;color:#e9f1f8}" +
+    "#tsLive{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:#0f1a27;border:1px solid #2c4258;border-radius:12px;overflow:hidden;text-align:left;color:#e9f1f8}" +
     "#tsLive[hidden]{display:none}" +
     "#tsLive .lvh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 12px 7px;border-bottom:1px solid #22364a}" +
     "#tsLive .lvh b{font-size:13px;letter-spacing:.08em;text-transform:uppercase}#tsLive .lvh span{font-size:12px;color:#8fa6ba}" +
     "#tsLive .lvl{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a4a5c transparent}" +
     "#tsLive .lvg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.05)}#tsLive .lvg:last-child{border-bottom:0}" +
+    // wide screens: logos in a 5-wide grid on the left, the scoreboard takes the rest and lays games out in columns
+    "@media (min-width:901px){#tsRow #tsTeams{flex:0 0 auto;display:grid!important;grid-template-columns:repeat(5,46px);gap:6px}" +
+    "#tsLive .lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-content:start}" +
+    "#tsLive .lvg,#tsLive .lvg:last-child{border-bottom:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06)}#tsLive .lve{grid-column:1/-1}}" +
     "#tsLive .lvt{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#cfdbe6;grid-column:1}" +
     "#tsLive .lvt img,#tsLive .lvt .ini{width:22px;height:22px;flex:0 0 22px;object-fit:contain}#tsLive .lvt .ini{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#2a3b4e;font-size:8px;font-weight:800;color:#fff}" +
     "#tsLive .lvt .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tsLive .lvt b{font-size:14px;min-width:16px;text-align:right;color:#e9f1f8}" +
