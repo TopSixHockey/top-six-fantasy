@@ -292,6 +292,8 @@ var HE_SNM = {"ncaa_bostoncollege":"Boston College","ncaa_bostonuniversity":"Bos
 for (var hk in HE_C) C[hk] = HE_C[hk]; (function () { var lgs = document.getElementById("league"); if (!lgs) return; var ip2 = lgs.querySelector('option[value="NCAA_IP"]'), o2 = document.createElement("option"); o2.value = "NCAA_HE"; o2.textContent = "NCAA - Hockey East"; lgs.insertBefore(o2, ip2); })();
 /* Wide background photo preview (open topsixhockey.ca/?wide=1 once; ?wide=off to hide). Desktop only. */
 try { var wq = new URLSearchParams(location.search).get("wide"); if (wq === "1") sessionStorage.setItem("widePreview", "1"); if (wq === "off") sessionStorage.removeItem("widePreview"); if (sessionStorage.getItem("widePreview") === "1") document.documentElement.classList.add("wideprev"); } catch (e) {}
+/* Map homepage preview (open topsixhockey.ca/?map=1 once; ?map=off to hide). */
+try { var mpq = new URLSearchParams(location.search).get("map"); if (mpq === "1") sessionStorage.setItem("mapPreview", "1"); if (mpq === "off") sessionStorage.removeItem("mapPreview"); if (sessionStorage.getItem("mapPreview") === "1") { if (location.pathname === "/" && !/[?&]team=/.test(location.search) && !/lineups/.test(location.search)) document.documentElement.classList.add("maphome"); var hmc = document.createElement("style"); hmc.textContent = "html.maphome main,html.maphome #contactUs{display:none!important}"; document.head.appendChild(hmc); var hms = document.createElement("script"); hms.src = "/homemap.js?v=" + Math.floor(Date.now() / 60000); document.head.appendChild(hms); } } catch (e) {}
 /* NCAA - CCHA: public. */
 var CCHA_ON = false; try { var cq = new URLSearchParams(location.search).get("ccha"); if (cq === "top6-7f3a9c") sessionStorage.setItem("cchaPreview", "1"); if (cq === "off") sessionStorage.removeItem("cchaPreview"); CCHA_ON = true; } catch (e) {}
 var CCHA_C = {"ncaa_augustana":["Augustana Vikings","#00205b","#00205b","#ffc72c","#ffffff","#ffffff","#ffc72c"],"ncaa_michigantech":["Michigan Tech Huskies","#111111","#111111","#ffcd00","#ffffff","#ffcd00","#111111"],"ncaa_bowlinggreen":["Bowling Green Falcons","#4f2c1d","#4f2c1d","#fe5000","#ffffff","#fe5000","#ffffff"],"ncaa_northernmichigan":["Northern Michigan Wildcats","#00573f","#00573f","#ffb81c","#ffffff","#ffb81c","#ffffff"],"ncaa_minnesotastate":["Minnesota State Mavericks","#4f2d7f","#4f2d7f","#ffc72c","#ffffff","#ffc72c","#ffffff"],"ncaa_lakesuperiorstate":["Lake Superior State Lakers","#003a70","#003a70","#ffc72c","#ffffff","#ffc72c","#ffffff"],"ncaa_bemidjistate":["Bemidji State Beavers","#00563f","#00563f","#ffffff","#ffffff","#ffffff","#111111"],"ncaa_ferrisstate":["Ferris State Bulldogs","#a6192e","#a6192e","#ffc72c","#ffffff","#ffc72c","#ffffff"]};
@@ -3410,6 +3412,7 @@ var LGS = { kingston: 0.8 };
     i.onerror = function () { LGN[k] = LG[k]; cb(); };
     i.src = LG[k];
   }
+  window.tsLG = LG;
   window.tsLogo = function (k) {
     var r = document.querySelector(".rink"); if (!r) return;
     var el = document.getElementById("teamLogo");
