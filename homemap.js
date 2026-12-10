@@ -766,11 +766,17 @@
         '<div class="tctxt">' + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
       if (rb && rb.style.display !== "none" && rb.innerHTML) html += '<div class="tcrank">' + rb.innerHTML + "</div>";
       if (tabs.length) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + "</div>";
+      place();
       if (card.innerHTML !== html) {
         card.innerHTML = html;
         [].forEach.call(card.querySelectorAll(".tcbtns button"), function (b) { b.addEventListener("click", function () { var t = document.getElementById(b.getAttribute("data-id")); if (t) t.click(); }); });
       }
     }
+    function place() {
+      var wide = document.documentElement.classList.contains("wideprev") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
+      card.style.left = wide ? Math.round(16 - rk.getBoundingClientRect().left) + "px" : "";
+    }
+    window.addEventListener("resize", place);
     var tmr = 0, mo = new MutationObserver(function (ms) {
       if (ms.every(function (m) { return card.contains(m.target); })) return;
       clearTimeout(tmr); tmr = setTimeout(sync, 40);
