@@ -355,12 +355,24 @@
     var vw = W / s, vh = H / s;
     return [cx - rcx / s, cy - rcy / s, vw, vh, tilt];
   }
+  var AKP = null;
+  function hugAlaska(v) {
+    if (!AKP) { AKP = []; var n = (M.regions.AK || "").match(/-?[\d.]+/g) || []; for (var i = 0; i + 1 < n.length; i += 2) { var x = +n[i], y = +n[i + 1]; if (x > -50) AKP.push([x, y]); } }
+    if (!AKP.length) return;
+    var goal = visRect()[0] + 14;
+    for (var it = 0; it < 6; it++) {
+      var mn = 1e9; for (var j = 0; j < AKP.length; j++) { var s = scr(AKP[j][0], AKP[j][1], v); if (s[0] < mn) mn = s[0]; }
+      v[0] += (mn - goal) * v[2] / W * 0.9;
+    }
+  }
   function teamsOf(id, isConf) { return Object.keys(T).filter(function (k) { return isConf ? T[k][2] === id : lgOf(k) === id; }); }
   function target() {
     var tl = LK.tilt[state.lv === 0 ? 0 : 1] * (wide() ? 1 : 0.55);
     if (state.lv === 0) {
       var pts = (LK.topPts || [[64, -166], [69, -100], [56, -57], [25.5, -80], [31, -118]]).map(function (a) { return proj(a[0], a[1]); });
-      return fit(pts, 0.0, 0, tl);
+      var v0 = fit(pts, 0.0, 0, tl);
+      if (panel && wide() && LK.panel === "side") hugAlaska(v0);
+      return v0;
     }
     var ks = state.cf ? teamsOf(state.cf.id, true) : teamsOf(state.lg.id);
     if (state.lv === 1 && state.lg.id === "NCAA") ks = ks.filter(function (k) { return T[k][0] < 55; });
