@@ -481,7 +481,7 @@
   sec.innerHTML = '<div class="np-in"><h1>NHL Prospects</h1><p class="np-sub">Every NHL team’s prospects playing in the OHL, WHL, QMJHL, USHL and NCAA, based on current NHL rights (signed or unsigned).</p>' +
     '<div class="np-selw"><select id="npSel" aria-label="Choose an NHL team"><option value="">Choose an NHL team…</option>' + NT.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + "</option>"; }).join("") + "</select></div>" +
     '<div class="np-grid">' + NT.map(function (t) { return '<button type="button" class="np-b" data-a="' + t[0] + '" title="' + esc(t[1]) + '"><img src="' + src(t[0]) + '" alt="">' + esc(t[1].replace(/^(New York|Los Angeles|San Jose|Tampa Bay|St\. Louis|New Jersey|Vegas|Utah|Columbus|Montréal|Detroit|Toronto|Winnipeg|Washington|Vancouver|Seattle|Pittsburgh|Philadelphia|Ottawa|Nashville|Minnesota|Florida|Edmonton|Dallas|Colorado|Chicago|Carolina|Calgary|Buffalo|Boston|Anaheim) /, "")) + "</button>"; }).join("") + "</div>" +
-    '<div id="npOut"></div><div class="np-note">NHL rights as of ' + AS_OF + ". Players are shown with their current OHL, WHL, QMJHL, USHL or NCAA team.</div></div>";
+    '<div id="npOut"></div><div class="np-note">NHL rights as of ' + AS_OF + ".</div></div>";
   var hdr = document.querySelector("header"); hdr.parentNode.insertBefore(sec, hdr.nextSibling);
   var out = sec.querySelector("#npOut"), sel = sec.querySelector("#npSel");
   function show(a, scroll) {
