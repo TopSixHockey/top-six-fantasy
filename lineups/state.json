@@ -804,7 +804,8 @@
   "2026-11-21|Ethan Hughes",
   "2026-11-21|Jonas Vanicek",
   "2026-11-22|Brock Burch",
-  "2026-11-28|Ben Oliverio"
+  "2026-11-28|Ben Oliverio",
+  "2026-12-03|Chase Harrington"
  ],
  "disc:whl:rows": [
   {
@@ -2874,6 +2875,14 @@
   "flipped": false
  },
  "whl:1023400:home": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023401:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023401:home": {
   "done": true,
   "flipped": false
  }
