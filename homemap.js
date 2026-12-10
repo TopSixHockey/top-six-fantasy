@@ -831,17 +831,37 @@
         return { t0: (g.start || 0) * 1000, s: s, a: side(false), h: side(true) };
       });
     }
+    /* World Juniors 2027 (Edmonton & Red Deer): schedule in Eastern Time (IIHF, Sept 22, 2026); playoff matchups are filled in once they're set */
+    var WJ_T = { CAN: ["wjc_canada", "Canada"], CZE: ["wjc_czechia", "Czechia"], FIN: ["wjc_finland", "Finland"], GER: ["wjc_germany", "Germany"], LAT: ["wjc_latvia", "Latvia"], SVK: ["wjc_slovakia", "Slovakia"], SWE: ["wjc_sweden", "Sweden"], SUI: ["wjc_switzerland", "Switzerland"], USA: ["wjc_usa", "United States"], NOR: [null, "Norway", "https://flagcdn.com/w80/no.png"] };
+    var WJ_S = [["2026-12-26","14:00","CZE","NOR"],["2026-12-26","16:30","SWE","FIN"],["2026-12-26","19:00","CAN","SUI"],["2026-12-26","21:30","USA","GER"],["2026-12-27","14:00","LAT","CZE"],["2026-12-27","16:30","SVK","SWE"],["2026-12-27","19:00","SUI","NOR"],["2026-12-27","21:30","GER","FIN"],["2026-12-28","16:30","SVK","USA"],["2026-12-28","19:00","CAN","LAT"],["2026-12-29","14:00","SUI","CZE"],["2026-12-29","16:30","FIN","USA"],["2026-12-29","19:00","NOR","CAN"],["2026-12-29","21:30","SWE","GER"],["2026-12-30","15:00","NOR","LAT"],["2026-12-30","18:30","GER","SVK"],["2026-12-31","14:00","LAT","SUI"],["2026-12-31","16:30","FIN","SVK"],["2026-12-31","19:00","CZE","CAN"],["2026-12-31","21:30","USA","SWE"],["2027-01-02","14:00","","","Quarterfinal 1"],["2027-01-02","16:30","","","Quarterfinal 2"],["2027-01-02","19:00","","","Quarterfinal 3"],["2027-01-02","21:30","","","Quarterfinal 4"],["2027-01-04","17:30","","","Semifinal 1"],["2027-01-04","21:30","","","Semifinal 2"],["2027-01-05","17:30","","","Bronze medal game"],["2027-01-05","21:30","","","Gold medal game"]];
+    function wjSide(c, rnd) {
+      var t = WJ_T[c]; if (!t) return { k: null, n: rnd || "TBD", logo: null, g: 0 };
+      var src = t[2] || null; if (!src && typeof WJC_FLAG !== "undefined" && WJC_FLAG[t[0]]) { var fm = String(WJC_FLAG[t[0]]).match(/src="([^"]+)"/); if (fm) src = fm[1]; }
+      return { k: t[0], n: t[1], logo: src, g: 0 };
+    }
+    function wjGames(day) {
+      return WJ_S.filter(function (x) { return x[0] === day; }).map(function (x) {
+        var t0 = Date.parse(x[0] + "T" + x[1] + ":00-05:00") || 0;
+        return { t0: t0, s: { c: "P", t: hm(t0) }, a: wjSide(x[2], x[4] ? x[4] : ""), h: wjSide(x[3], x[4] ? "TBD" : "") };
+      });
+    }
+    // today's games; on a day without any, the next day that has games
+    function wjNext(day) {
+      var g = wjGames(day); if (g.length) return [day, g];
+      for (var i = 0; i < WJ_S.length; i++) if (WJ_S[i][0] > day) return [WJ_S[i][0], wjGames(WJ_S[i][0])];
+      return [day, []];
+    }
     function teamHtml(t, o, fin) {
       var src = (t.k && window.tsLG && window.tsLG[t.k]) || t.logo, cls = fin ? (t.g > o.g ? " w" : " l") : "";
       return '<div class="lvt' + cls + '"' + (t.k ? ' data-k="' + esc(t.k) + '"' : "") + ">" + (src ? '<img alt="" src="' + esc(src) + '">' : '<span class="ini">' + esc(String(t.n).replace(/[^A-Z]/g, "").slice(0, 3)) + "</span>") +
         '<span class="n">' + esc(t.n) + "</span>" + (fin || cls !== "" || o.__live ? "<b>" + t.g + "</b>" : "") + "</div>";
     }
-    function paint(day, games) {
+    function paint(day, games, lab) {
       games.sort(function (a, b) { return (a.s.c === "L" ? 0 : 1) - (b.s.c === "L" ? 0 : 1) || a.t0 - b.t0; });
       var live = games.some(function (g) { return g.s.c === "L"; });
       // "Today's games" from the 10 am switch-over until the first puck drop, then "Scores" until 10 am the next day
       var started = games.some(function (g) { return g.s.c !== "P"; });
-      var html = '<div class="lvh"><b>' + (started ? "Scores" : "Today&rsquo;s games") + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
+      var html = '<div class="lvh"><b>' + (lab || (started ? "Scores" : "Today&rsquo;s games")) + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
       html += '<div class="lvl">' + (games.length ? games.map(function (g) {
         var fin = g.s.c === "F", lv = g.s.c === "L", show = fin || lv;
         var A = g.a, H = g.h; A.__live = H.__live = show;
@@ -879,13 +899,13 @@
     async function tick(force) {
       clearTimeout(timer);
       var v = lg.value, my = ++seq, day = sbDay();
-      var code = HT[v], nc = /^NCAA/.test(v);
-      if (!code && !nc) { box.hidden = true; place(); return; }
+      var code = HT[v], nc = /^NCAA/.test(v), wj = v === "WJC";
+      if (!code && !nc && !wj) { box.hidden = true; place(); return; }
       box.hidden = false;
       if (force || v !== cur) { cur = v; box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Loading&hellip;</div>'; }
       if (document.hidden && !force) { timer = setTimeout(tick, 15000); return; }
       var next = 120000;
-      try { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; next = paint(day, games); }
+      try { if (wj) { var wd = wjNext(day); next = paint(wd[0], wd[1], wd[0] === day ? "" : "Next games"); if (next) next = Math.min(next, 600000); } else { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; next = paint(day, games); } }
       catch (e) { if (my !== seq) return; if (!box.querySelector(".lvg")) box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Scores aren&rsquo;t available right now.</div>'; }
       timer = setTimeout(tick, next);
     }
