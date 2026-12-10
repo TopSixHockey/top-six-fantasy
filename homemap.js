@@ -276,7 +276,6 @@
     });
     if (/[?&]look=/.test(location.search)) root.appendChild(looksEl);
     var skip = el("button", { class: "skip", type: "button" }, "Skip the map and go to lineups");
-    root.appendChild(skip);
     var hdr = document.querySelector("header");
     hdr.parentNode.insertBefore(root, hdr.nextSibling);
 
