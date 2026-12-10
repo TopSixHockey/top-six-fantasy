@@ -637,10 +637,10 @@
   var NAV_CSS =
     "html.tsnav main .bar .sels>select{display:none!important}html.tsnav main .bar .sels{align-items:center}#tsTeams{flex:1 0 100%}" +
     ".tsnavw{position:relative;display:inline-flex;margin-right:4px}" +
-    ".tsnavw .lgbtn{display:flex;align-items:center;gap:10px;height:48px;padding:4px 12px 4px 5px;border:1px solid #3a4a5c;border-radius:12px;background:#121a24;color:#e9f1f8;cursor:pointer;font:inherit;font-weight:700;font-size:15px}" +
+    ".tsnavw .lgbtn{display:flex;align-items:center;gap:10px;height:48px;padding:4px 18px 4px 5px;border:1px solid #3a4a5c;border-radius:999px;background:#121a24;color:#e9f1f8;cursor:pointer;font:inherit;font-weight:700;font-size:15px}" +
     ".tsnavw .lgbtn:hover,.tsnavw .lgbtn[aria-expanded=true]{border-color:#6c86a3;background:#17222f}" +
     ".tsnavw .lt{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;overflow:hidden}" +
-    ".tsnavw .lgbtn .lt{width:60px;height:38px}.tsnavw .lt img{max-width:84%;max-height:78%;display:block}.tsnavw .lt b{color:#0b1a2c;font-size:12px;font-weight:900;font-style:italic}" +
+    ".tsnavw .lgbtn .lt{width:64px;height:38px;border-radius:999px}.tsnavw .lt img{max-width:84%;max-height:78%;display:block}.tsnavw .lt b{color:#0b1a2c;font-size:12px;font-weight:900;font-style:italic}" +
     ".tsnavw .cv{width:10px;height:10px;border-right:2px solid #9fb6ca;border-bottom:2px solid #9fb6ca;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}" +
     ".tsnavw .lgbtn[aria-expanded=true] .cv{transform:rotate(225deg) translate(-2px,-2px)}" +
     ".tsnavw .lgdd{position:absolute;top:calc(100% + 8px);left:0;z-index:60;background:#0f1a27;border:1px solid #2c4258;border-radius:14px;padding:12px 12px 4px;box-shadow:0 14px 40px rgba(0,0,0,.65);width:max-content;max-width:min(92vw,520px)}" +
