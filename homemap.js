@@ -654,7 +654,7 @@
     "#tsTeams button{position:relative;width:46px;height:46px;padding:4px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.03);cursor:pointer;opacity:.72;transition:opacity .15s,transform .15s,background .15s}" +
     "#tsTeams button:hover,#tsTeams button:focus-visible{opacity:1;background:rgba(255,255,255,.09);transform:translateY(-2px);outline:none}" +
     "#tsTeams button.on{opacity:1;border-color:rgba(233,241,248,.85);background:rgba(255,255,255,.12);box-shadow:0 0 14px rgba(150,195,255,.35)}" +
-    "#tsTeams button.off{cursor:default}" +
+    "#tsTeams button.off{cursor:default}#tsTeams button.off:hover,#tsTeams button.off:focus-visible{transform:none;opacity:.72;background:rgba(255,255,255,.03)}" +
     "#tsTeams img{width:100%;height:100%;object-fit:contain;display:block}#tsTeams img.flag{height:66%;margin:17% 0;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}" +
     "#tsTeams .ini{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:800;color:#fff;background:#2a3b4e}" +
     "#tsTeams .tt{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(6,14,24,.95);border:1px solid #2c4760;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:600;color:#e9f1f8;pointer-events:none;opacity:0;transition:opacity .12s;z-index:20}" +
