@@ -833,7 +833,9 @@
     function paint(day, games) {
       games.sort(function (a, b) { return (a.s.c === "L" ? 0 : 1) - (b.s.c === "L" ? 0 : 1) || a.t0 - b.t0; });
       var live = games.some(function (g) { return g.s.c === "L"; });
-      var html = '<div class="lvh"><b>' + (live ? "Live scores" : "Scores") + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
+      // "Today's games" from the 10 am switch-over until the first puck drop, then "Scores" until 10 am the next day
+      var started = games.some(function (g) { return g.s.c !== "P"; });
+      var html = '<div class="lvh"><b>' + (started ? "Scores" : "Today&rsquo;s games") + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
       html += '<div class="lvl">' + (games.length ? games.map(function (g) {
         var fin = g.s.c === "F", lv = g.s.c === "L", show = fin || lv;
         var A = g.a, H = g.h; A.__live = H.__live = show;
