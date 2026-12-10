@@ -967,7 +967,7 @@
     var rk = document.querySelector(".rink"); if (!rk || document.getElementById("tsCard")) return;
     var st = el("style", { id: "tsCardCss" }); st.textContent = CARD_CSS; document.head.appendChild(st);
     document.documentElement.classList.add("tscard");
-    try { var cq = location.search; if (/[?&]card=center/.test(cq)) sessionStorage.setItem("tsCardC", "1"); else if (/[?&]card=left/.test(cq)) sessionStorage.removeItem("tsCardC"); if (sessionStorage.getItem("tsCardC")) document.documentElement.classList.add("tscardc");
+    try { var cq = location.search; if (/[?&]card=center/.test(cq)) sessionStorage.removeItem("tsCardC"); else if (/[?&]card=left/.test(cq)) sessionStorage.setItem("tsCardC", "0"); if (sessionStorage.getItem("tsCardC") !== "0") document.documentElement.classList.add("tscardc");
       var vq = /[?&]cardv=(\w+)/.exec(cq); if (vq) { if (/^[1-4]$/.test(vq[1])) sessionStorage.setItem("tsCardV", vq[1]); else sessionStorage.removeItem("tsCardV"); }
       var cv = sessionStorage.getItem("tsCardV") || "2"; if (cv) document.documentElement.classList.add("tscv", "tscv" + cv); } catch (e) {}
     var card = el("div", { id: "tsCard" }); rk.appendChild(card);
