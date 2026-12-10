@@ -891,6 +891,7 @@
     "html.tscard main .bar .gwrap{display:none!important}" +
     "#tsCard{position:absolute;top:12px;left:12px;z-index:5;background:rgba(11,29,58,.96);color:#e9f1f8;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:min(380px,calc(100% - 24px));text-align:left}" +
     "#tsCard .tctop{display:flex;gap:12px;align-items:center}" +
+    "#tsCard .tcrec{font-size:14px;color:#fff;margin:0 0 6px;font-weight:600}#tsCard .tcrec span{color:#a9b8c8;font-weight:400}#tsCard .tcrec b{font-weight:800}" +
     "@media (min-width:601px){#tsCard{transform:scale(1.2);transform-origin:top left}}" +
     "#tsCard .tclogo{width:72px;height:72px;object-fit:contain;flex:0 0 72px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}" +
     "#tsCard .game{font-size:13px;color:#a9b8c8;margin:0 0 4px;text-align:left}#tsCard .game b{color:#fff}" +
@@ -938,12 +939,42 @@
     var st = el("style", { id: "tsCardCss" }); st.textContent = CARD_CSS; document.head.appendChild(st);
     document.documentElement.classList.add("tscard");
     var card = el("div", { id: "tsCard" }); rk.appendChild(card);
+    /* season record + league rank, from the league's standings (HockeyTech leagues only), cached for 10 minutes */
+    var STAND = {}, HTS = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
+    function nrm(s) { return String(s || "").replace(/\u0153/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, ""); }
+    function ordn(n) { var x = ["th", "st", "nd", "rd"], v = n % 100; return n + (x[(v - 20) % 10] || x[v] || x[0]); }
+    function standRows(lgv) {
+      var c = STAND[lgv], code = HTS[lgv]; if (!code || typeof window.scJsonp !== "function") return null;
+      if (!c || (!c.p && Date.now() - c.t > 600000)) {
+        STAND[lgv] = { t: c ? c.t : 0, rows: c ? c.rows : null, p: 1 };
+        window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=statviewfeed&view=teams&groupTeamsBy=league&context=overall&site_id=0&special=false&key=" + code[1] + "&client_code=" + code[0] + "&lang=en").then(function (d) {
+          var rows = [];
+          (((d && d[0]) || d || {}).sections || []).forEach(function (sec) { (sec.data || []).forEach(function (r) { if (r && r.row && r.row.name) rows.push(r.row); }); });
+          STAND[lgv] = { t: Date.now(), rows: rows.length ? rows : null }; sync();
+        }).catch(function () { STAND[lgv] = { t: Date.now(), rows: null }; });
+      }
+      return c ? c.rows : null;
+    }
+    function recHtml() {
+      var lgS = document.getElementById("league"), tmS = document.getElementById("team"); if (!lgS || !tmS || !HTS[lgS.value]) return "";
+      var o = tmS.options[tmS.selectedIndex]; if (!o) return "";
+      var rows = standRows(lgS.value); if (!rows) return "";
+      var me = nrm(o.textContent), hit = null;
+      rows.forEach(function (r) { var n = nrm(String(r.name).replace(/^(.*),\s*(.*)$/, "$1 $2")); if (!hit && (n === me || (n.length > 4 && me.length > 4 && (n.indexOf(me) >= 0 || me.indexOf(n) >= 0)))) hit = r; });
+      if (!hit) {   // fall back to the nickname (e.g. "Sault Ste. Marie Greyhounds" vs "Soo Greyhounds"); the NTDP teams share one row
+        var last = nrm(String(o.textContent).split(/\s+/).pop()), ntdp = /ntdp/.test(me);
+        var cand = rows.filter(function (r) { var w = String(r.name).split(/[\s,]+/); return ntdp ? /ntdp/.test(nrm(r.name)) : nrm(w[w.length - 1]) === last; });
+        if (cand.length === 1) hit = cand[0]; else return "";
+      }
+      var rec = (+hit.wins || 0) + "-" + (+hit.losses || 0) + "-" + ((+hit.ot_losses || 0) + (+hit.shootout_losses || 0)), rank = +hit.rank || +hit.overall_rank || 0;
+      return '<div class="tcrec"><span>Season record:</span> <b>' + rec + "</b>" + (rank ? " (" + ordn(rank) + " in " + esc(lgS.value) + ")" : "") + "</div>";
+    }
     function sync() {
       var lg = document.getElementById("teamLogo"), g = document.getElementById("game"), s = document.getElementById("score"), rb = document.getElementById("rankBadge");
       var tabs = [].slice.call(rk.children).filter(function (e) { return e.tagName === "BUTTON" && /Tab$/.test(e.id); });
       var src = lg && lg.getAttribute("src");
       var html = '<div class="tctop">' + (src ? '<img class="tclogo" alt="' + esc(lg.getAttribute("alt") || "") + '" src="' + src + '">' : "") +
-        '<div class="tctxt">' + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
+        '<div class="tctxt">' + recHtml() + (g && g.textContent.trim() ? '<div class="game">' + g.innerHTML + "</div>" : "") + (s && s.textContent.trim() ? '<div class="score">' + s.innerHTML + "</div>" : "") + "</div></div>";
       // buttons (Alumni in the NCAA / Future Commitments) and, to their right, the CHL Top 10 / USCHO Top 20 badge
       var rank = rb && rb.style.display !== "none" && rb.innerHTML ? '<div class="tcrank">' + rb.innerHTML + "</div>" : "";
       if (tabs.length || rank) html += '<div class="tcbtns">' + tabs.map(function (b) { return '<button type="button" data-id="' + esc(b.id) + '">' + esc(b.textContent) + "</button>"; }).join("") + rank + "</div>";
