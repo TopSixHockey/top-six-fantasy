@@ -74,7 +74,7 @@
     { id: "NCAA_CCHA", name: "CCHA", col: "#2fbf71", at: [47.6, -90.2], foot: ["SD", "MN", "OH", "MI"] },
     { id: "NCAA_ECAC", name: "ECAC", col: "#e8424a", at: [43.6, -76.2], foot: ["RI", "NY", "NH", "MA", "NJ", "CT"] },
     { id: "NCAA_HE", name: "Hockey East", col: "#36c5d9", at: [45.6, -69.6], foot: ["MA", "ME", "NH", "RI", "VT", "CT"] },
-    { id: "NCAA_AHA", name: "Atlantic Hockey", col: "#ff8a3d", at: [39.9, -78.2], foot: ["CO", "NY", "MA", "PA", "CT"] },
+    { id: "NCAA_AHA", name: "AHA", col: "#ff8a3d", at: [39.9, -78.2], foot: ["CO", "NY", "MA", "PA", "CT"] },
     { id: "NCAA_IND", name: "Independent", col: "#d6d9de", at: [37.6, -92.6], foot: ["AK", "MO", "NY", "MA"] }
   ];
   function lgOf(k) { var g = T[k][2]; return /^NCAA/.test(g) ? "NCAA" : g; }
