@@ -3,7 +3,7 @@
 
 1. Conference standings: rank in the conference and overall record (W-L-T), read from College Hockey News'
    public standings page (https://www.collegehockeynews.com/reports/standings.php).
-2. Each team's most recent final score: from the same NCAA.com scoreboard data ncaa_live.py reads, looking back two weeks,
+2. Each team's most recent final scores (newest first, up to six): from the same NCAA.com scoreboard data ncaa_live.py reads, looking back two weeks,
    so a "Last game" from a few days ago still gets its score.
 
 Run every few hours by .github/workflows/ncaa-extra.yml, which pushes the file to the separate "ncaa-extra" branch
@@ -108,10 +108,11 @@ def last_games(now):
                     continue
                 g = {"date": date, "start": c.get("startTimeEpoch") or 0, "name": t.get("nameShort"), "home": bool(t.get("isHome")),
                      "opp": o.get("nameShort"), "us": int(t["score"]), "them": int(o["score"]), "period": c.get("currentPeriod") or ""}
-                prev = last.get(key)
-                if not prev or (g["date"], g["start"]) > (prev["date"], prev["start"]):
-                    last[key] = g
-    return last if ok else None
+                last.setdefault(key, []).append(g)
+    if not ok:
+        return None
+    # newest first, a few per team: the page matches the game by date, and the saved lineup can be a game or two behind
+    return {k: sorted(v, key=lambda g: (g["date"], g["start"]), reverse=True)[:6] for k, v in last.items()}
 
 
 def main():
