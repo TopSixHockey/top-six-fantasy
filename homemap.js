@@ -635,7 +635,7 @@
 
   /* ---------- logo navigation for the lineup page ---------- */
   var NAV_CSS =
-    "html.tsnav main .bar .sels>select{display:none!important}html.tsnav main .bar .sels{align-items:center}#tsTeams{flex:1 0 100%}" +
+    "html.tsnav main .bar .sels>select{display:none!important}html.tsnav main .bar .sels{align-items:center;justify-content:center;flex:1 0 100%;width:100%!important;max-width:none!important}html.tsnav main .bar{justify-content:center}html.tsnav main .bar .gwrap{flex:1 0 100%!important;width:100%!important;max-width:none!important;margin-left:0!important;text-align:center!important}#tsTeams{flex:1 0 100%}" +
     ".tsnavw{position:relative;display:inline-flex;margin-right:4px}" +
     ".tsnavw .lgbtn{display:flex;align-items:center;gap:10px;height:48px;padding:4px 18px 4px 5px;border:1px solid #3a4a5c;border-radius:999px;background:#121a24;color:#e9f1f8;cursor:pointer;font:inherit;font-weight:700;font-size:15px}" +
     ".tsnavw .lgbtn:hover,.tsnavw .lgbtn[aria-expanded=true]{border-color:#6c86a3;background:#17222f}" +
@@ -646,7 +646,7 @@
     ".tsnavw .lgdd{position:absolute;top:calc(100% + 8px);left:0;z-index:60;background:#0f1a27;border:1px solid #2c4258;border-radius:14px;padding:12px 12px 4px;box-shadow:0 14px 40px rgba(0,0,0,.65);width:max-content;max-width:min(92vw,520px)}" +
     ".tsnavw .lgdd[hidden]{display:none}" +
     ".tsnavw .lgdd h5{margin:2px 4px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa6ba}" +
-    ".tsnavw .lgdd .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;justify-content:flex-start!important}#tsTeams{justify-content:flex-start!important}" +
+    ".tsnavw .lgdd .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;justify-content:flex-start!important}#tsTeams{justify-content:center!important}" +
     ".tsnavw .lgdd button{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:#cfe0ee;font:inherit;font-size:12px;font-weight:600;cursor:pointer}" +
     ".tsnavw .lgdd button:hover,.tsnavw .lgdd button.on{background:#17283a;border-color:#2f4a64}" +
     ".tsnavw .lgdd .lt{width:68px;height:42px}" +
