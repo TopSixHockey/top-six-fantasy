@@ -757,6 +757,8 @@
     // wide screens: logos in a 5-wide grid on the left, the scoreboard takes the rest and lays games out in columns
     "@media (min-width:901px){#tsRow #tsTeams{flex:0 0 auto;display:grid!important;grid-template-columns:repeat(var(--tc,10),46px);gap:6px}" +
     "#tsLive .lvl{display:grid;grid-auto-flow:column;grid-auto-columns:270px;overflow-x:auto;overflow-y:hidden}" +
+    // only as wide as its games, kept on the right; once the games outgrow the space it stops at the logos and scrolls
+    "#tsLive{flex:0 1 auto;margin-left:auto;min-width:300px}" +
     "#tsLive .lvg,#tsLive .lvg:last-child{border-bottom:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06)}#tsLive .lve{grid-column:1/-1}}" +
     "#tsLive .lvt{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#cfdbe6;grid-column:1}" +
     "#tsLive .lvt img,#tsLive .lvt .ini{width:22px;height:22px;flex:0 0 22px;object-fit:contain}#tsLive .lvt .ini{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#2a3b4e;font-size:8px;font-weight:800;color:#fff}" +
