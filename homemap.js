@@ -628,10 +628,92 @@
     var b = el("button", { type: "button", id: "mapBtn" }, "&#127757; Map");
     var sh = bar.querySelector("button"); if (sh) b.className = sh.className;
     b.style.cssText = "margin-left:8px";
-    bar.appendChild(b);
+    var sw = bar.querySelector(".shwrap"); if (sw && sw.parentNode) sw.parentNode.insertBefore(b, sw.nextSibling); else bar.appendChild(b);
     b.addEventListener("click", function () { try { history.pushState({ tsMap: 1 }, "", "/"); } catch (e) {} show(); window.scrollTo(0, 0); });
   }
   function isHome(q) { return location.pathname === "/" && !/[?&]team=/.test(q) && !/lineups/.test(q); }
+
+  /* ---------- logo navigation for the lineup page ---------- */
+  var NAV_CSS =
+    "html.tsnav main .bar .sels>select{display:none!important}html.tsnav main .bar .sels{align-items:center}#tsTeams{flex:1 0 100%}" +
+    "#tsNav{position:relative;display:inline-flex;margin-right:4px}" +
+    "#tsNav .lgbtn{display:flex;align-items:center;gap:10px;height:48px;padding:4px 12px 4px 5px;border:1px solid #3a4a5c;border-radius:12px;background:#121a24;color:#e9f1f8;cursor:pointer;font:inherit;font-weight:700;font-size:15px}" +
+    "#tsNav .lgbtn:hover,#tsNav .lgbtn[aria-expanded=true]{border-color:#6c86a3;background:#17222f}" +
+    "#tsNav .lt{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;overflow:hidden}" +
+    "#tsNav .lgbtn .lt{width:60px;height:38px}#tsNav .lt img{max-width:84%;max-height:78%;display:block}#tsNav .lt b{color:#0b1a2c;font-size:12px;font-weight:900;font-style:italic}" +
+    "#tsNav .cv{width:10px;height:10px;border-right:2px solid #9fb6ca;border-bottom:2px solid #9fb6ca;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}" +
+    "#tsNav .lgbtn[aria-expanded=true] .cv{transform:rotate(225deg) translate(-2px,-2px)}" +
+    "#tsNav .lgdd{position:absolute;top:calc(100% + 8px);left:0;z-index:60;background:#0f1a27;border:1px solid #2c4258;border-radius:14px;padding:12px 12px 4px;box-shadow:0 14px 40px rgba(0,0,0,.65);width:max-content;max-width:min(92vw,520px)}" +
+    "#tsNav .lgdd[hidden]{display:none}" +
+    "#tsNav .lgdd h5{margin:2px 4px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa6ba}" +
+    "#tsNav .lgdd .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;justify-content:flex-start!important}#tsTeams{justify-content:flex-start!important}" +
+    "#tsNav .lgdd button{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:#cfe0ee;font:inherit;font-size:12px;font-weight:600;cursor:pointer}" +
+    "#tsNav .lgdd button:hover,#tsNav .lgdd button.on{background:#17283a;border-color:#2f4a64}" +
+    "#tsNav .lgdd .lt{width:68px;height:42px}" +
+    "#tsTeams{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}" +
+    "#tsTeams button{position:relative;width:46px;height:46px;padding:4px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.03);cursor:pointer;opacity:.72;transition:opacity .15s,transform .15s,background .15s}" +
+    "#tsTeams button:hover,#tsTeams button:focus-visible{opacity:1;background:rgba(255,255,255,.09);transform:translateY(-2px);outline:none}" +
+    "#tsTeams button.on{opacity:1;border-color:rgba(233,241,248,.85);background:rgba(255,255,255,.12);box-shadow:0 0 14px rgba(150,195,255,.35)}" +
+    "#tsTeams button.off{filter:grayscale(1);opacity:.28;cursor:default;transform:none}" +
+    "#tsTeams img{width:100%;height:100%;object-fit:contain;display:block}" +
+    "#tsTeams .ini{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:800;color:#fff;background:#2a3b4e}" +
+    "#tsTeams .tt{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(6,14,24,.95);border:1px solid #2c4760;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:600;color:#e9f1f8;pointer-events:none;opacity:0;transition:opacity .12s;z-index:20}" +
+    "#tsTeams button:hover .tt,#tsTeams button:focus-visible .tt{opacity:1}" +
+    "@media (max-width:600px){#tsTeams button{width:40px;height:40px}#tsNav .lgdd button{width:76px}}";
+  var NAV_LOGO = { OHL: "OHL", WHL: "WHL", QMJHL: "QMJHL", USHL: "USHL", NCAA: "NCAA_B", NCAA_NCHC: "NCAA_NCHC", NCAA_HE: "NCAA_HE", NCAA_ECAC: "NCAA_ECAC", NCAA_CCHA: "NCAA_CCHA", NCAA_AHA: "NCAA_AHA" };
+  function navLabel(o) { return String(o.t || o.v).replace(/^NCAA - /, ""); }
+  function navTile(v, label) {
+    var src = NAV_LOGO[v] && LOGO[NAV_LOGO[v]];
+    return '<span class="lt">' + (src ? '<img alt="" src="' + src + '">' : "<b>" + esc(v === "NCAA_IND" ? "IND" : v === "WJC" ? "WJC" : label) + "</b>") + "</span>";
+  }
+  function navInit() {
+    var bar = document.querySelector("main .bar"), cat = document.getElementById("cat"), lg = document.getElementById("league"), tm = document.getElementById("team");
+    if (!bar || !cat || !lg || !tm || document.getElementById("tsNav") || typeof LOPTS === "undefined") return;
+    var st = el("style", { id: "tsNavCss" }); st.textContent = NAV_CSS; document.head.appendChild(st);
+    document.documentElement.classList.add("tsnav");
+    var nav = el("div", { id: "tsNav" });
+    var btn = el("button", { type: "button", class: "lgbtn", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": "Change league" });
+    var dd = el("div", { class: "lgdd", hidden: "" });
+    nav.appendChild(btn); nav.appendChild(dd);
+    var sels = bar.querySelector(".sels") || bar; sels.insertBefore(nav, sels.firstChild);
+    var strip = el("div", { id: "tsTeams", role: "list", "aria-label": "Teams" });
+    var gw = bar.querySelector(".gwrap"); if (gw) bar.insertBefore(strip, gw); else bar.parentNode.insertBefore(strip, bar.nextSibling);
+    var opts = LOPTS.filter(function (o) { return !o.d && o.v !== "NCAA_IP"; });
+    var groups = [["Leagues", opts.filter(function (o) { return !/^NCAA|^WJC/.test(o.v); })], ["NCAA conferences", opts.filter(function (o) { return /^NCAA/.test(o.v); })], ["Tournaments", opts.filter(function (o) { return /^WJC/.test(o.v); })]];
+    function open(on) { dd.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); open(dd.hidden); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+    function render() {
+      var cur = lg.value, curO = opts.filter(function (o) { return o.v === cur; })[0] || { v: cur, t: cur };
+      btn.innerHTML = navTile(cur, navLabel(curO)) + "<span>" + esc(navLabel(curO)) + '</span><span class="cv"></span>';
+      dd.innerHTML = groups.filter(function (g) { return g[1].length; }).map(function (g) {
+        return "<h5>" + g[0] + '</h5><div class="row">' + g[1].map(function (o) {
+          return '<button type="button" data-v="' + esc(o.v) + '"' + (o.v === cur ? ' class="on"' : "") + ">" + navTile(o.v, navLabel(o)) + "<span>" + esc(navLabel(o)) + "</span></button>";
+        }).join("") + "</div>";
+      }).join("");
+      [].forEach.call(dd.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { open(false); pickLeague(b.getAttribute("data-v")); }); });
+      var teams = [].slice.call(tm.options).map(function (o) { return { k: o.value, n: o.textContent, off: o.disabled }; })
+        .sort(function (a, b) { return a.n.localeCompare(b.n); });
+      strip.innerHTML = teams.map(function (t) {
+        var src = window.tsLG && window.tsLG[t.k];
+        return '<button type="button" role="listitem" data-k="' + esc(t.k) + '" class="' + (t.k === tm.value ? "on" : "") + (t.off ? " off" : "") + '" aria-label="' + esc(t.n) + (t.off ? " (coming soon)" : "") + '"' + (t.k === tm.value ? ' aria-current="true"' : "") + ">" +
+          (src ? '<img alt="" src="' + src + '">' : '<span class="ini">' + esc(t.n.replace(/[^A-Z]/g, "").slice(0, 3)) + "</span>") + '<span class="tt">' + esc(t.n) + (t.off ? " &middot; coming soon" : "") + "</span></button>";
+      }).join("");
+      [].forEach.call(strip.querySelectorAll("button"), function (b) {
+        if (b.classList.contains("off")) return;
+        b.addEventListener("click", function () { var k = b.getAttribute("data-k"); if (k === tm.value) return; tm.value = k; fire(tm); try { history.replaceState(history.state, "", "/?team=" + k); } catch (e) {} });
+      });
+    }
+    function pickLeague(v) {
+      if (v === lg.value) return;
+      try { cat.value = typeof catOf === "function" ? catOf(v) : v; fire(cat); lg.value = v; fire(lg); } catch (e) {}
+      try { history.replaceState(history.state, "", "/?team=" + tm.value); } catch (e) {}
+      render();
+    }
+    [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(render, 0); }); });
+    render();
+  }
 
   function init() {
     document.documentElement.classList.add("wideprev"); /* full-width arena photo behind lineups */
@@ -640,7 +722,7 @@
       fetch("/homemap-logos.json?v=1").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       M = res[0]; P = M.proj; LOGO = res[1] || {};
-      build(); addMapBtn();
+      build(); addMapBtn(); navInit();
       if (isHome(location.search)) show(); else root.style.display = "none";
       var rt = 0;
       window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (root.style.display === "none") return; measure(); var lv = state.lv; if (lv === 0) showTop(0); else if (lv === 1) pick(state.lg); else pickConf(state.cf); }, 150); });
