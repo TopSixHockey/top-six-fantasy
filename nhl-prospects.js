@@ -1,5 +1,5 @@
 /* NHL Prospects page (topsixhockey.ca/?nhl or ?nhl=DET): every NHL team's prospects in the OHL, WHL, QMJHL, USHL and NCAA, by current NHL rights.
-   NP: team -> [[site team key, jersey #, first, last, signed (1) / unsigned draft pick (0), draft year, round, overall pick]]. Rights from each club's reserve list (signed non-roster players and unsigned draft picks).
+   NP: team -> [[site team key, jersey #, first, last, signed (1) / unsigned draft pick (0), draft year, round, overall pick (0, 0, 0 = undrafted)]]. Rights from each club's reserve list (signed non-roster players and unsigned draft picks).
    LOGO: official NHL team logos (dark-background versions, SVG). */
 (function () {
   if (!window.L || !window.PL) return;
@@ -494,17 +494,17 @@
     (NP[a] || []).forEach(function (p) {
       var k = p[0], n = num(k, p[1], p[2], p[3]); if (n === null || !C[k]) return;
       var d = PL[k] && PL[k][n];
-      if (d && !/^\d{4} \u00b7 Round/.test(d.nhl || "")) d.nhl = p[5] + " \u00b7 Round " + p[6] + ", #" + p[7] + " \u00b7 " + NM[a];   /* fill in draft info the roster data doesn't have yet */
+      if (d && p[7] && !/^\d{4} \u00b7 Round/.test(d.nhl || "")) d.nhl = p[5] + " \u00b7 Round " + p[6] + ", #" + p[7] + " \u00b7 " + NM[a];   /* fill in draft info the roster data doesn't have yet */
       list.push({ k: k, n: n, f: p[2], l: p[3], s: p[4], y: p[5], ov: p[7], pos: (d && d.pos) || "" });
     });
     /* ordered by overall draft pick (earlier draft year first on a tie) */
-    list.sort(function (x, y) { return x.ov - y.ov || x.y - y.y || x.l.localeCompare(y.l); });
+    list.sort(function (x, y) { return (x.ov || 9999) - (y.ov || 9999) || (x.y || 0) - (y.y || 0) || x.l.localeCompare(y.l); });
     var tot = list.length;
     var html = '<div class="np-hd"><img src="' + src(a) + '" alt=""><span class="t">' + esc(NM[a]) + '</span></div>';
     if (!tot) html += '<div class="np-none">No prospects in these leagues right now.</div>';
     else html += '<div class="npg">' + list.map(function (p) {
       var hv = PL[p.k] && PL[p.k][p.n], c = C[p.k];
-      return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p.n + '" data-nm="' + esc(p.f + " " + p.l) + '" data-k="' + p.k + '"' : "") + ">" + jersey(p.n, c, p.l) + '<div class="nm">' + esc(p.f + " " + p.l) + '</div><div class="fcm">' + (p.pos ? esc(p.pos) + " &middot; " : "") + injEsc(c[0]) + " (" + leagueOf(p.k) + ')</div><div class="npr' + (p.s ? " sg" : "") + '">#' + p.ov + " overall (" + p.y + ") &middot; " + (p.s ? "Signed" : "Unsigned") + "</div></div>";
+      return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p.n + '" data-nm="' + esc(p.f + " " + p.l) + '" data-k="' + p.k + '"' : "") + ">" + jersey(p.n, c, p.l) + '<div class="nm">' + esc(p.f + " " + p.l) + '</div><div class="fcm">' + (p.pos ? esc(p.pos) + " &middot; " : "") + injEsc(c[0]) + " (" + leagueOf(p.k) + ')</div><div class="npr' + (p.s ? " sg" : "") + '">' + (p.ov ? "#" + p.ov + " overall (" + p.y + ")" : "Undrafted") + " &middot; " + (p.s ? "Signed" : "Unsigned") + "</div></div>";
     }).join("") + "</div>";
     out.innerHTML = html;
     if (scroll) { var hd = out.querySelector(".np-hd"); if (hd) window.scrollTo({ top: hd.getBoundingClientRect().top + window.pageYOffset - 12, behavior: "smooth" }); }
