@@ -125,6 +125,7 @@
   /* ---------- CSS ---------- */
   var CSS =
     "html.maphome main,html.maphome #contactUs{display:none!important}" +
+    "html.maphome header .wrap.brand{max-width:none;padding-left:24px;padding-right:24px}@media (max-width:760px){html.maphome header .wrap.brand{padding-left:12px;padding-right:12px}}" +
     "#tsMap{position:relative;max-width:none;margin:0 0 22px;padding:0;color:#e9f1f8;font-family:inherit}" +
     "#tsMap .mbox{position:relative;border-radius:0;overflow:hidden;border:0;border-bottom:1px solid #1d3349;background:#061226;height:calc(100vh - var(--hdrH,140px));min-height:540px;max-height:1100px}" +
     "#tsMap.stars .mbox{background:#02060d var(--stars) repeat}" +
