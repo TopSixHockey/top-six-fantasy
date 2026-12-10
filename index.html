@@ -1171,6 +1171,20 @@ var L = {
   D: [[[13,"Abe","Barnett"],[26,"Jet","Kwajah"]],[[71,"David","Buchman"],[53,"Cullen","McCrate"]],[[22,"Noah","Lapointe"],[2,"George","Komadoski"]]],
   G: [[29,"Vilmer","Salen Forsberg"],[30,"Chase","Petrova"]],
   S: [[7,"Nathan","Hauad"],[9,"Sam","Roberts"],[10,"Jason","Musa"],[37,"Heath","Bogart"]]
+ },
+ wjc_canada: {
+  game: "", updated: "Dec 10, 2026",
+  note: "Canada’s 22-player roster for the 2027 World Junior Championship, as announced by Hockey Canada. Players are listed in order of jersey number, not as line combinations.",
+  F: [
+   [[7,"Jack","Nesbitt"],[8,"Braeden","Cootes"],[11,"Tynan","Lawrence"]],
+   [[12,"Beckett","Hamilton"],[14,"Mathis","Preston"],[16,"Tommy","Lafrenière"]],
+   [[17,"Cole","Reschny"],[18,"Caleb","Desnoyers"],[19,"Maddox","Schultz"]],
+   [[21,"Dima","Zhilkin"],[26,"Maddox","Dagenais"],[27,"Caleb","Malhotra"]],
+   [[28,"Brady","Martin"]]
+  ],
+  D: [[[4,"Carson","Carels"],[5,"Ryan","Lin"]],[[6,"Daxon","Rudolph"],[9,"Landon","DuPont"]],[[10,"Cameron","Reid"],[20,"Keaton","Verhoeff"]],[[24,"Brek","Liske"]]],
+  G: [[1,"Jack","Ivankovic"],[31,"William","Lacelle"]],
+  S: null
  }
 };
 var SPEC = {
@@ -2558,7 +2572,7 @@ function render(k) {
     document.getElementById("game").innerHTML = String(d.game).replace(/^Tonight:/, "Today:");
 scStart(k, d);
     document.getElementById("note").textContent = d.note + " Updated " + d.updated + ".";
-    out.innerHTML = section("Forwards", ["LW", "C", "RW"], d.F, c) + section("Defence", ["LD", "RD"], d.D, c) + goalieSec(d.G, c) + scratches(d.S, c);
+    out.innerHTML = section("Forwards", ["LW", "C", "RW"], d.F, c) + section("Defence", ["LD", "RD"], d.D, c) + goalieSec(d.G, c) + (d.S === null ? "" : scratches(d.S, c));
   } else {
     document.getElementById("game").textContent = "";
 scStop();
