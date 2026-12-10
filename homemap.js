@@ -993,6 +993,16 @@
       // centred preview: as wide as the "Forwards" bar (the card is drawn 20% larger on desktop, so divide that back out)
       var sec = document.documentElement.classList.contains("tscardc") && document.querySelector("#out .sec");
       card.style.width = sec ? Math.round(sec.getBoundingClientRect().width / (window.matchMedia && matchMedia("(min-width:601px)").matches ? 1.2 : 1)) + "px" : "";
+      // centred preview: push the lineup down so the gap under the card equals the gap above it
+      var out = document.getElementById("out");
+      if (out) {
+        var want = "";
+        if (sec && card.offsetHeight) {
+          var cr = card.getBoundingClientRect(), gap = cr.top - rk.getBoundingClientRect().top, cur = parseFloat(out.style.marginTop) || 0;
+          want = Math.round(cr.bottom + gap - sec.getBoundingClientRect().top + cur) + "px";
+        }
+        if (out.style.marginTop !== want) out.style.marginTop = want;
+      }
     }
     window.addEventListener("resize", place);
     var tmr = 0, mo = new MutationObserver(function (ms) {
