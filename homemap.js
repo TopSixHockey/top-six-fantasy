@@ -93,14 +93,14 @@
   var CSS =
     "html.maphome main,html.maphome #contactUs{display:none!important}" +
     "#tsMap{position:relative;max-width:1200px;margin:14px auto 22px;padding:0 12px;color:#e9f1f8;font-family:inherit}" +
-    "#tsMap .mbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid #22364b;background:radial-gradient(ellipse at 50% 40%,#13263b 0%,#0a1624 60%,#060e18 100%);height:min(72vh,720px);min-height:420px;box-shadow:0 10px 40px rgba(0,0,0,.45)}" +
-    "#tsMap svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}" +
-    "#tsMap .grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(120,170,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,220,.06) 1px,transparent 1px);background-size:48px 48px;mix-blend-mode:screen}" +
-    "#tsMap .r{fill:#1f3349;stroke:#0b1725;stroke-width:1.1;vector-effect:non-scaling-stroke;transition:fill .25s,opacity .25s}" +
+    "#tsMap .mbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid #22364b;background:#061226;height:min(72vh,720px);min-height:420px;box-shadow:0 10px 40px rgba(0,0,0,.45)}" +
+    "#tsMap svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}#tsMap .mbox::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 110% 55% at 50% -18%,rgba(90,175,255,.34),rgba(40,110,200,.12) 45%,transparent 70%);box-shadow:inset 0 0 90px rgba(0,0,0,.6)}#tsMap .ov,#tsMap svg.lines{z-index:2}" +
+    "#tsMap .grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(120,170,220,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,220,.03) 1px,transparent 1px);background-size:48px 48px;mix-blend-mode:screen}" +
+    "#tsMap .r{fill:rgba(0,0,0,0);stroke:rgba(140,195,240,.16);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .25s,opacity .25s}" +
     "#tsMap .r.mine{cursor:pointer}" +
-    "#tsMap .r.on{fill:var(--hc);opacity:.92}" +
-    "#tsMap .r.soft{fill:#2a4462}" +
-    "#tsMap .ctx{fill:#15253a}" +
+    "#tsMap .r.on{fill:var(--hc);fill-opacity:.3;stroke:var(--hc);stroke-opacity:.9;stroke-width:1.6}" +
+    "#tsMap .r.soft{fill:rgba(140,190,255,.06);stroke:rgba(160,210,255,.35)}#tsMap .r.dim{fill:rgba(2,8,18,.5)}" +
+    "#tsMap .ctx{fill:none}" +
     "#tsMap .ov{position:absolute;inset:0;pointer-events:none}" +
     "#tsMap .lab{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;background:none;border:0;padding:6px 10px;color:#fff;text-align:center;font:inherit;transition:opacity .3s,transform .2s}" +
     "#tsMap .lab .ring{display:block;width:16px;height:16px;margin:0 auto 4px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(255,255,255,.12),0 0 14px var(--hc);background:radial-gradient(circle,var(--hc) 0 35%,transparent 40%)}" +
@@ -143,7 +143,7 @@
       var p = sel("path", { class: "r", d: M.regions[k], "data-r": k });
       landG.appendChild(p);
     }
-    svg.appendChild(ctx); svg.appendChild(landG);
+    var nimg = sel("image", { href: "/homemap-night.webp?v=1", x: 0, y: 0, width: M.proj.W, height: M.proj.H, preserveAspectRatio: "none" }); svg.appendChild(nimg); svg.appendChild(landG);
     lines = sel("svg", { class: "lines" });
     ov = el("div", { class: "ov" });
     var tip = el("div", { class: "tip" }); ov.appendChild(tip);
@@ -238,7 +238,7 @@
   }
   function soft(list) {
     var ps = landG.children;
-    for (var i = 0; i < ps.length; i++) { ps[i].classList.remove("on"); ps[i].classList.toggle("soft", list.indexOf(ps[i].getAttribute("data-r")) >= 0); }
+    for (var i = 0; i < ps.length; i++) { ps[i].classList.remove("on"); var inl = list.indexOf(ps[i].getAttribute("data-r")) >= 0; ps[i].classList.toggle("soft", inl); ps[i].classList.toggle("dim", list.length > 0 && !inl); }
   }
 
   function clearOv() { [].slice.call(ov.children).forEach(function (c) { if (c !== root._tip) c.remove(); }); lines.innerHTML = ""; root._tip.classList.remove("on"); }
