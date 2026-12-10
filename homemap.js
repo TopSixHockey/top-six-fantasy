@@ -737,7 +737,7 @@
     }
     [cat, lg, tm].forEach(function (s) { s.addEventListener("change", function () { setTimeout(render, 0); }); });
     render();
-    cardInit();
+    cardInit(); hdrInit();
   }
 
   /* ---------- team info card on the arena photo ---------- */
@@ -753,6 +753,36 @@
     "#tsCard .tcbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}" +
     "#tsCard .tcbtns button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:12px;line-height:1;cursor:pointer}#tsCard .tcbtns button:hover{background:rgba(255,255,255,.18)}" +
     "@media (max-width:600px){#tsCard{padding:8px 10px}#tsCard .tctop{gap:9px}#tsCard .tclogo{width:50px;height:50px;flex-basis:50px}#tsCard .game{font-size:11.5px}#tsCard .score{font-size:13px}#tsCard .tcbtns{margin-top:8px}#tsCard .tcbtns button{padding:5px 10px;font-size:11px}}";
+  /* ---------- league / share / map row up in the header (wide desktop) ---------- */
+  function hdrInit() {
+    var sels = document.querySelector("main .bar .sels"), hd = document.querySelector("header"), wrap = hd && hd.querySelector(".wrap.brand");
+    if (!sels || !wrap || document.getElementById("tsHdrCss")) return;
+    var st = el("style", { id: "tsHdrCss" });
+    st.textContent = "header.tshdrOn{position:relative;z-index:40}" +
+      "header .sels.tshdr{position:absolute!important;top:50%;transform:translateY(-50%);margin:0!important;width:auto!important;max-width:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;z-index:41}header .sels.tshdr>select{display:none!important}";
+    document.head.appendChild(st);
+    var home = sels.parentNode, mark = document.createComment("sels"); home.insertBefore(mark, sels);
+    function back() { if (sels.parentNode !== home) { home.insertBefore(sels, mark.nextSibling); } sels.classList.remove("tshdr"); sels.style.left = ""; hd.classList.remove("tshdrOn"); }
+    function fit() {
+      var de = document.documentElement;
+      var ok = !de.classList.contains("maphome") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px)").matches;
+      if (!ok) return back();
+      if (sels.parentNode !== hd) hd.appendChild(sels);
+      sels.classList.add("tshdr"); hd.classList.add("tshdrOn");
+      var hb = hd.getBoundingClientRect(), w = sels.offsetWidth;
+      var txt = wrap.querySelector(":scope>div:not(.hdrR)"), r = wrap.querySelector(".hdrR");
+      var lo = (txt ? txt.getBoundingClientRect().right : hb.left) - hb.left + 24;
+      var hi = (r ? r.getBoundingClientRect().left : hb.right) - hb.left - 24;
+      if (hi - lo < w) return back();
+      var x = Math.min(Math.max(hb.width / 2 - w / 2, lo), hi - w);
+      sels.style.left = Math.round(x) + "px";
+    }
+    window.addEventListener("resize", fit);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { fit(); }); ["tsNav", "tsNav2"].forEach(function (id) { var n = document.getElementById(id); if (n) ro.observe(n); }); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit(); setTimeout(fit, 600);
+  }
+
   function cardInit() {
     var rk = document.querySelector(".rink"); if (!rk || document.getElementById("tsCard")) return;
     var st = el("style", { id: "tsCardCss" }); st.textContent = CARD_CSS; document.head.appendChild(st);
