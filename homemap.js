@@ -453,8 +453,32 @@
       return '<li><button type="button" class="gm" data-k="' + t.k + '">' + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
   }
+  /* ---------- real number of games today (from the league schedules), shown in the panel ---------- */
+  var GT = {}, GT_DAY = "", GT_LAST = null;
+  function gtDay() { var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }
+  function gtN(o, isConf) { if (!o) return null; if (isConf) return GT.__nc ? (GT["c:" + o.id] || 0) : null; return GT[o.id] != null ? GT[o.id] : null; }
+  function gtLoad() {
+    var day = gtDay(); if (GT_DAY === day) return; GT_DAY = day; GT = {};
+    function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
+    var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
+    if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
+      window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=1&key=" + HTK[id][1] + "&client_code=" + HTK[id][0] + "&lang=en&fmt=json").then(function (d) {
+        var list = ((d && (d.SiteKit || d).Scorebar)) || []; GT[id] = list.filter(function (x) { return x.Date === day; }).length; redraw();
+      }).catch(function () {});
+    });
+    fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live/ncaa_live.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var map = window.NCSEO || {}, rev = {}, n = 0; Object.keys(map).forEach(function (k) { rev[map[k]] = k; });
+      (j.games || []).forEach(function (g) {
+        if (g.date !== day) return; n++;
+        var cs = {}; (g.teams || []).forEach(function (t) { var k = rev[t.seo]; if (k && T[k]) cs[T[k][2]] = 1; });
+        Object.keys(cs).forEach(function (c) { GT["c:" + c] = (GT["c:" + c] || 0) + 1; });
+      });
+      GT.NCAA = n; GT.__nc = 1; redraw();
+    }).catch(function () {});
+  }
   function setPanel(o, isConf, canEnter) {
     if (!panel) return;
+    GT_LAST = [o, isConf, canEnter]; gtLoad();
     var html, list;
     if (!o) {
       list = tonightFor(null);
@@ -464,7 +488,7 @@
       list = tonightFor(o, isConf);
       var lg = LOGO[logoKey(o)];
       html = '<div class="pm"><div class="pl">' + (lg ? '<img alt="' + esc(o.name) + '" src="' + lg + '">' : "") + "</div><h3>" + esc(o.name) + '</h3><p class="sub">' + esc(o.full || (isConf ? "NCAA Division I conference" : "")) + "</p>" +
-        '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + list.length + "</b><span>Games Today</span></div></div></div>" +
+        '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + (gtN(o, isConf) != null ? gtN(o, isConf) : list.length) + "</b><span>Games Today</span></div></div></div>" +
         '<div class="pb"><h4>Today&rsquo;s lineups</h4>' + gameList(list) + "</div>" +
         (canEnter ? '<button type="button" class="go">Enter ' + esc(o.name) + " &rarr;</button>" : "");
     }
