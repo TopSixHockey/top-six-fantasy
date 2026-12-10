@@ -753,8 +753,8 @@
     "#tsLive .lvl{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a4a5c transparent}" +
     "#tsLive .lvg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.05)}#tsLive .lvg:last-child{border-bottom:0}" +
     // wide screens: logos in a 5-wide grid on the left, the scoreboard takes the rest and lays games out in columns
-    "@media (min-width:901px){#tsRow #tsTeams{flex:0 0 auto;display:grid!important;grid-template-columns:repeat(5,46px);gap:6px}" +
-    "#tsLive .lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-content:start}" +
+    "@media (min-width:901px){#tsRow #tsTeams{flex:0 0 auto;display:grid!important;grid-template-columns:repeat(var(--tc,10),46px);gap:6px}" +
+    "#tsLive .lvl{display:grid;grid-auto-flow:column;grid-auto-columns:270px;overflow-x:auto;overflow-y:hidden}" +
     "#tsLive .lvg,#tsLive .lvg:last-child{border-bottom:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06)}#tsLive .lve{grid-column:1/-1}}" +
     "#tsLive .lvt{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#cfdbe6;grid-column:1}" +
     "#tsLive .lvt img,#tsLive .lvt .ini{width:22px;height:22px;flex:0 0 22px;object-fit:contain}#tsLive .lvt .ini{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#2a3b4e;font-size:8px;font-weight:800;color:#fff}" +
@@ -859,7 +859,10 @@
       place();
       var l = box.querySelector(".lvl"); if (!l) return;
       var wide = window.matchMedia && matchMedia("(min-width:901px)").matches;
-      l.style.maxHeight = (wide ? Math.max(strip.offsetHeight, 240) - 38 : 260) + "px";
+      // wide: logos in two rows; the games sit in one row that scrolls sideways when there are more than fit
+      strip.style.setProperty("--tc", Math.max(1, Math.ceil(strip.children.length / 2)));
+      l.style.maxHeight = wide ? "" : "260px";
+      if (!l.__wh) { l.__wh = 1; l.addEventListener("wheel", function (e) { if (l.scrollWidth > l.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { l.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); }
     }
     async function tick(force) {
       clearTimeout(timer);
