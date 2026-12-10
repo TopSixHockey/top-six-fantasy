@@ -670,6 +670,8 @@
     var bar = document.querySelector("main .bar"), cat = document.getElementById("cat"), lg = document.getElementById("league"), tm = document.getElementById("team");
     if (!bar || !cat || !lg || !tm || document.getElementById("tsNav") || typeof LOPTS === "undefined") return;
     var st = el("style", { id: "tsNavCss" }); st.textContent = NAV_CSS; document.head.appendChild(st);
+    // teams with no lineup yet still show their logo (greyed out and not clickable, like before)
+    if (window.tsLG) ["ncaa_rit", "ncaa_merrimack", "ncaa_uconn", "ncaa_umasslowell"].forEach(function (k) { if (!window.tsLG[k]) window.tsLG[k] = "/teamlogos/" + k + ".png"; });
     document.documentElement.classList.add("tsnav");
     var nav = el("div", { id: "tsNav", class: "tsnavw" });
     var btn = el("button", { type: "button", class: "lgbtn", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": "Change league" });
