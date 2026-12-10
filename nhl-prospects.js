@@ -502,7 +502,7 @@
     /* ordered by overall draft pick (earlier draft year first on a tie) */
     list.sort(function (x, y) { return x.ov - y.ov || x.y - y.y || x.l.localeCompare(y.l); });
     var tot = list.length;
-    var html = '<div class="np-hd"><img src="' + src(a) + '" alt=""><span class="t">' + esc(NM[a]) + '</span></div><div class="np-cnt">' + tot + " prospect" + (tot === 1 ? "" : "s") + " in the OHL, WHL, QMJHL, USHL and NCAA, by draft position</div>";
+    var html = '<div class="np-hd"><img src="' + src(a) + '" alt=""><span class="t">' + esc(NM[a]) + '</span></div>';
     if (!tot) html += '<div class="np-none">No prospects in these leagues right now.</div>';
     else html += '<div class="npg">' + list.map(function (p) {
       var hv = PL[p.k] && PL[p.k][p.n], c = C[p.k];
