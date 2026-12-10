@@ -969,7 +969,7 @@
     document.documentElement.classList.add("tscard");
     try { var cq = location.search; if (/[?&]card=center/.test(cq)) sessionStorage.setItem("tsCardC", "1"); else if (/[?&]card=left/.test(cq)) sessionStorage.removeItem("tsCardC"); if (sessionStorage.getItem("tsCardC")) document.documentElement.classList.add("tscardc");
       var vq = /[?&]cardv=(\w+)/.exec(cq); if (vq) { if (/^[1-4]$/.test(vq[1])) sessionStorage.setItem("tsCardV", vq[1]); else sessionStorage.removeItem("tsCardV"); }
-      var cv = sessionStorage.getItem("tsCardV"); if (cv) document.documentElement.classList.add("tscv", "tscv" + cv); } catch (e) {}
+      var cv = sessionStorage.getItem("tsCardV") || "2"; if (cv) document.documentElement.classList.add("tscv", "tscv" + cv); } catch (e) {}
     var card = el("div", { id: "tsCard" }); rk.appendChild(card);
     /* season record + league rank, from the league's standings (HockeyTech leagues only), cached for 10 minutes */
     var STAND = {}, HTS = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
@@ -1074,7 +1074,7 @@
           if (card.style.paddingLeft === pl) break;
           card.style.paddingLeft = pl;
         }
-        var cvn = +(sessionStorage.getItem("tsCardV") || 0), tx = card.querySelector(".tctxt"), bt = card.querySelector(".tcbtns"), tp = card.querySelector(".tctop");
+        var cvn = +(sessionStorage.getItem("tsCardV") || 2), tx = card.querySelector(".tctxt"), bt = card.querySelector(".tcbtns"), tp = card.querySelector(".tctop");
         if (cvn && bt && tx && tp) { if (bt.parentNode !== tx) tx.appendChild(bt); }   // the buttons share the text's left edge
         lgo.style.left = Math.round((card.offsetHeight - lgo.offsetWidth) / 2 + (cvn ? 16 : 0)) + "px";
         lgo.style.top = Math.round((card.offsetHeight - lgo.offsetHeight) / 2) + "px";
