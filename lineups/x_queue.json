@@ -1,1 +1,270 @@
-[]
+[
+ {
+  "id": "qmjhl:32727:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_capbreton",
+  "team": "Cape Breton Eagles",
+  "opp": "Charlottetown Islanders",
+  "vsat": "vs",
+  "start": "2026-12-11T18:00:00-05:00",
+  "local": "2026-12-11T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Reece",
+      "Peitzsche"
+     ],
+     [
+      86,
+      "Cole",
+      "Chandler"
+     ],
+     [
+      39,
+      "Liam",
+      "Lefebvre"
+     ]
+    ],
+    [
+     [
+      10,
+      "Maxim",
+      "Schäfer"
+     ],
+     [
+      9,
+      "Elias",
+      "Schneider"
+     ],
+     [
+      81,
+      "Brayden",
+      "Reynolds"
+     ]
+    ],
+    [
+     [
+      17,
+      "Jason",
+      "Rothstein"
+     ],
+     [
+      19,
+      "Eliot",
+      "Litalien"
+     ],
+     [
+      94,
+      "Jack",
+      "Broderick"
+     ]
+    ],
+    [
+     [
+      16,
+      "Drew",
+      "Murphy"
+     ],
+     [
+      11,
+      "Derek",
+      "Andrews"
+     ],
+     [
+      22,
+      "Jacob",
+      "Hartlin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      55,
+      "Will",
+      "Murphy"
+     ],
+     [
+      65,
+      "Aiden",
+      "McCullough"
+     ]
+    ],
+    [
+     [
+      13,
+      "Alonso",
+      "Gosselin"
+     ],
+     [
+      23,
+      "Noah",
+      "Jettelson"
+     ]
+    ],
+    [
+     [
+      8,
+      "Jacob",
+      "De Ladurantaye"
+     ],
+     [
+      77,
+      "Tyler",
+      "Roccas"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Lucas",
+     "Beckman"
+    ],
+    [
+     92,
+     "Sam",
+     "Berthiaume"
+    ]
+   ]
+  },
+  "queued": "2026-12-11T16:02:18.839961-05:00"
+ },
+ {
+  "id": "qmjhl:32727:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_charlottetown",
+  "team": "Charlottetown Islanders",
+  "opp": "Cape Breton Eagles",
+  "vsat": "at",
+  "start": "2026-12-11T18:00:00-05:00",
+  "local": "2026-12-11T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      26,
+      "Aslan",
+      "Tremblay"
+     ],
+     [
+      13,
+      "Matthew",
+      "Butler"
+     ],
+     [
+      88,
+      "Nolan",
+      "Duskocy"
+     ]
+    ],
+    [
+     [
+      29,
+      "Antoine",
+      "Boudreau"
+     ],
+     [
+      17,
+      "Antoine",
+      "Provencher"
+     ],
+     [
+      72,
+      "William",
+      "Shields"
+     ]
+    ],
+    [
+     [
+      82,
+      "Kimani",
+      "Eccleston"
+     ],
+     [
+      14,
+      "Anthony",
+      "Flanagan"
+     ],
+     [
+      74,
+      "Hugo",
+      "Charron"
+     ]
+    ],
+    [
+     [
+      19,
+      "Hudson",
+      "Armstrong"
+     ],
+     [
+      92,
+      "Jude",
+      "Herron"
+     ],
+     [
+      34,
+      "Rowan",
+      "Walsh"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      10,
+      "Owen",
+      "Conrad"
+     ],
+     [
+      77,
+      "Kage",
+      "Flory"
+     ]
+    ],
+    [
+     [
+      40,
+      "Aleksandrs Leonards",
+      "Grundmanis"
+     ],
+     [
+      43,
+      "Ryan",
+      "Jewer"
+     ]
+    ],
+    [
+     [
+      55,
+      "Nathan",
+      "Frost"
+     ],
+     [
+      2,
+      "Hughston",
+      "Hurt"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Donald",
+     "Hickey"
+    ],
+    [
+     31,
+     "Seth",
+     "Ronan"
+    ]
+   ]
+  },
+  "queued": "2026-12-11T16:02:18.839961-05:00"
+ }
+]
