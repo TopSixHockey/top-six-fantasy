@@ -847,6 +847,8 @@ def main():
                             fill_scratch_numbers(lu, key)   # a scratch with no number: the team's roster, otherwise #0
                             for grp in (lu.get("F") or []) + (lu.get("D") or []):   # an empty slot on the card (e.g. no 4th-line centre) is not a player
                                 grp[:] = [q for q in grp if not (isinstance(q, list) and q and q[0] is None and not (q[1:] and q[1]))]
+                            dn = {q[0] for grp in (lu.get("F") or []) + (lu.get("D") or []) for q in grp if isinstance(q, list) and q} | {q[0] for q in (lu.get("G") or []) if isinstance(q, list) and q}
+                            lu["S"] = [q for q in (lu.get("S") or []) if not (isinstance(q, list) and q and q[0] in dn and q[0] not in (0, None))]   # a dressed player listed as a scratch too (St. Lawrence's card, Dec 10, 2026) is not a scratch
                         except Exception:
                             pass
                         row["post"] = "https://x.com/%s/status/%s" % (handle, p["id"])
