@@ -93,5 +93,15 @@
   "tweet": "2131189853278675309",
   "sig": "a265e9f19442",
   "backup": false
+ },
+ "ncaa:ncaa_vermont:52147bc9": {
+  "tweet": "2131202355983216689",
+  "sig": "740c189903b0",
+  "backup": true
+ },
+ "ncaa:ncaa_stlawrence:4c38bc3a": {
+  "tweet": "2131202447586852990",
+  "sig": "9e1cb59c91bf",
+  "backup": false
  }
 }
