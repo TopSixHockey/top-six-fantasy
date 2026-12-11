@@ -115,18 +115,20 @@
       var g = String(d.game); if (!/^Tonight:/.test(g) || g.indexOf(today) < 0) return;
       var m = g.match(/<b>\s*(at|vs\.?)\s+([^<]+)<\/b>/i); if (!m) return;
       var opp = m[2].trim(), me = nm(k), away = /^at/i.test(m[1]);
-      var key = [me.split(" ").pop().toLowerCase(), opp.split(" ").pop().toLowerCase()].sort().join("|");
+      var key = [ap(me).split(" ").pop(), ap(opp).split(" ").pop()].sort().join("|");
       if (seen[key]) return; seen[key] = 1;
       var ok2 = oppKey(opp, lgOf(k)), A = away ? [k, me] : [ok2, opp], Hm = away ? [ok2, opp] : [k, me];
       TON.push({ k: k, g: T[k][2], lg: lgOf(k), a: A, h: Hm, txt: away ? me + " <i>at</i> " + esc(opp) : esc(opp) + " <i>at</i> " + me });
     });
   }
+  /* lower-case, with curly and straight apostrophes treated alike (Ottawa 67’s / 67's) */
+  function ap(s) { return String(s).toLowerCase().replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'").trim(); }
   function oppKey(name, lg) {
-    var ks = Object.keys(T).filter(function (k) { return lgOf(k) === lg; }), n = String(name).toLowerCase().trim();
-    for (var i = 0; i < ks.length; i++) if (nm(ks[i]).toLowerCase() === n) return ks[i];
-    var last = n.split(" ").pop(), hit = ks.filter(function (k) { return nm(k).toLowerCase().split(" ").pop() === last; });
+    var ks = Object.keys(T).filter(function (k) { return lgOf(k) === lg; }), n = ap(name);
+    for (var i = 0; i < ks.length; i++) if (ap(nm(ks[i])) === n) return ks[i];
+    var last = n.split(" ").pop(), hit = ks.filter(function (k) { return ap(nm(k)).split(" ").pop() === last; });
     if (hit.length === 1) return hit[0];
-    var first = n.split(" ")[0]; hit = hit.filter(function (k) { return nm(k).toLowerCase().indexOf(first) >= 0; });
+    var first = n.split(" ")[0]; hit = hit.filter(function (k) { return ap(nm(k)).indexOf(first) >= 0; });
     return hit.length === 1 ? hit[0] : null;
   }
   function tonightFor(o, isConf) { return TON.filter(function (t) { return !o ? true : isConf ? t.g === o.id : t.lg === o.id; }); }
