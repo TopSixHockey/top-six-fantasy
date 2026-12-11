@@ -4,6 +4,7 @@
   "2026-10-23|Stefano Pietrantonio",
   "2026-10-31|PJ Fagan",
   "2026-11-05|Alexis Mathieu",
+  "2026-11-07|Maxim Leblanc",
   "2026-11-20|Teddy Drury",
   "2026-11-22|Cohen Paquet",
   "2026-11-27|Rafael Cloutier",
@@ -11,7 +12,8 @@
   "2026-11-29|Mathieu Perron",
   "2026-12-03|Ilya Kolmakov",
   "2026-12-04|Benson Hirst",
-  "2026-12-04|Mathias Bourque"
+  "2026-12-04|Mathias Bourque",
+  "2026-12-04|Maxim Leblanc"
  ],
  "disc:qmjhl:rows": [
   {
@@ -806,7 +808,8 @@
   "2026-11-21|Jonas Vanicek",
   "2026-11-22|Brock Burch",
   "2026-11-28|Ben Oliverio",
-  "2026-12-03|Chase Harrington"
+  "2026-12-03|Chase Harrington",
+  "2026-12-07|Joby Baumuller"
  ],
  "disc:whl:rows": [
   {
@@ -1692,6 +1695,14 @@
   "done": true,
   "flipped": true
  },
+ "ohl:29295:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29296:away": {
+  "done": true,
+  "flipped": false
+ },
  "players_full": "2026-12-11T03:53:29.692782-05:00",
  "qmjhl:32662:away": {
   "done": true,
@@ -1716,6 +1727,14 @@
  "qmjhl:32664:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:32665:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32665:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:32696:away": {
   "done": true,
@@ -1884,6 +1903,14 @@
  "qmjhl:32823:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:32824:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32824:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:32854:home": {
   "done": true,
@@ -2085,6 +2112,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:33018:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33018:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:33048:away": {
   "done": true,
   "flipped": true
@@ -2181,6 +2216,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:33113:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33113:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:33144:away": {
   "done": true,
   "flipped": true
@@ -2236,6 +2279,14 @@
  "qmjhl:33179:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:33180:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33180:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33211:away": {
   "done": true,
@@ -2966,5 +3017,13 @@
  "whl:1023401:home": {
   "done": true,
   "flipped": true
+ },
+ "whl:1023402:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023402:home": {
+  "done": true,
+  "flipped": false
  }
 }
