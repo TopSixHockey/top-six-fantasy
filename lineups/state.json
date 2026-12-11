@@ -199,7 +199,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1796949463.834379,
+ "disc:ushl": 1796956760.166637,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -1670,11 +1670,11 @@
  },
  "ohl:29292:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29292:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29293:away": {
   "done": true,
@@ -2095,11 +2095,11 @@
  },
  "qmjhl:33050:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:33050:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:33081:away": {
   "done": true,
