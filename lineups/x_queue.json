@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29298:home",
+  "lg": "ohl",
+  "key": "kitchener",
+  "team": "Kitchener Rangers",
+  "opp": "Oshawa Generals",
+  "vsat": "vs",
+  "start": "2026-12-11T19:00:00-05:00",
+  "local": "2026-12-11T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      37,
+      "Tanner",
+      "Lam"
+     ],
+     [
+      23,
+      "Luca",
+      "Santala"
+     ],
+     [
+      86,
+      "Luca",
+      "Romano"
+     ]
+    ],
+    [
+     [
+      11,
+      "Cameron",
+      "Arquette"
+     ],
+     [
+      13,
+      "Haeden",
+      "Ellis"
+     ],
+     [
+      20,
+      "Gabriel",
+      "Chiarot"
+     ]
+    ],
+    [
+     [
+      93,
+      "Jack",
+      "LaBrash"
+     ],
+     [
+      98,
+      "Charlie",
+      "Puglisi"
+     ],
+     [
+      9,
+      "Avry",
+      "Anstis"
+     ]
+    ],
+    [
+     [
+      26,
+      "Evan",
+      "Nicholson"
+     ],
+     [
+      77,
+      "Ian",
+      "Robinson"
+     ],
+     [
+      14,
+      "Jacob",
+      "Lukes"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      89,
+      "Alexander",
+      "Bilecki"
+     ],
+     [
+      55,
+      "Tommy",
+      "Kut"
+     ]
+    ],
+    [
+     [
+      91,
+      "Alex",
+      "Forrest"
+     ],
+     [
+      21,
+      "Kaden",
+      "Schneider"
+     ]
+    ],
+    [
+     [
+      29,
+      "Jiří",
+      "Gombár"
+     ],
+     [
+      2,
+      "Dmitri",
+      "Toporowski"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Mason",
+     "Hriczov"
+    ],
+    [
+     39,
+     "Jason",
+     "Schaubel"
+    ]
+   ]
+  },
+  "queued": "2026-12-11T17:49:48.371327-05:00"
+ }
+]
