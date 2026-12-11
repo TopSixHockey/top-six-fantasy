@@ -148,5 +148,15 @@
   "tweet": "2131528512351670596",
   "sig": "6ae45a7cb8c5",
   "backup": false
+ },
+ "ncaa:ncaa_michiganstate:dd29b0f6": {
+  "tweet": "2131529665940529168",
+  "sig": "33c89fab7770",
+  "backup": false
+ },
+ "ncaa:ncaa_stcloudstate:b23d4f32": {
+  "tweet": "2131529798967054384",
+  "sig": "6606337f453a",
+  "backup": false
  }
 }
