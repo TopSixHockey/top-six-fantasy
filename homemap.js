@@ -459,12 +459,13 @@
   var GT = {}, GT_DAY = "", GT_LAST = null;
   function gtDay() { var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }
   function gtN(o, isConf) { if (!o) return null; if (isConf) return GT.__nc ? (GT["c:" + o.id] || 0) : null; return GT[o.id] != null ? GT[o.id] : null; }
+  /* HockeyTech's scorebar only moves to the new day later in the morning, so ask for 2 days ahead and pick out today by date */
   function gtLoad() {
     var day = gtDay(); if (GT_DAY === day) return; GT_DAY = day; GT = {};
     function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
     var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
     if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
-      window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=1&key=" + HTK[id][1] + "&client_code=" + HTK[id][0] + "&lang=en&fmt=json").then(function (d) {
+      window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=1&key=" + HTK[id][1] + "&client_code=" + HTK[id][0] + "&lang=en&fmt=json").then(function (d) {
         var list = ((d && (d.SiteKit || d).Scorebar)) || []; GT[id] = list.filter(function (x) { return x.Date === day; }).length; redraw();
       }).catch(function () {});
     });
@@ -828,7 +829,7 @@
     var HT = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
     function ord(p) { return { 1: "1st", 2: "2nd", 3: "3rd" }[p] || p; }
     async function loadHT(code, day) {
-      var d = await jsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=1&key=" + code[1] + "&client_code=" + code[0] + "&lang=en&fmt=json");
+      var d = await jsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=1&key=" + code[1] + "&client_code=" + code[0] + "&lang=en&fmt=json");
       var list = ((d.SiteKit || d).Scorebar) || [], ts = teamsNow();
       return list.filter(function (x) { return x.Date === day; }).map(function (x) {
         var fin = x.GameStatus === "4" || /final/i.test(x.GameStatusString || ""), pre = x.GameStatus === "1" && !fin;

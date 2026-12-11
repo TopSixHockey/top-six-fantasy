@@ -2570,7 +2570,7 @@ var i = SC.info;
 try {
 var days = Math.round((Date.now() - new Date(i.iso + "T12:00:00").getTime()) / 864e5);
 var back = Math.min(30, Math.max(1, days + 1));
-var data = await scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=" + back + "&key=" + (i.code === "ushl" ? "e828f89b243dc43f" : "f1aa699db3d81487") + "&client_code=" + i.code + "&lang=en&fmt=json");
+var data = await scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=" + back + "&key=" + (i.code === "ushl" ? "e828f89b243dc43f" : "f1aa699db3d81487") + "&client_code=" + i.code + "&lang=en&fmt=json");
 if (SC.key !== k) return;
 var list = ((data.SiteKit || data).Scorebar) || [], g = null;
 list.forEach(function (x) {
