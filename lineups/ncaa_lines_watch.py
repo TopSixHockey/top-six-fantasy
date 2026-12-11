@@ -524,6 +524,30 @@ def check(lu, key=""):
     return bad
 
 
+
+def _last(p):
+    """last name of a player entry: [number, first, last] (site) or [number, "First Last"] (as read)"""
+    if not isinstance(p, list) or len(p) < 2:
+        return ""
+    if len(p) > 2 and isinstance(p[2], str) and p[2].strip():
+        return _nz(p[2]).split(" ")[-1]
+    return _nz(p[1]).split(" ")[-1] if isinstance(p[1], str) else ""
+
+
+def other_team(lu, cur):
+    """True when a lineup card is clearly another team's: a post can include the opponent's card next to the team's own
+    (St. Lawrence posted Vermont's card with its own on Dec 10, 2026). A card is another team's when fewer than 30% of the
+    last names on it are on this team's current lineup (dressed players and scratches). Any problem -> False (read as usual)."""
+    try:
+        mine = {_last(p) for p in flat(cur)} - {""}
+        theirs = {_last(p) for p in flat(lu)} - {""}
+        if len(mine) < 8 or len(theirs) < 8:
+            return False
+        return len(mine & theirs) < 0.3 * len(theirs)
+    except Exception:
+        return False
+
+
 STATE = os.path.join(HERE, "watch_state.json")   # newest post already read per account (kept between runs by the workflow cache)
 READS = os.path.join(HERE, "read_cache.json")   # what was read from each image (url|ncaa or url|ushl), so a graphic is sent to Claude only once
 
@@ -814,7 +838,9 @@ def main():
                     row.setdefault("saw", []).append((lu or {}).get("what"))
                     tin += use.get("input_tokens", 0)
                     tout += use.get("output_tokens", 0)
-                    if lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
+                    if lu and lu.get("is_lineup") and other_team(lu, cur):
+                        row.setdefault("saw", [])[-1:] = ["another team's lineup card (skipped)"]   # e.g. the opponent's card posted beside the team's own
+                    elif lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
                         try:
                             fill_numbers(lu, cur)
                             normalize(lu, key)
