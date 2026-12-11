@@ -128,5 +128,20 @@
   "tweet": "2131521080980287747",
   "sig": "ceae7ae23f33",
   "backup": true
+ },
+ "ncaa:ncaa_augustana:0dbb2c3d": {
+  "tweet": "2131527442699542940",
+  "sig": "fad11abf16f9",
+  "backup": false
+ },
+ "ncaa:ncaa_minnesotastate:46713708": {
+  "tweet": "2131527494901874995",
+  "sig": "225af8b1e3d5",
+  "backup": false
+ },
+ "ncaa:ncaa_northernmichigan:b89a4d67": {
+  "tweet": "2131527547523576089",
+  "sig": "1d9047a5f3a4",
+  "backup": false
  }
 }
