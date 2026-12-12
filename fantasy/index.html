@@ -354,6 +354,27 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<style id="lightMode">
+/* Light mode (chosen in the Profile window on the main site; follows the same setting) */
+:root[data-theme=light]{--bg:#e9eef2;--panel:#ffffff;--panel2:#eef3f8;--line:#cdd7e3;--tx:#12315f;--mute:#5a6b7e;--acc:#1f6fd1;--ok:#14915a;--bad:#d64545;--warn:#a86b12;color-scheme:light}
+:where(html[data-theme=light]) header{background:#12315f;border-bottom-color:#12315f;color:var(--tx);--tx:#e8edf3;--mute:#c3cfdd;--line:rgba(255,255,255,.4);--panel:#1b3f73;--panel2:#22497f;--acc:#4aa3ff}
+:where(html[data-theme=light]) td,:where(html[data-theme=light]) .dr-res div{border-bottom-color:#e1e7ef}
+:where(html[data-theme=light]) td.on,:where(html[data-theme=light]) .mu-m.click:hover{background:rgba(18,49,95,.05)}
+:where(html[data-theme=light]) td.pts{color:#d06a0c}
+:where(html[data-theme=light]) .tag.imp{color:#1f6fd1;border-color:#9cc4ef}
+:where(html[data-theme=light]) .tag.nhl{color:#8a5a00;border-color:#e0c07a}
+:where(html[data-theme=light]) button,:where(html[data-theme=light]) button.danger,:where(html[data-theme=light]) .pill.on,:where(html[data-theme=light]) .ch-row.me .ch-bub,:where(html[data-theme=light]) .mu-wk .wk-menu button.on,:where(html[data-theme=light]) .ctus a.ctb{color:#fff}
+:where(html[data-theme=light]) .sec{color:var(--tx)}
+:where(html[data-theme=light]) .banner,:where(html[data-theme=light]) .msg.good{background:#e6f6ee;border-color:#a8dcc0}
+:where(html[data-theme=light]) .banner.no{background:#fff4dc;border-color:#ecd29a}
+:where(html[data-theme=light]) .banner.lock{background:#e6f0fb;border-color:#a9c8ee}
+:where(html[data-theme=light]) .msg{background:#fdeaea;border-color:#f0b4b4}
+:where(html[data-theme=light]) .dr-chip.cur{background:#e3eefb}
+:where(html[data-theme=light]) .dr-res div.mine{background:#e6f6ee}
+:where(html[data-theme=light]) .md-ph{background:#dde5ee;color:#5a6b7e}
+:where(html[data-theme=light]) .mu-m.me{background:rgba(31,111,209,.07)}
+</style>
+<script>/* light mode: same Light/Dark setting as the main site (Profile window); applied early so the page does not flash dark */ (function () { try { if (localStorage.getItem("tsh_theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {} })();</script>
 </head>
 <body>
 <div id="pop"></div>
@@ -478,6 +499,12 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c
 function num(v){ var n = Number(v); return isNaN(n) ? 0 : n; }
 
 var SB = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+if (SB) SB.auth.onAuthStateChange(function (ev, s) {   /* light or dark, as chosen on the main site; signed-out visitors get dark, as on the main site */
+  var u = s && s.user, t = u && u.user_metadata && u.user_metadata.theme;
+  if (t !== "light" && t !== "dark") { try { t = localStorage.getItem("tsh_theme") === "light" ? "light" : "dark"; } catch (e) { t = "dark"; } }
+  if (!u) t = "dark";
+  if (t === "light") document.documentElement.setAttribute("data-theme", "light"); else document.documentElement.removeAttribute("data-theme");
+});
 var POOL = [], BYID = {}, user = null, entry = null, roster = [];
 var CONTESTS = {};   // league -> { starts_on, tentative, label, note }
 function ymd(s){ var a = String(s).split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
