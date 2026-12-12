@@ -333,5 +333,10 @@
   "tweet": "2131874452808061399",
   "sig": "fa09a14cb0ec",
   "backup": false
+ },
+ "ncaa:ncaa_stcloudstate:9f9a3b8e": {
+  "tweet": "2131876547179024517",
+  "sig": "6606337f453a",
+  "backup": false
  }
 }
