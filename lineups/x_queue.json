@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29305:away",
+  "lg": "ohl",
+  "key": "guelph",
+  "team": "Guelph Storm",
+  "opp": "Flint Firebirds",
+  "vsat": "at",
+  "start": "2026-12-12T19:00:00-05:00",
+  "local": "2026-12-12T19:00:00",
+  "zone": "America/New_York",
+  "entry": {
+   "F": [
+    [
+     [
+      25,
+      "Ryan",
+      "Roobroeck"
+     ],
+     [
+      22,
+      "Ethan",
+      "Czata"
+     ],
+     [
+      10,
+      "Owen",
+      "Griffin"
+     ]
+    ],
+    [
+     [
+      81,
+      "Illia",
+      "Shybinskyi"
+     ],
+     [
+      77,
+      "Jaakko",
+      "Wycisk"
+     ],
+     [
+      19,
+      "Timo",
+      "Kazda"
+     ]
+    ],
+    [
+     [
+      86,
+      "Joshua",
+      "Avery"
+     ],
+     [
+      15,
+      "Adrien",
+      "Bartovic"
+     ],
+     [
+      96,
+      "Carter",
+      "Stevens"
+     ]
+    ],
+    [
+     "h",
+     [
+      8,
+      "Alex",
+      "Carscadden"
+     ],
+     [
+      17,
+      "Wesley",
+      "Royston"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      14,
+      "Noah",
+      "Jenken"
+     ],
+     [
+      12,
+      "Rowan",
+      "Topp"
+     ]
+    ],
+    [
+     [
+      21,
+      "Grant",
+      "Spada"
+     ],
+     [
+      88,
+      "Evan",
+      "Passmore"
+     ]
+    ],
+    [
+     [
+      6,
+      "Hayden",
+      "Martin"
+     ],
+     [
+      28,
+      "Carter",
+      "Kucher"
+     ]
+    ],
+    [
+     [
+      3,
+      "Eric",
+      "Frossard"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     62,
+     "Ben",
+     "Hrebik"
+    ],
+    [
+     30,
+     "Zach",
+     "Jovanovski"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T17:14:01.594480-05:00"
+ }
+]
