@@ -1965,7 +1965,7 @@ return h;
 }
 function plChatHtml(lg, me){
 return '<div class="ch-wrap"><div id="chList" class="ch-list">' + plChatListHtml(lg) + '</div>' +
-(me ? '<div class="ch-form"><textarea id="chIn" rows="1" maxlength="500" placeholder="Message your league (Enter to send, Shift+Enter for a new line)"></textarea><button data-plact="chatsend">Send</button></div><small id="chErr" class="note"></small>' : '<small class="note">Only managers in this league can post.</small>') + '</div>';
+(me ? '<div class="ch-form"><textarea id="chIn" rows="1" maxlength="500" placeholder="' + (window.matchMedia && matchMedia("(hover:none)").matches ? "Message your league" : "Message your league (Enter to send, Shift+Enter for a new line)") + '"></textarea><button data-plact="chatsend">Send</button></div><small id="chErr" class="note"></small>' : '<small class="note">Only managers in this league can post.</small>') + '</div>';
 }
 function plChatPaint(stick){
 var el = $("chList"), lg = plLg(); if (!el || !lg) return;
