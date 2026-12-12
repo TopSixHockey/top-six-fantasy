@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29305:home",
+  "lg": "ohl",
+  "key": "flint",
+  "team": "Flint Firebirds",
+  "opp": "Guelph Storm",
+  "vsat": "vs",
+  "start": "2026-12-12T19:00:00-05:00",
+  "local": "2026-12-12T19:00:00",
+  "zone": "America/New_York",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Cooper",
+      "Williams"
+     ],
+     [
+      44,
+      "Carter",
+      "Beauchesne"
+     ],
+     [
+      22,
+      "Darian",
+      "Anderson"
+     ]
+    ],
+    [
+     [
+      88,
+      "Ryland",
+      "Cunningham"
+     ],
+     [
+      81,
+      "Xavier",
+      "Tessier"
+     ],
+     [
+      86,
+      "Charlie",
+      "Murata"
+     ]
+    ],
+    [
+     [
+      11,
+      "Brady",
+      "Smith"
+     ],
+     [
+      4,
+      "Bryson",
+      "Morgan"
+     ],
+     [
+      27,
+      "Josh",
+      "Bonnyman"
+     ]
+    ],
+    [
+     "h",
+     [
+      89,
+      "Charlie",
+      "Hotles"
+     ],
+     [
+      15,
+      "Anton",
+      "Stackow"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Nick",
+      "Bogas"
+     ],
+     [
+      65,
+      "Rylan",
+      "Fellinger"
+     ]
+    ],
+    [
+     [
+      7,
+      "James",
+      "Paul"
+     ],
+     [
+      14,
+      "Luka",
+      "Graziano"
+     ]
+    ],
+    [
+     [
+      54,
+      "Jude",
+      "Bray"
+     ],
+     [
+      79,
+      "Lucas",
+      "Nutting"
+     ]
+    ],
+    [
+     [
+      3,
+      "Nasean",
+      "Faria"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     55,
+     "Mason",
+     "Courville"
+    ],
+    [
+     74,
+     "Trenten",
+     "Bennett"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T17:43:14.361894-05:00"
+ }
+]
