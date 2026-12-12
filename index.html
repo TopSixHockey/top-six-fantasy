@@ -2741,15 +2741,63 @@ async function bdLike(id) {
   if (r.error) { p.liked = was; p.likes += was ? 1 : -1; bdSay(r.error.message); }
 }
 function bdResize(file) {
+  /* profile picture: after picking a photo, drag it and zoom (slider, mouse wheel or pinch) to frame it in the circle, then save a 96 px square */
   return new Promise(function (ok, no) {
     var img = new Image(), u = URL.createObjectURL(file);
-    img.onload = function () {
-      var s = 96, c = document.createElement("canvas"); c.width = s; c.height = s;
-      var m = Math.min(img.width, img.height), sx = (img.width - m) / 2, sy = (img.height - m) / 2;
-      c.getContext("2d").drawImage(img, sx, sy, m, m, 0, 0, s, s);
-      URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82));
-    };
     img.onerror = function () { URL.revokeObjectURL(u); no(new Error("That file is not a picture.")); };
+    img.onload = function () {
+      if (!document.getElementById("avCropCss")) {
+        var cs = document.createElement("style"); cs.id = "avCropCss";
+        cs.textContent = ".av-crop{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}.av-cb{background:var(--bg);color:var(--ink);border:1px solid var(--board);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}.av-cb h3{margin:0;font-size:1.05rem;align-self:flex-start}.av-st{position:relative;overflow:hidden;border-radius:10px;touch-action:none;cursor:grab;user-select:none;background:#000}.av-st canvas{display:block}.av-ring{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.55);outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}.av-zm{display:flex;align-items:center;gap:10px;width:100%;font-weight:700;color:var(--mute)}.av-zm input{flex:1;accent-color:#3d7be0}.av-cb small{color:var(--mute);font-size:.74rem;text-align:center}.av-btns{display:flex;gap:8px;align-items:center}";
+        document.head.appendChild(cs);
+      }
+      var S = Math.max(180, Math.min(280, window.innerWidth - 70)), iw = img.naturalWidth, ih = img.naturalHeight, base = Math.max(S / iw, S / ih), z, ox, oy;
+      var bk = document.createElement("div"); bk.className = "av-crop";
+      bk.innerHTML = '<div class="av-cb" role="dialog" aria-label="Position your photo"><h3>Position your photo</h3><div class="av-st" style="width:' + S + 'px;height:' + S + 'px"><canvas width="' + S * 2 + '" height="' + S * 2 + '" style="width:' + S + 'px;height:' + S + 'px"></canvas><div class="av-ring"></div></div><div class="av-zm"><span>&minus;</span><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span>+</span></div><small>Drag the photo to move it. Zoom with the slider, mouse wheel or a pinch.</small><div class="av-btns"><button type="button" class="bd-send" data-c="ok">Save</button><button type="button" class="bd-b" data-c="reset">Reset</button><button type="button" class="bd-b" data-c="no">Cancel</button></div></div>';
+      document.body.appendChild(bk);
+      var st = bk.querySelector(".av-st"), cv = bk.querySelector("canvas"), g = cv.getContext("2d"), rg = bk.querySelector("input");
+      g.imageSmoothingQuality = "high";
+      function reset() { z = 1; ox = (S - iw * base) / 2; oy = (S - ih * base) / 2; rg.value = 1; draw(); }
+      function draw() {
+        var s = base * z;
+        ox = Math.min(0, Math.max(S - iw * s, ox)); oy = Math.min(0, Math.max(S - ih * s, oy));   /* the photo always fills the circle */
+        g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, S, S); g.drawImage(img, ox, oy, iw * s, ih * s);
+      }
+      function zoom(nz, px, py) { nz = Math.min(4, Math.max(1, nz)); var s0 = base * z, s1 = base * nz; ox = px - (px - ox) * s1 / s0; oy = py - (py - oy) * s1 / s0; z = nz; rg.value = z; draw(); }
+      function end(res) { window.removeEventListener("keydown", key, true); URL.revokeObjectURL(u); bk.remove(); if (res) ok(res); else no(new Error("")); }
+      function key(e) { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); end(null); } else if (e.key === "Enter") { e.preventDefault(); save(); } }
+      function save() {
+        var o = 96, c = document.createElement("canvas"); c.width = o; c.height = o;
+        var cg = c.getContext("2d"), k = o / S, s = base * z; cg.imageSmoothingQuality = "high";
+        cg.fillStyle = "#fff"; cg.fillRect(0, 0, o, o);   /* transparent PNGs get a white background, as before */
+        cg.drawImage(img, ox * k, oy * k, iw * s * k, ih * s * k);
+        end(c.toDataURL("image/jpeg", 0.85));
+      }
+      window.addEventListener("keydown", key, true);
+      rg.addEventListener("input", function () { zoom(+rg.value, S / 2, S / 2); });
+      var ptr = {}, last = null, pd = 0;
+      function pts() { return Object.keys(ptr).map(function (k) { return ptr[k]; }); }
+      st.addEventListener("pointerdown", function (e) { st.setPointerCapture(e.pointerId); ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; var a = pts(); if (a.length === 2) pd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); st.style.cursor = "grabbing"; e.preventDefault(); });
+      st.addEventListener("pointermove", function (e) {
+        var p = ptr[e.pointerId]; if (!p) return;
+        var a = pts();
+        if (a.length === 1) { ox += e.clientX - p.x; oy += e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; draw(); }
+        else if (a.length === 2) {
+          p.x = e.clientX; p.y = e.clientY; a = pts();
+          var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), r = st.getBoundingClientRect();
+          if (pd) zoom(z * d / pd, (a[0].x + a[1].x) / 2 - r.left, (a[0].y + a[1].y) / 2 - r.top); pd = d;
+        }
+      });
+      function up(e) { delete ptr[e.pointerId]; pd = 0; if (!pts().length) st.style.cursor = ""; }
+      st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+      st.addEventListener("wheel", function (e) { e.preventDefault(); var r = st.getBoundingClientRect(); zoom(z * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+      bk.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-c]") : null;
+        if (b) { var c = b.getAttribute("data-c"); if (c === "ok") save(); else if (c === "reset") reset(); else end(null); }
+        else if (e.target === bk) end(null);
+      });
+      reset();
+    };
     img.src = u;
   });
 }
