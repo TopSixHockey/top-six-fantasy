@@ -228,5 +228,15 @@
   "tweet": "2131553024279769197",
   "sig": "225c90968d8f",
   "backup": false
+ },
+ "ncaa:ushl_fargo:8728b790": {
+  "tweet": "2131554264371622037",
+  "sig": "8f2958c1643d",
+  "backup": false
+ },
+ "ncaa:ushl_muskegon:88100132": {
+  "tweet": "2131554319346380920",
+  "sig": "490abdbd2f7b",
+  "backup": false
  }
 }
