@@ -95,6 +95,25 @@
   var cur, W = 0, H = 0, SX = 0, SY = 0, BW = 0, BH = 0, PERS = 1100, ORX = 0, ORY = 0;
   var hovL = null, state = { lv: 0, lg: null, cf: null }, anim = 0, drift = 0, base = null, arcFor = null, TON = [];
   var RAD = Math.PI / 180;
+  /* Day view (preview only, not linked anywhere): add ?mapview=day to the address. NASA Blue Marble daytime imagery in
+     place of the night lights, a daylight sky and a light panel. */
+  var DAY = /[?&]mapview=day\b/.test(location.search);
+  function dayCss() {
+    if (document.getElementById("tsMapDay")) return;
+    var st = document.createElement("style"); st.id = "tsMapDay";
+    st.textContent = "#tsMap.day .mbox{background:linear-gradient(180deg,#0b3d7a 0%,#2f78c4 22%,#8cc3ef 48%,#cfe6f8 70%)!important}" +
+      "#tsMap.day .stage{background:#22588f}" +
+      "#tsMap.day .haze{background:radial-gradient(ellipse 110% 55% at 50% -18%,rgba(255,255,255,.35),rgba(200,230,255,.12) 45%,transparent 70%)!important;box-shadow:inset 0 0 110px rgba(10,40,80,.25)!important}" +
+      "#tsMap.day .limb{box-shadow:0 -4px 34px 8px rgba(255,255,255,.75),0 -1px 3px 1px rgba(255,255,255,.95),inset 0 14px 40px rgba(200,235,255,.55)}" +
+      "#tsMap.day .r{stroke:rgba(255,255,255,.45)}#tsMap.day .r.dim{fill:rgba(255,255,255,.28)}#tsMap.day .r.soft{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.7)}" +
+      "#tsMap.day .credit{color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6)}" +
+      "#tsMap.day .panel{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(232,242,252,.86))!important;color:#12315f!important;border-color:rgba(255,255,255,.95)!important;box-shadow:0 10px 34px rgba(10,40,80,.25)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}" +
+      "#tsMap.day .panel h3,#tsMap.day .panel .pm,#tsMap.day .panel .pb,#tsMap.day .panel b{color:#12315f!important}" +
+      "#tsMap.day .panel .sub,#tsMap.day .panel .none,#tsMap.day .panel p,#tsMap.day .panel .st span{color:#4a6283!important}" +
+      "#tsMap.day .panel h4{color:#b8660b!important}" +
+      "#tsMap.day .panel .st>div{background:#fff!important;border-color:rgba(18,49,95,.15)!important}";
+    document.head.appendChild(st);
+  }
 
   function proj(lat, lon) {
     var r = P.F / Math.pow(Math.tan(Math.PI / 4 + lat * RAD / 2), P.n), t = P.n * (lon - P.l0) * RAD;
@@ -235,13 +254,14 @@
   function build() {
     addCss();
     root = el("section", { id: "tsMap", "aria-label": "Choose a league on the map" });
-    root.className = (LK.stars ? "stars " : "") + (LK.tilt[0] ? "tilted " : "") + (LOOK !== "classic" ? "lively" : "");
+    if (DAY) dayCss();
+    root.className = (DAY ? "day " : "") + (LK.stars ? "stars " : "") + (LK.tilt[0] ? "tilted " : "") + (LOOK !== "classic" ? "lively" : "");
     if (LK.stars) root.style.setProperty("--stars", "url(" + starsURL() + ")");
     box = el("div", { class: "mbox" });
     planet = el("div", { class: "planet" });
     stage = el("div", { class: "stage" });
     svg = sel("svg", { class: "map", preserveAspectRatio: "none" });
-    var nimg = sel("image", { href: "/homemap-night.webp?v=2", x: -500, y: -300, width: M.proj.W + 1000, height: M.proj.H + 700, preserveAspectRatio: "none" });
+    var nimg = sel("image", { href: DAY ? "/homemap-day.webp?v=1" : "/homemap-night.webp?v=2", x: -500, y: -300, width: M.proj.W + 1000, height: M.proj.H + 700, preserveAspectRatio: "none" });
     landG = sel("g");
     for (var k in M.regions) landG.appendChild(sel("path", { class: "r", d: M.regions[k], "data-r": k }));
     svg.appendChild(nimg); svg.appendChild(landG); stage.appendChild(svg); planet.appendChild(stage);
@@ -266,7 +286,7 @@
     crumb = el("div", { class: "crumb" });
     top.appendChild(backBtn); top.appendChild(crumb);
     box.appendChild(lines); box.appendChild(ov); box.appendChild(top);
-    box.appendChild(el("div", { class: "credit" }, "Map: Natural Earth &middot; Lights: NASA"));
+    box.appendChild(el("div", { class: "credit" }, DAY ? "Map: Natural Earth &middot; Imagery: NASA Blue Marble" : "Map: Natural Earth &middot; Lights: NASA"));
     root.appendChild(box);
     if (LK.panel) { panel = el("div", { class: "panel" }); root.appendChild(panel); } else panel = null;
     chips = el("div", { class: "chips" }); root.appendChild(chips);
