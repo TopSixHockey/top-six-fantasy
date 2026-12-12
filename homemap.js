@@ -1198,7 +1198,7 @@
         var cand = rows.filter(function (r) { var w = String(r.name).split(/[\s,]+/); return ntdp ? /ntdp/.test(nrm(r.name)) : nrm(w[w.length - 1]) === last; });
         if (cand.length === 1) hit = cand[0]; else return "";
       }
-      var rec = (+hit.wins || 0) + "-" + (+hit.losses || 0) + "-" + ((+hit.ot_losses || 0) + (+hit.shootout_losses || 0)), rank = +hit.rank || +hit.overall_rank || 0;
+      var rec = (hit.wins != null ? +hit.wins || 0 : (+hit.regulation_wins || 0) + (+hit.non_reg_wins || 0)) + "-" + (+hit.losses || 0) + "-" + (hit.wins != null ? (+hit.ot_losses || 0) + (+hit.shootout_losses || 0) : +hit.non_reg_losses || 0),   /* PWHL: regulation + OT/SO wins; OT/SO losses */ rank = +hit.rank || +hit.overall_rank || 0;
       return '<div class="tcrec"><span>Season record:</span> <b>' + rec + "</b>" + (rank ? " (" + ordn(rank) + " in " + esc(lgS.value) + ")" : "") + "</div>";
     }
     function sync() {
