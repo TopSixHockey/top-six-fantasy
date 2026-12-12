@@ -201,7 +201,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1797105767.683406,
+ "disc:ushl": 1797113066.534564,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -1767,6 +1767,14 @@
   "done": true,
   "flipped": false
  },
+ "ohl:29306:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29306:home": {
+  "done": true,
+  "flipped": false
+ },
  "players_full": "2026-12-12T03:43:42.205473-05:00",
  "qmjhl:32662:away": {
   "done": true,
@@ -3201,5 +3209,21 @@
  "whl:1023412:home": {
   "done": true,
   "flipped": true
+ },
+ "whl:1023415:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023415:home": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023420:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023420:home": {
+  "done": true,
+  "flipped": false
  }
 }
