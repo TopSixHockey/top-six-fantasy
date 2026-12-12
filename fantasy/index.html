@@ -287,6 +287,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 
 .pl-st td:nth-child(n+3),.pl-st th:nth-child(n+3){text-align:center}
 .pl-st td.t{font-weight:700}
+.pl-st th .pl-sort{background:none;border:0;padding:0;margin:0;border-radius:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;white-space:nowrap}.pl-st th .pl-sort:hover,.pl-st th .pl-sort.on{color:var(--tx)}
 .pl-empty{text-align:center;color:var(--mute);padding:34px 10px}
 .pl-note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;color:var(--mute)}
 .dr-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
@@ -1868,6 +1869,7 @@ $("plView").addEventListener("click", async function(e){
   else if (d.plact === "logopick"){ var tl = $("plLogo"); if (tl) tl.click(); }
   else if (d.plact === "coverpick"){ var tc = $("plCover"); if (tc) tc.click(); }
   else if (d.plact === "copyurl"){ var cl = plLg(); if (cl && cl.slug){ var cu = location.origin + "/fantasy/" + cl.slug; try { await navigator.clipboard.writeText(cu); t.textContent = "Copied"; } catch (e) { t.textContent = "Press Ctrl+C to copy"; } } }
+else if (d.plsort != null){ var sc = +d.plsort, sg = PL.tsub === "g"; PL.tsort = (PL.tsort && PL.tsort.g === sg && PL.tsort.c === sc) ? { g: sg, c: sc, asc: !PL.tsort.asc } : { g: sg, c: sc, asc: sc < 0 }; plRender(); }
 else if (d.pltsub){ PL.tsub = d.pltsub; plRender(); }
 else if (d.plact === "chatsend"){ await plChatSend(); }
 else if (d.plact === "chatdel"){ await plChatDel(+d.chid); }
@@ -1891,12 +1893,20 @@ var g = PL.tsub === "g", rows = plTeamTotals(lg);
 var h = '<div class="pl-sub"><button class="pill' + (g ? "" : " on") + '" data-pltsub="sk">Forwards/Defensemen</button><button class="pill' + (g ? " on" : "") + '" data-pltsub="g">Goaltenders</button></div>';
 if (!rows.length) return h + '<div class="pl-empty">No teams yet.</div>';
 var cols = g ? ["W", "SV%", "SO"] : ["G", "A", "P", "+/-", "PPP", "SOG"];
-h += '<div class="tbl"><table class="pl-st"><thead><tr><th>Team</th>' + cols.map(function(c){ return '<th>' + c + '</th>'; }).join("") + '</tr></thead><tbody>';
-rows.forEach(function(r){
-var v = g ? [r.wins, r.sa > 0 ? (1 - r.ga / r.sa).toFixed(3).replace(/^0/, "") : "-", r.so] : [r.g, r.a, r.g + r.a, r.pm, r.ppp, r.shots];
-h += '<tr><td class="t"><span class="tl" data-plteam="' + esc(r.t.id) + '">' + esc(r.t.name) + '</span></td>' + v.map(function(x){ return '<td>' + (typeof x === "number" ? plNum(x) : x) + '</td>'; }).join("") + '</tr>';
+/* click a heading to sort by it (highest first; click again for lowest first); Team sorts A-Z / Z-A */
+var srt = PL.tsort && PL.tsort.g === g ? PL.tsort : null;
+var data = rows.map(function(r){
+  var v = g ? [r.wins, r.sa > 0 ? (1 - r.ga / r.sa).toFixed(3).replace(/^0/, "") : "-", r.so] : [r.g, r.a, r.g + r.a, r.pm, r.ppp, r.shots];
+  var k = g ? [r.wins, r.sa > 0 ? 1 - r.ga / r.sa : -1, r.so] : v;
+  return { r: r, v: v, k: k };
 });
-return h + '</tbody></table></div><small class="note">Season totals for every team across all weeks, including the week in progress.</small>';
+if (srt) data.sort(function(x, y){ var c = srt.c < 0 ? x.r.t.name.localeCompare(y.r.t.name) : ((+x.k[srt.c] || 0) - (+y.k[srt.c] || 0)); return (srt.asc ? c : -c) || x.r.t.name.localeCompare(y.r.t.name); });
+function th(lbl, i){ var on = srt && srt.c === i; return '<th><button type="button" class="pl-sort' + (on ? " on" : "") + '" data-plsort="' + i + '" title="Sort by ' + lbl + '">' + lbl + (on ? (srt.asc ? " &#9650;" : " &#9660;") : "") + '</button></th>'; }
+h += '<div class="tbl"><table class="pl-st"><thead><tr>' + th("Team", -1) + cols.map(function(c, i){ return th(c, i); }).join("") + '</tr></thead><tbody>';
+data.forEach(function(o){
+h += '<tr><td class="t"><span class="tl" data-plteam="' + esc(o.r.t.id) + '">' + esc(o.r.t.name) + '</span></td>' + o.v.map(function(x){ return '<td>' + (typeof x === "number" ? plNum(x) : x) + '</td>'; }).join("") + '</tr>';
+});
+return h + '</tbody></table></div><small class="note">Season totals for every team across all weeks, including the week in progress. Click a heading to sort.</small>';
 }
 
 /* ---- Private leagues: league chat ---- */
