@@ -1,1 +1,143 @@
-[]
+[
+ {
+  "id": "ohl:29304:away",
+  "lg": "ohl",
+  "key": "saginaw",
+  "team": "Saginaw Spirit",
+  "opp": "Erie Otters",
+  "vsat": "at",
+  "start": "2026-12-12T18:00:00-05:00",
+  "local": "2026-12-12T18:00:00",
+  "zone": "America/New_York",
+  "entry": {
+   "F": [
+    [
+     [
+      71,
+      "Dima",
+      "Zhilkin"
+     ],
+     [
+      92,
+      "Parker",
+      "Vaughan"
+     ],
+     [
+      98,
+      "Nikita",
+      "Klepov"
+     ]
+    ],
+    [
+     [
+      66,
+      "Braidy",
+      "Wassilyn"
+     ],
+     [
+      95,
+      "Gensen",
+      "Geldart"
+     ],
+     [
+      42,
+      "Jacob",
+      "Cloutier"
+     ]
+    ],
+    [
+     [
+      12,
+      "Hudson",
+      "Leenders"
+     ],
+     [
+      88,
+      "Ryan",
+      "Hanrahan"
+     ],
+     [
+      62,
+      "Brody",
+      "Pepoy"
+     ]
+    ],
+    [
+     [
+      90,
+      "Sawyer",
+      "Schmidt"
+     ],
+     [
+      18,
+      "Drew",
+      "Bate"
+     ],
+     [
+      72,
+      "Blake",
+      "Barnes"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      24,
+      "Tyler",
+      "Martyniuk"
+     ],
+     [
+      4,
+      "Levi",
+      "Harper"
+     ]
+    ],
+    [
+     [
+      5,
+      "Josh",
+      "Glavin"
+     ],
+     [
+      11,
+      "Drew",
+      "Roscoe"
+     ]
+    ],
+    [
+     [
+      7,
+      "Gordei",
+      "Khotkov"
+     ],
+     [
+      2,
+      "Kade",
+      "Meyer"
+     ]
+    ],
+    [
+     [
+      17,
+      "Xander",
+      "Velliaris"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     63,
+     "Stepan",
+     "Shurygin"
+    ],
+    [
+     30,
+     "Brady",
+     "Knowling"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T16:25:20.494597-05:00"
+ }
+]
