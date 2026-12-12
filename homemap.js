@@ -72,7 +72,7 @@
     { id: "QMJHL", name: "QMJHL", full: "Quebec Maritimes Junior Hockey League", col: "#2fbf71", at: [50.6, -70.5], own: ["QC", "NB", "NS", "PE", "NL"], foot: ["QC", "NB", "NS", "PE", "NL"] },
     { id: "USHL", name: "USHL", full: "United States Hockey League", col: "#f4b223", at: [42.6, -97.4], own: ["IA", "IL", "NE", "ND", "SD", "WI"], foot: ["IA", "IL", "NE", "ND", "SD", "WI", "MI", "OH"] },
     { id: "NCAA", name: "NCAA", full: "NCAA Division I", col: "#a77bff", at: [40.6, -79.6], own: ["MN", "MI", "IN", "OH", "PA", "NY", "NJ", "CT", "RI", "MA", "VT", "NH", "ME", "CO", "AZ", "AK", "MO"], foot: NCAA_STATES },
-    { id: "PWHL", name: "PWHL", full: "Professional Women's Hockey League", col: "#ff6fae", at: [37.2, -117.8], own: ["CA", "NV"], foot: ["CA", "NV", "WA", "BC", "MN", "MI", "ON", "QC", "NY", "NJ", "MA"] }
+    { id: "PWHL", name: "PWHL", full: "Professional Women's Hockey League", col: "#ff6fae", at: [45.6, -62.8], own: ["CA", "NV"], foot: ["CA", "NV", "WA", "BC", "MN", "MI", "ON", "QC", "NY", "NJ", "MA"] }
   ];
   var CONF = [
     { id: "NCAA", name: "Big Ten", col: "#4f8cff", at: [41.2, -86.4], foot: ["MI", "MN", "IN", "OH", "PA", "WI"] },
