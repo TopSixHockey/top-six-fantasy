@@ -214,6 +214,7 @@
   "2026-11-21|Keegan Davis",
   "2026-11-21|Tomas Malinek",
   "2026-11-25|Jack Finnegan",
+  "2026-11-28|Mack Diggins",
   "2026-11-28|Max Lind"
  ],
  "disc:ushl:rows": [
@@ -1763,6 +1764,10 @@
   "done": true,
   "flipped": false
  },
+ "ohl:29303:home": {
+  "done": true,
+  "flipped": false
+ },
  "ohl:29304:away": {
   "done": true,
   "flipped": false
@@ -3221,6 +3226,14 @@
  "whl:1023412:home": {
   "done": true,
   "flipped": true
+ },
+ "whl:1023413:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023413:home": {
+  "done": true,
+  "flipped": false
  },
  "whl:1023414:away": {
   "done": true,

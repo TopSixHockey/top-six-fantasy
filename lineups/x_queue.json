@@ -1,1 +1,405 @@
-[]
+[
+ {
+  "id": "ohl:29303:home",
+  "lg": "ohl",
+  "key": "barrie",
+  "team": "Barrie Colts",
+  "opp": "Windsor Spitfires",
+  "vsat": "vs",
+  "start": "2026-12-12T19:30:00-05:00",
+  "local": "2026-12-12T19:30:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      85,
+      "Carter",
+      "Lowe"
+     ],
+     [
+      11,
+      "William",
+      "Schneid"
+     ],
+     [
+      37,
+      "Eamon",
+      "Edgar"
+     ]
+    ],
+    [
+     [
+      24,
+      "Ben",
+      "Lombardi"
+     ],
+     [
+      2,
+      "Nicholas",
+      "Desiderio"
+     ],
+     [
+      19,
+      "Michael",
+      "Tang"
+     ]
+    ],
+    [
+     "h",
+     [
+      83,
+      "Jonah",
+      "McCormick"
+     ],
+     [
+      39,
+      "Rocco",
+      "Olek"
+     ],
+     "h"
+    ],
+    [
+     [
+      8,
+      "Sebastian",
+      "Mogull"
+     ],
+     [
+      89,
+      "Dylan",
+      "Tsherna"
+     ],
+     [
+      98,
+      "Anthony",
+      "Figliomeni"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      74,
+      "Declan",
+      "McNally"
+     ],
+     [
+      22,
+      "Lucas",
+      "Matheson"
+     ]
+    ],
+    [
+     [
+      9,
+      "Luke",
+      "Howard"
+     ],
+     [
+      72,
+      "Aiden",
+      "Mowrey"
+     ]
+    ],
+    [
+     [
+      21,
+      "Ryan",
+      "Yurkiw"
+     ],
+     [
+      6,
+      "Marc",
+      "Ruggere"
+     ]
+    ],
+    [
+     [
+      17,
+      "Patrick",
+      "Babin"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Hagan",
+     "Bach"
+    ],
+    [
+     70,
+     "Matvei",
+     "Nikonovich"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T18:08:00.693541-05:00"
+ },
+ {
+  "id": "whl:1023413:home",
+  "lg": "whl",
+  "key": "whl_kelowna",
+  "team": "Kelowna Rockets",
+  "opp": "Victoria Royals",
+  "vsat": "vs",
+  "start": "2026-12-12T20:05:00-05:00",
+  "local": "2026-12-12T18:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Dawson",
+      "Gerwing"
+     ],
+     [
+      21,
+      "Owen",
+      "Folstrom"
+     ],
+     [
+      37,
+      "Von",
+      "Lakovic"
+     ]
+    ],
+    [
+     [
+      24,
+      "Colton",
+      "Lien"
+     ],
+     [
+      16,
+      "Madden",
+      "Daneault"
+     ],
+     [
+      14,
+      "Cole",
+      "Braunshausen"
+     ]
+    ],
+    [
+     [
+      28,
+      "Gabriel",
+      "O'Brien"
+     ],
+     [
+      25,
+      "Jaxon",
+      "Kehrig"
+     ],
+     [
+      17,
+      "Eli",
+      "Barrett"
+     ]
+    ],
+    [
+     "h",
+     [
+      29,
+      "Joel",
+      "Ngandu"
+     ],
+     [
+      15,
+      "Drew",
+      "Larioza"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Rowan",
+      "Guest"
+     ],
+     [
+      4,
+      "Peyton",
+      "Kettles"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nate",
+      "Corbet"
+     ],
+     [
+      27,
+      "Jacob",
+      "Henderson"
+     ]
+    ],
+    [
+     [
+      3,
+      "Will",
+      "Kelts"
+     ],
+     [
+      8,
+      "Remy",
+      "Koch"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Harrison",
+     "Boettiger"
+    ],
+    [
+     31,
+     "Linden",
+     "Sobocan"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T18:08:00.693541-05:00"
+ },
+ {
+  "id": "whl:1023413:away",
+  "lg": "whl",
+  "key": "whl_victoria",
+  "team": "Victoria Royals",
+  "opp": "Kelowna Rockets",
+  "vsat": "at",
+  "start": "2026-12-12T20:05:00-05:00",
+  "local": "2026-12-12T18:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Filip",
+      "Novak"
+     ],
+     [
+      19,
+      "Hayden",
+      "Moore"
+     ],
+     [
+      14,
+      "Savin",
+      "Virk"
+     ]
+    ],
+    [
+     [
+      11,
+      "Ludovic",
+      "Perreault"
+     ],
+     [
+      89,
+      "Miles",
+      "Cooper"
+     ],
+     [
+      88,
+      "Cameron",
+      "Schmidt"
+     ]
+    ],
+    [
+     [
+      17,
+      "Nolan",
+      "Stewart"
+     ],
+     [
+      9,
+      "Caleb",
+      "Matthews"
+     ],
+     [
+      23,
+      "Ashton",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      73,
+      "Marek",
+      "Peroutka"
+     ],
+     [
+      16,
+      "Wyatt",
+      "Danyleyko"
+     ],
+     [
+      53,
+      "Drayden",
+      "Uhrina"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      74,
+      "Landon",
+      "Young"
+     ],
+     [
+      44,
+      "Nate",
+      "Yellowaga"
+     ]
+    ],
+    [
+     [
+      24,
+      "Jonas",
+      "Kohn"
+     ],
+     [
+      7,
+      "Sam",
+      "Schulte"
+     ]
+    ],
+    [
+     [
+      22,
+      "Radoslav",
+      "Dimitrov"
+     ],
+     [
+      12,
+      "Ryland",
+      "Moore"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Cole",
+     "Prelusky"
+    ],
+    [
+     59,
+     "Vladimir",
+     "Proskurin"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T18:08:00.693541-05:00"
+ }
+]
