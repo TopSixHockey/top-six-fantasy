@@ -130,7 +130,7 @@ def read_lineup(img, media_type, handle, text, key="", model=None):
         prompt = prompt.replace('"G": goalies in the order shown (starter first), each [number, "First Last"],',
             '"G": every goalie the graphic shows as dressed for the game, in the order shown (starter first; dressing 3 goalies is normal), each [number, "First Last"]; a goalie the graphic lists as a scratch or non-dressing player goes in S instead,')
         prompt = prompt.replace('If the graphic shows a 13th forward, put him in "S".',
-            'Never drop a dressed player: include a 13th forward, every defenceman and every goalie that the graphic shows as dressed.')
+            'Never drop a dressed player: include a 13th forward, every defenceman and every goalie that the graphic shows as dressed. A player in a box or section labelled "Extra defenseman", "Extra D", "7th D" or similar is dressed: add him to D as the last, one-player row. A player labelled "Extra forward" or "13th forward" is dressed: add him as the one-player fifth forward line.')
     payload = {"model": model or MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": base64.b64encode(img).decode()}},
         {"type": "text", "text": prompt}]}]}
