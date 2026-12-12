@@ -183,5 +183,20 @@
   "tweet": "2131539807264243946",
   "sig": "3d636d35b33f",
   "backup": false
+ },
+ "ncaa:ncaa_coloradocollege:722eccd4": {
+  "tweet": "2131540951533244563",
+  "sig": "f86b4174b5df",
+  "backup": false
+ },
+ "ncaa:ncaa_michigantech:b11a023c": {
+  "tweet": "2131541007443358118",
+  "sig": "ef59293b65a0",
+  "backup": false
+ },
+ "ncaa:ushl_omaha:c1317bd4": {
+  "tweet": "2131541063588258251",
+  "sig": "27082a7313b4",
+  "backup": false
  }
 }
