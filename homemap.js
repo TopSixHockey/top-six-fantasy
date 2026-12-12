@@ -1199,7 +1199,9 @@
       var lgo = sec && card.querySelector(".tclogo");
       if (lgo && card.offsetHeight) {
         for (var it = 0; it < 3; it++) {
-          var sq = card.offsetHeight, pl = sq + "px";
+          // capped at 30% of the card's width: on a phone the text wraps taller each time the square grows, so an
+          // uncapped square kept growing and pushed the text out of sight (Sudbury: 578px of empty blue)
+          var sq = Math.min(card.offsetHeight, Math.round(card.offsetWidth * 0.3)), pl = sq + "px";
           if (card.style.paddingLeft === pl) break;
           card.style.paddingLeft = pl;
         }
