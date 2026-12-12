@@ -318,5 +318,20 @@
   "tweet": "2131873471168663925",
   "sig": "9cab8403f817",
   "backup": false
+ },
+ "ncaa:ncaa_northdakota:66b7e636": {
+  "tweet": "2131874310746976638",
+  "sig": "b681541ed330",
+  "backup": false
+ },
+ "ncaa:ncaa_bostonuniversity:57e99aee": {
+  "tweet": "2131874400836391106",
+  "sig": "5958284e6d6d",
+  "backup": false
+ },
+ "ncaa:ncaa_augustana:6e1ba37d": {
+  "tweet": "2131874452808061399",
+  "sig": "fa09a14cb0ec",
+  "backup": false
  }
 }
