@@ -35,7 +35,7 @@ input,select{background:var(--panel2);color:var(--tx);border:1px solid var(--lin
 input[type=search]{flex:1;min-width:150px}
 label.chk{display:flex;align-items:center;gap:6px;color:var(--mute)}
 table{width:100%;border-collapse:collapse}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:3} /* z-index: jerseys scroll under the pinned heading, not over it */
 td{padding:6px;border-bottom:1px solid #212a37;vertical-align:middle}
 tr.dim td{opacity:.45}
 .tbl{max-height:68vh;overflow:auto;border-radius:8px}
