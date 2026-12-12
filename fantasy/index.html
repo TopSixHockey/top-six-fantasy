@@ -648,6 +648,11 @@ if (tg === "dr" && !p.dr) continue;
 
 /* ---- Roster ---- */
 function rule(label, have, need){ return '<div class="rule ' + (have === need ? "ok" : have > need ? "over" : "") + '"><span>' + label + '</span><b>' + have + ' / ' + need + '</b></div>'; }
+var PUBJL = false;
+function pubJy(p){   /* small jersey beside each player in My team (public leagues), as in the private leagues */
+  if (!JERS){ if (!PUBJL){ PUBJL = true; loadJerseys().then(function(){ renderRoster(); }, function(){ PUBJL = false; }); } return ""; }
+  return '<span class="pj">' + JERS.jersey(p.num, JERS.map[tnorm(p.team)] || GENERIC, p.name.split(" ").slice(1).join(" ") || p.name) + '</span>';
+}
 function renderRoster(){
   $("authBox").classList.toggle("hide", !!user);
   $("teamBox").classList.toggle("hide", !user);
@@ -676,7 +681,7 @@ function renderRoster(){
     html += '<h3>' + g[1] + ' (' + c[g[0]] + '/' + RULES[g[0]] + ')</h3>';
     var mine = roster.map(function(id){ return BYID[id]; }).filter(function(p){ return p.g === g[0]; }).sort(function(x, y){ return y.fp - x.fp; });
     mine.forEach(function(p){
-      html += '<div class="slot f"><span class="nm"><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span> <span class="why">' + esc(p.team) + '</span>' + (p.imp ? '<span class="tag imp">IMP</span>' : '') + (p.dr ? '<span class="tag nhl">NHL</span>' : '') + '</span><span class="age">' + ageLabel(p) + '</span><span class="why">' + p.fp.toFixed(1) + '</span>' + (lk ? '' : '<button class="sec" data-rm="' + esc(p.id) + '">Remove</button>') + '</div>';
+      html += '<div class="slot f">' + pubJy(p) + '<span class="nm"><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span> <span class="why">' + esc(p.team) + '</span>' + (p.imp ? '<span class="tag imp">IMP</span>' : '') + (p.dr ? '<span class="tag nhl">NHL</span>' : '') + '</span><span class="age">' + ageLabel(p) + '</span><span class="why">' + p.fp.toFixed(1) + '</span>' + (lk ? '' : '<button class="sec" data-rm="' + esc(p.id) + '">Remove</button>') + '</div>';
     });
     for (var i = mine.length; i < RULES[g[0]]; i++) html += '<div class="slot"><span class="em">Open spot</span></div>';
   });
