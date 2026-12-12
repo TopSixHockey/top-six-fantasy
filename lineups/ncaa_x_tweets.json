@@ -433,5 +433,15 @@
   "tweet": "2131898614943256935",
   "sig": "d8b9de8ace59",
   "backup": false
+ },
+ "ncaa:ncaa_umass:bce60217": {
+  "tweet": "2131901157039628724",
+  "sig": "6b166bc987f6",
+  "backup": false
+ },
+ "ncaa:ushl_chicago:d45dca42": {
+  "tweet": "2131901213608190372",
+  "sig": "83490511220b",
+  "backup": false
  }
 }
