@@ -374,6 +374,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 :where(html[data-theme=light]) .dr-res div.mine{background:#e6f6ee}
 :where(html[data-theme=light]) .md-ph{background:#dde5ee;color:#5a6b7e}
 :where(html[data-theme=light]) .mu-m.me{background:rgba(31,111,209,.07)}
+html[data-theme=light] .ctus a.ctb{color:#fff}   /* the contact box's own style comes later in the page, so this needs the stronger selector */
 :where(html[data-theme=light]) .cv-btns .sec,:where(html[data-theme=light]) .lgcv-btns .sec,:where(html[data-theme=light]) .av-btns .sec,:where(html[data-theme=light]) .lglogo-btns .sec{color:#fff;border-color:rgba(255,255,255,.45)}   /* buttons over a photo keep their dark background, so white text */
 </style>
 <script>/* light mode: same Light/Dark setting as the main site (Profile window); applied early so the page does not flash dark */ (function () { try { if (localStorage.getItem("tsh_theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {} })();</script>
