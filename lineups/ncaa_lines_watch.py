@@ -119,7 +119,10 @@ def read_lineup(img, media_type, handle, text, key="", model=None):
     if key.startswith("ushl_"):
         prompt = prompt.replace("a college hockey team's", "a junior (USHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
             'If the graphic shows a 13th forward, add him as a fifth forward line with one player. List every defenceman shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end. Also add "ntdp_team": "U17" or "U18" if the graphic says Under-17/U17 or Under-18/U18, otherwise null.')
-    if not key.startswith("ushl_"):  # NCAA: teams can dress 3 goalies, a 13th forward and 7-9 defencemen, all of which the site shows
+    if key.startswith("pwhl_"):
+        prompt = prompt.replace("a college hockey team's", "a professional women's (PWHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
+            'Teams often call it a "projected lineup" or "PL". If the graphic shows a 13th forward, add her as a fifth forward line with one player. List every defender shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end.')
+    if not key.startswith(("ushl_", "pwhl_")):  # NCAA: teams can dress 3 goalies, a 13th forward and 7-9 defencemen, all of which the site shows
         prompt = prompt.replace('"F": up to 4 forward lines, each a list of 3 players in the order shown, each player [number, "First Last"],',
             '"F": forward lines in the order shown, each a list of 3 players, each player [number, "First Last"]; if the graphic shows a 13th forward, add him as a fifth line that is a list with that one player,')
         prompt = prompt.replace('"D": defence pairs, each a list of 2 players; a lone 7th defenceman goes last as a one-player list,',
@@ -150,16 +153,17 @@ def field(block, name):
 
 
 def _load_current(html, key):
-    if key.startswith("ushl_"):
-        i = html.find("var USHL_DATA = ")
+    if key.startswith(("ushl_", "pwhl_")):
+        var = "var %s_DATA = " % key[:4].upper()
+        i = html.find(var)
         if i < 0:
             return None
-        line = html[i + len("var USHL_DATA = "):html.index("\n", i)].rstrip().rstrip(";")
+        line = html[i + len(var):html.index("\n", i)].rstrip().rstrip(";")
         t = json.loads(line).get(key)
         if not t:
             return None
         return {"F": [[q for q in g if isinstance(q, list)] for g in t["F"]], "D": t["D"], "G": t["G"], "S": t["S"], "game": t.get("game", ""),
-                "roster": {int(n) for n in t["p"] if str(n).isdigit()}, "fmt": "ushl", "note": t.get("note", "")}
+                "roster": {int(n) for n in t["p"] if str(n).isdigit()}, "fmt": key[:4], "note": t.get("note", "")}
     i = html.find("var NCHC_DATA = ")
     if i >= 0:
         line = html[i + len("var NCHC_DATA = "):html.index("\n", i)].rstrip().rstrip(";")
@@ -204,23 +208,24 @@ def _nz(s):
 
 
 USHL_FEED = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json&"
+PWHL_FEED = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=446521baf8c38984&client_code=pwhl&lang=en&fmt=json&"
 _USHL_ROSTERS = {}
 
 
 def ushl_roster(key):
-    """[(number, first, last)] for a USHL team from the league's own roster feed (the roster the team websites show)."""
+    """[(number, first, last)] for a USHL or PWHL team from the league's own roster feed (the roster the team websites show)."""
     if key in _USHL_ROSTERS:
         return _USHL_ROSTERS[key]
     out = []
     try:
         def get(q):
-            req = urllib.request.Request(USHL_FEED + q, headers={"User-Agent": UA})
+            req = urllib.request.Request((PWHL_FEED if key.startswith("pwhl_") else USHL_FEED) + q, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
                 t = r.read().decode("utf-8", "replace").strip()
             return json.loads(t[1:-1] if t.startswith("(") else t)["SiteKit"]
         sid = next(x["season_id"] for x in get("view=seasons")["Seasons"]
                    if str(x.get("career")) == "1" and str(x.get("playoff")) == "0" and "pre" not in str(x.get("season_name", "")).lower())
-        slug = key[len("ushl_"):]
+        slug = key[5:]
         slug = "usahockeyntdp" if "ntdp" in slug else slug
         team = next((t for t in get("view=teamsbyseason&season_id=%s" % sid)["Teamsbyseason"]
                      if _nz(t.get("name")).replace(" ", "").startswith(slug)), None)
@@ -249,7 +254,7 @@ def fill_scratch_numbers(lu, key):
         if not (isinstance(q, list) and len(q) > 1) or isinstance(q[0], int):
             continue
         nm = _nz(q[1])
-        ros = ushl_roster(key) if key.startswith("ushl_") else []
+        ros = ushl_roster(key) if key.startswith(("ushl_", "pwhl_")) else []
         hit = [n for n, f, l in ros if _nz("%s %s" % (f, l)) == nm]
         if not hit and nm:
             last = nm.split(" ")[-1]
@@ -321,13 +326,14 @@ def diffs(old, new, label):
 
 
 def write_team(html, key, fmt, F, D, G, S, game, updated, note, cap):
-    if fmt == "ushl":
-        i = html.index("var USHL_DATA = ") + len("var USHL_DATA = ")
+    if fmt in ("ushl", "pwhl"):
+        var = "var %s_DATA = " % fmt.upper()
+        i = html.index(var) + len(var)
         j = html.index("\n", i)
         line = html[i:j]
         data = json.loads(line.rstrip().rstrip(";"))
         if js(data) + ";" != line.rstrip():
-            raise ValueError("USHL data is not in the compact form I expect")
+            raise ValueError("%s data is not in the compact form I expect" % fmt.upper())
         pad = lambda g: g if len(g) == 3 else (["h", g[0], g[1], "h"] if len(g) == 2 else [None, g[0], None])
         t = data[key]
         t.update({"F": [pad(g) for g in F], "D": D, "G": G, "S": S, "game": game})
@@ -420,8 +426,31 @@ def second_read(c, key):
     return tin, tout
 
 
+def pwhl_opponent(key, day):
+    """(home_away, opponent's full name) for a PWHL team's game that day from the league's scorebar (graphics often name only the nickname)."""
+    try:
+        url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=2"
+               "&key=%s&client_code=pwhl&lang=en&fmt=json" % PWHL_KEY)
+        body, _ = http(url, {"User-Agent": "TopSixHockey-lineup-bot"}, timeout=30)
+        d = json.loads(body)
+        for g in (d.get("SiteKit") or d).get("Scorebar") or []:
+            if g.get("Date") != day.isoformat():
+                continue
+            h, v = _plain(g.get("HomeLongName")), _plain(g.get("VisitorLongName"))
+            for f in PWHL_NAMES.get(key, []):
+                if f in h:
+                    return "vs", g.get("VisitorLongName")
+                if f in v:
+                    return "at", g.get("HomeLongName")
+    except Exception as e:
+        print("PWHL schedule lookup failed for", key, str(e)[:80])
+    return None
+
+
 def schedule_opponent(html, key, day):
     """(home_away, opponent) for an NCAA team's game that day from NCAA.com's scoreboard, for graphics that do not name the opponent."""
+    if key.startswith("pwhl_"):
+        return pwhl_opponent(key, day)
     if not key.startswith("ncaa_"):
         return None
     m = re.search(r"var NCSEO = \{([^}]*)\}", html)
@@ -449,8 +478,8 @@ def apply_changes(html, cands, today):
         try:
             if row.get("new_numbers"):
                 raise ValueError("numbers not on the site roster: %s" % row["new_numbers"])
-            if not lu.get("opponent") or lu.get("home_away") not in ("vs", "at"):
-                got = schedule_opponent(html, key, pdt)   # some graphics (e.g. Union's) do not name the opponent
+            if key.startswith("pwhl_") or not lu.get("opponent") or lu.get("home_away") not in ("vs", "at"):
+                got = schedule_opponent(html, key, pdt)   # PWHL: always the schedule's full team name; some graphics (e.g. Union's) do not name the opponent
                 if got:
                     lu["home_away"], lu["opponent"] = got
             if not lu.get("opponent") or lu.get("home_away") not in ("vs", "at"):
@@ -493,7 +522,7 @@ def apply_changes(html, cands, today):
 def normalize(lu, key=""):
     """Site convention: NCAA teams may dress 3 goalies, all shown in G. USHL keeps two goalies in G and lists any extra goalie with the scratches."""
     G = list(lu.get("G") or [])
-    if len(G) > 2 and key.startswith("ushl_"):
+    if len(G) > 2 and key.startswith(("ushl_", "pwhl_")):
         lu["S"] = sorted(list(lu.get("S") or []) + G[2:], key=lambda q: q[0] if isinstance(q[0], int) else 999)
         lu["G"] = G[:2]
     return lu
@@ -503,14 +532,14 @@ def check(lu, key=""):
     bad = []
     try:
         F, D, G = lu.get("F") or [], lu.get("D") or [], lu.get("G") or []
-        if key.startswith("ushl_"):  # USHL teams often dress a 13th forward and 7-9 defencemen
+        if key.startswith(("ushl_", "pwhl_")):  # USHL / PWHL teams often dress a 13th forward and 7-9 defencemen
             if not 4 <= len(F) <= 6 or any(len(x) != 3 for x in F[:3]) or len(F[3]) not in (2, 3) or any(len(x) != 1 for x in F[4:]):
                 bad.append("forwards are not 4 lines (plus optional extra forwards)")
             if not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2):
                 bad.append("defence is not 3-5 pairs")
-        if not key.startswith("ushl_") and (len(F) not in (4, 5) or any(len(x) != 3 for x in F[:4]) or (len(F) == 5 and len(F[4]) != 1)):
+        if not key.startswith(("ushl_", "pwhl_")) and (len(F) not in (4, 5) or any(len(x) != 3 for x in F[:4]) or (len(F) == 5 and len(F[4]) != 1)):
             bad.append("forwards are not 4 lines of 3 (+ optional 13th forward)")
-        if not key.startswith("ushl_") and (not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2)):
+        if not key.startswith(("ushl_", "pwhl_")) and (not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2)):
             bad.append("defence is not 3-5 rows of pairs (the last row may be one player)")
         if not 1 <= len(G) <= 3:
             bad.append("%d goalies" % len(G))
@@ -565,6 +594,10 @@ USHL_NAMES = {"ushl_cedarrapids": ["cedarrapids"], "ushl_chicago": ["chicago"], 
               "ushl_muskegon": ["muskegon"], "ushl_omaha": ["omaha"], "ushl_siouxcity": ["siouxcity"], "ushl_siouxfalls": ["siouxfalls"],
               "ushl_tricity": ["tricity"], "ushl_waterloo": ["waterloo"], "ushl_youngstown": ["youngstown"],
               "ushl_usntdp17": ["ntdp", "teamusa", "usahockey"], "ushl_usntdp18": ["ntdp", "teamusa", "usahockey"]}
+PWHL_NAMES = {"pwhl_boston": ["boston"], "pwhl_detroit": ["detroit"], "pwhl_hamilton": ["hamilton"], "pwhl_minnesota": ["minnesota"],
+              "pwhl_montreal": ["montreal"], "pwhl_newyork": ["newyork"], "pwhl_ottawa": ["ottawa"], "pwhl_sanjose": ["sanjose"],
+              "pwhl_seattle": ["seattle"], "pwhl_toronto": ["toronto"], "pwhl_vancouver": ["vancouver"], "pwhl_vegas": ["vegas"]}
+PWHL_KEY = "446521baf8c38984"
 
 
 # Atlantic Hockey teams are not in the page's NCSEO list yet; these are their NCAA.com names (as in ncaa_live.OURS)
@@ -603,15 +636,16 @@ def _ncaa_games(html, keys, day):
     return out, [k for k in keys if k not in slugs]
 
 
-def _ushl_games(keys, day):
-    """{key: [puck drop epochs]} from the USHL's HockeyTech scorebar, plus the keys that could not be matched."""
+def _ushl_games(keys, day, client="ushl", apikey="e828f89b243dc43f", names=None):
+    """{key: [puck drop epochs]} from the league's HockeyTech scorebar (USHL or PWHL), plus the keys that could not be matched."""
+    names = USHL_NAMES if names is None else names
     url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1"
-           "&numberofdaysback=1&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json")
+           "&numberofdaysback=1&key=%s&client_code=%s&lang=en&fmt=json" % (apikey, client))
     body, _ = http(url, {"User-Agent": "TopSixHockey-lineup-bot"}, timeout=30)
     d = json.loads(body)
     games = (d.get("SiteKit") or d).get("Scorebar")
     if games is None:
-        raise RuntimeError("no Scorebar in the USHL feed")
+        raise RuntimeError("no Scorebar in the %s feed" % client.upper())
     out = {}
     for g in games:
         if g.get("Date") != day.isoformat():
@@ -622,9 +656,9 @@ def _ushl_games(keys, day):
             continue
         teams = [_plain(g.get("HomeLongName")), _plain(g.get("VisitorLongName"))]
         for k in keys:
-            if any(f in t for f in USHL_NAMES.get(k, []) for t in teams):
+            if any(f in t for f in names.get(k, []) for t in teams):
                 out.setdefault(k, []).append(st)
-    return out, [k for k in keys if k not in USHL_NAMES]
+    return out, [k for k in keys if k not in names]
 
 
 def game_day_plan(html, keys, now):
@@ -638,7 +672,9 @@ def game_day_plan(html, keys, now):
         pass
     plan = {"date": day.isoformat(), "fetched": now.timestamp(), "keys": sorted(keys), "games": {}, "all_day": []}
     nk, uk = [k for k in keys if k.startswith("ncaa_")], [k for k in keys if k.startswith("ushl_")]
-    for lg, ks, fn in (("NCAA", nk, lambda: _ncaa_games(html, nk, day)), ("USHL", uk, lambda: _ushl_games(uk, day))):
+    pk = [k for k in keys if k.startswith("pwhl_")]
+    for lg, ks, fn in (("NCAA", nk, lambda: _ncaa_games(html, nk, day)), ("USHL", uk, lambda: _ushl_games(uk, day)),
+                       ("PWHL", pk, lambda: _ushl_games(pk, day, "pwhl", PWHL_KEY, PWHL_NAMES))):
         if not ks:
             continue
         try:
@@ -665,7 +701,7 @@ def id_time(tweet_id):
 
 def rkey(url, key):
     """Read-cache key. The reading only depends on the league's prompt, so teams sharing an account (U17/U18 NTDP) or a backup account share it."""
-    return "%s|%s" % (url, "ushl" if key.startswith("ushl_") else "ncaa")
+    return "%s|%s" % (url, key[:4] if key.startswith(("ushl_", "pwhl_")) else "ncaa")
 
 
 def save_reads(reads):
@@ -730,6 +766,8 @@ def main():
     acc = {k: v for k, v in json.load(open(os.path.join(HERE, "ncaa_x_accounts.json"))).items() if not k.startswith("_")}
     if os.path.exists(os.path.join(HERE, "ushl_x_accounts.json")):  # USHL teams (hidden preview on the site, never posted to X)
         acc.update({k: v for k, v in json.load(open(os.path.join(HERE, "ushl_x_accounts.json"))).items() if not k.startswith("_")})
+    if os.path.exists(os.path.join(HERE, "pwhl_x_accounts.json")):  # PWHL teams (each team's own account)
+        acc.update({k: v for k, v in json.load(open(os.path.join(HERE, "pwhl_x_accounts.json"))).items() if not k.startswith("_")})
     want = {x.strip() for x in a.teams.split(",") if x.strip()}
     if want:
         acc = {k: v for k, v in acc.items() if k in want}
@@ -871,7 +909,7 @@ def main():
                             if lu.get("S") and {p2[0] for p2 in lu["S"]} != {p2[0] for p2 in cur["S"]}:
                                 diffs.append("scratches")
                             new = sorted({p2[0] for p2 in flat(dict(lu, S=[]))} - cur["roster"]) if cur["roster"] else []   # scratches are not checked
-                            if new and key.startswith("ushl_"):   # a new number is fine when that player is on the league's roster (the team website)
+                            if new and key.startswith(("ushl_", "pwhl_")):   # a new number is fine when that player is on the league's roster (the team website)
                                 known = {_nz("%s %s" % (f, l)) for n, f, l in ushl_roster(key)}
                                 new = [n for n in new if not any(isinstance(q, list) and len(q) > 1 and q[0] == n and _nz(q[1]) in known for q in flat(lu))]
                             row["new_numbers"] = new

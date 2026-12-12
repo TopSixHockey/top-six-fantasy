@@ -1,0 +1,51 @@
+{
+ "_note": "PWHL team X accounts for lineup posts (each team's own account; projected lineup graphics). Handles as the owner supplied them, Dec 12, 2026.",
+ "pwhl_boston": {
+  "handle": "PWHL_Boston",
+  "replies": true
+ },
+ "pwhl_detroit": {
+  "handle": "pwhl__detroit",
+  "replies": true
+ },
+ "pwhl_hamilton": {
+  "handle": "PWHL_Hamilton",
+  "replies": true
+ },
+ "pwhl_minnesota": {
+  "handle": "PWHL_Minnesota",
+  "replies": true
+ },
+ "pwhl_montreal": {
+  "handle": "PWHL_Montreal",
+  "replies": true
+ },
+ "pwhl_newyork": {
+  "handle": "PWHL_NewYork",
+  "replies": true
+ },
+ "pwhl_ottawa": {
+  "handle": "PWHL_Ottawa",
+  "replies": true
+ },
+ "pwhl_sanjose": {
+  "handle": "PWHL_SanJose",
+  "replies": true
+ },
+ "pwhl_seattle": {
+  "handle": "PWHL__Seattle",
+  "replies": true
+ },
+ "pwhl_toronto": {
+  "handle": "PWHL_Toronto",
+  "replies": true
+ },
+ "pwhl_vancouver": {
+  "handle": "PWHL__Vancouver",
+  "replies": true
+ },
+ "pwhl_vegas": {
+  "handle": "pwhl_lasvegas",
+  "replies": true
+ }
+}
