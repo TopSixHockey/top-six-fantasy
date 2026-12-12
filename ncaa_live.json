@@ -1,0 +1,797 @@
+{
+ "updated": "2026-12-12T07:13:30-05:00",
+ "games": [
+  {
+   "id": 6643508,
+   "date": "2026-12-11",
+   "start": 1797031800,
+   "state": "F",
+   "period": "FINAL (OT)",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "ohio-st",
+     "name": "Ohio St.",
+     "score": 5,
+     "home": true
+    },
+    {
+     "seo": "uconn",
+     "name": "UConn",
+     "score": 4,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643059,
+   "date": "2026-12-11",
+   "start": 1797033600,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "merrimack",
+     "name": "Merrimack",
+     "score": 5,
+     "home": true
+    },
+    {
+     "seo": "massachusetts",
+     "name": "Massachusetts",
+     "score": 3,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643101,
+   "date": "2026-12-11",
+   "start": 1797033600,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "boston-u",
+     "name": "Boston U.",
+     "score": 1,
+     "home": true
+    },
+    {
+     "seo": "northeastern",
+     "name": "Northeastern",
+     "score": 4,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643184,
+   "date": "2026-12-11",
+   "start": 1797033600,
+   "state": "F",
+   "period": "FINAL (OT)",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "providence",
+     "name": "Providence",
+     "score": 2,
+     "home": true
+    },
+    {
+     "seo": "new-hampshire",
+     "name": "New Hampshire",
+     "score": 1,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643590,
+   "date": "2026-12-11",
+   "start": 1797033600,
+   "state": "F",
+   "period": "FINAL (OT)",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "michigan-st",
+     "name": "Michigan St.",
+     "score": 3,
+     "home": true
+    },
+    {
+     "seo": "minnesota",
+     "name": "Minnesota",
+     "score": 2,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642630,
+   "date": "2026-12-11",
+   "start": 1797034020,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "northern-michigan",
+     "name": "Northern Mich.",
+     "score": 4,
+     "home": true
+    },
+    {
+     "seo": "augustana",
+     "name": "Augustana (SD)",
+     "score": 1,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642685,
+   "date": "2026-12-11",
+   "start": 1797034020,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "lake-superior-state",
+     "name": "Lake Superior St.",
+     "score": 1,
+     "home": true
+    },
+    {
+     "seo": "minnesota-state",
+     "name": "Minnesota St.",
+     "score": 5,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643433,
+   "date": "2026-12-11",
+   "start": 1797034020,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "bowling-green",
+     "name": "Bowling Green",
+     "score": 5,
+     "home": true
+    },
+    {
+     "seo": "ferris-state",
+     "name": "Ferris St.",
+     "score": 1,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642955,
+   "date": "2026-12-11",
+   "start": 1797034500,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "umass-lowell",
+     "name": "UMass Lowell",
+     "score": 2,
+     "home": true
+    },
+    {
+     "seo": "maine",
+     "name": "Maine",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643335,
+   "date": "2026-12-11",
+   "start": 1797037200,
+   "state": "F",
+   "period": "FINAL/SO",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "st-cloud-state",
+     "name": "St. Cloud St.",
+     "score": 3,
+     "home": true
+    },
+    {
+     "seo": "denver",
+     "name": "Denver",
+     "score": 3,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642698,
+   "date": "2026-12-11",
+   "start": 1797037620,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "bemidji-state",
+     "name": "Bemidji St.",
+     "score": 3,
+     "home": true
+    },
+    {
+     "seo": "michigan-tech",
+     "name": "Michigan Tech",
+     "score": 1,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642821,
+   "date": "2026-12-11",
+   "start": 1797037620,
+   "state": "F",
+   "period": "FINAL/SO",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "north-dakota",
+     "name": "North Dakota",
+     "score": 4,
+     "home": true
+    },
+    {
+     "seo": "minnesota-duluth",
+     "name": "Minn. Duluth",
+     "score": 4,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642726,
+   "date": "2026-12-11",
+   "start": 1797040800,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "wisconsin",
+     "name": "Wisconsin",
+     "score": 2,
+     "home": true
+    },
+    {
+     "seo": "omaha",
+     "name": "Omaha",
+     "score": 5,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642764,
+   "date": "2026-12-11",
+   "start": 1797040800,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "arizona-state",
+     "name": "Arizona St.",
+     "score": 4,
+     "home": true
+    },
+    {
+     "seo": "western-michigan",
+     "name": "Western Mich.",
+     "score": 1,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643425,
+   "date": "2026-12-11",
+   "start": 1797040800,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "colorado-college",
+     "name": "Colorado Col.",
+     "score": 4,
+     "home": true
+    },
+    {
+     "seo": "st-thomas",
+     "name": "St. Thomas (MN)",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642923,
+   "date": "2026-12-11",
+   "start": 1797048000,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "alas-anchorage",
+     "name": "Alas. Anchorage",
+     "score": 1,
+     "home": true
+    },
+    {
+     "seo": "long-island",
+     "name": "LIU",
+     "score": 4,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643578,
+   "date": "2026-12-11",
+   "start": 1797048420,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "alas-fairbanks",
+     "name": "Alas. Fairbanks",
+     "score": 6,
+     "home": true
+    },
+    {
+     "seo": "union-ny",
+     "name": "Union (NY)",
+     "score": 2,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643010,
+   "date": "2026-12-12",
+   "start": 1797112800,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "penn-st",
+     "name": "Penn St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "army",
+     "name": "Army West Point",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643509,
+   "date": "2026-12-12",
+   "start": 1797112800,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "ohio-st",
+     "name": "Ohio St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "uconn",
+     "name": "UConn",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643254,
+   "date": "2026-12-12",
+   "start": 1797113100,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "rochester-inst",
+     "name": "RIT",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "niagara",
+     "name": "Niagara",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643102,
+   "date": "2026-12-12",
+   "start": 1797116400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "boston-u",
+     "name": "Boston U.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "northeastern",
+     "name": "Northeastern",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642631,
+   "date": "2026-12-12",
+   "start": 1797116820,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "northern-michigan",
+     "name": "Northern Mich.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "augustana",
+     "name": "Augustana (SD)",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642686,
+   "date": "2026-12-12",
+   "start": 1797116820,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "lake-superior-state",
+     "name": "Lake Superior St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "minnesota-state",
+     "name": "Minnesota St.",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643434,
+   "date": "2026-12-12",
+   "start": 1797116820,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "bowling-green",
+     "name": "Bowling Green",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "ferris-state",
+     "name": "Ferris St.",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642765,
+   "date": "2026-12-12",
+   "start": 1797120000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "arizona-state",
+     "name": "Arizona St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "western-michigan",
+     "name": "Western Mich.",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643336,
+   "date": "2026-12-12",
+   "start": 1797120000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "st-cloud-state",
+     "name": "St. Cloud St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "denver",
+     "name": "Denver",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643351,
+   "date": "2026-12-12",
+   "start": 1797120000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "vermont",
+     "name": "Vermont",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "st-lawrence",
+     "name": "St. Lawrence",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643462,
+   "date": "2026-12-12",
+   "start": 1797120000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "massachusetts",
+     "name": "Massachusetts",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "merrimack",
+     "name": "Merrimack",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643549,
+   "date": "2026-12-12",
+   "start": 1797120000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "quinnipiac",
+     "name": "Quinnipiac",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "stonehill",
+     "name": "Stonehill",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643591,
+   "date": "2026-12-12",
+   "start": 1797120000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "michigan-st",
+     "name": "Michigan St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "minnesota",
+     "name": "Minnesota",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642699,
+   "date": "2026-12-12",
+   "start": 1797120420,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "bemidji-state",
+     "name": "Bemidji St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "michigan-tech",
+     "name": "Michigan Tech",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642822,
+   "date": "2026-12-12",
+   "start": 1797120420,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "north-dakota",
+     "name": "North Dakota",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "minnesota-duluth",
+     "name": "Minn. Duluth",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643426,
+   "date": "2026-12-12",
+   "start": 1797123600,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "colorado-college",
+     "name": "Colorado Col.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "st-thomas",
+     "name": "St. Thomas (MN)",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642924,
+   "date": "2026-12-12",
+   "start": 1797127200,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "alas-anchorage",
+     "name": "Alas. Anchorage",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "long-island",
+     "name": "LIU",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643579,
+   "date": "2026-12-12",
+   "start": 1797134820,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "alas-fairbanks",
+     "name": "Alas. Fairbanks",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "union-ny",
+     "name": "Union (NY)",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643504,
+   "date": "2026-12-13",
+   "start": 1797192000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "dartmouth",
+     "name": "Dartmouth",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "new-hampshire",
+     "name": "New Hampshire",
+     "score": null,
+     "home": false
+    }
+   ]
+  }
+ ]
+}
