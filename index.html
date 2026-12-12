@@ -161,6 +161,32 @@ footer{font-size:.74rem;color:var(--mute);text-align:center;padding:0 12px 20px}
 #hist img.tl[data-k="ncaa_vermont"]{position:relative;top:0px}#hist img.tl[data-k="ncaa_quinnipiac"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_union"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_dartmouth"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_clarkson"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_harvard"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_princeton"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_yale"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_brown"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_cornell"]{position:relative;top:-0.5px}#hist img.tl[data-k="ncaa_rpi"]{position:relative;top:0.6px}#hist img.tl[data-k="ncaa_stlawrence"]{position:relative;top:1.6px}</style>
 <style id="mobpol">@media (max-width:560px){header{padding:12px 12px 10px}.brand{gap:10px;flex-wrap:wrap}.logo{width:56px}.brand h1{font-size:1.2rem}header .hdrR{margin-left:0!important;margin-right:0!important;flex:1 1 100%;width:100%;display:flex!important;flex-wrap:wrap!important;gap:8px;row-gap:8px;padding-top:2px}.hdrRow{display:contents}.hdrR .gamelink,.hdrR #fanLink,.hdrR .xfollow{margin:0!important;grid-column:auto!important;grid-row:auto!important;white-space:nowrap;font-size:.8rem;padding:9px 12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}.in{padding-top:150px}.ice{top:134px}.ctus a{display:inline-block;padding:10px 0}#tsh-reopen{padding:10px 12px!important}.row .p svg{width:calc((100vw - 51px)/3);max-width:120px}}</style><style>html.nhlpv #tsMap,html.nhlpv main,html.nhlpv #contactUs{display:none!important}header .hdrR #nhlpLink{grid-column:3;grid-row:2;justify-self:center}header .hdrR .xfollow{grid-column:1/3;grid-row:2;justify-self:end;margin-right:10px}</style>
 <script>if (/[?&]nhl(=|&|$)/.test(location.search)) document.documentElement.classList.add("nhlpv");</script>
+<script>/* "Today" while the sun is up where the visitor is, "Tonight" after sunset (location from their time zone) */
+(function () {
+  var TZLL = { "America/St_Johns": [47.56, -52.71], "America/Halifax": [44.65, -63.57], "America/Moncton": [46.09, -64.78], "America/Glace_Bay": [46.2, -59.96],
+    "America/Toronto": [43.65, -79.38], "America/Montreal": [45.5, -73.57], "America/Nipigon": [49.01, -88.27], "America/Thunder_Bay": [48.38, -89.25],
+    "America/Winnipeg": [49.9, -97.14], "America/Regina": [50.45, -104.61], "America/Swift_Current": [50.29, -107.8], "America/Edmonton": [53.55, -113.49],
+    "America/Vancouver": [49.28, -123.12], "America/Whitehorse": [60.72, -135.06], "America/Yellowknife": [62.45, -114.37],
+    "America/New_York": [40.71, -74.01], "America/Detroit": [42.33, -83.05], "America/Indiana/Indianapolis": [39.77, -86.16], "America/Kentucky/Louisville": [38.25, -85.76],
+    "America/Chicago": [41.88, -87.63], "America/Menominee": [45.11, -87.61], "America/North_Dakota/Center": [47.12, -101.3], "America/Denver": [39.74, -104.99],
+    "America/Boise": [43.62, -116.2], "America/Phoenix": [33.45, -112.07], "America/Los_Angeles": [34.05, -118.24], "America/Anchorage": [61.22, -149.9],
+    "America/Juneau": [58.3, -134.42], "Pacific/Honolulu": [21.31, -157.86], "Europe/London": [51.51, -0.13], "Europe/Paris": [48.86, 2.35],
+    "Europe/Berlin": [52.52, 13.4], "Europe/Stockholm": [59.33, 18.07], "Europe/Helsinki": [60.17, 24.94], "Europe/Prague": [50.08, 14.44] };
+  function sunUp(when) {
+    var lat = 45, lon = -(new Date(when).getTimezoneOffset()) / 4;   /* fallback: the time zone's offset gives a rough longitude */
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; if (TZLL[z]) { lat = TZLL[z][0]; lon = TZLL[z][1]; } } catch (e) {}
+    var R = Math.PI / 180, n = when / 864e5 + 2440587.5 - 2451545.0;
+    var L = (280.46 + 0.9856474 * n) % 360, g = ((357.528 + 0.9856003 * n) % 360) * R;
+    var lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * R, eps = (23.439 - 0.0000004 * n) * R;
+    var dec = Math.asin(Math.sin(eps) * Math.sin(lam)), ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam));
+    var gmst = (18.697374558 + 24.06570982441908 * n) % 24, ha = (gmst * 15 + lon) * R - ra;
+    var el = Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(ha)) / R;
+    return el > -0.833;   /* the sun's upper edge is above the horizon: between sunrise and sunset */
+  }
+  window.tsSunUp = function () { return sunUp(Date.now()); };
+  window.tsTN = function () { return sunUp(Date.now()) ? "Today" : "Tonight"; };
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shx" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".14"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><linearGradient id="shy" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs></svg>
@@ -2618,7 +2644,7 @@ function render(k) {
   var c = C[k], d = L[k], out = document.getElementById("out");
   out.style.paddingTop = (!d && typeof WJC_PREVIEW !== "undefined" && WJC_PREVIEW[k] && WJC_PREVIEW[k].length) ? "12px" : "";
   if (d) {
-    document.getElementById("game").innerHTML = String(d.game).replace(/^Tonight:/, "Today:");
+    document.getElementById("game").innerHTML = String(d.game).replace(/^(Tonight|Today):/, (window.tsTN ? window.tsTN() : "Today") + ":");
 scStart(k, d);
     document.getElementById("note").textContent = d.note + " Updated " + d.updated + ".";
     out.innerHTML = section("Forwards", ["LW", "C", "RW"], d.F, c) + section("Defence", ["LD", "RD"], d.D, c) + goalieSec(d.G, c) + (d.S === null ? "" : scratches(d.S, c));

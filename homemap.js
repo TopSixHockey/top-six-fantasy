@@ -117,6 +117,8 @@
     var el = Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(ha)) / R;
     return el > -0.833;   /* the sun's upper edge is above the horizon: between sunrise and sunset */
   }
+  /* "Today" while the sun is up where the visitor is, "Tonight" after sunset */
+  function TN() { return window.tsTN ? window.tsTN() : (sunUp(Date.now()) ? "Today" : "Tonight"); }
   var MV = (location.search.match(/[?&]mapview=(day|night)\b/) || [])[1];
   var DAY = MV ? MV === "day" : sunUp(Date.now());
   function setDay(on) {   /* switch a map that is already on screen (the page was left open over sunrise or sunset) */
@@ -498,7 +500,7 @@
     });
   }
   function gameList(list) {
-    if (!list.length) return '<p class="none">No lineups posted for today yet.</p>';
+    if (!list.length) return '<p class="none">No lineups posted for ' + TN().toLowerCase() + ' yet.</p>';
     return "<ul>" + list.map(function (t) {
       var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
       return '<li><button type="button" class="gm" data-k="' + t.k + '">' + row(t.a, false) + row(t.h, true) + "</button></li>";
@@ -534,14 +536,14 @@
     var html, list;
     if (!o) {
       list = tonightFor(null);
-      html = '<div class="pm"><h3>Tonight</h3><p class="sub">' + (list.length ? list.length + " game" + (list.length === 1 ? "" : "s") + " with lineups posted" : "Line combinations for every team") + '</p></div><div class="pb"><h4>Lineups posted</h4>' + gameList(list) + "</div>";
+      html = '<div class="pm"><h3>' + TN() + '</h3><p class="sub">' + (list.length ? list.length + " game" + (list.length === 1 ? "" : "s") + " with lineups posted" : "Line combinations for every team") + '</p></div><div class="pb"><h4>Lineups posted</h4>' + gameList(list) + "</div>";
     } else {
       var teams = isConf ? teamsOf(o.id, true) : teamsOf(o.id), act = teams.filter(function (k) { return !dis(k) && k !== "ushl_usntdp18"; }).length; /* U17 + U18 NTDP count as one USHL team */
       list = tonightFor(o, isConf);
       var lg = LOGO[logoKey(o)];
       html = '<div class="pm"><div class="pl">' + (lg ? '<img alt="' + esc(o.name) + '" src="' + lg + '">' : "") + "</div><h3>" + esc(o.name) + '</h3><p class="sub">' + esc(o.full || (isConf ? "NCAA Division I conference" : "")) + "</p>" +
-        '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + (gtN(o, isConf) != null ? gtN(o, isConf) : list.length) + "</b><span>Games Today</span></div></div></div>" +
-        '<div class="pb"><h4>Today&rsquo;s lineups</h4>' + gameList(list) + "</div>" +
+        '<div class="st"><div><b>' + act + "</b><span>Teams</span></div><div><b>" + (gtN(o, isConf) != null ? gtN(o, isConf) : list.length) + "</b><span>Games " + TN() + "</span></div></div></div>" +
+        '<div class="pb"><h4>' + TN() + '&rsquo;s lineups</h4>' + gameList(list) + "</div>" +
         (canEnter ? '<button type="button" class="go">Enter ' + esc(o.name) + " &rarr;</button>" : "");
     }
     panel.innerHTML = html;
@@ -938,13 +940,13 @@
       var live = games.some(function (g) { return g.s.c === "L"; });
       // "Today's games" from the 10 am switch-over until the first puck drop, then "Scores" until 10 am the next day
       var started = games.some(function (g) { return g.s.c !== "P"; });
-      var html = '<div class="lvh"><b>' + (lab || (started ? "Scores" : "Today&rsquo;s games")) + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
+      var html = '<div class="lvh"><b>' + (lab || (started ? "Scores" : TN() + "&rsquo;s games")) + "</b><span>" + esc(dayLabel(day)) + "</span></div>";
       html += '<div class="lvl">' + (games.length ? games.map(function (g) {
         var fin = g.s.c === "F", lv = g.s.c === "L", show = fin || lv;
         var A = g.a, H = g.h; A.__live = H.__live = show;
         var stat = fin ? '<span class="fin">' + esc(g.s.t) + "</span>" : lv ? esc(g.s.t) + '<br><span class="lv">LIVE</span>' : esc(g.s.t);
         return '<div class="lvg">' + teamHtml(A, H, fin) + teamHtml(H, A, fin) + '<div class="lvs">' + stat + "</div></div>";
-      }).join("") : '<div class="lve">No games ' + (day === etDay(Date.now()) ? "today" : "on " + esc(dayLabel(day))) + ".</div>") + "</div>";
+      }).join("") : '<div class="lve">No games ' + (day === etDay(Date.now()) ? TN().toLowerCase() : "on " + esc(dayLabel(day))) + ".</div>") + "</div>";
       box.innerHTML = html;
       [].forEach.call(box.querySelectorAll(".lvt[data-k]"), function (n) { n.addEventListener("click", function () { pick(n.getAttribute("data-k")); }); });
       fitH();
