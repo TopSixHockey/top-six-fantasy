@@ -343,5 +343,15 @@
   "tweet": "2131879091074736432",
   "sig": "7f6ad81d7935",
   "backup": false
+ },
+ "ncaa:ncaa_minnesotaduluth:18ed8ab4": {
+  "tweet": "2131881637810249807",
+  "sig": "92d3231d2732",
+  "backup": false
+ },
+ "ncaa:ncaa_ferrisstate:10ce5ac7": {
+  "tweet": "2131881690394177609",
+  "sig": "f1af6e5edc5c",
+  "backup": false
  }
 }
