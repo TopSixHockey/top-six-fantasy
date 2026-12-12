@@ -238,5 +238,15 @@
   "tweet": "2131554319346380920",
   "sig": "490abdbd2f7b",
   "backup": false
+ },
+ "ncaa:ncaa_omaha:856b8c55": {
+  "tweet": "2131555571165704240",
+  "sig": "0e54de20bc18",
+  "backup": false
+ },
+ "ncaa:ncaa_stthomas:2ff2dc8b": {
+  "tweet": "2131555667236307068",
+  "sig": "47783db13368",
+  "backup": false
  }
 }
