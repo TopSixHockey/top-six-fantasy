@@ -168,5 +168,20 @@
   "tweet": "2131538299743326301",
   "sig": "aa6bc692ca58",
   "backup": false
+ },
+ "ncaa:ncaa_unh:6cee5d3e": {
+  "tweet": "2131539656579653637",
+  "sig": "d6ddf8431b4a",
+  "backup": false
+ },
+ "ncaa:ncaa_northeastern:f431a71e": {
+  "tweet": "2131539751530275139",
+  "sig": "8a97e8344114",
+  "backup": false
+ },
+ "ncaa:ushl_waterloo:f077b2bc": {
+  "tweet": "2131539807264243946",
+  "sig": "3d636d35b33f",
+  "backup": false
  }
 }
