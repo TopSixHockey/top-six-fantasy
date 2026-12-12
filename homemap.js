@@ -29,6 +29,11 @@
     ushl_omaha: [41.20, -96.04, "USHL"], ushl_siouxcity: [42.50, -96.40, "USHL"], ushl_siouxfalls: [43.55, -96.73, "USHL"],
     ushl_tricity: [40.70, -99.08, "USHL"], ushl_usntdp17: [42.37, -83.47, "USHL"], ushl_usntdp18: [42.37, -83.47, "USHL"],
     ushl_waterloo: [42.49, -92.34, "USHL"], ushl_youngstown: [41.10, -80.65, "USHL"],
+    // PWHL (shown only while the PWHL is on: window.PWHL_ON from index.html)
+    pwhl_boston: [42.35, -71.10, "PWHL"], pwhl_detroit: [42.33, -83.05, "PWHL"], pwhl_hamilton: [43.26, -79.87, "PWHL"],
+    pwhl_minnesota: [44.95, -93.10, "PWHL"], pwhl_montreal: [45.50, -73.57, "PWHL"], pwhl_newyork: [40.73, -74.17, "PWHL"],
+    pwhl_ottawa: [45.42, -75.69, "PWHL"], pwhl_sanjose: [37.33, -121.90, "PWHL"], pwhl_seattle: [47.62, -122.35, "PWHL"],
+    pwhl_toronto: [43.64, -79.38, "PWHL"], pwhl_vancouver: [49.28, -123.11, "PWHL"], pwhl_vegas: [36.10, -115.18, "PWHL"],
     // NCAA - Big Ten
     ncaa_michiganstate: [42.73, -84.48, "NCAA"], ncaa_michigan: [42.28, -83.74, "NCAA"], ncaa_minnesota: [44.98, -93.23, "NCAA"],
     ncaa_notredame: [41.70, -86.24, "NCAA"], ncaa_ohiostate: [40.00, -83.02, "NCAA"], ncaa_pennstate: [40.80, -77.86, "NCAA"],
@@ -66,7 +71,8 @@
     { id: "WHL", name: "WHL", full: "Western Hockey League", col: "#e8424a", at: [55.2, -117], own: ["BC", "AB", "SK", "MB", "WA", "OR"], foot: ["BC", "AB", "SK", "MB", "WA", "OR"] },
     { id: "QMJHL", name: "QMJHL", full: "Quebec Maritimes Junior Hockey League", col: "#2fbf71", at: [50.6, -70.5], own: ["QC", "NB", "NS", "PE", "NL"], foot: ["QC", "NB", "NS", "PE", "NL"] },
     { id: "USHL", name: "USHL", full: "United States Hockey League", col: "#f4b223", at: [42.6, -97.4], own: ["IA", "IL", "NE", "ND", "SD", "WI"], foot: ["IA", "IL", "NE", "ND", "SD", "WI", "MI", "OH"] },
-    { id: "NCAA", name: "NCAA", full: "NCAA Division I", col: "#a77bff", at: [40.6, -79.6], own: ["MN", "MI", "IN", "OH", "PA", "NY", "NJ", "CT", "RI", "MA", "VT", "NH", "ME", "CO", "AZ", "AK", "MO"], foot: NCAA_STATES }
+    { id: "NCAA", name: "NCAA", full: "NCAA Division I", col: "#a77bff", at: [40.6, -79.6], own: ["MN", "MI", "IN", "OH", "PA", "NY", "NJ", "CT", "RI", "MA", "VT", "NH", "ME", "CO", "AZ", "AK", "MO"], foot: NCAA_STATES },
+    { id: "PWHL", name: "PWHL", full: "Professional Women's Hockey League", col: "#ff6fae", at: [37.2, -117.8], own: ["CA", "NV"], foot: ["CA", "NV", "WA", "BC", "MN", "MI", "ON", "QC", "NY", "NJ", "MA"] }
   ];
   var CONF = [
     { id: "NCAA", name: "Big Ten", col: "#4f8cff", at: [41.2, -86.4], foot: ["MI", "MN", "IN", "OH", "PA", "WI"] },
@@ -514,7 +520,7 @@
   function gtLoad() {
     var day = gtDay(); if (GT_DAY === day) return; GT_DAY = day; GT = {};
     function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
-    var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
+    var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
       window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=1&key=" + HTK[id][1] + "&client_code=" + HTK[id][0] + "&lang=en&fmt=json").then(function (d) {
         var list = ((d && (d.SiteKit || d).Scorebar)) || []; GT[id] = list.filter(function (x) { return x.Date === day; }).length; redraw();
@@ -738,7 +744,7 @@
     "#tsTeams .tt{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(6,14,24,.95);border:1px solid #2c4760;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:600;color:#e9f1f8;pointer-events:none;opacity:0;transition:opacity .12s;z-index:20}" +
     "#tsTeams button:hover .tt,#tsTeams button:focus-visible .tt{opacity:1}@media (hover:none){#tsTeams .tt{display:none}}" +
     "@media (max-width:600px){#tsTeams button{width:40px;height:40px}.tsnavw .lgdd button{width:76px}}";
-  var NAV_LOGO = { __NCAA: "NCAA", OHL: "OHL", WHL: "WHL", QMJHL: "QMJHL", USHL: "USHL", NCAA: "NCAA_B", NCAA_NCHC: "NCAA_NCHC", NCAA_HE: "NCAA_HE", NCAA_ECAC: "NCAA_ECAC", NCAA_CCHA: "NCAA_CCHA", NCAA_AHA: "NCAA_AHA", WJC: "WJC" };
+  var NAV_LOGO = { __NCAA: "NCAA", OHL: "OHL", WHL: "WHL", QMJHL: "QMJHL", USHL: "USHL", PWHL: "PWHL", NCAA: "NCAA_B", NCAA_NCHC: "NCAA_NCHC", NCAA_HE: "NCAA_HE", NCAA_ECAC: "NCAA_ECAC", NCAA_CCHA: "NCAA_CCHA", NCAA_AHA: "NCAA_AHA", WJC: "WJC" };
   function navLabel(o) { return String(o.t || o.v).replace(/^NCAA - /, ""); }
   function navTile(v, label) {
     var src = NAV_LOGO[v] && LOGO[NAV_LOGO[v]];
@@ -877,7 +883,7 @@
         s.src = url + "&callback=" + cb; document.head.appendChild(s);
       });
     }
-    var HT = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
+    var HT = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     function ord(p) { return { 1: "1st", 2: "2nd", 3: "3rd" }[p] || p; }
     async function loadHT(code, day) {
       var d = await jsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=1&key=" + code[1] + "&client_code=" + code[0] + "&lang=en&fmt=json");
@@ -1123,7 +1129,7 @@
       var cv = sessionStorage.getItem("tsCardV") || "2"; if (cv) document.documentElement.classList.add("tscv", "tscv" + cv); } catch (e) {}
     var card = el("div", { id: "tsCard" }); rk.appendChild(card);
     /* season record + league rank, from the league's standings (HockeyTech leagues only), cached for 10 minutes */
-    var STAND = {}, HTS = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"] };
+    var STAND = {}, HTS = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     function nrm(s) { return String(s || "").replace(/\u0153/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, ""); }
     function ordn(n) { var x = ["th", "st", "nd", "rd"], v = n % 100; return n + (x[(v - 20) % 10] || x[v] || x[0]); }
     function standRows(lgv) {
@@ -1287,6 +1293,7 @@
   }
 
   function init() {
+    if (!window.PWHL_ON) { Object.keys(T).forEach(function (k) { if (k.indexOf("pwhl_") === 0) delete T[k]; }); L = L.filter(function (x) { return x.id !== "PWHL"; }); }
     document.documentElement.classList.add("wideprev"); /* full-width arena photo behind lineups */
     Promise.all([
       fetch("/homemap.json?v=1").then(function (r) { return r.json(); }),
