@@ -3334,7 +3334,9 @@ function alumList(k) {
       } else x.forEach(walk);
     })([L[nk].F, L[nk].D, L[nk].G, L[nk].S]);
   });
-  out.sort(function (a, b) { return C[a[4]][0].localeCompare(C[b[4]][0]) || a[2].localeCompare(b[2]); });
+  /* drafted players first, by overall NHL draft pick ("2024 · Round 1, #4 · ..."); then everyone else by NCAA team and last name */
+  function ovr(r) { var m = /#(\d+)/.exec(((PL[r[4]] || {})[r[0]] || {}).nhl || ""); return m ? +m[1] : 1e9; }
+  out.sort(function (a, b) { return ovr(a) - ovr(b) || C[a[4]][0].localeCompare(C[b[4]][0]) || a[2].localeCompare(b[2]); });
   return out;
 }
 function alumYrs(t) { var m = /^(\d{4})-\d{2} to \d{4}-(\d{2})$/.exec(t || ""); return m ? m[1] + "-" + m[2] : t; }   /* "2021-22 to 2025-26" -> "2021-26" */
