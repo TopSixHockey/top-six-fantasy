@@ -192,7 +192,9 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 .mu-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
 .mu-hd{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:700}
 .mu-hd small{font-weight:400;color:var(--mute);margin-left:8px}
-.mu-hd small{white-space:nowrap}.mu-hd>span:last-child{white-space:nowrap}@media(max-width:600px){.mu-hd small{display:block;margin:3px 0 0}}
+.mu-hd small{white-space:nowrap}
+.nw{white-space:nowrap} /* a phrase that would split across lines moves down whole */
+@media(max-width:600px){.pl-main{display:grid;align-items:stretch;grid-template-columns:repeat(6,1fr);gap:7px}.pl-main .pill{grid-column:span 2;min-width:0;padding:9px 4px;font-size:13.5px;line-height:1.15;text-align:center;border-radius:12px}.pl-main .pill:nth-of-type(3n+1):last-of-type{grid-column:span 6}.pl-main .pill:nth-of-type(3n+2):last-of-type,.pl-main .pill:nth-of-type(3n+1):nth-last-of-type(2){grid-column:span 3}.pl-main .sp{display:none}.pl-main .mu-wk{grid-column:1/-1;justify-self:center;margin-top:4px}}.mu-hd>span:last-child{white-space:nowrap}@media(max-width:600px){.mu-hd small{display:block;margin:3px 0 0}}
 .mu-m{padding:12px 10px;border-bottom:1px solid var(--line)}
 .mu-m:last-child{border-bottom:0}
 .mu-m.me{background:rgba(74,163,255,.08)}
@@ -1278,8 +1280,8 @@ function plLeagueHtml(){
   var modeTxt = lg.scoring_mode === "points" ? "Total fantasy points" : "Categories";
   var stTxt = { setup: "Setting up", scheduled: "Schedule set", drafting: "Drafting", active: "In season", complete: "Complete" }[lg.status] || lg.status;
   var showWk = PL.sub === "matchups" && !PL.teamView && !PL.md && lg.status !== "setup";
-  var h = '<div class="mu-top"><div class="mu-title">' + plLgLogoHtml(lg) + '<div><h2>' + esc(lg.name) + '</h2><span class="why">' + esc(lg.chl_league) + ' &middot; ' + modeTxt + ' &middot; ' + lg.weeks + ' weeks from ' + plWeekStart(lg, 1) + ' &middot; ' + esc(stTxt) + '</span></div></div>' + (PL.pills || "") + '</div>';
-  h += '<div class="pl-sub">';
+  var h = '<div class="mu-top"><div class="mu-title">' + plLgLogoHtml(lg) + '<div><h2>' + esc(lg.name) + '</h2><span class="why">' + [esc(lg.chl_league), modeTxt, lg.weeks + ' weeks from ' + plWeekStart(lg, 1), esc(stTxt)].map(function(x){ return '<span class="nw">' + x + '</span>'; }).join(' &middot; ') + '</span></div></div>' + (PL.pills || "") + '</div>';
+  h += '<div class="pl-sub pl-main">';
   [["matchups","Matchups"],["myteam","My Team"],["standings","Standings"],["tstats","Team Stats"],["players","Players"],["trans","Transactions"],["trades","Trades" + (plTradeTodo(lg, me) ? " (" + plTradeTodo(lg, me) + ")" : "")],["draft","Draft" + (lg.status === "drafting" ? " (LIVE)" : "")],["chat",plChatLabel(lg)],["league","League Settings"]].filter(function(s){ return s[0] !== "trades" || PL.trades.length || PL.sub === "trades"; }).forEach(function(s){ h += '<button class="pill' + (PL.sub === s[0] ? " on" : "") + '" data-plsub="' + s[0] + '">' + s[1] + '</button>'; });
   if (showWk) h += '<span class="sp"></span>' + plMuWkNav(lg, PL.week);
   h += '</div>';
