@@ -429,19 +429,21 @@ def second_read(c, key):
 def pwhl_opponent(key, day):
     """(home_away, opponent's full name) for a PWHL team's game that day from the league's scorebar (graphics often name only the nickname)."""
     try:
-        url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=2"
+        url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=14"
                "&key=%s&client_code=pwhl&lang=en&fmt=json" % PWHL_KEY)
         body, _ = http(url, {"User-Agent": "TopSixHockey-lineup-bot"}, timeout=30)
         d = json.loads(body)
-        for g in (d.get("SiteKit") or d).get("Scorebar") or []:
-            if g.get("Date") != day.isoformat():
-                continue
-            h, v = _plain(g.get("HomeLongName")), _plain(g.get("VisitorLongName"))
-            for f in PWHL_NAMES.get(key, []):
-                if f in h:
-                    return "vs", g.get("VisitorLongName")
-                if f in v:
-                    return "at", g.get("HomeLongName")
+        games = (d.get("SiteKit") or d).get("Scorebar") or []
+        for dd in (day, day + datetime.timedelta(days=1)):   # a projected lineup can be posted the evening before
+            for g in games:
+                if g.get("Date") != dd.isoformat():
+                    continue
+                h, v = _plain(g.get("HomeLongName")), _plain(g.get("VisitorLongName"))
+                for f in PWHL_NAMES.get(key, []):
+                    if f in h:
+                        return "vs", g.get("VisitorLongName")
+                    if f in v:
+                        return "at", g.get("HomeLongName")
     except Exception as e:
         print("PWHL schedule lookup failed for", key, str(e)[:80])
     return None
