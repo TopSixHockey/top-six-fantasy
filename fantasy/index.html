@@ -1472,7 +1472,9 @@ function plManageHtml(lg, me){
 h += '<h2>Teams (' + PL.teams.length + ' of ' + lg.max_teams + ')</h2><table><thead><tr><th>Team</th><th>Manager</th><th></th></tr></thead><tbody>';
   PL.teams.forEach(function(t){
     h += '<tr><td>' + esc(t.name) + '</td><td>' + esc(PL.names[t.user_id] || "") + (t.user_id === lg.commissioner ? ' <span class="why">(commissioner)</span>' : "") + '</td><td>' +
+      (isC && t.user_id !== lg.commissioner && PL.mkc !== t.user_id ? '<button class="sec" data-plmkc="' + esc(t.user_id) + '">Make commissioner</button> ' : "") +
       (isC && setup && t.user_id !== lg.commissioner ? '<button class="sec" data-plremove="' + esc(t.id) + '">Remove</button>' : "") + '</td></tr>';
+    if (isC && PL.mkc === t.user_id) h += '<tr><td colspan="3"><div class="pl-note">Make <b>' + esc(PL.names[t.user_id] || t.name) + '</b> (' + esc(t.name) + ') the commissioner? They will run the league and you will become a regular manager. Only they can hand it back.<div class="row" style="margin-top:8px"><button data-plmkcyes="' + esc(t.user_id) + '">Yes, make them commissioner</button><button class="sec" data-plmkcno="1">Cancel</button></div></div></td></tr>';
   });
   h += '</tbody></table>';
   if (me) h += '<h2 style="margin-top:18px">My team name</h2><div class="row"><input id="plRename" maxlength="40" value="' + esc(me.name) + '" style="flex:1;max-width:320px"><button class="sec" data-plact="rename">Save name</button></div>';
@@ -1879,6 +1881,9 @@ $("plView").addEventListener("click", async function(e){
   else if (d.plact === "logopick"){ var tl = $("plLogo"); if (tl) tl.click(); }
   else if (d.plact === "coverpick"){ var tc = $("plCover"); if (tc) tc.click(); }
   else if (d.plact === "copyurl"){ var cl = plLg(); if (cl && cl.slug){ var cu = location.origin + "/fantasy/" + cl.slug; try { await navigator.clipboard.writeText(cu); t.textContent = "Copied"; } catch (e) { t.textContent = "Press Ctrl+C to copy"; } } }
+else if (d.plmkc){ PL.mkc = d.plmkc; plMsg(""); plRender(); }   /* hand the league to another manager: ask first */
+else if (d.plmkcno){ PL.mkc = null; plRender(); }
+else if (d.plmkcyes){ var mkl = plLg(); PL.mkc = null; var mkr = mkl && await plDo(function(){ return SB.rpc("transfer_pleague_commissioner", { p_league: mkl.id, p_user: d.plmkcyes }); }, "Done. " + (PL.names[d.plmkcyes] || "They") + " is now the commissioner."); if (mkr){ await plLoadLeagues(); await plLoadLeague(); } plRender(); }
 else if (d.plsort != null){ var sc = +d.plsort, sg = PL.tsub === "g"; PL.tsort = (PL.tsort && PL.tsort.g === sg && PL.tsort.c === sc) ? { g: sg, c: sc, asc: !PL.tsort.asc } : { g: sg, c: sc, asc: sc < 0 }; plRender(); }
 else if (d.pltsub){ PL.tsub = d.pltsub; plRender(); }
 else if (d.plact === "chatsend"){ await plChatSend(); }
