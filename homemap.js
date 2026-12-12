@@ -847,6 +847,8 @@
     async function loadNC(day) {
       var j = await (await fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live/ncaa_live.json?t=" + Date.now(), { cache: "no-store" })).json();
       var map = window.NCSEO || {}, rev = {}, mine = {};
+      /* logos for NCAA teams the site knows but has no lineup page for (NCAA.com id -> team key): logo instead of initials */
+      var XSEO = { uconn: "ncaa_uconn", merrimack: "ncaa_merrimack", "umass-lowell": "ncaa_umasslowell", "rochester-inst": "ncaa_rit", colgate: "ncaa_colgate", maryville: "ncaa_maryville" };
       Object.keys(map).forEach(function (k) { rev[map[k]] = k; });
       teamsNow().forEach(function (t) { if (map[t.k]) mine[map[t.k]] = 1; });
       return (j.games || []).filter(function (g) { return g.date === day && (g.teams || []).some(function (t) { return mine[t.seo]; }); }).map(function (g) {
@@ -854,7 +856,7 @@
         if (g.state === "F") { var o = /(\d?OT|SO)/i.exec(per); s = { c: "F", t: "Final" + (o ? "/" + o[1].toUpperCase() : "") }; }
         else if (g.state === "P" || !g.state) s = { c: "P", t: g.start ? hm(g.start * 1000) : "" };
         else { per = per.replace(/^(\d)(ST|ND|RD|TH)\b/i, function (_, n, x) { return n + x.toLowerCase(); }); var ck = String(g.clock || "").replace(/^0/, ""); s = { c: "L", t: per + (ck ? " · " + ck : "") }; }
-        function side(h) { var t = (g.teams || []).filter(function (x) { return !!x.home === h; })[0] || {}; var k = rev[t.seo] || null; return { k: k, n: t.name || "", logo: null, g: +t.score || 0 }; }
+        function side(h) { var t = (g.teams || []).filter(function (x) { return !!x.home === h; })[0] || {}; var k = rev[t.seo] || null, xk = !k && XSEO[t.seo]; return { k: k, n: t.name || "", logo: (xk && window.tsLG && window.tsLG[xk]) || null, g: +t.score || 0 }; }
         return { t0: (g.start || 0) * 1000, s: s, a: side(false), h: side(true) };
       });
     }
