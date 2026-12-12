@@ -398,5 +398,20 @@
   "tweet": "2131888938742620575",
   "sig": "685a586bdbe0",
   "backup": false
+ },
+ "ncaa:ncaa_bemidjistate:ac1677b8": {
+  "tweet": "2131890117971202451",
+  "sig": "0f19318d381d",
+  "backup": false
+ },
+ "ncaa:ushl_fargo:bd5439e4": {
+  "tweet": "2131890172853715103",
+  "sig": "00e7c2871010",
+  "backup": false
+ },
+ "ncaa:ushl_omaha:d85b7953": {
+  "tweet": "2131890227283112140",
+  "sig": "3c391c2a48c5",
+  "backup": false
  }
 }
