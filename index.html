@@ -2185,7 +2185,7 @@ function popHtml(k, n, nm) {
   var st = '<div class="pst">' + d.st.map(function (v, i) { return '<div><b>' + lab[i] + '</b><span>' + (!g && i === 4 && v > 0 ? "+" + v : v) + '</span></div>'; }).join("") + '</div>';
   return '<div class="ph"><span class="pn">' + nm + '</span><span class="pm">#' + n + ' · ' + d.pos + '</span>' + (d.imp ? '<span class="pi">Import</span>' : '') + (/^2006-/.test(d.dob || "") && /^(OHL|WHL|QMJHL)$/.test(leagueOf(k)) ? '<span class="pi">OA</span>' : '') + (CAP[k] && CAP[k][n] ? '<span class="pi">' + (CAP[k][n] === "C" ? (Object.keys(CAP[k]).filter(function (x) { return CAP[k][x] === "C"; }).length > 1 ? "Co-captain" : "Captain") : "Assistant Captain") + '</span>' : '') + '</div>' +
     (d.dob ? '<div class="pr"><i>Born</i>' + MON[+a[1] - 1] + ' ' + (+a[2]) + ', ' + a[0] + ' (' + ageOf(d.dob) + ')</div>' : '') +
-    (d.ht ? '<div class="pr"><i>Size</i>' + d.ht + (d.wt ? ' · ' + d.wt + ' lb' : '') + '</div>' : '') +
+    (d.ht ? '<div class="pr"><i>' + (d.wt ? 'Size' : 'Height') + '</i>' + d.ht + (d.wt ? ' · ' + d.wt + ' lb' : '') + '</div>' : '') +
     '<div class="pr"><i>From</i><span>' + d.home + flagImg(d.home) + '</span></div>' +
     (d.od ? '<div class="pr"><i>' + d.od[0] + '</i>' + d.od[1] + '</div>' : '') +
     (!d.nhl || d.nhl === "Undrafted" || /^\d{4} · Round (?!\d+, #\d+)/.test(d.nhl) ? '' : '<div class="pr"><i class="tp">NHL Draft</i><span>' + d.nhl.replace("Top Prospect", '<b class="tp">Top Prospect</b>').replace(/(\d{4} · )Round 1,/, '$1<b class="tp">Round 1</b>,') + '</span></div>') +
