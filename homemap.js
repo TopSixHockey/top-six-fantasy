@@ -1297,7 +1297,7 @@
     document.documentElement.classList.add("wideprev"); /* full-width arena photo behind lineups */
     Promise.all([
       fetch("/homemap.json?v=1").then(function (r) { return r.json(); }),
-      fetch("/homemap-logos.json?v=1").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      fetch("/homemap-logos.json?v=2").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       M = res[0]; P = M.proj; LOGO = res[1] || {};
       build(); addMapBtn(); navInit();
