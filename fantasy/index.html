@@ -132,7 +132,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 .pl-form input,.pl-form select{width:100%}
 .pl-head{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .pl-head h2{margin:0}
-.pl-code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;letter-spacing:.08em}
+.pl-code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;letter-spacing:.08em}.pl-copy{cursor:pointer;transition:border-color .15s}.pl-copy:hover,.pl-copy:focus{border-color:var(--acc);outline:none}.pl-copy.done{border-color:var(--ok);color:var(--ok);text-align:center}
 .pl-wk{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .pl-wk b{min-width:190px;text-align:center}
 .pl-mu{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
@@ -1455,10 +1455,19 @@ var h = '<div class="pl-note">League URL: <span class="pl-code" style="word-brea
 if (isC) h += '<div class="row" style="margin-top:8px"><span class="why">' + esc(base) + '</span><input id="plSlug" maxlength="30" value="' + esc(lg.slug) + '" style="flex:1;max-width:240px"><button class="sec" data-plact="slugsave">Save URL</button></div>';
 return h + '</div>';
 }
+/* invite code and link: click (or Enter) to copy */
+function plCopy(el){
+  var v = el.getAttribute("data-copy"); if (!v || el.classList.contains("done")) return;
+  function show(msg, ok){ var w = el.offsetWidth, txt = el.textContent; el.style.minWidth = w + "px"; el.textContent = msg; el.classList.toggle("done", ok); setTimeout(function(){ el.textContent = txt; el.classList.remove("done"); el.style.minWidth = ""; }, 1600); }
+  function fallback(){ try { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(function(){ show("Copied!", true); }, fallback); else fallback();
+}
+document.addEventListener("click", function(e){ var c = e.target.closest && e.target.closest(".pl-copy"); if (c) plCopy(c); });
+document.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("pl-copy")){ e.preventDefault(); plCopy(e.target); } });
 function plManageHtml(lg, me){
   var isC = lg.commissioner === user.id, setup = lg.status === "setup", h = "";
   var link = location.origin + location.pathname + "?join=" + lg.invite_code;
-  h += '<div class="pl-note">Invite friends with this code: <span class="pl-code">' + esc(lg.invite_code) + '</span> &nbsp; or send them this link:<br><span class="pl-code" style="display:inline-block;margin-top:6px;word-break:break-all">' + esc(link) + '</span></div>';
+  h += '<div class="pl-note">Invite friends with this code: <span class="pl-code pl-copy" role="button" tabindex="0" title="Click to copy" data-copy="' + esc(lg.invite_code) + '">' + esc(lg.invite_code) + '</span> &nbsp; or send them this link:<br><span class="pl-code pl-copy" role="button" tabindex="0" title="Click to copy" data-copy="' + esc(link) + '" style="display:inline-block;margin-top:6px;word-break:break-all">' + esc(link) + '</span> <span class="why">Click either one to copy it.</span></div>';
   h += plLeagueUrlHtml(lg, isC);
 h += '<h2>Teams (' + PL.teams.length + ' of ' + lg.max_teams + ')</h2><table><thead><tr><th>Team</th><th>Manager</th><th></th></tr></thead><tbody>';
   PL.teams.forEach(function(t){
