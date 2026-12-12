@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29303:away",
+  "lg": "ohl",
+  "key": "windsor",
+  "team": "Windsor Spitfires",
+  "opp": "Barrie Colts",
+  "vsat": "at",
+  "start": "2026-12-12T19:30:00-05:00",
+  "local": "2026-12-12T19:30:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      87,
+      "Bogdan",
+      "Yakushevsky"
+     ],
+     [
+      11,
+      "Caden",
+      "Harvey"
+     ],
+     [
+      22,
+      "Hamza",
+      "Havusic"
+     ]
+    ],
+    [
+     [
+      77,
+      "Ethan",
+      "Garden"
+     ],
+     [
+      17,
+      "John",
+      "McLaughlin"
+     ],
+     [
+      42,
+      "Max",
+      "Brocklehurst"
+     ]
+    ],
+    [
+     [
+      7,
+      "Ty",
+      "Bergeron"
+     ],
+     [
+      10,
+      "Shawn",
+      "Costello"
+     ],
+     [
+      91,
+      "Michal",
+      "Svrcek"
+     ]
+    ],
+    [
+     "h",
+     [
+      88,
+      "Lauchlan",
+      "Whelan"
+     ],
+     [
+      29,
+      "Josh",
+      "Colosimo"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      28,
+      "Conor",
+      "Walton"
+     ],
+     [
+      5,
+      "Jonathan",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      27,
+      "Andrew",
+      "Robinson"
+     ],
+     [
+      13,
+      "Jesse",
+      "Debruyn"
+     ]
+    ],
+    [
+     [
+      89,
+      "Alexander",
+      "Karmanov"
+     ],
+     [
+      25,
+      "Drake",
+      "Gram"
+     ]
+    ],
+    [
+     [
+      98,
+      "Sam",
+      "Wathier"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     34,
+     "Jake",
+     "Windbiel"
+    ],
+    [
+     30,
+     "Michael",
+     "Newlove"
+    ]
+   ]
+  },
+  "queued": "2026-12-12T17:48:05.360001-05:00"
+ }
+]
