@@ -176,7 +176,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 .lglogo img{width:100%;height:100%;object-fit:cover;display:block}
 .lglogo-btns{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(11,29,58,.72);opacity:0;pointer-events:none;transition:opacity .15s}
 .lglogo:hover .lglogo-btns,.lglogo-btns:focus-within{opacity:1;pointer-events:auto}
-@media(hover:none){.lglogo-btns{opacity:1;pointer-events:auto;background:transparent;justify-content:flex-end;padding-bottom:4px}}
+/* phones: the Change/Remove buttons show when the photo is tapped (see tapReveal) */ .lglogo.tapon .lglogo-btns{opacity:1;pointer-events:auto}
 .lglogo-btns .sec{padding:3px 9px;font-size:11px;background:rgba(11,29,58,.92)}
 .wk-dd{position:relative;cursor:pointer;user-select:none;outline:0}
 .wk-dd::after{content:"\25BE";margin-left:6px;font-size:11px;color:var(--mute)}
@@ -247,7 +247,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 .lgcv{aspect-ratio:1200/300;margin:6px 0 14px} @media(max-width:600px){.lgcv{aspect-ratio:5/2}}
 .lgcv-btns{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2;opacity:0;pointer-events:none;transition:opacity .15s}
 .lgcv:hover .lgcv-btns,.lgcv-btns:focus-within{opacity:1;pointer-events:auto}
-@media(hover:none){.lgcv-btns{opacity:1;pointer-events:auto}}
+.lgcv.tapon .lgcv-btns{opacity:1;pointer-events:auto}
 .lgcv-btns .sec{padding:6px 11px;font-size:12px;background:rgba(11,29,58,.82)}
 .cv-wrap{position:relative;margin:0 0 4px}
 .cv{position:relative;aspect-ratio:1200/227;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
@@ -259,7 +259,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 .av-btns{position:absolute;inset:4px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(11,29,58,.72);opacity:0;pointer-events:none;transition:opacity .15s}
 .cv-avw:hover .av-btns,.av-btns:focus-within{opacity:1;pointer-events:auto}
 .av-btns .sec{padding:3px 9px;font-size:11px;background:rgba(11,29,58,.92)}
-@media(hover:none){.cv-btns,.av-btns{opacity:1;pointer-events:auto}.av-btns{background:transparent;justify-content:flex-end;padding-bottom:6px}}
+.cv.tapon + .cv-btns,.cv-avw.tapon .av-btns{opacity:1;pointer-events:auto}
 .cv-avw .mu-av{width:92px;height:92px;font-size:30px;border:4px solid var(--bg)}
 .cv-info{padding:6px 0 14px 124px;min-height:50px}
 .cv-n{font-size:22px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
@@ -2847,6 +2847,23 @@ navRestore();
   ov.addEventListener("change", function(e){ if (e.target && e.target.id === "gdHide"){ try { if (e.target.checked) localStorage.setItem("tsf_guide_hide", "1"); else localStorage.removeItem("tsf_guide_hide"); } catch (er) {} } });
   if (!location.hash && !hidden()) setTimeout(function(){ if (!ov.classList.contains("on") && !hidden()){ var m = document.querySelector(".mtab.on"); openG(m && m.getAttribute("data-main") === "pl" ? "pl" : "pub"); } }, 800);
   window.tshGuide = openG;
+})();
+</script>
+<script>
+/* tapReveal: on touch screens (no hover), tapping a league logo, league cover, team cover or team photo shows its
+   Change/Remove buttons; tapping anywhere else hides them again */
+(function(){
+  if (!(window.matchMedia && matchMedia("(hover:none)").matches)) return;
+  var SEL = ".lglogo,.lgcv,.cv,.cv-avw";
+  function hasBtns(el){ return !!el.querySelector(".lglogo-btns,.lgcv-btns,.av-btns") || !!(el.nextElementSibling && el.nextElementSibling.classList.contains("cv-btns")); }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t.closest || t.closest(".lglogo-btns,.lgcv-btns,.av-btns,.cv-btns")) return;   // a Change/Remove button: let it work
+    var box = t.closest(SEL);
+    var was = box && box.classList.contains("tapon");
+    document.querySelectorAll(".tapon").forEach(function(x){ x.classList.remove("tapon"); });
+    if (box && !was && hasBtns(box)) box.classList.add("tapon");
+  });
 })();
 </script>
 </body>
