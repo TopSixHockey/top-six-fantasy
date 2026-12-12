@@ -208,5 +208,15 @@
   "tweet": "2131542180913434796",
   "sig": "abd499127271",
   "backup": false
+ },
+ "ncaa:ushl_chicago:eab68221": {
+  "tweet": "2131544423418781756",
+  "sig": "95f8f157fdcd",
+  "backup": false
+ },
+ "ncaa:ushl_siouxcity:e099b749": {
+  "tweet": "2131544476631925072",
+  "sig": "73b9abd46785",
+  "backup": false
  }
 }
