@@ -3132,11 +3132,11 @@
  },
  "whl:1023409:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023409:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023410:away": {
   "done": true,
