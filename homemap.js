@@ -685,7 +685,7 @@
     "#tsTeams img{width:100%;height:100%;object-fit:contain;display:block}#tsTeams img.flag{height:66%;margin:17% 0;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}" +
     "#tsTeams .ini{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:800;color:#fff;background:#2a3b4e}" +
     "#tsTeams .tt{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(6,14,24,.95);border:1px solid #2c4760;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:600;color:#e9f1f8;pointer-events:none;opacity:0;transition:opacity .12s;z-index:20}" +
-    "#tsTeams button:hover .tt,#tsTeams button:focus-visible .tt{opacity:1}" +
+    "#tsTeams button:hover .tt,#tsTeams button:focus-visible .tt{opacity:1}@media (hover:none){#tsTeams .tt{display:none}}" +
     "@media (max-width:600px){#tsTeams button{width:40px;height:40px}.tsnavw .lgdd button{width:76px}}";
   var NAV_LOGO = { __NCAA: "NCAA", OHL: "OHL", WHL: "WHL", QMJHL: "QMJHL", USHL: "USHL", NCAA: "NCAA_B", NCAA_NCHC: "NCAA_NCHC", NCAA_HE: "NCAA_HE", NCAA_ECAC: "NCAA_ECAC", NCAA_CCHA: "NCAA_CCHA", NCAA_AHA: "NCAA_AHA", WJC: "WJC" };
   function navLabel(o) { return String(o.t || o.v).replace(/^NCAA - /, ""); }
