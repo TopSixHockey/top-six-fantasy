@@ -358,5 +358,15 @@
   "tweet": "2131882659030909003",
   "sig": "091075c8b180",
   "backup": false
+ },
+ "ncaa:ncaa_northeastern:dffb56de": {
+  "tweet": "2131885267438928077",
+  "sig": "79ac55e54433",
+  "backup": false
+ },
+ "ncaa:ncaa_minnesotastate:fe251912": {
+  "tweet": "2131885320161399233",
+  "sig": "173b5de8e759",
+  "backup": false
  }
 }
