@@ -198,5 +198,15 @@
   "tweet": "2131541063588258251",
   "sig": "27082a7313b4",
   "backup": false
+ },
+ "ncaa:ncaa_bemidjistate:086ae256": {
+  "tweet": "2131542124172833242",
+  "sig": "9f31890638ae",
+  "backup": false
+ },
+ "ncaa:ushl_desmoines:1821f3b2": {
+  "tweet": "2131542180913434796",
+  "sig": "abd499127271",
+  "backup": false
  }
 }
