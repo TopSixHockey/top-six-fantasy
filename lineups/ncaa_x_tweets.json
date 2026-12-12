@@ -293,5 +293,30 @@
   "tweet": "2131865615648399513",
   "sig": "2ab199fe85dc",
   "backup": false
+ },
+ "ncaa:ncaa_minnesota:0ec57a57": {
+  "tweet": "2131873178917937285",
+  "sig": "e396b4a4e716",
+  "backup": false
+ },
+ "ncaa:ncaa_denver:6fa22a5b": {
+  "tweet": "2131873272237064394",
+  "sig": "bc27a08dac4a",
+  "backup": false
+ },
+ "ncaa:ncaa_stlawrence:ea78cb60": {
+  "tweet": "2131873363966546273",
+  "sig": "be4e15719142",
+  "backup": false
+ },
+ "ncaa:ushl_dubuque:f3c948cb": {
+  "tweet": "2131873417158602955",
+  "sig": "a38d6c749815",
+  "backup": false
+ },
+ "ncaa:ushl_youngstown:a85a7aac": {
+  "tweet": "2131873471168663925",
+  "sig": "9cab8403f817",
+  "backup": false
  }
 }
