@@ -128,8 +128,11 @@ def _norm(s):
 
 NCAA_HASH = "4bcb5e6432fa9da365c0c19af01b1f9015cc7eb5c21e7af2dba308784a166df7"   # NCAA.com scoreboard query (same one ncaa_live.py uses)
 # Rinks outside Eastern time for teams the site does not cover (home team of an away game). Everything else is Eastern.
-OTHER_ZONE = {"airforce": "MT", "alaska": "AKT", "alaskaanchorage": "AKT", "alaskafairbanks": "AKT", "lindenwood": "CT"}
+OTHER_ZONE = {"airforce": "MT", "alaska": "AKT", "alaskaanchorage": "AKT", "alaskafairbanks": "AKT", "lindenwood": "CT",
+              "alasanchorage": "AKT", "alasfairbanks": "AKT"}
 NAME_KEY = {}   # team name on the site -> team key (filled in by main)
+SEO = {}        # team key -> the team's NCAA.com id, e.g. "lake-superior-state" (filled in by main from the page's NCSEO)
+LIVE_FEED = "https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live/ncaa_live.json"   # the site's own NCAA scoreboard
 
 
 def _variants(name):
@@ -165,6 +168,7 @@ def ncaa_time(item):
             print("NCAA.com scoreboard lookup failed:", str(e)[:80])
             X.time.sleep(3)
     if not contests:
+        if contests is not None: print("NCAA.com scoreboard had no games for", item["date_only"])
         return None
     me, opp = _variants(item["team"]), _variants(item["opp"])
 
@@ -203,18 +207,50 @@ def ncaa_time(item):
     return utc.astimezone(ZoneInfo(ZONE_TZ[lab])), lab
 
 
-def game_time(item):
-    """Puck drop from ESPN, or from NCAA.com when ESPN's schedule cannot be read."""
-    got = None
-    try:
-        got = espn_time(item)
-    except Exception as e:
-        print("ESPN time lookup error:", str(e)[:80])
-    if not got:
+def site_time(item):
+    """Last backup, with no name matching at all: the site's own NCAA scoreboard feed (live/ncaa_live.json), searched by
+    the team's NCAA.com id. A team plays once a day, so a misspelled or wrong opponent on the game line does not matter."""
+    seo = SEO.get(item["key"])
+    if not seo:
+        return None
+    games = None
+    for _try in range(2):
         try:
-            got = ncaa_time(item)
+            req = urllib.request.Request(LIVE_FEED + "?t=%d" % int(X.time.time()), headers={"User-Agent": "TopSixHockey-lineup-bot"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                games = json.load(r).get("games") or []
+            break
         except Exception as e:
-            print("NCAA.com time lookup error:", str(e)[:80])
+            print("site scoreboard lookup failed:", str(e)[:80])
+            X.time.sleep(3)
+    if not games:
+        return None
+    hits = [g for g in games if g.get("date") == item["date_only"] and str(g.get("start") or "").isdigit()
+            and any(t.get("seo") == seo for t in g.get("teams") or [])]
+    if len(hits) != 1:
+        return None
+    g = hits[0]
+    utc = datetime.datetime.fromtimestamp(int(g["start"]), datetime.timezone.utc)
+    home = next((t for t in g["teams"] if t.get("home")), None)
+    lab = None
+    if home:
+        hk = next((k for k, s in SEO.items() if s == home.get("seo")), None)
+        lab = HOME_ZONE.get(hk) if hk else (OTHER_ZONE.get(_norm(home.get("seo"))) or OTHER_ZONE.get(_norm(home.get("name"))))
+    lab = lab or "ET"
+    print(item["team"], "-> time taken from the site's own scoreboard")
+    return utc.astimezone(ZoneInfo(ZONE_TZ[lab])), lab
+
+
+def game_time(item):
+    """Puck drop from ESPN, then NCAA.com, then the site's own scoreboard feed (needs no opponent name)."""
+    got = None
+    for fn, label in ((espn_time, "ESPN"), (ncaa_time, "NCAA.com"), (site_time, "site scoreboard")):
+        try:
+            got = fn(item)
+        except Exception as e:
+            print(label, "time lookup error:", str(e)[:80])
+        if got:
+            break
     return got
 
 
@@ -299,13 +335,17 @@ def ushl_time(item):
     if games is None:
         return None
     me, opp = _ushl_norm(item["team"]), _ushl_norm(item["opp"])
+    same = lambda x, y: bool(x) and bool(y) and (x in y or y in x)   # e.g. "Force" -> "Fargo Force"
+    mine = []   # (game, opponent matches) for each of this team's games that day
     for g in games:
         if g.get("Date") != item["date_only"]:
             continue
         h, v = _ushl_norm(g.get("HomeLongName")), _ushl_norm(g.get("VisitorLongName"))
-        same = lambda x, y: bool(x) and bool(y) and (x in y or y in x)   # e.g. "Force" -> "Fargo Force"
-        if not ((same(me, h) and same(opp, v)) or (same(me, v) and same(opp, h))):
-            continue
+        if same(me, h) or same(me, v):
+            mine.append((g, (same(me, h) and same(opp, v)) or (same(me, v) and same(opp, h))))
+    # the opponent's name may be misspelled on the site: one game for the team that day is enough
+    pick = [g for g, ok in mine if ok] or ([mine[0][0]] if len(mine) == 1 else [])
+    for g in pick[:1]:
         try:
             utc = datetime.datetime.fromisoformat(g["GameDateISO8601"]).astimezone(datetime.timezone.utc)
         except Exception:
@@ -364,9 +404,12 @@ def delete_post(tid, creds):
 def fix_backups(items, state, tweets, colors, caps, creds, shooter):
     """A lineup first posted from a team's backup account (e.g. Maine's @TilRaftersRing) and later corrected by the team's
     own account: delete the old X post and post the team's own lineup. If the two match, nothing is posted again."""
+    today = datetime.datetime.now(X.ET).date().isoformat()
     for it in items:
         rec = tweets.get(it["id"])
         if not rec or not rec.get("backup") or it["id"] not in state or BACKUP_MARK in it["note"]:
+            continue
+        if it["date_only"] < today:        # a past game's lines corrected later: leave the old X post alone
             continue
         if rec.get("sig") == it["sig"]:
             rec["backup"] = False          # the team's own lines match what was posted
@@ -391,6 +434,10 @@ def main(argv):
     creds = X.creds_from_env()
     src = open(X.INDEX, encoding="utf-8").read()
     colors, caps = X.load_colors(src), X.load_caps(src)
+    blk = re.search(r"NCSEO = \{(.*?)\}", src, re.S)    # team key -> NCAA.com id, for site_time()
+    if blk:
+        SEO.update(re.findall(r'(ncaa_\w+):\s*"([^"]+)"', blk.group(1)))
+    SEO.update(re.findall(r'NCSEO\.(ncaa_\w+)\s*=\s*"([^"]+)"', src))
     import shots
     shooter = shots.Shooter().__enter__()
     try:
@@ -437,13 +484,13 @@ def main(argv):
             return 0
         today = datetime.datetime.now(X.ET).date().isoformat()
         for it in todo:
+            if it["date_only"] < today:      # never post a game from an earlier day (e.g. lines corrected the next morning)
+                print(it["team"], "-> the game day is over; not posting it")
+                state.append(it["id"])
+                continue
             add_time(it)
             if not it.get("zone"):           # every post must show the local puck-drop time: hold it and try again next run
-                if it["date_only"] < today:
-                    print(it["team"], "-> no puck-drop time found and the game day is over; not posting it")
-                    state.append(it["id"])
-                else:
-                    print(it["team"], "-> held back until its puck-drop time can be found (next run)")
+                print(it["team"], "-> held back until its puck-drop time can be found (next run)")
                 continue
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
             print(it["team"], "->", out, info)
