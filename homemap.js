@@ -95,9 +95,38 @@
   var cur, W = 0, H = 0, SX = 0, SY = 0, BW = 0, BH = 0, PERS = 1100, ORX = 0, ORY = 0;
   var hovL = null, state = { lv: 0, lg: null, cf: null }, anim = 0, drift = 0, base = null, arcFor = null, TON = [];
   var RAD = Math.PI / 180;
-  /* Day view (preview only, not linked anywhere): add ?mapview=day to the address. NASA Blue Marble daytime imagery in
-     place of the night lights, a daylight sky and a light panel. */
-  var DAY = /[?&]mapview=day\b/.test(location.search);
+  /* Day / night map: NASA Blue Marble daytime imagery while the sun is up where the visitor is, the night lights after
+     sunset. Where they are is estimated from their time zone (no location prompt). ?mapview=day / ?mapview=night forces one. */
+  var TZLL = { "America/St_Johns": [47.56, -52.71], "America/Halifax": [44.65, -63.57], "America/Moncton": [46.09, -64.78], "America/Glace_Bay": [46.2, -59.96],
+    "America/Toronto": [43.65, -79.38], "America/Montreal": [45.5, -73.57], "America/Nipigon": [49.01, -88.27], "America/Thunder_Bay": [48.38, -89.25],
+    "America/Winnipeg": [49.9, -97.14], "America/Regina": [50.45, -104.61], "America/Swift_Current": [50.29, -107.8], "America/Edmonton": [53.55, -113.49],
+    "America/Vancouver": [49.28, -123.12], "America/Whitehorse": [60.72, -135.06], "America/Yellowknife": [62.45, -114.37],
+    "America/New_York": [40.71, -74.01], "America/Detroit": [42.33, -83.05], "America/Indiana/Indianapolis": [39.77, -86.16], "America/Kentucky/Louisville": [38.25, -85.76],
+    "America/Chicago": [41.88, -87.63], "America/Menominee": [45.11, -87.61], "America/North_Dakota/Center": [47.12, -101.3], "America/Denver": [39.74, -104.99],
+    "America/Boise": [43.62, -116.2], "America/Phoenix": [33.45, -112.07], "America/Los_Angeles": [34.05, -118.24], "America/Anchorage": [61.22, -149.9],
+    "America/Juneau": [58.3, -134.42], "Pacific/Honolulu": [21.31, -157.86], "Europe/London": [51.51, -0.13], "Europe/Paris": [48.86, 2.35],
+    "Europe/Berlin": [52.52, 13.4], "Europe/Stockholm": [59.33, 18.07], "Europe/Helsinki": [60.17, 24.94], "Europe/Prague": [50.08, 14.44] };
+  function sunUp(when) {
+    var lat = 45, lon = -(new Date(when).getTimezoneOffset()) / 4;   /* fallback: the time zone's offset gives a rough longitude */
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; if (TZLL[z]) { lat = TZLL[z][0]; lon = TZLL[z][1]; } } catch (e) {}
+    var R = Math.PI / 180, n = when / 864e5 + 2440587.5 - 2451545.0;
+    var L = (280.46 + 0.9856474 * n) % 360, g = ((357.528 + 0.9856003 * n) % 360) * R;
+    var lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * R, eps = (23.439 - 0.0000004 * n) * R;
+    var dec = Math.asin(Math.sin(eps) * Math.sin(lam)), ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam));
+    var gmst = (18.697374558 + 24.06570982441908 * n) % 24, ha = (gmst * 15 + lon) * R - ra;
+    var el = Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(ha)) / R;
+    return el > -0.833;   /* the sun's upper edge is above the horizon: between sunrise and sunset */
+  }
+  var MV = (location.search.match(/[?&]mapview=(day|night)\b/) || [])[1];
+  var DAY = MV ? MV === "day" : sunUp(Date.now());
+  function setDay(on) {   /* switch a map that is already on screen (the page was left open over sunrise or sunset) */
+    if (!root || on === DAY) return;
+    DAY = on; if (on) dayCss();
+    root.classList.toggle("day", on);
+    var im = root.querySelector("svg.map image"); if (im) im.setAttribute("href", on ? "/homemap-day.webp?v=1" : "/homemap-night.webp?v=2");
+    var cr = root.querySelector(".credit"); if (cr) cr.innerHTML = on ? "Map: Natural Earth &middot; Imagery: NASA Blue Marble" : "Map: Natural Earth &middot; Lights: NASA";
+  }
+  if (!MV) setInterval(function () { setDay(sunUp(Date.now())); }, 60000);
   function dayCss() {
     if (document.getElementById("tsMapDay")) return;
     var st = document.createElement("style"); st.id = "tsMapDay";
