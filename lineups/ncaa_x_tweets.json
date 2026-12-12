@@ -368,5 +368,25 @@
   "tweet": "2131885320161399233",
   "sig": "173b5de8e759",
   "backup": false
+ },
+ "ncaa:ncaa_coloradocollege:3e6cb4e0": {
+  "tweet": "2131887797338300776",
+  "sig": "6b9c58494c3a",
+  "backup": false
+ },
+ "ncaa:ncaa_arizonastate:0f1d5a90": {
+  "tweet": "2131887889243922448",
+  "sig": "2f58e7436042",
+  "backup": false
+ },
+ "ncaa:ncaa_michigantech:8b3e267c": {
+  "tweet": "2131887943178387765",
+  "sig": "4f16799f5948",
+  "backup": false
+ },
+ "ncaa:ushl_greenbay:645b3e22": {
+  "tweet": "2131887997226237953",
+  "sig": "3a2cb7fc2916",
+  "backup": false
  }
 }
