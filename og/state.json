@@ -1,5 +1,5 @@
 {
- "barrie": "066063ec12",
+ "barrie": "271736ee8f",
  "brampton": "572920f420",
  "erie": "7f0f52e211",
  "flint": "3df54999d9",
@@ -41,7 +41,7 @@
  "whl_edmonton": "b7c49a80f8",
  "whl_everett": "cfb21ca394",
  "whl_kamloops": "900068dd5e",
- "whl_kelowna": "408401e10c",
+ "whl_kelowna": "e72058f4fe",
  "whl_lethbridge": "edc1742305",
  "whl_medhat": "ea9d80840f",
  "whl_moosejaw": "c69373d99d",
@@ -57,7 +57,7 @@
  "whl_swift": "06995c96c1",
  "whl_tricity": "ae0bc12007",
  "whl_vancouver": "52413409f5",
- "whl_victoria": "c1a04d98ba",
+ "whl_victoria": "48d73d8081",
  "whl_wenatchee": "34669b9268",
  "windsor": "1b7b447c8f"
 }
