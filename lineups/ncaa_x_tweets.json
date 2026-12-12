@@ -388,5 +388,15 @@
   "tweet": "2131887997226237953",
   "sig": "3a2cb7fc2916",
   "backup": false
+ },
+ "ncaa:ncaa_westernmichigan:590aae67": {
+  "tweet": "2131888884527104235",
+  "sig": "f30f92f21d48",
+  "backup": false
+ },
+ "ncaa:ushl_desmoines:2b0a1bc1": {
+  "tweet": "2131888938742620575",
+  "sig": "685a586bdbe0",
+  "backup": false
  }
 }
