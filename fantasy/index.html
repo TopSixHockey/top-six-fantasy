@@ -1272,7 +1272,7 @@ function plCreateHtml(){
     '<label>League name<input id="plcName" maxlength="40" placeholder="e.g. The Boys"></label>' +
     '<label>Your team name<input id="plcTeam" maxlength="40" placeholder="e.g. Top Shelf"></label>' +
     '<label>Junior league<select id="plcChl"><option>OHL</option><option>WHL</option><option>QMJHL</option></select></label>' +
-    '<label>Teams<select id="plcMax">' + plOpts([8,10,12,14,16], 10) + '</select></label>' +
+    '<label>Teams<select id="plcMax">' + plOpts([6,8,10,12,14,16], 10) + '</select></label>' +
     '<label>Scoring<select id="plcMode"><option value="points">Total fantasy points</option><option value="categories">Categories (G, A, PTS, +/-, SOG, PPP, W, SV%)</option></select></label>' +
     '<label>Week 1 starts (a Monday)<input id="plcStart" type="date" value="' + plNextMonday() + '" data-def="' + plNextMonday() + '"></label>' +
     '<label>Weeks in season<select id="plcWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 10) + '</select></label>' +
@@ -1498,7 +1498,7 @@ h += '<h2>Teams (' + PL.teams.length + ' of ' + lg.max_teams + ')</h2><table><th
     h += '<h2 style="margin-top:18px">League settings</h2>';
     if (setup){
       h += '<div class="pl-form"><label>League name<input id="plsName" maxlength="40" value="' + esc(lg.name) + '"></label>' +
-        '<label>Teams<select id="plsMax">' + plOpts([8,10,12,14,16], lg.max_teams) + '</select></label>' +
+        '<label>Teams<select id="plsMax">' + plOpts([6,8,10,12,14,16], lg.max_teams) + '</select></label>' +
         '<label>Scoring<select id="plsMode"><option value="points"' + (lg.scoring_mode === "points" ? " selected" : "") + '>Total fantasy points</option><option value="categories"' + (lg.scoring_mode === "categories" ? " selected" : "") + '>Categories</option></select></label>' +
         '<label>Week 1 starts (a Monday)<input id="plsStart" type="date" value="' + esc(lg.start_date) + '"></label>' +
         '<label>Weeks<select id="plsWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], lg.weeks) + '</select></label>' +
@@ -1506,8 +1506,8 @@ h += '<h2>Teams (' + PL.teams.length + ' of ' + lg.max_teams + ')</h2><table><th
         '<label>Defence per team<select id="plsD">' + plOpts([2,3,4,5,6,7,8,9,10,11,12], lg.roster_d || 6) + '</select></label>' +
         '<label>Goalies per team<select id="plsG">' + plOpts([1,2,3,4], lg.roster_g || 2) + '</select></label></div>' +
         '<div class="row"><button class="sec" data-plact="save">Save settings</button></div>' +
-        '<h2 style="margin-top:18px">Set the schedule</h2><div class="why" style="margin-bottom:8px">Needs at least 8 teams. This closes the league to new teams and draws the weekly matchups at random. You can reopen it until the draft starts.</div>' +
-        '<div class="row" id="plSchedRow"><button data-plact="sched"' + (PL.teams.length < 8 ? " disabled" : "") + '>Set schedule</button></div>';
+        '<h2 style="margin-top:18px">Set the schedule</h2><div class="why" style="margin-bottom:8px">Needs at least 6 teams. This closes the league to new teams and draws the weekly matchups at random. You can reopen it until the draft starts.</div>' +
+        '<div class="row" id="plSchedRow"><button data-plact="sched"' + (PL.teams.length < 6 ? " disabled" : "") + '>Set schedule</button></div>';
     } else {
       h += '<div class="why" style="margin-bottom:8px">Settings are locked now that the schedule is set.</div>';
       if (lg.status === "scheduled") h += '<div class="row"><button class="sec" data-plact="reopen">Reopen league (clears the schedule)</button></div>';
@@ -2815,9 +2815,9 @@ navRestore();
   function priv(){
     return "<p>Private leagues are head-to-head leagues for you and your friends. One person is the commissioner and creates the league, friends join with a code, everyone drafts their own players (each player belongs to one team only), and teams face each other every week.</p>" +
     "<h3>1. Create or join a league</h3><ul>" +
-    "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL or QMJHL), the number of teams (8 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs. The commissioner can also set how many forwards, defence and goalies each team carries (the default is 12, 6 and 2, which makes 20 players); this is locked once the schedule is set.</li>" +
+    "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL or QMJHL), the number of teams (6 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs. The commissioner can also set how many forwards, defence and goalies each team carries (the default is 12, 6 and 2, which makes 20 players); this is locked once the schedule is set.</li>" +
     "<li>Share the 8-character invite code. Friends press <b>Join with code</b>, enter it and pick a team name.</li>" +
-    "<li>When there are at least 8 teams, the commissioner presses <b>Set schedule</b>. That closes the league to new teams and draws the weekly matchups at random. It can be reopened until the draft starts.</li></ul>" +
+    "<li>When there are at least 6 teams, the commissioner presses <b>Set schedule</b>. That closes the league to new teams and draws the weekly matchups at random. It can be reopened until the draft starts.</li></ul>" +
     "<h3>2. Scoring</h3><ul>" +
     "<li><b>Total fantasy points:</b> the team with more points that week wins. Players score the same way as in the public game.</li>" +
     "<li><b>Categories:</b> each week you compete in G, A, PTS, +/-, SOG, PPP, W and SV%. Win more categories than your opponent to win the week. Standings give 2 points for a win and 1 for a tie.</li>" +
