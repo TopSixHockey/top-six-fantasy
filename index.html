@@ -2382,6 +2382,8 @@ if (ECAC_ON) { [["Quinnipiac","ncaa_quinnipiac"],["Union","ncaa_union"],["Union 
 if (IND_ON) { [["Alaska","ncaa_alaska"],["Alaska-Fairbanks","ncaa_alaska"],["Alaska Fairbanks","ncaa_alaska"],["Long Island","ncaa_liu"],["LIU","ncaa_liu"],["Lindenwood","ncaa_lindenwood"],["Stonehill","ncaa_stonehill"],["Alaska-Anchorage","ncaa_alaskaanchorage"],["Alaska Anchorage","ncaa_alaskaanchorage"],["Maryville","ncaa_maryville"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; }); }
 if (AHA_ON) { [["Army","ncaa_army"],["Army West Point","ncaa_army"],["Bentley","ncaa_bentley"],["Niagara","ncaa_niagara"],["Robert Morris","ncaa_robertmorris"],["Sacred Heart","ncaa_sacredheart"],["Air Force","ncaa_airforce"],["Holy Cross","ncaa_holycross"],["Canisius","ncaa_canisius"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; }); }
 [["Boston College", "ncaa_bostoncollege"], ["Boston University", "ncaa_bostonuniversity"], ["Maine", "ncaa_maine"], ["UMass", "ncaa_umass"], ["Massachusetts", "ncaa_umass"], ["UMass Amherst", "ncaa_umass"], ["New Hampshire", "ncaa_unh"], ["UNH", "ncaa_unh"], ["Northeastern", "ncaa_northeastern"], ["Providence", "ncaa_providence"], ["Vermont", "ncaa_vermont"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; });
+/* 2024 PWHL seasons were unnamed ("PWHL Boston" etc.): show the franchise logo */
+[["PWHL Boston","pwhl_boston"],["PWHL Minnesota","pwhl_minnesota"],["PWHL Montreal","pwhl_montreal"],["PWHL New York","pwhl_newyork"],["PWHL Ottawa","pwhl_ottawa"],["PWHL Toronto", "pwhl_toronto"]].forEach(function (a) { TLA[injNrm(a[0])] = a[1]; });
 function histLogo(name) {
   if (!TLK) { TLK = {}; for (var k in C) TLK[injNrm(C[k][0])] = k; for (var a in TLA) TLK[a] = TLA[a]; }
   var k2 = TLK[injNrm(name)]; if (!k2 || !window.tsLogoSrc) return "";
