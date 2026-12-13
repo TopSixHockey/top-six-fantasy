@@ -632,6 +632,7 @@
     });
   }
   function pick(l) {
+    if (l.id === "WJC") { openTeam("wjc_canada"); return; } /* World Juniors: go straight to the team lineups */
     state = { lv: 1, lg: l, cf: null };
     clearOv(); highlight(null); soft(l.foot);
     setCrumb(l.name, l.full); setPanel(l, false, false);
