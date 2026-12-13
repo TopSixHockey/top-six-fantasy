@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Top Six Fantasy: pull season stats for OHL / WHL / QMJHL and write them to Supabase.
+"""Top Six Fantasy: pull season stats for OHL / WHL / QMJHL / PWHL and write them to Supabase.
 
 Usage (run by the GitHub Action, or by hand):
     python stats/update_stats.py discover   # prints what the league feed returns; writes nothing
@@ -28,8 +28,9 @@ from zoneinfo import ZoneInfo
 
 # Public client key that the league websites themselves use for their stats widgets.
 HT_KEY = "f1aa699db3d81487"
+HT_KEYS = {"PWHL": "446521baf8c38984"}   # the PWHL site uses its own public key
 HT_BASE = "https://lscluster.hockeytech.com/feed/index.php"
-CLIENT_CODE = {"OHL": "ohl", "WHL": "whl", "QMJHL": "lhjmq"}
+CLIENT_CODE = {"OHL": "ohl", "WHL": "whl", "QMJHL": "lhjmq", "PWHL": "pwhl"}
 
 
 # ---------- small helpers ----------
@@ -48,7 +49,7 @@ def parse_json_loose(text):
 
 
 def ht(league, **params):
-    q = {"key": HT_KEY, "client_code": CLIENT_CODE[league], "fmt": "json", "lang": "en"}
+    q = {"key": HT_KEYS.get(league, HT_KEY), "client_code": CLIENT_CODE[league], "fmt": "json", "lang": "en"}
     q.update(params)
     return parse_json_loose(http_get(HT_BASE + "?" + urllib.parse.urlencode(q)))
 
