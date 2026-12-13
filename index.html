@@ -2730,8 +2730,8 @@ function render(k) {
   curKey = k; hidePop(); if (typeof bdShow === "function") bdShow(k); if (typeof tsLogo === "function") tsLogo(k);
   var bg = document.getElementById("bgimg"), want = BGS[k] || "rink.jpg"; if (bg && bg.getAttribute("src") !== want) bg.setAttribute("src", want);
   if (bg) {
-    if (k === "pwhl_boston") {
-      bg.style.transform = "translateX(-50%) scale(0.78)";
+    if (k && k.indexOf("pwhl_") === 0) {
+      bg.style.transform = "translateX(-50%) scale(0.62)";
       bg.style.transformOrigin = "center top";
     } else {
       bg.style.transform = "";
