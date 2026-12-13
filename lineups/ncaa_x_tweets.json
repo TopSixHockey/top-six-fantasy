@@ -503,5 +503,15 @@
   "tweet": "2132189509882200558",
   "sig": "3fac0ac74c85",
   "backup": false
+ },
+ "ncaa:ushl_dubuque:b511caf4": {
+  "tweet": "2132204408071225557",
+  "sig": "b7c2f7e895af",
+  "backup": false
+ },
+ "ncaa:ushl_youngstown:eb5263c3": {
+  "tweet": "2132204462978797593",
+  "sig": "28e21944ded9",
+  "backup": false
  }
 }
