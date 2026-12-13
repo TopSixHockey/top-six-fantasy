@@ -348,10 +348,7 @@
       var r = e.target.getAttribute && e.target.getAttribute("data-r"); if (!r || state.lv !== 0) return;
       var l = ownerOf(r); if (l) pick(l);
     });
-    landG.addEventListener("mouseover", function (e) {
-      var r = e.target.getAttribute && e.target.getAttribute("data-r"); if (!r || state.lv !== 0) return;
-      var l = ownerOf(r); if (l !== hovL) { hovL = l; highlight(l, false); }
-    });
+    /* region hover disabled: the side panel only switches when a league icon is hovered */
     landG.addEventListener("mouseleave", function () { hovL = null; if (state.lv === 0) highlight(null); });
   }
   function placePanel() {
