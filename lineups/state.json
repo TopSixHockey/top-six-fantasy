@@ -217,7 +217,8 @@
   "2026-11-28|Mack Diggins",
   "2026-11-28|Max Lind",
   "2026-12-04|Dallas Potter",
-  "2026-12-04|Ryder Reynolds"
+  "2026-12-04|Ryder Reynolds",
+  "2026-12-05|Cam Caron"
  ],
  "disc:ushl:rows": [
   {
@@ -2253,11 +2254,11 @@
  },
  "qmjhl:33051:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:33051:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "qmjhl:33081:away": {
   "done": true,
@@ -3253,6 +3254,14 @@
   "done": true,
   "flipped": false
  },
+ "whl:1023416:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023416:home": {
+  "done": true,
+  "flipped": false
+ },
  "whl:1023417:away": {
   "done": true,
   "flipped": false
@@ -3274,6 +3283,22 @@
   "flipped": false
  },
  "whl:1023420:home": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023421:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023421:home": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023422:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023422:home": {
   "done": true,
   "flipped": false
  }
