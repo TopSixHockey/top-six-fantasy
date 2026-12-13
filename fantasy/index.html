@@ -1091,11 +1091,13 @@ function slotHtml(i, a){
   var id = a[i], p = id ? BYID[id] : null, cls = "lu-p" + (selSlot === i ? " sel" : "") + (p ? "" : " open");
   var c = p ? (JERS.map[tnorm(p.team)] || GENERIC) : GENERIC;
   var last = p ? (p.name.split(" ").slice(1).join(" ") || p.name) : "";
-  return '<div class="' + cls + '" draggable="true" data-slot="' + i + '"' + (p ? ' data-pid="' + esc(p.id) + '"' : '') + '>' + JERS.jersey(p ? p.num : "", c, last) + '<div class="lu-nm">' + (p ? esc(p.name) : "Open spot") + '</div></div>';
+  return '<div class="' + cls + '" draggable="true" data-slot="' + i + '"' + (p ? '' : ' style="opacity:0" aria-hidden="true"') + (p ? ' data-pid="' + esc(p.id) + '"' : '') + '>' + JERS.jersey(p ? p.num : "", c, last) + '<div class="lu-nm">' + (p ? esc(p.name) : "") + '</div></div>';
 }
 function luSec(title, labels, per, from, count, a){
   var h = '<div class="lu-sec">' + title + '</div><div class="lu-cols">' + labels.map(function(t){ return '<div class="lu-ch">' + t + '</div>'; }).join("") + '</div>';
   for (var i = from; i < from + count; i += per){
+    var any = false; for (var k = 0; k < per; k++) if (a[i + k] && BYID[a[i + k]]) any = true;
+    if (!any) continue;   // no players on this line: don't draw it (empty spots inside a line stay as invisible drop targets)
     h += '<div class="lu-row">'; for (var j = 0; j < per; j++) h += slotHtml(i + j, a); h += '</div>';
   }
   return h;
