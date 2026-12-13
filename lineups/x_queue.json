@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29313:home",
+  "lg": "ohl",
+  "key": "sudbury",
+  "team": "Sudbury Wolves",
+  "opp": "Kingston Frontenacs",
+  "vsat": "vs",
+  "start": "2026-12-13T14:05:00-05:00",
+  "local": "2026-12-13T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      71,
+      "Adam",
+      "Nemec"
+     ],
+     [
+      26,
+      "Jan",
+      "Chovan"
+     ],
+     [
+      22,
+      "Norman",
+      "Greene"
+     ]
+    ],
+    [
+     [
+      91,
+      "Hudson",
+      "Chitaroni"
+     ],
+     [
+      73,
+      "Kash",
+      "Kwajah"
+     ],
+     [
+      66,
+      "Jean-Cristoph",
+      "Lemieux"
+     ]
+    ],
+    [
+     [
+      77,
+      "Rowan",
+      "Henderson"
+     ],
+     [
+      19,
+      "Blake",
+      "Clayton"
+     ],
+     [
+      97,
+      "Vladimir",
+      "Provorov"
+     ]
+    ],
+    [
+     [
+      96,
+      "Parker",
+      "Smith"
+     ],
+     [
+      9,
+      "Brayden",
+      "Bennett"
+     ],
+     [
+      86,
+      "Mason",
+      "Walker"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      88,
+      "Genc",
+      "Ula"
+     ],
+     [
+      27,
+      "Hudson",
+      "Martin"
+     ]
+    ],
+    [
+     [
+      2,
+      "Finn",
+      "Kearns"
+     ],
+     [
+      50,
+      "Ivan",
+      "Belikov"
+     ]
+    ],
+    [
+     [
+      84,
+      "Artem",
+      "Gonchar"
+     ],
+     [
+      18,
+      "Liam",
+      "Ladds"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Paolo",
+     "Frasca"
+    ],
+    [
+     31,
+     "Bjorn",
+     "Bronas"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:46:33.634159-05:00"
+ }
+]
