@@ -1,1 +1,814 @@
-[]
+[
+ {
+  "id": "ohl:29313:away",
+  "lg": "ohl",
+  "key": "kingston",
+  "team": "Kingston Frontenacs",
+  "opp": "Sudbury Wolves",
+  "vsat": "at",
+  "start": "2026-12-13T14:05:00-05:00",
+  "local": "2026-12-13T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      86,
+      "Alex",
+      "Misiak"
+     ],
+     [
+      10,
+      "Tomas",
+      "Pobezal"
+     ],
+     [
+      36,
+      "Landon",
+      "Wright"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nolan",
+      "Buttar"
+     ],
+     [
+      9,
+      "Alex",
+      "McLean"
+     ],
+     [
+      44,
+      "Cole",
+      "Zurawski"
+     ]
+    ],
+    [
+     [
+      91,
+      "Robin",
+      "Kuzma"
+     ],
+     [
+      41,
+      "Aleks",
+      "Kulemin"
+     ],
+     [
+      74,
+      "Nolan",
+      "Snyder"
+     ]
+    ],
+    [
+     [
+      71,
+      "Roman",
+      "Vanacker"
+     ],
+     [
+      28,
+      "Ty",
+      "Robar"
+     ],
+     [
+      47,
+      "Adam",
+      "Kelly"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      77,
+      "Matthew",
+      "Henderson"
+     ],
+     [
+      27,
+      "Vann",
+      "Williamson"
+     ]
+    ],
+    [
+     [
+      92,
+      "Dante",
+      "D'Andrea"
+     ],
+     [
+      8,
+      "Adam",
+      "Goljer"
+     ]
+    ],
+    [
+     [
+      25,
+      "André",
+      "Mondoux"
+     ],
+     [
+      15,
+      "Nolan",
+      "Turnbull"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     76,
+     "Matthew",
+     "Minchak"
+    ],
+    [
+     29,
+     "Royden",
+     "Smith"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:07:58.789329-05:00"
+ },
+ {
+  "id": "ohl:29310:home",
+  "lg": "ohl",
+  "key": "peterborough",
+  "team": "Peterborough Petes",
+  "opp": "Brampton Steelheads",
+  "vsat": "vs",
+  "start": "2026-12-13T14:05:00-05:00",
+  "local": "2026-12-13T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Adam",
+      "Novotný"
+     ],
+     [
+      10,
+      "Adam",
+      "Levac"
+     ],
+     [
+      29,
+      "Braydon",
+      "McCallum"
+     ]
+    ],
+    [
+     [
+      26,
+      "Aiden",
+      "Young"
+     ],
+     [
+      17,
+      "Lucas",
+      "Karmiris"
+     ],
+     [
+      24,
+      "Cooper",
+      "Dennis"
+     ]
+    ],
+    [
+     [
+      21,
+      "James",
+      "McMurray"
+     ],
+     [
+      27,
+      "Mason",
+      "Minsky"
+     ],
+     [
+      35,
+      "Landon",
+      "Roulston"
+     ]
+    ],
+    [
+     [
+      18,
+      "Francis",
+      "Parish"
+     ],
+     [
+      13,
+      "Jack",
+      "Clarke"
+     ],
+     [
+      14,
+      "Mason",
+      "Quinn"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      76,
+      "Camron",
+      "Hankai"
+     ],
+     [
+      15,
+      "Carson",
+      "Cameron"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calum",
+      "Hartnell"
+     ],
+     [
+      72,
+      "Matthew",
+      "Perreault"
+     ]
+    ],
+    [
+     [
+      9,
+      "Jacob",
+      "Xu"
+     ],
+     [
+      7,
+      "Holden",
+      "Carter"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Matthew",
+     "Koprowski"
+    ],
+    [
+     78,
+     "Aleksei",
+     "Medvedev"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:07:58.789329-05:00"
+ },
+ {
+  "id": "ohl:29310:away",
+  "lg": "ohl",
+  "key": "brampton",
+  "team": "Brampton Steelheads",
+  "opp": "Peterborough Petes",
+  "vsat": "at",
+  "start": "2026-12-13T14:05:00-05:00",
+  "local": "2026-12-13T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      9,
+      "Geno",
+      "Carcone"
+     ],
+     [
+      77,
+      "Troy",
+      "Patton"
+     ],
+     [
+      10,
+      "Keaton",
+      "Ardagh"
+     ]
+    ],
+    [
+     [
+      29,
+      "Nathan",
+      "Amidovski"
+     ],
+     [
+      71,
+      "Weston",
+      "Cameron"
+     ],
+     [
+      18,
+      "Stepan",
+      "Kuryachenkov"
+     ]
+    ],
+    [
+     [
+      42,
+      "Manuel",
+      "Amado"
+     ],
+     [
+      11,
+      "Arjun",
+      "Nanubhai"
+     ],
+     [
+      73,
+      "MacGregor",
+      "Richmond"
+     ]
+    ],
+    [
+     "h",
+     [
+      12,
+      "Easton",
+      "Mikus"
+     ],
+     [
+      16,
+      "Tyler",
+      "Cooper"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Elliot",
+      "Arnett"
+     ],
+     [
+      58,
+      "Carter",
+      "Hicks"
+     ]
+    ],
+    [
+     [
+      64,
+      "Mason",
+      "Roy"
+     ],
+     [
+      4,
+      "Peter",
+      "Green"
+     ]
+    ],
+    [
+     [
+      8,
+      "Reed",
+      "Gee"
+     ],
+     [
+      28,
+      "Sean Matthew",
+      "Goyette"
+     ]
+    ],
+    [
+     [
+      88,
+      "Jay",
+      "Nimchonok"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Neilan",
+     "Johnson"
+    ],
+    [
+     32,
+     "Oskari",
+     "Ahmajarvi"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:07:58.789329-05:00"
+ },
+ {
+  "id": "ohl:29311:away",
+  "lg": "ohl",
+  "key": "ottawa",
+  "team": "Ottawa 67's",
+  "opp": "Sarnia Sting",
+  "vsat": "at",
+  "start": "2026-12-13T14:05:00-05:00",
+  "local": "2026-12-13T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Spencer",
+      "Bowes"
+     ],
+     [
+      17,
+      "Brock",
+      "Chitaroni"
+     ],
+     [
+      21,
+      "Matthew",
+      "Manza"
+     ]
+    ],
+    [
+     [
+      16,
+      "Chase",
+      "Yanni"
+     ],
+     [
+      11,
+      "Reid",
+      "Hayes"
+     ],
+     [
+      20,
+      "Lucas",
+      "Balanyk"
+     ]
+    ],
+    [
+     [
+      24,
+      "Teddy",
+      "Spitznagel"
+     ],
+     [
+      25,
+      "Zach",
+      "Houben"
+     ],
+     [
+      18,
+      "Brayden",
+      "Krawczyk"
+     ]
+    ],
+    [
+     [
+      28,
+      "Brayden",
+      "Grima"
+     ],
+     [
+      8,
+      "Jaiden",
+      "Newton"
+     ],
+     [
+      9,
+      "Andrew",
+      "Laurin"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Justin",
+      "Handsor"
+     ],
+     [
+      19,
+      "Kohyn",
+      "Eshkawkogan"
+     ]
+    ],
+    [
+     [
+      4,
+      "Kaleb",
+      "Dietsch"
+     ],
+     [
+      22,
+      "Jack",
+      "Johnson"
+     ]
+    ],
+    [
+     [
+      27,
+      "Nolan",
+      "Jackson"
+     ],
+     [
+      36,
+      "Theo",
+      "Avila"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Noah",
+     "LaGambina"
+    ],
+    [
+     32,
+     "Jaeden",
+     "Nelson"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:07:58.789329-05:00"
+ },
+ {
+  "id": "ohl:29312:home",
+  "lg": "ohl",
+  "key": "soo",
+  "team": "Soo Greyhounds",
+  "opp": "Owen Sound Attack",
+  "vsat": "vs",
+  "start": "2026-12-13T14:07:00-05:00",
+  "local": "2026-12-13T14:07:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      91,
+      "Noah",
+      "Laus"
+     ],
+     [
+      24,
+      "Quinn",
+      "McKenzie"
+     ],
+     [
+      77,
+      "Colin",
+      "Fitzgerald"
+     ]
+    ],
+    [
+     [
+      28,
+      "Christopher",
+      "Brown"
+     ],
+     [
+      83,
+      "Trevor",
+      "Daley Jr"
+     ],
+     [
+      13,
+      "Travis",
+      "Hayes"
+     ]
+    ],
+    [
+     "h",
+     [
+      89,
+      "Ryan",
+      "Kaczynski"
+     ],
+     [
+      93,
+      "Jeremy",
+      "Martin"
+     ],
+     "h"
+    ],
+    [
+     [
+      15,
+      "Karsten",
+      "Barbeau"
+     ],
+     [
+      11,
+      "Nolan",
+      "Long"
+     ],
+     [
+      20,
+      "Cam",
+      "Anderson"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      16,
+      "Spencer",
+      "Evans"
+     ],
+     [
+      21,
+      "Jakub",
+      "Winkelhofer"
+     ]
+    ],
+    [
+     [
+      14,
+      "Callum",
+      "Croskery"
+     ],
+     [
+      3,
+      "Oliver",
+      "Turner"
+     ]
+    ],
+    [
+     [
+      8,
+      "Charlie",
+      "Ashcroft"
+     ],
+     [
+      6,
+      "Lukas",
+      "Moore"
+     ]
+    ],
+    [
+     [
+      17,
+      "Christopher",
+      "Weiss"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     2,
+     "David",
+     "Vermirovsky"
+    ],
+    [
+     30,
+     "William",
+     "Camputaro"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:07:58.789329-05:00"
+ },
+ {
+  "id": "ohl:29312:away",
+  "lg": "ohl",
+  "key": "owensound",
+  "team": "Owen Sound Attack",
+  "opp": "Soo Greyhounds",
+  "vsat": "at",
+  "start": "2026-12-13T14:07:00-05:00",
+  "local": "2026-12-13T14:07:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Pierce",
+      "Mbuyi"
+     ],
+     [
+      27,
+      "Jace",
+      "Voortman"
+     ],
+     [
+      34,
+      "Harry",
+      "Nansi"
+     ]
+    ],
+    [
+     [
+      12,
+      "John",
+      "Banks"
+     ],
+     [
+      93,
+      "Brenner",
+      "Lammens"
+     ],
+     [
+      33,
+      "Jeremy",
+      "Freeman"
+     ]
+    ],
+    [
+     [
+      7,
+      "Lucas",
+      "Prud'homme"
+     ],
+     [
+      9,
+      "Ethan",
+      "Kindree"
+     ],
+     [
+      6,
+      "Brody",
+      "Cook"
+     ]
+    ],
+    [
+     [
+      18,
+      "Adam",
+      "Pszeniczny"
+     ],
+     [
+      88,
+      "Alexander",
+      "Lisi"
+     ],
+     [
+      13,
+      "Alex",
+      "Taylor"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Julian",
+      "Brown"
+     ],
+     [
+      43,
+      "Max",
+      "Fransen"
+     ]
+    ],
+    [
+     [
+      23,
+      "Cameron",
+      "Merrick"
+     ],
+     [
+      8,
+      "Caden",
+      "Bell"
+     ]
+    ],
+    [
+     [
+      3,
+      "Turner",
+      "Stephenson"
+     ],
+     [
+      44,
+      "Adrian",
+      "Manzo"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Ryerson",
+     "Leenders"
+    ],
+    [
+     1,
+     "Dylan",
+     "Durno"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:07:58.789329-05:00"
+ }
+]
