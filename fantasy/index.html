@@ -491,14 +491,26 @@ html[data-theme=light] .ctus a.ctb{color:#fff}   /* the contact box's own style 
 <script>
 var SUPABASE_URL = "https://kiznoqzcnvpdnxdzjbur.supabase.co";
 var SUPABASE_KEY = "sb_publishable_zzyL8DzHhqqMUOrnUoV--Q_W_WPbV5A";   // public key: safe in a website
-var LEAGUES = ["OHL","WHL","QMJHL"];
+var PWHL_PREVIEW = (function(){ try { var q = new URLSearchParams(location.search).get("pwhl"); if (q === "preview-7c2e") localStorage.setItem("tsfPwhl", "1"); if (q === "off") localStorage.removeItem("tsfPwhl"); return localStorage.getItem("tsfPwhl") === "1"; } catch (e) { return false; } })();   // PWHL fantasy is a hidden preview: ?pwhl=preview-7c2e turns it on in this browser, ?pwhl=off turns it off
+var LEAGUES = PWHL_PREVIEW ? ["OHL","WHL","QMJHL","PWHL"] : ["OHL","WHL","QMJHL"];
+function pwhlPreviewUi(){
+  if (!PWHL_PREVIEW || window._pwhlUi) return;
+  var lg = document.getElementById("lg"); if (!lg) return; window._pwhlUi = 1;
+  if (![].some.call(lg.options, function(o){ return o.value === "PWHL"; })) lg.add(new Option("PWHL", "PWHL"));
+  var q = document.querySelector('[data-lbl="QMJHL"]');
+  if (q && !document.querySelector('[data-lbl="PWHL"]')){ var b = document.createElement("button"); b.className = "pill"; b.setAttribute("data-lbl", "PWHL"); b.textContent = "PWHL"; q.parentNode.appendChild(b); }
+}
+if (PWHL_PREVIEW){ document.addEventListener("DOMContentLoaded", pwhlPreviewUi); setTimeout(pwhlPreviewUi, 0); }
 function contestFor(l){ return "public-2026-" + l; }   // one contest (and one team per person) for each league
 
 /* ---- Rules and scoring (must match the SQL lock_entry and fantasy_points functions) ---- */
-var RULES = {
+var RULES_CHL = {
   ages: [ {y:2010, label:"16", n:3}, {y:2009, label:"17", n:4}, {y:2008, label:"18", n:4}, {y:2007, label:"19", n:4}, {y:2006, label:"20 (OA)", n:3} ],
   F: 12, D: 6, G: 2, maxImports: 3, maxDrafted: 5
 };
+var RULES_PWHL = { ages: [], F: 9, D: 4, G: 2, maxImports: 99, maxDrafted: 99, open: true };   // PWHL: positions only, no quotas (must match lock_entry)
+function rulesLeague(){ try { if (typeof entry !== "undefined" && entry && entry.league) return entry.league; var s = document.getElementById("lg"); return s ? s.value : ""; } catch (e) { return ""; } }
+Object.defineProperty(window, "RULES", { get: function(){ return rulesLeague() === "PWHL" ? RULES_PWHL : RULES_CHL; } });   // the rules of the league being built
 var SCORE = { g:3, a:2, pm:0.5, shots:0.2, ppp:1, w:5, so:5, g900:2 };
 
 var $ = function(id){ return document.getElementById(id); };
@@ -518,7 +530,7 @@ function ymd(s){ var a = String(s).split("-"); return new Date(+a[0], +a[1] - 1,
 function startTxt(l){ var c = CONTESTS[l]; return c ? ymd(c.starts_on).toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" }) : ""; }
 function dlTxt(l){ var c = CONTESTS[l]; if (!c) return ""; var d = ymd(c.starts_on); d.setDate(d.getDate() - 1); return d.toLocaleDateString("en-CA", { month: "long", day: "numeric" }); }   // lock deadline: midnight at the end of this day
 function canUnlock(){ return !!(entry && entry.locked_at && notStarted(entry.league)); }
-function contestLine(l){ var c = CONTESTS[l]; return c ? (c.label || "Contest") + " starts " + startTxt(l) + (c.note ? " · " + c.note : "") : ""; }
+function contestLine(l){ var c = CONTESTS[l]; if (c && l === "PWHL") return c.note || ""; return c ? (c.label || "Contest") + " starts " + startTxt(l) + (c.note ? " · " + c.note : "") : ""; }
 function notStarted(l){ var c = CONTESTS[l]; return !!c && new Date() < ymd(c.starts_on); }
 async function loadContests(){ try { var r = await SB.from("contests").select("*"); if (!r.error) r.data.forEach(function(c){ CONTESTS[c.league] = c; }); } catch (e) {} }
 var entries = {}, active = null, picking = false, pendingPick = null;   // entries: league -> this user's team in that league
@@ -552,7 +564,7 @@ function whyNot(p){
   if (entry && entry.league && p.lgn !== entry.league) return "Not in the " + entry.league;
   var c = counts(roster);
   if (c[p.g] >= RULES[p.g]) return (p.g === "F" ? "Forwards" : p.g === "D" ? "Defence" : "Goalie") + " spots full";
-  if (p.g !== "G"){
+  if (p.g !== "G" && RULES.ages.length){
     var a = RULES.ages.filter(function(x){ return x.y === p.ay; })[0];
     if (!a) return "Not eligible (born " + p.by + ")";
     if (c.age[p.ay] >= a.n) return "Age " + agLbl(a) + " spots full";
@@ -566,6 +578,7 @@ function agLbl(a){ return a.y === 2010 ? a16((typeof entry !== "undefined" && en
 function agOptText(lgx){ var o = $("ag") && $("ag").options[1]; if (o) o.text = lgx === "WHL" ? "15/16 (born 2010 or 2011)" : (lgx === "" ? "16 (born 2010; 2011 in the WHL)" : "16 (born 2010)"); }
 function ageLabel(p){
   if (p.g === "G") return "G";
+  if (p.lgn === "PWHL") return "–";
   var a = RULES.ages.filter(function(x){ return x.y === p.ay; })[0];
   if (!a) return "n/a";
 if (p.ay === 2010 && p.lgn === "WHL") return p.by === 2011 ? "15" : "16";
@@ -672,8 +685,8 @@ function renderRoster(){
   var c = counts(roster), lk = locked();
   var r = RULES.ages.map(function(a){ return rule("Age " + agLbl(a), c.age[a.y], a.n); });
   r.push(rule("Forwards", c.F, RULES.F), rule("Defence", c.D, RULES.D), rule("Goalies", c.G, RULES.G));
-  r.push('<div class="rule ' + (c.imp > RULES.maxImports ? "over" : "") + '"><span>Imports (max ' + RULES.maxImports + ')</span><b>' + c.imp + '</b></div>');
-  r.push('<div class="rule ' + (c.dr > RULES.maxDrafted ? "over" : "") + '"><span>NHL drafted (max ' + RULES.maxDrafted + ')</span><b>' + c.dr + '</b></div>');
+  if (!RULES.open) r.push('<div class="rule ' + (c.imp > RULES.maxImports ? "over" : "") + '"><span>Imports (max ' + RULES.maxImports + ')</span><b>' + c.imp + '</b></div>');
+  if (!RULES.open) r.push('<div class="rule ' + (c.dr > RULES.maxDrafted ? "over" : "") + '"><span>NHL drafted (max ' + RULES.maxDrafted + ')</span><b>' + c.dr + '</b></div>');
   $("rules").innerHTML = r.join("");
   var cl = contestLine(entry.league);
   $("contestBar").innerHTML = cl ? '<div class="banner lock">' + esc(cl) + '. ' + (notStarted(entry.league) ? 'Any points shown until then are just for testing and reset to 0.0 on that date. ' : '') + 'Only points from the start date count, or from when you lock if that is later.</div>' : "";
@@ -714,7 +727,7 @@ async function loadPool(){
     if (r.data.length < step) break;
     from += step;
   }
-  POOL = all.map(norm).sort(function(a,b){ return b.fp - a.fp; });
+  POOL = all.map(norm).filter(function(p){ return PWHL_PREVIEW || p.lgn !== "PWHL"; }).sort(function(a,b){ return b.fp - a.fp; });
   BYID = {}; POOL.forEach(function(p){ BYID[p.id] = p; });
 }
 function leagueInfo(){
@@ -810,7 +823,7 @@ var lbMode = "season", lbLeague = "OHL", lbPicked = false;
 function lbStyle(){
   document.querySelectorAll("#lbLeagues .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.lbl === lbLeague); });
   $("lbTitle").textContent = "Leaderboard · " + lbLeague;
-  var hf = $("lbHalf"); if (hf){ var cc = CONTESTS[lbLeague]; hf.textContent = cc ? "The 2nd half of the season " + (notStarted(lbLeague) ? "starts" : "started") + " " + startTxt(lbLeague) + "." : ""; hf.style.display = cc ? "" : "none"; }
+  var hf = $("lbHalf"); if (hf){ var cc = CONTESTS[lbLeague]; hf.textContent = cc && lbLeague === "PWHL" ? "Points count from when each team locks." : cc ? "The 2nd half of the season " + (notStarted(lbLeague) ? "starts" : "started") + " " + startTxt(lbLeague) + "." : ""; hf.style.display = cc ? "" : "none"; }
 }
 function monthOptions(){
   var out = [], d = new Date(), y = d.getFullYear(), m = d.getMonth();
@@ -1152,7 +1165,7 @@ function plNextMonday(){ var d = plDay(plToday()); var dow = new Date(d * 864e5)
 var PL_FIRST = { QMJHL: "2027-01-11" }; // first allowed Week 1 Monday per CHL league
 function plMinStart(chl){ return PL_FIRST[chl] || ""; }
 function plStartErr(chl, st){ var m = plMinStart(chl); return m && st < m ? chl + " private leagues start scoring on Monday, January 11, 2027. Week 1 can't start before then." : ""; }
-document.addEventListener("change", function(e){ if (e.target && e.target.id === "plcChl"){ var s = document.getElementById("plcStart"), m = plMinStart(e.target.value); if (s){ if (m && s.value < m) s.value = m; else if (!m && s.dataset.def) s.value = s.dataset.def; s.min = m; } } });
+document.addEventListener("change", function(e){ if (e.target && e.target.id === "plcChl"){ var pw = e.target.value === "PWHL", sf = document.getElementById("plcF"), sd = document.getElementById("plcD"), sg = document.getElementById("plcG"); if (sf && sd && sg){ sf.value = pw ? "9" : "12"; sd.value = pw ? "4" : "6"; sg.value = "2"; } var s = document.getElementById("plcStart"), m = plMinStart(e.target.value); if (s){ if (m && s.value < m) s.value = m; else if (!m && s.dataset.def) s.value = s.dataset.def; s.min = m; } } });
 function plMsg(m, good){ PL.msg = m || ""; PL.good = !!good; }
 function plMsgHtml(){ return PL.msg ? '<div class="msg' + (PL.good ? " good" : "") + '">' + esc(PL.msg) + '</div>' : ""; }
 function plNum(v){ var n = Math.round(num(v) * 10) / 10; return String(n); }
@@ -1271,7 +1284,7 @@ function plCreateHtml(){
   return '<h2>Create a league</h2><div class="pl-form">' +
     '<label>League name<input id="plcName" maxlength="40" placeholder="e.g. The Boys"></label>' +
     '<label>Your team name<input id="plcTeam" maxlength="40" placeholder="e.g. Top Shelf"></label>' +
-    '<label>Junior league<select id="plcChl"><option>OHL</option><option>WHL</option><option>QMJHL</option></select></label>' +
+    '<label>Junior league<select id="plcChl"><option>OHL</option><option>WHL</option><option>QMJHL</option>' + (PWHL_PREVIEW ? '<option>PWHL</option>' : '') + '</select></label>' +
     '<label>Teams<select id="plcMax">' + plOpts([6,8,10,12,14,16], 10) + '</select></label>' +
     '<label>Scoring<select id="plcMode"><option value="points">Total fantasy points</option><option value="categories">Categories (G, A, PTS, +/-, SOG, PPP, W, SV%)</option></select></label>' +
     '<label>Week 1 starts (a Monday)<input id="plcStart" type="date" value="' + plNextMonday() + '" data-def="' + plNextMonday() + '"></label>' +
@@ -2087,8 +2100,8 @@ function plLobbyHtml(lg, me){
     h += '<h2>Draft settings</h2><div class="pl-form">' +
       '<label>Draft date and time<input id="pldAt" type="datetime-local" value="' + esc(plLocalInput(lg.draft_at)) + '"></label>' +
       '<label>Time per pick<select id="pldSecs">' + [[30,"30 seconds"],[60,"60 seconds"],[90,"90 seconds"],[120,"2 minutes"],[180,"3 minutes"],[0,"No limit"]].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === lg.pick_seconds ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></label>' +
-      '<label>Roster quotas<select id="pldQ"><option value="0"' + (lg.use_quotas ? "" : " selected") + '>Off: positions only</option><option value="1"' + (lg.use_quotas ? " selected" : "") + '>On: age, import and NHL-draft quotas</option></select></label></div>' +
-      '<h3 style="margin:14px 0 6px;font-size:14px">Quota limits (used when quotas are On)</h3>' + plQRows(lg) + '<div class="row" style="margin:8px 0"><button class="sec" data-pldr="qdef">Reset to the defaults</button></div><div class="why" style="margin-bottom:10px">Leave a Max box empty for no limit. Quotas make a draft much harder. They work best in 8 to 10 team leagues; with 12 or more teams some teams may run out of eligible players and finish with an incomplete roster.</div>' +
+      (lg.chl_league === "PWHL" ? '<label style="display:none">' : '<label>') + 'Roster quotas<select id="pldQ"><option value="0"' + (lg.use_quotas ? "" : " selected") + '>Off: positions only</option><option value="1"' + (lg.use_quotas ? " selected" : "") + '>On: age, import and NHL-draft quotas</option></select></label></div>' +
+      (lg.chl_league === "PWHL" ? '<div style="display:none">' : '<div>') + '<h3 style="margin:14px 0 6px;font-size:14px">Quota limits (used when quotas are On)</h3>' + plQRows(lg) + '</div>' + '<div class="row" style="margin:8px 0"><button class="sec" data-pldr="qdef">Reset to the defaults</button></div><div class="why" style="margin-bottom:10px">Leave a Max box empty for no limit. Quotas make a draft much harder. They work best in 8 to 10 team leagues; with 12 or more teams some teams may run out of eligible players and finish with an incomplete roster.</div>' +
       '<div class="row"><button class="sec" data-pldr="save">Save draft settings</button></div>' +
       '<div class="row" id="pldStartRow"><button data-pldr="start">Start the draft now</button><span class="why">Everyone in the league can then open this tab to join the draft room.</span></div>';
   } else h += '<div class="why">The commissioner will start the draft. Keep this tab open: the room appears here as soon as it begins.</div>';
