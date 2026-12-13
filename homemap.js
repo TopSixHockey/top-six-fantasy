@@ -631,8 +631,27 @@
       spread(); apply();
     });
   }
+  /* World Juniors: the team closest to the visitor, from their time zone (no location prompt); Canada if unsure */
+  function wjcHome() {
+    var z = "";
+    try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var M = { "Europe/Prague": "wjc_czechia", "Europe/Berlin": "wjc_germany", "Europe/Busingen": "wjc_germany", "Europe/Bratislava": "wjc_slovakia", "Europe/Stockholm": "wjc_sweden", "Europe/Zurich": "wjc_switzerland", "Europe/Helsinki": "wjc_finland", "Europe/Mariehamn": "wjc_finland", "Europe/Riga": "wjc_latvia" };
+    if (M[z]) return M[z];
+    if (/^Canada\//.test(z) || /^America\/(St_Johns|Halifax|Moncton|Glace_Bay|Goose_Bay|Toronto|Montreal|Nipigon|Thunder_Bay|Rainy_River|Atikokan|Iqaluit|Pangnirtung|Rankin_Inlet|Resolute|Coral_Harbour|Cambridge_Bay|Winnipeg|Regina|Swift_Current|Edmonton|Yellowknife|Inuvik|Vancouver|Dawson_Creek|Fort_Nelson|Creston|Whitehorse|Dawson|Blanc-Sablon)$/.test(z)) return "wjc_canada";
+    if (/^US\//.test(z) || z === "Pacific/Honolulu" || /^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Boise|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$/.test(z)) return "wjc_usa";
+    var lat = 45, lon = -(new Date().getTimezoneOffset()) / 4;
+    if (TZLL[z]) { lat = TZLL[z][0]; lon = TZLL[z][1]; }
+    var P = { wjc_canada: [45.4, -75.7], wjc_usa: [38.9, -77.0], wjc_czechia: [50.1, 14.4], wjc_germany: [52.5, 13.4], wjc_slovakia: [48.1, 17.1], wjc_sweden: [59.3, 18.1], wjc_switzerland: [46.9, 7.4], wjc_finland: [60.2, 24.9], wjc_latvia: [56.9, 24.1] };
+    var best = "wjc_canada", bd = 1e9, R = Math.PI / 180;
+    Object.keys(P).forEach(function (k) {
+      if (!T[k]) return;
+      var a = P[k], d = Math.acos(Math.min(1, Math.sin(lat * R) * Math.sin(a[0] * R) + Math.cos(lat * R) * Math.cos(a[0] * R) * Math.cos((lon - a[1]) * R)));
+      if (d < bd) { bd = d; best = k; }
+    });
+    return best;
+  }
   function pick(l) {
-    if (l.id === "WJC") { openTeam("wjc_canada"); return; } /* World Juniors: go straight to the team lineups */
+    if (l.id === "WJC") { openTeam(wjcHome()); return; } /* World Juniors: go straight to the closest team's lineup */
     state = { lv: 1, lg: l, cf: null };
     clearOv(); highlight(null); soft(l.foot);
     setCrumb(l.name, l.full); setPanel(l, false, false);
