@@ -36,6 +36,7 @@ STATE = os.path.join(ROOT, ".watchdog", "state.json")   # kept between runs by t
 OUT = os.environ.get("RUNNER_TEMP") or "/tmp"
 REPO = os.environ.get("GITHUB_REPOSITORY", "TopSixHockey/top-six-fantasy")
 INDEX = os.path.join(ROOT, "index.html")
+IND_KEYS = {"ncaa_alaska", "ncaa_liu", "ncaa_lindenwood"}   # independents are on the site but never posted to X (owner decision, same as post_ncaa.py)
 PWHL_X_START = "2026-12-13"   # PWHL lineups are posted to X only from this day on (same date as post_ncaa.py)
 MISSING_MIN = 15     # a lineup should be on the site this many minutes before puck drop
 POST_MIN = 30        # ... and posted to X within this many minutes of being on the site
@@ -209,6 +210,8 @@ def check_ncaa(now, alerts, report, state, mute):
     for key, (name, line) in rows.items():
         g = parse_game(line)
         if not g or g[2] != today:
+            continue
+        if key in IND_KEYS:
             continue
         if key.startswith("pwhl_") and g[2].isoformat() < PWHL_X_START:   # no PWHL X posts before this day (owner decision)
             continue
