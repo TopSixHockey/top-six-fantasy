@@ -516,6 +516,8 @@ var POOL = [], BYID = {}, user = null, entry = null, roster = [];
 var CONTESTS = {};   // league -> { starts_on, tentative, label, note }
 function ymd(s){ var a = String(s).split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
 function startTxt(l){ var c = CONTESTS[l]; return c ? ymd(c.starts_on).toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" }) : ""; }
+function dlTxt(l){ var c = CONTESTS[l]; if (!c) return ""; var d = ymd(c.starts_on); d.setDate(d.getDate() - 1); return d.toLocaleDateString("en-CA", { month: "long", day: "numeric" }); }   // lock deadline: midnight at the end of this day
+function canUnlock(){ return !!(entry && entry.locked_at && notStarted(entry.league)); }
 function contestLine(l){ var c = CONTESTS[l]; return c ? (c.label || "Contest") + " starts " + startTxt(l) + (c.note ? " · " + c.note : "") : ""; }
 function notStarted(l){ var c = CONTESTS[l]; return !!c && new Date() < ymd(c.starts_on); }
 async function loadContests(){ try { var r = await SB.from("contests").select("*"); if (!r.error) r.data.forEach(function(c){ CONTESTS[c.league] = c; }); } catch (e) {} }
@@ -676,10 +678,10 @@ function renderRoster(){
   var cl = contestLine(entry.league);
   $("contestBar").innerHTML = cl ? '<div class="banner lock">' + esc(cl) + '. ' + (notStarted(entry.league) ? 'Any points shown until then are just for testing and reset to 0.0 on that date. ' : '') + 'Only points from the start date count, or from when you lock if that is later.</div>' : "";
   var need = RULES.F + RULES.D + RULES.G, done = roster.length === need;
-  $("banner").innerHTML = lk ? '<div class="banner lock">Team locked on ' + esc(new Date(entry.locked_at).toLocaleDateString()) + '. It can\'t be changed.</div>'
+  $("banner").innerHTML = lk ? '<div class="banner lock">Team locked on ' + esc(new Date(entry.locked_at).toLocaleDateString()) + '. ' + (canUnlock() ? 'You can still unlock it to make changes until <span class="nw">midnight on ' + esc(dlTxt(entry.league)) + '</span>.' : 'It can\'t be changed.') + '</div>'
     : done ? '<div class="banner">Roster complete. Lock it in to enter the leaderboard.</div>'
     : '<div class="banner no">' + (need - roster.length) + ' more player' + (need - roster.length === 1 ? "" : "s") + ' needed (' + roster.length + ' / ' + need + ').</div>';
-  $("lockRow").innerHTML = (!lk && done) ? '<button id="lockBtn">Lock my team</button>' : "";
+  $("lockRow").innerHTML = (!lk && done) ? '<button id="lockBtn">Lock my team</button>' : canUnlock() ? '<button class="sec" id="unlockBtn">Unlock my team</button><span class="why">You can make changes until <span class="nw">midnight on ' + esc(dlTxt(entry.league)) + '</span>.</span>' : "";
   var tot = 0; roster.forEach(function(id){ tot += BYID[id].fp; });
   $("tot").textContent = tot.toFixed(1);
   var html = "";
@@ -791,6 +793,11 @@ function saveName(){
     var r = await SB.from("entries").update({ team_name: v }).eq("id", entry.id);
     if (r.error) msg(r.error.message); else entry.team_name = v;
   }, 600);
+}
+async function unlockTeam(){
+  var r = await SB.rpc("unlock_entry", { p_entry: entry.id });
+  if (r.error){ msg(r.error.message); return; }
+  var keep = active; await loadEntries(); if (keep && entries[keep]) await setActive(keep); msg("Team unlocked. Make your changes, then lock it again before the deadline.", true); refresh();
 }
 async function lockTeam(){
   var r = await SB.rpc("lock_entry", { p_entry: entry.id });
@@ -945,10 +952,11 @@ document.addEventListener("click", function(e){
   if (d.lbl){ lbPicked = true; lbLeague = d.lbl; loadLeaderboard(); }
   if (d.rm) removePlayer(d.rm);
   if (t.id === "lockBtn"){
-    t.outerHTML = '<span class="why">This can\'t be undone.</span><button class="danger" id="lockYes">Yes, lock it</button><button class="sec" id="lockNo">Cancel</button>';
+    t.outerHTML = '<span class="why">' + (entry && notStarted(entry.league) ? 'You can unlock it until <span class="nw">midnight on ' + esc(dlTxt(entry.league)) + '</span>.' : 'This can\'t be undone.') + '</span><button class="danger" id="lockYes">Yes, lock it</button><button class="sec" id="lockNo">Cancel</button>';
   }
   if (t.id === "lockYes") lockTeam();
   if (t.id === "lockNo") renderRoster();
+  if (t.id === "unlockBtn") unlockTeam();
   if (t.id === "lbSeason") lbSetMode("season");
   if (t.id === "lbMonth") lbSetMode("month");
   if (d.tab){
@@ -2793,7 +2801,7 @@ navRestore();
     "<li>No more than <b>" + RULES.maxImports + " imports</b> and no more than <b>" + RULES.maxDrafted + " NHL-drafted</b> players.</li>" +
     "<li>Tick <b>Only players I can add</b> to hide anyone who would break a rule.</li></ul>" +
     "<h3>2. Lock your team</h3>" +
-    "<p>When all " + (RULES.F + RULES.D + RULES.G) + " spots are filled, press <b>Lock my team</b>. <b>Locking is final</b>: you cannot change players afterwards, so check your roster first.</p>" +
+    "<p>When all " + (RULES.F + RULES.D + RULES.G) + " spots are filled, press <b>Lock my team</b>. Until each league's deadline (<span class=\"nw\">midnight on</span> the night before its contest starts) you can press <b>Unlock my team</b>, make changes and lock it again. After the deadline, <b>locking is final</b>.</p>" +
     "<p>Your points count from the contest start date, or from the day you lock if that is later. Anything a player scored before that does not count.</p>" +
     "<h3>3. How players score</h3>" +
     "<table><tr><th>Skaters</th><th></th></tr><tr><td>Goal</td><td>" + SCORE.g + "</td></tr><tr><td>Assist</td><td>" + SCORE.a + "</td></tr><tr><td>Plus/minus</td><td>" + SCORE.pm + " per point</td></tr><tr><td>Shot on goal</td><td>" + SCORE.shots + "</td></tr><tr><td>Power play point</td><td>" + SCORE.ppp + "</td></tr></table>" +
