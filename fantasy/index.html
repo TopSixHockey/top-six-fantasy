@@ -634,12 +634,15 @@ function renderPool(){
   if (!POOL.length) return;
   var q = $("q").value.trim().toLowerCase(), lg = (entry && entry.league) ? entry.league : $("lg").value, ps = $("ps").value, ag = $("ag").value, tg = $("tg").value, el = $("el").checked;
 agOptText(lg);
+  var pw = lg === "PWHL";   // PWHL: no age or import/draft filters and no age column
+  $("ag").style.display = $("tg").style.display = pw ? "none" : "";
+  if (pw){ $("ag").value = ""; $("tg").value = ""; ag = ""; tg = ""; }
   var cols = ps === "G" ? COLS_G : COLS_S;
   if (sortKey !== "name" && !cols.some(function(c){ return c[0] === sortKey; })){ sortKey = "fp"; sortDir = -1; }
   var arrow = function(k){ return sortKey === k ? (sortDir < 0 ? " ▼" : " ▲") : ""; };
-  $("poolHead").innerHTML = '<tr><th data-sort="name" class="' + (sortKey === "name" ? "on" : "") + '">Player' + arrow("name") + '</th><th>Pos</th><th>Age</th>' +
+  $("poolHead").innerHTML = '<tr><th data-sort="name" class="' + (sortKey === "name" ? "on" : "") + '">Player' + arrow("name") + '</th><th>Pos</th>' + (pw ? '' : '<th>Age</th>') +
     cols.map(function(c){ return '<th data-sort="' + c[0] + '" class="num ' + (sortKey === c[0] ? "on" : "") + '">' + c[1] + arrow(c[0]) + '</th>'; }).join("") + '<th></th></tr>';
-  var ncol = cols.length + 4;
+  var ncol = cols.length + (pw ? 3 : 4);
   var list = [], canAdd = !!(user && entry && !locked());
   for (var i = 0; i < POOL.length; i++){
     var p = POOL[i];
@@ -664,7 +667,7 @@ if (tg === "dr" && !p.dr) continue;
       return '<td class="' + cls + '">' + fmtStat(c[0], v) + '</td>';
     }).join("");
     return '<tr class="' + (why ? "dim" : "") + '"><td><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span>' + (p.imp ? '<span class="tag imp">IMP</span>' : '') + (p.dr ? '<span class="tag nhl">NHL</span>' : '') + '<span class="why" style="display:block">' + esc(p.team) + ' #' + esc(p.num) + '</span></td>' +
-      '<td>' + esc(p.pos) + '</td><td><span class="age">' + ageLabel(p) + '</span></td>' + cells + '<td>' + action + '</td></tr>';
+      '<td>' + esc(p.pos) + '</td>' + (pw ? '' : '<td><span class="age">' + ageLabel(p) + '</span></td>') + cells + '<td>' + action + '</td></tr>';
   }).join("") + (total > shown ? '<tr><td colspan="' + ncol + '"><button class="sec" data-more="1">Show more</button></td></tr>' : "") || '<tr><td colspan="' + ncol + '" class="why">No players match.</td></tr>';
 }
 
@@ -711,7 +714,7 @@ function renderRoster(){
     html += '<h3>' + g[1] + ' (' + c[g[0]] + '/' + RULES[g[0]] + ')</h3>';
     var mine = roster.map(function(id){ return BYID[id]; }).filter(function(p){ return p.g === g[0]; }).sort(function(x, y){ return y.fp - x.fp; });
     mine.forEach(function(p){
-      html += '<div class="slot f">' + pubJy(p) + '<span class="nm"><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span> <span class="why">' + esc(p.team) + '</span>' + (p.imp ? '<span class="tag imp">IMP</span>' : '') + (p.dr ? '<span class="tag nhl">NHL</span>' : '') + '</span><span class="age">' + ageLabel(p) + '</span><span class="why">' + p.fp.toFixed(1) + '</span>' + (lk ? '' : '<button class="sec" data-rm="' + esc(p.id) + '">Remove</button>') + '</div>';
+      html += '<div class="slot f">' + pubJy(p) + '<span class="nm"><span class="nmh" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</span> <span class="why">' + esc(p.team) + '</span>' + (p.imp ? '<span class="tag imp">IMP</span>' : '') + (p.dr ? '<span class="tag nhl">NHL</span>' : '') + '</span>' + (p.lgn === "PWHL" ? '' : '<span class="age">' + ageLabel(p) + '</span>') + '<span class="why">' + p.fp.toFixed(1) + '</span>' + (lk ? '' : '<button class="sec" data-rm="' + esc(p.id) + '">Remove</button>') + '</div>';
     });
     for (var i = mine.length; i < RULES[g[0]]; i++) html += '<div class="slot"><span class="em">Open spot</span></div>';
   });
