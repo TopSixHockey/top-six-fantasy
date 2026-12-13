@@ -40,6 +40,13 @@ jobs:
         if: steps.gate.outputs.go == 'yes'
         with:
           python-version: "3.12"
+      - name: Sync PWHL player pool
+        if: steps.gate.outputs.go == 'yes' && (github.event_name == 'schedule' || github.event.inputs.mode == 'update' || github.event.inputs.mode == 'goalie-games')
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python stats/sync_pwhl_players.py
       - name: Save goalie game logs
         if: steps.gate.outputs.go == 'yes' && (github.event_name == 'schedule' || github.event.inputs.mode == 'update' || github.event.inputs.mode == 'goalie-games')
         continue-on-error: true
