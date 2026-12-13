@@ -463,5 +463,20 @@
   "tweet": "2131915965625717089",
   "sig": "a80319f1ec38",
   "backup": false
+ },
+ "ncaa:pwhl_boston:e5ff041e": {
+  "tweet": "2131932939260760080",
+  "sig": "36708ec0f054",
+  "backup": false
+ },
+ "ncaa:pwhl_toronto:2d10c850": {
+  "tweet": "2131932992238973304",
+  "sig": "ed0e13d4dd83",
+  "backup": false
+ },
+ "ncaa:pwhl_vegas:e36555e1": {
+  "tweet": "2131933045670232545",
+  "sig": "a8f3d2643c58",
+  "backup": false
  }
 }
