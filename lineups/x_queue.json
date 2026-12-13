@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29311:home",
+  "lg": "ohl",
+  "key": "sarnia",
+  "team": "Sarnia Sting",
+  "opp": "Ottawa 67's",
+  "vsat": "vs",
+  "start": "2026-12-13T14:05:00-05:00",
+  "local": "2026-12-13T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Jake",
+      "Crawford"
+     ],
+     [
+      17,
+      "Alessandro",
+      "Di Iorio"
+     ],
+     [
+      26,
+      "Logan",
+      "Hawery"
+     ]
+    ],
+    [
+     [
+      24,
+      "Simon",
+      "Katolicky"
+     ],
+     [
+      11,
+      "Easton",
+      "Walos"
+     ],
+     [
+      14,
+      "Jack",
+      "Van Volsen"
+     ]
+    ],
+    [
+     [
+      9,
+      "Sarvir",
+      "Jaworski"
+     ],
+     [
+      71,
+      "Chase",
+      "Gaughan"
+     ],
+     [
+      23,
+      "Myles",
+      "Dunn"
+     ]
+    ],
+    [
+     [
+      53,
+      "Parker",
+      "Holmes"
+     ],
+     [
+      27,
+      "Jonas",
+      "Gulbrandsen"
+     ],
+     [
+      84,
+      "Tyler",
+      "Challenger"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      49,
+      "Liam",
+      "Spencer"
+     ],
+     [
+      18,
+      "Dracen",
+      "Campbell"
+     ]
+    ],
+    [
+     [
+      3,
+      "Brady",
+      "Murnane"
+     ],
+     [
+      6,
+      "Cameron",
+      "Aucoin"
+     ]
+    ],
+    [
+     [
+      2,
+      "Adrian",
+      "Sgro"
+     ],
+     [
+      33,
+      "Kaden",
+      "Aucoin"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     34,
+     "Ivan",
+     "Tkach-Tkachenko"
+    ],
+    [
+     31,
+     "Kale",
+     "Osipenko"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:22:14.602880-05:00"
+ }
+]
