@@ -2729,11 +2729,7 @@ pwhl_hamilton: "<a href=\"https://aviewfrommyseat.com/photo/510608/TD+Coliseum/s
 function render(k) {
   curKey = k; hidePop(); if (typeof bdShow === "function") bdShow(k); if (typeof tsLogo === "function") tsLogo(k);
   var bg = document.getElementById("bgimg"), want = BGS[k] || "rink.jpg"; if (bg && bg.getAttribute("src") !== want) bg.setAttribute("src", want);
-  if (bg && k && k.indexOf("pwhl_") === 0 && k !== "pwhl_vegas" && k !== "pwhl_montreal") {
-    bg.style.objectFit = "contain";
-    bg.style.objectPosition = "center center";
-    bg.style.backgroundColor = "#0d1319";
-  } else if (bg) {
+  if (bg) {
     bg.style.objectFit = "";
     bg.style.objectPosition = "";
     bg.style.backgroundColor = "";
