@@ -1,1 +1,411 @@
-[]
+[
+ {
+  "id": "ohl:29307:away",
+  "lg": "ohl",
+  "key": "northbay",
+  "team": "North Bay Battalion",
+  "opp": "Brantford Bulldogs",
+  "vsat": "at",
+  "start": "2026-12-13T14:00:00-05:00",
+  "local": "2026-12-13T14:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      14,
+      "Cam",
+      "Warren"
+     ],
+     [
+      18,
+      "Evgeny",
+      "Dubrovtsev"
+     ],
+     [
+      24,
+      "Shamar",
+      "Moses"
+     ]
+    ],
+    [
+     [
+      20,
+      "Arseny",
+      "Pronin"
+     ],
+     [
+      8,
+      "Dmitry",
+      "Savin"
+     ],
+     [
+      11,
+      "Ryder",
+      "Carey"
+     ]
+    ],
+    [
+     [
+      22,
+      "Jax",
+      "Pereira"
+     ],
+     [
+      19,
+      "Nolan",
+      "Laird"
+     ],
+     [
+      9,
+      "George",
+      "Lovell"
+     ]
+    ],
+    [
+     [
+      27,
+      "Lincoln",
+      "Edwards"
+     ],
+     [
+      12,
+      "Alexandre",
+      "Saulnier"
+     ],
+     [
+      21,
+      "Kam",
+      "Hodgson"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Aaron",
+      "Enright"
+     ],
+     [
+      5,
+      "Kent",
+      "Greer"
+     ]
+    ],
+    [
+     [
+      15,
+      "Carter",
+      "Kunopaski"
+     ],
+     [
+      13,
+      "Hayden",
+      "Barch"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jean-Samuel",
+      "Daigneault"
+     ],
+     [
+      10,
+      "Zach",
+      "Nyman"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     34,
+     "Mike",
+     "McIvor"
+    ],
+    [
+     32,
+     "Cole",
+     "Vreugdenhil"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:02:43.651220-05:00"
+ },
+ {
+  "id": "qmjhl:32761:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_charlottetown",
+  "team": "Charlottetown Islanders",
+  "opp": "Newfoundland Regiment",
+  "vsat": "vs",
+  "start": "2026-12-13T14:00:00-05:00",
+  "local": "2026-12-13T15:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      26,
+      "Aslan",
+      "Tremblay"
+     ],
+     [
+      13,
+      "Matthew",
+      "Butler"
+     ],
+     [
+      88,
+      "Nolan",
+      "Duskocy"
+     ]
+    ],
+    [
+     [
+      29,
+      "Antoine",
+      "Boudreau"
+     ],
+     [
+      17,
+      "Antoine",
+      "Provencher"
+     ],
+     [
+      72,
+      "William",
+      "Shields"
+     ]
+    ],
+    [
+     [
+      82,
+      "Kimani",
+      "Eccleston"
+     ],
+     [
+      14,
+      "Anthony",
+      "Flanagan"
+     ],
+     [
+      74,
+      "Hugo",
+      "Charron"
+     ]
+    ],
+    [
+     [
+      27,
+      "Oleksii",
+      "Kryvonos"
+     ],
+     [
+      92,
+      "Jude",
+      "Herron"
+     ],
+     [
+      34,
+      "Rowan",
+      "Walsh"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      10,
+      "Owen",
+      "Conrad"
+     ],
+     [
+      77,
+      "Kage",
+      "Flory"
+     ]
+    ],
+    [
+     [
+      40,
+      "Aleksandrs Leonards",
+      "Grundmanis"
+     ],
+     [
+      43,
+      "Ryan",
+      "Jewer"
+     ]
+    ],
+    [
+     [
+      55,
+      "Nathan",
+      "Frost"
+     ],
+     [
+      2,
+      "Hughston",
+      "Hurt"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Seth",
+     "Ronan"
+    ],
+    [
+     1,
+     "Donald",
+     "Hickey"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:02:43.651220-05:00"
+ },
+ {
+  "id": "qmjhl:32761:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_newfoundland",
+  "team": "Newfoundland Regiment",
+  "opp": "Charlottetown Islanders",
+  "vsat": "at",
+  "start": "2026-12-13T14:00:00-05:00",
+  "local": "2026-12-13T15:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      72,
+      "Nikita",
+      "Bloch"
+     ],
+     [
+      18,
+      "Louis-François",
+      "Bélanger"
+     ],
+     [
+      7,
+      "Dmitry",
+      "Kubantsev"
+     ]
+    ],
+    [
+     [
+      13,
+      "Liam",
+      "Arsenault"
+     ],
+     [
+      29,
+      "Tyson",
+      "Goguen"
+     ],
+     [
+      88,
+      "Benjamin",
+      "Veitch"
+     ]
+    ],
+    [
+     [
+      27,
+      "Damian",
+      "Norris"
+     ],
+     [
+      98,
+      "Maddex",
+      "Marmulak"
+     ],
+     [
+      16,
+      "Luke",
+      "Sinclair"
+     ]
+    ],
+    [
+     [
+      23,
+      "Phenwick",
+      "MacLean"
+     ],
+     [
+      14,
+      "Matthew",
+      "Frost"
+     ],
+     [
+      15,
+      "Ty",
+      "Hymovitz"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      12,
+      "Kingsley",
+      "Austin"
+     ],
+     [
+      71,
+      "Will",
+      "Reynolds"
+     ]
+    ],
+    [
+     [
+      77,
+      "Alexis",
+      "Mathieu"
+     ],
+     [
+      91,
+      "Quinn",
+      "Norman"
+     ]
+    ],
+    [
+     [
+      58,
+      "William",
+      "Lundqvist"
+     ],
+     [
+      55,
+      "Benjamin",
+      "Girard"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jacob",
+      "Veilleux"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Antoine",
+     "Proulx"
+    ],
+    [
+     31,
+     "Louis-Antoine",
+     "Denault"
+    ]
+   ]
+  },
+  "queued": "2026-12-13T12:02:43.651220-05:00"
+ }
+]
