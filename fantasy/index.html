@@ -4,7 +4,7 @@
 <script src="/consent.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Top Six Fantasy | OHL, WHL & QMJHL</title>
+<title>Top Six Fantasy | OHL, WHL, QMJHL & PWHL</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Barlow+Semi+Condensed:wght@700&display=swap">
 <style>
 :root{--bg:#0b1d3a;--panel:#112848;--panel2:#183259;--line:#2a4670;--tx:#e8edf3;--mute:#8fa0b3;--acc:#4aa3ff;--ok:#3ecf8e;--bad:#ff6b6b;--warn:#f5b942}
@@ -388,7 +388,7 @@ html[data-theme=light] .ctus a.ctb{color:#fff}   /* the contact box's own style 
 <header>
   <img class="logo" src="/logo.webp?v=2" alt="Top Six Hockey" width="46" height="60">
   <h1>Top Six Fantasy</h1>
-  <p>Public and Private leagues for the OHL, WHL, &amp; QMJHL</p>
+  <p>Public and Private leagues for the OHL, WHL, QMJHL &amp; PWHL</p>
   <a class="back" href="../">&larr; Line combinations</a>
   <span class="sp"></span>
   <button class="sec" id="guideBtn">How it works</button>
@@ -492,7 +492,7 @@ html[data-theme=light] .ctus a.ctb{color:#fff}   /* the contact box's own style 
 <script>
 var SUPABASE_URL = "https://kiznoqzcnvpdnxdzjbur.supabase.co";
 var SUPABASE_KEY = "sb_publishable_zzyL8DzHhqqMUOrnUoV--Q_W_WPbV5A";   // public key: safe in a website
-var PWHL_PREVIEW = (function(){ try { var q = new URLSearchParams(location.search).get("pwhl"); if (q === "preview-7c2e") localStorage.setItem("tsfPwhl", "1"); if (q === "off") localStorage.removeItem("tsfPwhl"); return localStorage.getItem("tsfPwhl") === "1"; } catch (e) { return false; } })();   // PWHL fantasy is a hidden preview: ?pwhl=preview-7c2e turns it on in this browser, ?pwhl=off turns it off
+var PWHL_PREVIEW = true;   // PWHL fantasy is live for everyone (launched 2026-12-13)
 var LEAGUES = PWHL_PREVIEW ? ["OHL","WHL","QMJHL","PWHL"] : ["OHL","WHL","QMJHL"];
 function pwhlPreviewUi(){
   if (!PWHL_PREVIEW || window._pwhlUi) return;
@@ -2843,12 +2843,13 @@ navRestore();
     return o.length ? "<ul>" + o.join("") + "</ul>" : "";
   }
   function pub(){
-    return "<p>Pick a team of 20 players from one league (OHL, WHL or QMJHL) and see how it ranks against everyone else. It is free, you get one team per league, and the leaderboard ranks teams on fantasy points only.</p>" +
+    return "<p>Pick a team of 20 players from one league (OHL, WHL, QMJHL or PWHL) and see how it ranks against everyone else. It is free, you get one team per league, and the leaderboard ranks teams on fantasy points only.</p>" +
     "<h3>1. Build your team</h3><ul>" +
     "<li>Sign in (a free account), choose a league, and open <b>Build my team</b>.</li>" +
     "<li>Add players from the player pool. A full team is <b>" + RULES.F + " forwards, " + RULES.D + " defence and " + RULES.G + " goalies</b>.</li>" +
+    (RULES.teams ? "<li>PWHL teams have no age, import or draft rules. The only quota: at least <b>one player from every PWHL team</b>.</li>" :
     "<li>Skaters must fit these age slots (goalies do not count toward them):<ul>" + ages() + "</ul></li>" +
-    "<li>No more than <b>" + RULES.maxImports + " imports</b> and no more than <b>" + RULES.maxDrafted + " NHL-drafted</b> players.</li>" +
+    "<li>No more than <b>" + RULES.maxImports + " imports</b> and no more than <b>" + RULES.maxDrafted + " NHL-drafted</b> players.</li>") +
     "<li>Tick <b>Only players I can add</b> to hide anyone who would break a rule.</li></ul>" +
     "<h3>2. Lock your team</h3>" +
     "<p>When all " + (RULES.F + RULES.D + RULES.G) + " spots are filled, press <b>Lock my team</b>. Until each league's deadline (<span class=\"nw\">midnight on</span> the night before its contest starts) you can press <b>Unlock my team</b>, make changes and lock it again. After the deadline, <b>locking is final</b>.</p>" +
@@ -2865,7 +2866,7 @@ navRestore();
   function priv(){
     return "<p>Private leagues are head-to-head leagues for you and your friends. One person is the commissioner and creates the league, friends join with a code, everyone drafts their own players (each player belongs to one team only), and teams face each other every week.</p>" +
     "<h3>1. Create or join a league</h3><ul>" +
-    "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL or QMJHL), the number of teams (6 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs. The commissioner can also set how many forwards, defence and goalies each team carries (the default is 12, 6 and 2, which makes 20 players); this is locked once the schedule is set.</li>" +
+    "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL, QMJHL or PWHL), the number of teams (6 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs. The commissioner can also set how many forwards, defence and goalies each team carries (the default is 12, 6 and 2, which makes 20 players); this is locked once the schedule is set.</li>" +
     "<li>Share the 8-character invite code. Friends press <b>Join with code</b>, enter it and pick a team name.</li>" +
     "<li>When there are at least 6 teams, the commissioner presses <b>Set schedule</b>. That closes the league to new teams and draws the weekly matchups at random. It can be reopened until the draft starts.</li></ul>" +
     "<h3>2. Scoring</h3><ul>" +
