@@ -1,0 +1,33 @@
+name: Fetch Detroit panorama (one-off)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and commit detroit-pano.jpg
+        run: |
+          pip install pillow
+          curl -sSL -A "TopSixHockey/1.0 (topsixhockey6@gmail.com)" -o src.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Interior_of_little_Caesars_arena_panorama.jpg"
+          python - <<'EOF'
+          from PIL import Image, ImageOps
+          Image.MAX_IMAGE_PIXELS = None
+          im = ImageOps.exif_transpose(Image.open("src.jpg")).convert("RGB")
+          print("source", im.size)
+          if im.size[0] > 4096:
+              h = round(im.size[1] * 4096 / im.size[0])
+              im = im.resize((4096, h), Image.LANCZOS)
+          print("result", im.size)
+          im.save("detroit-pano.jpg", quality=80, optimize=True)
+          EOF
+          rm src.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add detroit-pano.jpg
+          git commit -m "Add Detroit panorama (full, resized)"
+          git push
