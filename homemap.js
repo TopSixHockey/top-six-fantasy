@@ -508,43 +508,49 @@
   }
   function gameList(list) {
     if (!list.length) return '<p class="none">No lineups posted for ' + TN().toLowerCase() + ' yet.</p>';
-    return "<ul>" + list.map(function (t) {
+    /* earliest start first; games that are over go to the bottom */
+    list = list.map(function (t, i) { return { t: t, i: i, ms: gtGet(t.h) || gtGet(t.a), f: gtFin(t.h) || gtFin(t.a) ? 1 : 0 }; }).sort(function (a, b) { return (a.f - b.f) || ((a.ms || 9e15) - (b.ms || 9e15)) || (a.i - b.i); });
+    return "<ul>" + list.map(function (x) {
+      var t = x.t;
       var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
-      var ms = gtGet(t.h) || gtGet(t.a);
-      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms ? '<span class="gt">' + esc(gtFmt(ms)) + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
+      var ms = x.ms;
+      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms ? '<span class="gt">' + esc(gtFmt(ms)) + (x.f ? " · Final" : "") + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
   }
   /* ---------- real number of games today (from the league schedules), shown in the panel ---------- */
-  var GT = {}, GT_DAY = "", GT_LAST = null, GTM = {};
+  var GT = {}, GT_DAY = "", GT_LAST = null, GTM = {}, GTF = {}, GT_AT = 0;
   /* start times for today's games (from the same schedule feeds), shown in the visitor's own time zone */
   function tnm(s) { s = String(s || ""); if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return ap(s).replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
-  function gtPut(name, ms) { var a = tnm(name); if (!a || isNaN(ms)) return; GTM[a] = ms; GTM["n:" + a.split(" ").pop()] = ms; }
+  function gtPut(name, ms, fin) { var a = tnm(name); if (!a || isNaN(ms)) return; var b = "n:" + a.split(" ").pop(); GTM[a] = GTM[b] = ms; GTF[a] = GTF[b] = !!fin; }
   function gtGet(p) { var n = tnm(p[0] ? nm(p[0]) : p[1]); return (p[0] && GTM["k:" + p[0]]) || GTM[n] || GTM["n:" + n.split(" ").pop()] || 0; }
+  function gtFin(p) { var n = tnm(p[0] ? nm(p[0]) : p[1]), k = p[0] && GTF["k:" + p[0]]; if (k != null && p[0] && ("k:" + p[0]) in GTF) return !!k; if (n in GTF) return GTF[n]; return !!GTF["n:" + n.split(" ").pop()]; }
   function gtFmt(ms) { try { return new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) { return new Date(ms).toLocaleTimeString(); } }
   function gtDay() { var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }
   function gtN(o, isConf) { if (!o) return null; if (isConf) return GT.__nc ? (GT["c:" + o.id] || 0) : null; return GT[o.id] != null ? GT[o.id] : null; }
   /* HockeyTech's scorebar only moves to the new day later in the morning, so ask for 2 days ahead and pick out today by date */
   function gtLoad() {
-    var day = gtDay(); if (GT_DAY === day) return; GT_DAY = day; GT = {}; GTM = {};
+    var day = gtDay(); if (GT_DAY === day && Date.now() - GT_AT < 240000) return; /* re-check every few minutes so finished games drop to the bottom */
+    if (GT_DAY !== day) { GT = {}; GTM = {}; GTF = {}; } GT_DAY = day; GT_AT = Date.now();
     function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
     var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
       window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=1&key=" + HTK[id][1] + "&client_code=" + HTK[id][0] + "&lang=en&fmt=json").then(function (d) {
         var list = ((d && (d.SiteKit || d).Scorebar)) || [], td = list.filter(function (x) { return x.Date === day; }); GT[id] = td.length;
-        td.forEach(function (x) { var ms = Date.parse(x.GameDateISO8601 || ""); gtPut(x.HomeLongName, ms); gtPut(x.VisitorLongName, ms); }); redraw();
+        td.forEach(function (x) { var ms = Date.parse(x.GameDateISO8601 || ""); var fin = String(x.GameStatus) === "4" || /final/i.test(x.GameStatusString || ""); gtPut(x.HomeLongName, ms, fin); gtPut(x.VisitorLongName, ms, fin); }); redraw();
       }).catch(function () {});
     });
     fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live/ncaa_live.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       var map = window.NCSEO || {}, rev = {}, n = 0; Object.keys(map).forEach(function (k) { rev[map[k]] = k; });
       (j.games || []).forEach(function (g) {
         if (g.date !== day) return; n++;
-        if (g.start) (g.teams || []).forEach(function (t) { var k = rev[t.seo]; if (k) GTM["k:" + k] = g.start * 1000; });
+        if (g.start) (g.teams || []).forEach(function (t) { var k = rev[t.seo]; if (k) { GTM["k:" + k] = g.start * 1000; GTF["k:" + k] = g.state === "F"; } });
         var cs = {}; (g.teams || []).forEach(function (t) { var k = rev[t.seo]; if (k && T[k]) cs[T[k][2]] = 1; });
         Object.keys(cs).forEach(function (c) { GT["c:" + c] = (GT["c:" + c] || 0) + 1; });
       });
       GT.NCAA = n; GT.__nc = 1; redraw();
     }).catch(function () {});
   }
+  setInterval(function () { if (GT_LAST && !document.hidden) gtLoad(); }, 300000);
   function setPanel(o, isConf, canEnter) {
     if (!panel) return;
     GT_LAST = [o, isConf, canEnter]; gtLoad();
