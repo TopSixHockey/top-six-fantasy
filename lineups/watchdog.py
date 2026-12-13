@@ -17,6 +17,8 @@ Checks
   python lineups/watchdog.py --summary   nightly summary of the day that just ended (always opens an issue)
 
 Each problem is reported once; bot problems are reported again after 3 hours if they continue.
+PWHL                   every PWHL team playing today (HockeyTech scorebar) has that game's lineup on the site by 15 minutes before
+                         puck drop; X posting is only checked for games from Dec 13, 2026 on.
 Teams listed in lineups/watchdog_mute.json (e.g. ["ncaa_maine"]) are skipped by the "no lineup yet" check, for teams
 that never post full lines.
 """
@@ -34,6 +36,7 @@ STATE = os.path.join(ROOT, ".watchdog", "state.json")   # kept between runs by t
 OUT = os.environ.get("RUNNER_TEMP") or "/tmp"
 REPO = os.environ.get("GITHUB_REPOSITORY", "TopSixHockey/top-six-fantasy")
 INDEX = os.path.join(ROOT, "index.html")
+PWHL_X_START = "2026-12-13"   # PWHL lineups are posted to X only from this day on (same date as post_ncaa.py)
 MISSING_MIN = 15     # a lineup should be on the site this many minutes before puck drop
 POST_MIN = 30        # ... and posted to X within this many minutes of being on the site
 QUEUE_MIN = 30       # a CHL X-queue item older than this is stuck
@@ -46,6 +49,7 @@ WORKFLOWS = {
     "update-lineups.yml": ("CHL lineup bot (Update lineups)", 60, (7, 24)),
     "ncaa-lines-watch.yml": ("NCAA lineup reader (NCAA lines watcher)", 25, (11, 24)),
     "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", 45, (11, 24)),
+    "nightly-stats.yml": ("Nightly stats (USHL, NCAA, PWHL)", 1700, (6, 24)),
 }
 # Prices for the nightly spending estimate (USD). X: docs.x.com/x-api/getting-started/pricing. Claude Sonnet 5.5: per million tokens.
 X_READ, X_POST, X_POST_URL = 0.005, 0.025, 0.025   # this account is billed $0.015 + $0.01 per post (replies too); reads $0.005 per post or image
@@ -97,11 +101,11 @@ def parse_game(line):
 def site_rows(src):
     """team key -> (team name, game line) for every NCAA and USHL team on the page."""
     names, games = {}, {}
-    for m in re.finditer(r'["\']?\b((?:ncaa|ushl)_[a-z0-9]+)["\']?\s*:\s*\[\s*"([^"]+)"', src):
+    for m in re.finditer(r'["\']?\b((?:ncaa|ushl|pwhl)_[a-z0-9]+)["\']?\s*:\s*\[\s*"([^"]+)"', src):
         names.setdefault(m.group(1), m.group(2))
-    for pat in (r'\bL\.((?:ncaa|ushl)_[a-z0-9]+) = \{ game: "([^"]*)"',                       # Big Ten
-                r'"((?:ncaa|ushl)_[a-z0-9]+)":\{"game":"([^"]*)"',                             # USHL
-                r'"k":"((?:ncaa|ushl)_[a-z0-9]+)",(?:"[a-z]+":"[^"]*",){0,4}"game":"([^"]*)"'):  # other conferences
+    for pat in (r'\bL\.((?:ncaa|ushl|pwhl)_[a-z0-9]+) = \{ game: "([^"]*)"',                       # Big Ten
+                r'"((?:ncaa|ushl|pwhl)_[a-z0-9]+)":\{"game":"([^"]*)"',                             # USHL
+                r'"k":"((?:ncaa|ushl|pwhl)_[a-z0-9]+)",(?:"[a-z]+":"[^"]*",){0,4}"game":"([^"]*)"'):  # other conferences
         for m in re.finditer(pat, src):
             games.setdefault(m.group(1), m.group(2))
     return {k: (names.get(k, k), g) for k, g in games.items()}
@@ -206,6 +210,8 @@ def check_ncaa(now, alerts, report, state, mute):
         g = parse_game(line)
         if not g or g[2] != today:
             continue
+        if key.startswith("pwhl_") and g[2].isoformat() < PWHL_X_START:   # no PWHL X posts before this day (owner decision)
+            continue
         gid = game_id(key, g[0], g[1], g[2].isoformat())
         if gid in posted:
             first.pop(gid, None)
@@ -239,6 +245,49 @@ def check_ncaa(now, alerts, report, state, mute):
             if not have and key not in mute and now >= start - datetime.timedelta(minutes=MISSING_MIN):
                 alerts.append(("missing:%s:%s" % (key, today), "No lineup on the site yet: %s %s %s (%s). The team has not posted lines on X, or the reader missed them."
                                % (name, "vs" if t.get("isHome") else "at", opp, t_et(start))))
+
+
+def _plain(s):
+    import unicodedata
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
+
+
+def check_pwhl(now, alerts, report, mute):
+    """Every PWHL team playing today (HockeyTech scorebar) has that game's lineup on the site by 15 minutes before puck drop."""
+    src = open(INDEX, encoding="utf-8").read()
+    rows = {k: v for k, v in site_rows(src).items() if k.startswith("pwhl_")}
+    posted = set(load(os.path.join(HERE, "ncaa_x_posted.json"), []))
+    today = now.date()
+    url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=1"
+           "&key=446521baf8c38984&client_code=pwhl&lang=en&fmt=json")
+    req = urllib.request.Request(url, headers={"User-Agent": "TopSixHockey-watchdog (topsixhockey.ca)", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        t = r.read().decode("utf-8", "replace").strip()
+    d = json.loads(t[1:-1] if t.startswith("(") else t)
+    games = (d.get("SiteKit") or d).get("Scorebar") or []
+    by_name = {_plain(v[0]): k for k, v in rows.items()}
+    for g in games:
+        if g.get("Date") != today.isoformat():
+            continue
+        try:
+            start = datetime.datetime.fromisoformat(g["GameDateISO8601"]).astimezone(ET)
+        except Exception:
+            continue
+        final = "final" in str(g.get("GameStatusString") or g.get("GameStatus") or "").lower()
+        h, v = g.get("HomeLongName"), g.get("VisitorLongName")
+        for me, opp, vsat in ((h, v, "vs"), (v, h, "at")):
+            key = by_name.get(_plain(me))
+            if not key:
+                continue
+            name, line = rows[key]
+            pg = parse_game(line)
+            have = bool(pg and pg[2] == today)
+            gid = game_id(key, pg[0], pg[1], pg[2].isoformat()) if have else None
+            report.append({"lg": "PWHL", "team": name, "game": "%s %s %s (%s)" % (name, vsat, opp, t_et(start)), "start": start.isoformat(),
+                           "on_site": have, "posted": bool(gid and gid in posted), "final": final})
+            if not have and key not in mute and start - datetime.timedelta(minutes=MISSING_MIN) <= now < start + datetime.timedelta(hours=3):
+                alerts.append(("missing:%s:%s" % (key, today), "No lineup on the site yet: %s %s %s (%s). The team has not posted lines on X, or the reader missed them."
+                               % (name, vsat, opp, t_et(start))))
 
 
 def check_bots(now, alerts, state):
@@ -280,11 +329,11 @@ def check_bots(now, alerts, state):
             for pat, meaning in SIGNS:
                 if re.search(pat, log, re.I):
                     alerts.append(("bot:sign:%s:%s" % (wf, pat), "%s: %s (%s)" % (label, meaning, r.get("html_url"))))
-            for m in re.finditer(r"SECOND READ MISMATCH ((?:ncaa|ushl)_[a-z0-9]+) \| (.*?) \| (\S*)", log):
+            for m in re.finditer(r"SECOND READ MISMATCH ((?:ncaa|ushl|pwhl)_[a-z0-9]+) \| (.*?) \| (\S*)", log):
                 alerts.append(("second:%s:%s" % (m.group(1), m.group(3) or now.date()),
                                "%s: a second reading of the lineup graphic (Claude Opus) disagrees with what went on the site: %s. "
                                "The lineup is already on the site and X; check it against the post: %s" % (m.group(1), m.group(2), m.group(3) or "(no link)")))
-            for m in re.finditer(r"\b((?:ncaa|ushl)_[a-z0-9]+)\s+NEEDS REVIEW\s+(.+)", log):
+            for m in re.finditer(r"\b((?:ncaa|ushl|pwhl)_[a-z0-9]+)\s+NEEDS REVIEW\s+(.+)", log):
                 alerts.append(("review:%s:%s" % (m.group(1), now.date()), "%s: lineup found but not put on the site (%s). It needs a person to check it."
                                % (m.group(1), m.group(2).strip()[:120])))
     state["scanned"] = sorted(scanned)[-600:]
@@ -346,6 +395,7 @@ def main(argv):
 
     alerts, report = [], []
     for name, fn, args in (("CHL", check_chl, (now, alerts, report)), ("NCAA", check_ncaa, (now, alerts, report, state, mute)),
+                           ("PWHL", check_pwhl, (now, alerts, report, mute)),
                            ("bots", check_bots, (now, alerts, state))):
         try:
             fn(*args)
