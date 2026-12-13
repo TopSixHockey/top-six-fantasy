@@ -2731,8 +2731,9 @@ function render(k) {
   var bg = document.getElementById("bgimg"), want = BGS[k] || "rink.jpg"; if (bg && bg.getAttribute("src") !== want) bg.setAttribute("src", want);
   if (bg) {
     if (k && k.indexOf("pwhl_") === 0) {
-      bg.style.transform = "translateX(-50%) scale(0.62)";
-      bg.style.transformOrigin = "center top";
+      bg.style.transform = "translateX(-50%) translateY(8%) scale(0.62)";
+      bg.style.transformOrigin = "center 30%";
+      bg.style.objectPosition = "center 35%";
     } else {
       bg.style.transform = "";
       bg.style.transformOrigin = "";
