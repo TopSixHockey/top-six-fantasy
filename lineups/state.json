@@ -201,7 +201,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1797177860.892935,
+ "disc:ushl": 1797185450.891179,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -221,6 +221,78 @@
   "2026-12-05|Cam Caron"
  ],
  "disc:ushl:rows": [
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Checking from Behind)",
+   "games": 1,
+   "key": "ushl_waterloo",
+   "name": "Tomas Malinek"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Helmet Removal)",
+   "games": 1,
+   "key": "ushl_omaha",
+   "name": "Adam Israilov"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Abuse of Officials)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Dakotah Bailey"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Abuse of Officials)",
+   "games": 1,
+   "key": "ushl_omaha",
+   "name": "Tanner Morgan"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Slew-Foot)",
+   "games": 1,
+   "key": "ushl_omaha",
+   "name": "Matthew Lynn"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Kneeing)",
+   "games": 1,
+   "key": "ushl_fargo",
+   "name": "Bryce Mattern"
+  },
+  {
+   "after": "2026-12-12",
+   "date": "2026-12-11",
+   "desc": "One game (Leaving Player's Bench)",
+   "games": 1,
+   "key": "ushl_tricity",
+   "name": "CJ Watson"
+  },
+  {
+   "after": "2026-12-12",
+   "date": "2026-12-11",
+   "desc": "2 games (Cross-Checking)",
+   "games": 2,
+   "key": "ushl_waterloo",
+   "name": "Dylan Nolan"
+  },
+  {
+   "after": "2026-12-12",
+   "date": "2026-12-11",
+   "desc": "One game (Charging)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Rio Treharne"
+  },
   {
    "after": "2026-12-06",
    "date": "2026-12-05",
