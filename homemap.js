@@ -34,6 +34,9 @@
     pwhl_minnesota: [44.95, -93.10, "PWHL"], pwhl_montreal: [45.50, -73.57, "PWHL"], pwhl_newyork: [40.73, -74.17, "PWHL"],
     pwhl_ottawa: [45.42, -75.69, "PWHL"], pwhl_sanjose: [37.33, -121.90, "PWHL"], pwhl_seattle: [47.62, -122.35, "PWHL"],
     pwhl_toronto: [43.64, -79.38, "PWHL"], pwhl_vancouver: [49.28, -123.11, "PWHL"], pwhl_vegas: [36.10, -115.18, "PWHL"],
+    // 2027 World Juniors: Group A plays in Red Deer (Marchant Crane Centrium), Group B in Edmonton (Rogers Place)
+    wjc_finland: [52.27, -113.81, "WJC"], wjc_germany: [52.27, -113.81, "WJC"], wjc_slovakia: [52.27, -113.81, "WJC"], wjc_sweden: [52.27, -113.81, "WJC"], wjc_usa: [52.27, -113.81, "WJC"],
+    wjc_canada: [53.55, -113.50, "WJC"], wjc_czechia: [53.55, -113.50, "WJC"], wjc_latvia: [53.55, -113.50, "WJC"], wjc_switzerland: [53.55, -113.50, "WJC"],
     // NCAA - Big Ten
     ncaa_michiganstate: [42.73, -84.48, "NCAA"], ncaa_michigan: [42.28, -83.74, "NCAA"], ncaa_minnesota: [44.98, -93.23, "NCAA"],
     ncaa_notredame: [41.70, -86.24, "NCAA"], ncaa_ohiostate: [40.00, -83.02, "NCAA"], ncaa_pennstate: [40.80, -77.86, "NCAA"],
@@ -72,7 +75,8 @@
     { id: "QMJHL", name: "QMJHL", full: "Quebec Maritimes Junior Hockey League", col: "#2fbf71", at: [50.6, -70.5], own: ["QC", "NB", "NS", "PE", "NL"], foot: ["QC", "NB", "NS", "PE", "NL"] },
     { id: "USHL", name: "USHL", full: "United States Hockey League", col: "#f4b223", at: [42.6, -97.4], own: ["IA", "IL", "NE", "ND", "SD", "WI"], foot: ["IA", "IL", "NE", "ND", "SD", "WI", "MI", "OH"] },
     { id: "NCAA", name: "NCAA", full: "NCAA Division I", col: "#a77bff", at: [40.6, -79.6], own: ["MN", "MI", "IN", "OH", "PA", "NY", "NJ", "CT", "RI", "MA", "VT", "NH", "ME", "CO", "AZ", "AK", "MO"], foot: NCAA_STATES },
-    { id: "PWHL", name: "PWHL", full: "Professional Women's Hockey League", col: "#ff6fae", at: [45.6, -62.8], own: ["CA", "NV"], foot: ["CA", "NV", "WA", "BC", "MN", "MI", "ON", "QC", "NY", "NJ", "MA"] }
+    { id: "PWHL", name: "PWHL", full: "Professional Women's Hockey League", col: "#ff6fae", at: [45.6, -62.8], own: ["CA", "NV"], foot: ["CA", "NV", "WA", "BC", "MN", "MI", "ON", "QC", "NY", "NJ", "MA"] },
+    { id: "WJC", name: "World Juniors", full: "2027 World Junior Championship · Edmonton & Red Deer", col: "#ffcf6b", at: [60.8, -106.5], own: [], foot: ["AB"] }
   ];
   var CONF = [
     { id: "NCAA", name: "Big Ten", col: "#4f8cff", at: [41.2, -86.4], foot: ["MI", "MN", "IN", "OH", "PA", "WI"] },
@@ -648,7 +652,7 @@
   }
   function goBack() { if (state.lv === 2) pick(L[4]); else showTop(900); }
 
-  function logoSrc(k) { return (window.tsLG && window.tsLG[k]) || null; }
+  function logoSrc(k) { var s = (window.tsLG && window.tsLG[k]) || null; if (!s && typeof WJC_FLAG !== "undefined" && WJC_FLAG[k]) { var m = /src="([^"]+)"/.exec(WJC_FLAG[k]); s = m && m[1]; } return s; }
   function addTeams(ks) {
     var S = BW < 600 ? 34 : (BW < 900 ? 42 : 54);
     var R = visRect();
