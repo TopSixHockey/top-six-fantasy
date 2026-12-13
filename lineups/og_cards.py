@@ -16,8 +16,8 @@ INDEX = os.path.join(ROOT, "index.html")
 OGDIR = os.path.join(ROOT, "og")
 STATE = os.path.join(OGDIR, "state.json")
 SITE = "https://topsixhockey.ca"
-ENABLED = {"ohl", "whl", "qmjhl"}                      # leagues that get share pages (more are switched on later)
-LG_DIR = {"whl_": "whl", "qmjhl_": "qmjhl"}
+ENABLED = {"ohl", "whl", "qmjhl", "pwhl"}                      # leagues that get share pages (more are switched on later)
+LG_DIR = {"whl_": "whl", "qmjhl_": "qmjhl", "pwhl_": "pwhl"}
 STATIC_PAGES = ["/", "/fantasy/", "/privacy.html"]
 
 NODE = r"""
@@ -29,7 +29,11 @@ function grab(name){
   const sb={}; vm.runInNewContext(s.slice(i,j+3)+';this.__r='+name+';',sb); return sb.__r||{};
 }
 const C={}; for(const m of s.matchAll(/^ ([a-z_]+):\["([^"]+)"((?:,"#[0-9a-fA-F]{3,8}")*)/gm)) C[m[1]]=[m[2]].concat((m[3].match(/#[0-9a-fA-F]{3,8}/g)||[]));
-console.log(JSON.stringify({L:grab('L'),C}));
+// PWHL lineups and team names live in two one-line objects (PWHL_DATA, PWHL_C); the page merges them in at run time
+function grabLine(name){const k='var '+name+' = ';const i=s.indexOf(k);if(i<0)return {};const e=s.indexOf('\n',i);try{return vm.runInNewContext('('+s.slice(i+k.length,e).replace(/[;\s]+$/,'')+')');}catch(x){return {};}}
+const P=grabLine('PWHL_DATA'),PC=grabLine('PWHL_C');
+for(const k in PC){C[k]=[PC[k][0]].concat(PC[k].slice(1).filter(x=>/^#/.test(x)));}
+console.log(JSON.stringify({L:Object.assign(grab('L'),P),C}));
 """
 
 def lg_of(key):
