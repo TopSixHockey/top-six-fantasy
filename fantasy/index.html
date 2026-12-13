@@ -1202,7 +1202,7 @@ function plNextMonday(){ var d = plDay(plToday()); var dow = new Date(d * 864e5)
 var PL_FIRST = { QMJHL: "2027-01-11" }; // first allowed Week 1 Monday per CHL league
 function plMinStart(chl){ return PL_FIRST[chl] || ""; }
 function plStartErr(chl, st){ var m = plMinStart(chl); return m && st < m ? chl + " private leagues start scoring on Monday, January 11, 2027. Week 1 can't start before then." : ""; }
-document.addEventListener("change", function(e){ if (e.target && e.target.id === "plcChl"){ var pw = e.target.value === "PWHL", sf = document.getElementById("plcF"), sd = document.getElementById("plcD"), sg = document.getElementById("plcG"); if (sf && sd && sg){ sf.value = pw ? "9" : "12"; sd.value = pw ? "3" : "6"; sg.value = "2"; } var s = document.getElementById("plcStart"), m = plMinStart(e.target.value); if (s){ if (m && s.value < m) s.value = m; else if (!m && s.dataset.def) s.value = s.dataset.def; s.min = m; } } });
+document.addEventListener("change", function(e){ if (e.target && e.target.id === "plcChl"){ var pw = e.target.value === "PWHL", sf = document.getElementById("plcF"), sd = document.getElementById("plcD"), sg = document.getElementById("plcG"); if (sf && sd && sg){ sf.value = pw ? "9" : "12"; sd.value = pw ? "3" : "6"; sg.value = pw ? "1" : "2"; } var s = document.getElementById("plcStart"), m = plMinStart(e.target.value); if (s){ if (m && s.value < m) s.value = m; else if (!m && s.dataset.def) s.value = s.dataset.def; s.min = m; } } });
 function plMsg(m, good){ PL.msg = m || ""; PL.good = !!good; }
 function plMsgHtml(){ return PL.msg ? '<div class="msg' + (PL.good ? " good" : "") + '">' + esc(PL.msg) + '</div>' : ""; }
 function plNum(v){ var n = Math.round(num(v) * 10) / 10; return String(n); }
