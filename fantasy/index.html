@@ -508,7 +508,7 @@ var RULES_CHL = {
   ages: [ {y:2010, label:"16", n:3}, {y:2009, label:"17", n:4}, {y:2008, label:"18", n:4}, {y:2007, label:"19", n:4}, {y:2006, label:"20 (OA)", n:3} ],
   F: 12, D: 6, G: 2, maxImports: 3, maxDrafted: 5
 };
-var RULES_PWHL = { ages: [], F: 12, D: 6, G: 2, maxImports: 99, maxDrafted: 99, open: true };   // public PWHL: same 12/6/2 roster, no quotas (must match lock_entry)
+var RULES_PWHL = { ages: [], F: 12, D: 6, G: 2, maxImports: 99, maxDrafted: 99, open: true, teams: true };   // public PWHL (teams: at least one player from every PWHL team): same 12/6/2 roster, no quotas (must match lock_entry)
 function rulesLeague(){ try { if (typeof entry !== "undefined" && entry && entry.league) return entry.league; var s = document.getElementById("lg"); return s ? s.value : ""; } catch (e) { return ""; } }
 Object.defineProperty(window, "RULES", { get: function(){ return rulesLeague() === "PWHL" ? RULES_PWHL : RULES_CHL; } });   // the rules of the league being built
 var SCORE = { g:3, a:2, pm:0.5, shots:0.2, ppp:1, w:5, so:5, g900:2 };
@@ -564,6 +564,7 @@ function whyNot(p){
   if (entry && entry.league && p.lgn !== entry.league) return "Not in the " + entry.league;
   var c = counts(roster);
   if (c[p.g] >= RULES[p.g]) return (p.g === "F" ? "Forwards" : p.g === "D" ? "Defence" : "Goalie") + " spots full";
+  if (RULES.teams){ var tc = teamCover(roster); if (tc.have[p.team] && tc.miss > RULES.F + RULES.D + RULES.G - roster.length - 1) return "Need a player from each team (" + tc.miss + " still missing)"; }
   if (p.g !== "G" && RULES.ages.length){
     var a = RULES.ages.filter(function(x){ return x.y === p.ay; })[0];
     if (!a) return "Not eligible (born " + p.by + ")";
@@ -669,6 +670,13 @@ if (tg === "dr" && !p.dr) continue;
 
 /* ---- Roster ---- */
 function rule(label, have, need){ return '<div class="rule ' + (have === need ? "ok" : have > need ? "over" : "") + '"><span>' + label + '</span><b>' + have + ' / ' + need + '</b></div>'; }
+function teamCover(list){   // PWHL public rule: at least one player from every team
+  var all = {}, have = {};
+  POOL.forEach(function(p){ if (p.lgn === "PWHL") all[p.team] = 1; });
+  list.forEach(function(id){ var p = BYID[id]; if (p && all[p.team]) have[p.team] = 1; });
+  var n = Object.keys(all).length, h = Object.keys(have).length;
+  return { n: n, h: h, miss: n - h, have: have };
+}
 var PUBJL = false;
 function pubJy(p){   /* small jersey beside each player in My team (public leagues), as in the private leagues */
   if (!JERS){ if (!PUBJL){ PUBJL = true; loadJerseys().then(function(){ renderRoster(); }, function(){ PUBJL = false; }); } return ""; }
@@ -685,6 +693,7 @@ function renderRoster(){
   var c = counts(roster), lk = locked();
   var r = RULES.ages.map(function(a){ return rule("Age " + agLbl(a), c.age[a.y], a.n); });
   r.push(rule("Forwards", c.F, RULES.F), rule("Defence", c.D, RULES.D), rule("Goalies", c.G, RULES.G));
+  if (RULES.teams){ var tcv = teamCover(roster); r.push(rule("PWHL teams (1+ from each)", tcv.h, tcv.n)); }
   if (!RULES.open) r.push('<div class="rule ' + (c.imp > RULES.maxImports ? "over" : "") + '"><span>Imports (max ' + RULES.maxImports + ')</span><b>' + c.imp + '</b></div>');
   if (!RULES.open) r.push('<div class="rule ' + (c.dr > RULES.maxDrafted ? "over" : "") + '"><span>NHL drafted (max ' + RULES.maxDrafted + ')</span><b>' + c.dr + '</b></div>');
   $("rules").innerHTML = r.join("");
