@@ -267,7 +267,7 @@
     "#tsMap .panel h4{margin:6px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffcf6b}" +
     "#tsMap .panel ul{list-style:none;margin:0;padding:0}#tsMap .panel li button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:#e9f1f8;font:inherit;font-size:13.5px;padding:6px 6px;cursor:pointer}" +
     "#tsMap .panel li button:hover{background:rgba(255,255,255,.07)}#tsMap .panel li img{width:24px;height:24px;object-fit:contain}#tsMap .panel li i{color:#8fa6ba;font-style:normal}" +
-    "#tsMap .panel li button.gm{display:block;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);border-radius:8px}#tsMap .panel li:last-child button.gm{border-bottom:0}#tsMap .panel .gr{display:flex;align-items:center;gap:9px;line-height:1.25;padding:2px 0}#tsMap .panel .gr .nl{width:24px;height:24px;flex:0 0 24px}#tsMap .panel .gr img{flex:0 0 24px}#tsMap .panel .gr .tn{flex:1 1 auto}#tsMap .panel .gr .ha{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8fa6ba;margin-left:8px}" +
+    "#tsMap .panel li button.gm{display:block;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);border-radius:8px}#tsMap .panel li:last-child button.gm{border-bottom:0}#tsMap .panel .gr{display:flex;align-items:center;gap:9px;line-height:1.25;padding:2px 0}#tsMap .panel .gr .nl{width:24px;height:24px;flex:0 0 24px}#tsMap .panel .gr img{flex:0 0 24px}#tsMap .panel .gr .tn{flex:1 1 auto}#tsMap .panel .gr .ha{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8fa6ba;margin-left:8px}#tsMap .panel .gt{display:block;margin:0 0 3px 33px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#ffcf6b}#tsMap.day .panel .gt{color:#9a6a00}" +
     "#tsMap .panel .none{color:#8fa6ba;font-size:13px;margin:4px 0 8px}" +
     "#tsMap .panel .go{margin-top:12px;width:100%;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:800;font-size:15px;color:#08121f;background:var(--hc,#ffcf6b);cursor:pointer;box-shadow:0 0 18px var(--hc)}#tsMap .panel .go:hover{filter:brightness(1.1)}" +
     "#tsMap .panel.p-bar .go{width:auto;margin:0;white-space:nowrap}#tsMap .panel.p-bar ul{display:flex;flex-wrap:wrap;gap:2px 14px}#tsMap .panel.p-bar h4{margin-top:0}" +
@@ -510,27 +510,35 @@
     if (!list.length) return '<p class="none">No lineups posted for ' + TN().toLowerCase() + ' yet.</p>';
     return "<ul>" + list.map(function (t) {
       var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
-      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + row(t.a, false) + row(t.h, true) + "</button></li>";
+      var ms = gtGet(t.h) || gtGet(t.a);
+      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms ? '<span class="gt">' + esc(gtFmt(ms)) + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
   }
   /* ---------- real number of games today (from the league schedules), shown in the panel ---------- */
-  var GT = {}, GT_DAY = "", GT_LAST = null;
+  var GT = {}, GT_DAY = "", GT_LAST = null, GTM = {};
+  /* start times for today's games (from the same schedule feeds), shown in the visitor's own time zone */
+  function tnm(s) { s = String(s || ""); if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return ap(s).replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
+  function gtPut(name, ms) { var a = tnm(name); if (!a || isNaN(ms)) return; GTM[a] = ms; GTM["n:" + a.split(" ").pop()] = ms; }
+  function gtGet(p) { var n = tnm(p[0] ? nm(p[0]) : p[1]); return (p[0] && GTM["k:" + p[0]]) || GTM[n] || GTM["n:" + n.split(" ").pop()] || 0; }
+  function gtFmt(ms) { try { return new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) { return new Date(ms).toLocaleTimeString(); } }
   function gtDay() { var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }
   function gtN(o, isConf) { if (!o) return null; if (isConf) return GT.__nc ? (GT["c:" + o.id] || 0) : null; return GT[o.id] != null ? GT[o.id] : null; }
   /* HockeyTech's scorebar only moves to the new day later in the morning, so ask for 2 days ahead and pick out today by date */
   function gtLoad() {
-    var day = gtDay(); if (GT_DAY === day) return; GT_DAY = day; GT = {};
+    var day = gtDay(); if (GT_DAY === day) return; GT_DAY = day; GT = {}; GTM = {};
     function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
     var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
       window.scJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=2&numberofdaysback=1&key=" + HTK[id][1] + "&client_code=" + HTK[id][0] + "&lang=en&fmt=json").then(function (d) {
-        var list = ((d && (d.SiteKit || d).Scorebar)) || []; GT[id] = list.filter(function (x) { return x.Date === day; }).length; redraw();
+        var list = ((d && (d.SiteKit || d).Scorebar)) || [], td = list.filter(function (x) { return x.Date === day; }); GT[id] = td.length;
+        td.forEach(function (x) { var ms = Date.parse(x.GameDateISO8601 || ""); gtPut(x.HomeLongName, ms); gtPut(x.VisitorLongName, ms); }); redraw();
       }).catch(function () {});
     });
     fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live/ncaa_live.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       var map = window.NCSEO || {}, rev = {}, n = 0; Object.keys(map).forEach(function (k) { rev[map[k]] = k; });
       (j.games || []).forEach(function (g) {
         if (g.date !== day) return; n++;
+        if (g.start) (g.teams || []).forEach(function (t) { var k = rev[t.seo]; if (k) GTM["k:" + k] = g.start * 1000; });
         var cs = {}; (g.teams || []).forEach(function (t) { var k = rev[t.seo]; if (k && T[k]) cs[T[k][2]] = 1; });
         Object.keys(cs).forEach(function (c) { GT["c:" + c] = (GT["c:" + c] || 0) + 1; });
       });
