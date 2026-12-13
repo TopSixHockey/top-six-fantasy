@@ -70,8 +70,7 @@ def roster_rows():
                 "team": str(t.get("name") or "").strip(),
                 "num": int(num) if num.isdigit() else None,
                 "name": name,
-                "pos": {"LD": "D", "RD": "D"}.get(pos, pos or "F"),
-                "pos_group": pos_group(pos),
+                "pos": {"LD": "D", "RD": "D"}.get(pos, pos or "F"),   # pos_group is worked out by the database from pos
                 "dob": p.get("birthdate") or p.get("rawbirthdate") or None,
                 "is_import": False,
                 "nhl_drafted": False,
@@ -104,7 +103,8 @@ def main(dry):
     rows = roster_rows()
     by = {}
     for r in rows:
-        by[r["pos_group"]] = by.get(r["pos_group"], 0) + 1
+        g = pos_group(r["pos"])
+        by[g] = by.get(g, 0) + 1
     print("PWHL roster players: %d (F %d, D %d, G %d)" % (len(rows), by.get("F", 0), by.get("D", 0), by.get("G", 0)))
     if len(rows) < 150 or by.get("G", 0) < 12:
         print("ERROR: the rosters look incomplete; nothing written")
