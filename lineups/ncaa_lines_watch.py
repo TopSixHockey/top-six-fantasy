@@ -118,7 +118,7 @@ def read_lineup(img, media_type, handle, text, key="", model=None):
     prompt = PROMPT.replace("@@HANDLE@@", handle).replace("@@TEXT@@", re.sub(r"\s+", " ", text)[:200].replace('"', "'"))
     if key.startswith("ushl_"):
         prompt = prompt.replace("a college hockey team's", "a junior (USHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
-            'If the graphic shows a 13th forward, add him as a fifth forward line with one player. List every defenceman shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end. Also add "ntdp_team": "U17" or "U18" if the graphic says Under-17/U17 or Under-18/U18, otherwise null.')
+            'If the graphic shows a 13th forward (a card may call him the "extra skater"), add him as a fifth forward line with one player. List every defenceman shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end. Also add "ntdp_team": "U17" or "U18" if the graphic says Under-17/U17 or Under-18/U18, otherwise null.')
     if key.startswith("pwhl_"):
         prompt = prompt.replace("a college hockey team's", "a professional women's (PWHL) hockey team's").replace('If the graphic shows a 13th forward, put him in "S".',
             'Teams often call it a "projected lineup" or "PL". If the graphic shows a 13th forward, add her as a fifth forward line with one player. List every defender shown as pairs of 2 in the order shown, with an odd one out as a one-player list at the end.')
@@ -130,7 +130,7 @@ def read_lineup(img, media_type, handle, text, key="", model=None):
         prompt = prompt.replace('"G": goalies in the order shown (starter first), each [number, "First Last"],',
             '"G": every goalie the graphic shows as dressed for the game, in the order shown (starter first; dressing 3 goalies is normal), each [number, "First Last"]; a goalie the graphic lists as a scratch or non-dressing player goes in S instead,')
         prompt = prompt.replace('If the graphic shows a 13th forward, put him in "S".',
-            'Never drop a dressed player: include a 13th forward, every defenceman and every goalie that the graphic shows as dressed. A player in a box or section labelled "Extra defenseman", "Extra D", "7th D" or similar is dressed: add him to D as the last, one-player row. A player labelled "Extra forward" or "13th forward" is dressed: add him as the one-player fifth forward line.')
+            'Never drop a dressed player: include a 13th forward, every defenceman and every goalie that the graphic shows as dressed. A player in a box or section labelled "Extra defenseman", "Extra D", "7th D" or similar is dressed: add him to D as the last, one-player row. A player labelled "Extra forward", "13th forward" or "Extra skater" is dressed: add him as the one-player fifth forward line (never put him in S). A skater listed under the forwards beyond the lines of three (for example one extra name after the last line) is that 13th forward, never a defenceman: defence pairs come only from the defence section.')
     payload = {"model": model or MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": base64.b64encode(img).decode()}},
         {"type": "text", "text": prompt}]}]}
@@ -724,12 +724,19 @@ def fill_numbers(lu, cur):
         s = "".join(c for c in s if not unicodedata.combining(c))
         return re.sub(r"[^a-z ]", "", s.lower().replace(".", "")).strip()
     names = names_of(cur)
+    role = {}   # which part of the lineup the site had each player in (F, D or G), to tell two players with the same last name apart
+    for sec in ("F", "D"):
+        for grp in cur[sec]:
+            for q in grp:
+                role.setdefault(q[0], set()).add(sec)
+    for q in cur["G"]:
+        role.setdefault(q[0], set()).add("G")
     full, last = {}, {}
     for n, v in names.items():
         full.setdefault(nz("%s %s" % (v[0], v[1])), n)
         last.setdefault(nz(v[1]), []).append(n)
 
-    def fix(q):
+    def fix(q, sec=None):
         if isinstance(q, list) and len(q) > 1:
             nm = nz(q[1])
             n = full.get(nm)            # a name that is already on the site wins over a number read from the graphic
@@ -739,13 +746,20 @@ def fill_numbers(lu, cur):
                 if len(cand) > 1 and " " in nm:   # two players with that last name: use the first name or initial ("G. Garry")
                     first = nm.split(" ")[0]
                     cand = [x for x in cand if nz(names[x][0]).startswith(first)]
+                if len(cand) > 1 and sec:         # surname only and two players share it: pick the one the site had in this part of the lineup (Young on a forward line vs Young on defence)
+                    same = [x for x in cand if sec in role.get(x, ())]
+                    if len(same) == 1:
+                        cand = same
                 n = cand[0] if len(cand) == 1 else None
             if n is not None:
                 q[0] = n
-    for grp in (lu.get("F") or []) + (lu.get("D") or []):
-        for q in grp:
-            fix(q)
-    for q in (lu.get("G") or []) + (lu.get("S") or []):
+    for sec, groups in (("F", lu.get("F") or []), ("D", lu.get("D") or [])):
+        for grp in groups:
+            for q in grp:
+                fix(q, sec)
+    for q in lu.get("G") or []:
+        fix(q, "G")
+    for q in lu.get("S") or []:
         fix(q)
 
 
