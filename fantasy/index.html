@@ -831,7 +831,7 @@ function lbRows(rows){
 }
 async function loadLeaderboard(){
   lbStyle();
-  var lt = $("lbTest"); if (lt){ var ns = lbMode === "season" && notStarted(lbLeague); lt.style.display = ns ? "" : "none"; if (ns) lt.textContent = "Testing only: the points showing right now are just for testing. Everyone's points reset to 0.0 on " + startTxt(lbLeague) + (CONTESTS[lbLeague].tentative ? " (tentative)" : "") + ", the " + lbLeague + " trade deadline, when the real 2nd-half contest begins."; }
+  var lt = $("lbTest"); if (lt){ var ns = lbMode === "season" && notStarted(lbLeague); lt.style.display = ns ? "" : "none"; if (ns) lt.textContent = "Testing only: the points showing right now are just for testing. Everyone's points reset to 0.0 on " + startTxt(lbLeague) + (CONTESTS[lbLeague].tentative ? " (tentative)" : "") + ", when the real 2nd-half contest begins."; }
   $("lb").innerHTML = '<tr><td colspan="4" class="why">Loading…</td></tr>';
   var r;
   if (lbMode === "month"){
@@ -1141,6 +1141,10 @@ function plTeam(id){ for (var i = 0; i < PL.teams.length; i++) if (PL.teams[i].i
 function plMine(){ for (var i = 0; i < PL.teams.length; i++) if (user && PL.teams[i].user_id === user.id) return PL.teams[i]; return null; }
 function plSc(w, t){ return PL.scores[w + "|" + t] || { pts: 0, g: 0, a: 0, pm: 0, shots: 0, pim: 0, ppp: 0, wins: 0, so: 0, sa: 0, ga: 0, gp: 0 }; }
 function plNextMonday(){ var d = plDay(plToday()); var dow = new Date(d * 864e5).getUTCDay(); var add = (8 - dow) % 7; if (add === 0) add = 7; return new Date((d + add) * 864e5).toISOString().slice(0, 10); }
+var PL_FIRST = { QMJHL: "2027-01-11" }; // first allowed Week 1 Monday per CHL league
+function plMinStart(chl){ return PL_FIRST[chl] || ""; }
+function plStartErr(chl, st){ var m = plMinStart(chl); return m && st < m ? chl + " private leagues start scoring on Monday, January 11, 2027. Week 1 can't start before then." : ""; }
+document.addEventListener("change", function(e){ if (e.target && e.target.id === "plcChl"){ var s = document.getElementById("plcStart"), m = plMinStart(e.target.value); if (s){ if (m && s.value < m) s.value = m; else if (!m && s.dataset.def) s.value = s.dataset.def; s.min = m; } } });
 function plMsg(m, good){ PL.msg = m || ""; PL.good = !!good; }
 function plMsgHtml(){ return PL.msg ? '<div class="msg' + (PL.good ? " good" : "") + '">' + esc(PL.msg) + '</div>' : ""; }
 function plNum(v){ var n = Math.round(num(v) * 10) / 10; return String(n); }
@@ -1262,7 +1266,7 @@ function plCreateHtml(){
     '<label>Junior league<select id="plcChl"><option>OHL</option><option>WHL</option><option>QMJHL</option></select></label>' +
     '<label>Teams<select id="plcMax">' + plOpts([8,10,12,14,16], 10) + '</select></label>' +
     '<label>Scoring<select id="plcMode"><option value="points">Total fantasy points</option><option value="categories">Categories (G, A, PTS, +/-, SOG, PPP, W, SV%)</option></select></label>' +
-    '<label>Week 1 starts (a Monday)<input id="plcStart" type="date" value="' + plNextMonday() + '"></label>' +
+    '<label>Week 1 starts (a Monday)<input id="plcStart" type="date" value="' + plNextMonday() + '" data-def="' + plNextMonday() + '"></label>' +
     '<label>Weeks in season<select id="plcWeeks">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 10) + '</select></label>' +
     '<label>Forwards per team<select id="plcF">' + plOpts([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 12) + '</select></label>' +
     '<label>Defence per team<select id="plcD">' + plOpts([2,3,4,5,6,7,8,9,10,11,12], 6) + '</select></label>' +
@@ -1829,6 +1833,7 @@ async function plAct(a, el){
   var lg = plLg(), v = function(id){ return ($(id) ? $(id).value : "").trim(); };
   if (a === "create"){
     var st = v("plcStart"); if (!st || new Date(st + "T00:00:00Z").getUTCDay() !== 1){ plMsg("Week 1 must start on a Monday."); return plRender(); }
+    if (plStartErr(v("plcChl"), st)){ plMsg(plStartErr(v("plcChl"), st)); return plRender(); }
     var r = await plDo(function(){ return SB.rpc("create_pleague", { p_name: v("plcName"), p_chl: v("plcChl"), p_max: +v("plcMax"), p_mode: v("plcMode"), p_start: st, p_weeks: +v("plcWeeks"), p_team: v("plcTeam"), p_f: +v("plcF"), p_d: +v("plcD"), p_g: +v("plcG") }); });
     if (r && r.data){ PL.cur = r.data; PL.mode = "list"; PL.sub = "league"; await plLoadLeagues(); await plLoadLeague(); plMsg("League created. Share the invite code with your friends.", true); }
   } else if (a === "join"){
@@ -1846,6 +1851,7 @@ async function plAct(a, el){
     var me4 = plMine(); if (me4){ await plDo(function(){ return SB.rpc("set_pteam_cover", { p_team: me4.id, p_url: null }); }, "Cover photo removed."); await plLoadLeague(); }
   } else if (a === "save"){
     var s2 = v("plsStart"); if (!s2 || new Date(s2 + "T00:00:00Z").getUTCDay() !== 1){ plMsg("Week 1 must start on a Monday."); return plRender(); }
+    if (s2 !== lg.start_date && plStartErr(lg.chl_league, s2)){ plMsg(plStartErr(lg.chl_league, s2)); return plRender(); }
     await plDo(function(){ return SB.rpc("update_pleague", { p_league: lg.id, p_name: v("plsName"), p_max: +v("plsMax"), p_mode: v("plsMode"), p_start: s2, p_weeks: +v("plsWeeks"), p_f: +v("plsF"), p_d: +v("plsD"), p_g: +v("plsG") }); }, "Settings saved.");
     await plLoadLeagues(); await plLoadLeague();
   } else if (a === "slugsave"){
@@ -2795,7 +2801,7 @@ navRestore();
     "<h3>4. Follow your team</h3><ul>" +
     "<li><b>My lineup</b> shows your players on jerseys. You can drag them around just for fun; it does not change your score.</li>" +
     "<li><b>Leaderboard</b> ranks the teams in each league, for the season or for a single month. Tap a team to see its lineup.</li></ul>" +
-    "<h3>When does it start?</h3><p>The contest runs for the second half of the season and starts at each league's trade deadline:</p>" + dates() +
+    "<h3>When does it start?</h3><p>The contest runs for the second half of the season and starts after each league's trade deadline. Points count from games on these dates:</p>" + dates() +
     "<div class=\"gdnote\">Before the start date, the points you see are just for testing. Everyone's points reset to 0.0 when the contest begins.</div>";
   }
   function priv(){
