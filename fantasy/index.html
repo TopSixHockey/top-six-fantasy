@@ -2774,7 +2774,7 @@ navRestore();
   var cur = "pub";
   function ages(){
     return RULES.ages.map(function(a){
-      return "<li><b>" + a.n + "</b> aged " + a.label + (a.y === 2010 ? " (born 2010, or 2011 in the WHL)" : "") + "</li>";
+      return "<li><b>" + a.n + "</b> aged " + a.label + (a.y === 2010 ? " (born 2010, or 2011 in the WHL)" : a.y ? " (born " + a.y + ")" : "") + "</li>";
     }).join("");
   }
   function dates(){
