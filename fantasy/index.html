@@ -416,6 +416,7 @@ html[data-theme=light] .ctus a.ctb{color:#fff}   /* the contact box's own style 
       <select id="ps"><option value="">All positions</option><option value="F">Forwards</option><option value="D">Defence</option><option value="G">Goalies</option></select>
       <select id="ag"><option value="">All ages</option><option value="2010">16 (born 2010 or 2011)</option><option value="2009">17 (born 2009)</option><option value="2008">18 (born 2008)</option><option value="2007">19 (born 2007)</option><option value="2006">20 / OA (born 2006)</option></select>
       <select id="tg"><option value="">All types</option><option value="imp">Imports</option><option value="dr">NHL drafted</option></select>
+      <select id="tm" style="display:none"><option value="">All teams</option></select>
 <label class="chk"><input type="checkbox" id="el" checked> Only players I can add</label>
     </div>
     <div class="tbl"><table class="pt">
@@ -637,6 +638,14 @@ agOptText(lg);
   var pw = lg === "PWHL";   // PWHL: no age or import/draft filters and no age column
   $("ag").style.display = $("tg").style.display = pw ? "none" : "";
   if (pw){ $("ag").value = ""; $("tg").value = ""; ag = ""; tg = ""; }
+  var tmSel = $("tm"), tm = pw ? tmSel.value : "";   // PWHL: Team filter (the public PWHL quota is one player from every team)
+  tmSel.style.display = pw ? "" : "none";
+  if (pw){
+    var tcv = teamCover(roster), tnames = [];
+    POOL.forEach(function(p){ if (p.lgn === "PWHL" && tnames.indexOf(p.team) < 0) tnames.push(p.team); });
+    tnames.sort();
+    tmSel.innerHTML = '<option value="">All teams (' + tcv.h + '/' + tcv.n + ' covered)</option>' + tnames.map(function(n){ return '<option value="' + esc(n) + '"' + (n === tm ? ' selected' : '') + '>' + (tcv.have[n] ? '✓ ' : '') + esc(n) + '</option>'; }).join("");
+  }
   var cols = ps === "G" ? COLS_G : COLS_S;
   if (sortKey !== "name" && !cols.some(function(c){ return c[0] === sortKey; })){ sortKey = "fp"; sortDir = -1; }
   var arrow = function(k){ return sortKey === k ? (sortDir < 0 ? " ▼" : " ▲") : ""; };
@@ -648,6 +657,7 @@ agOptText(lg);
     var p = POOL[i];
     if (lg && p.lgn !== lg) continue;
     if (ps && p.g !== ps) continue;
+    if (tm && p.team !== tm) continue;
     if (ag && String(p.ay) !== ag) continue;
 if (tg === "imp" && !p.imp) continue;
 if (tg === "dr" && !p.dr) continue;
@@ -995,7 +1005,7 @@ document.addEventListener("click", function(e){
     navSave();
   }
 });
-["q","lg","ps","ag","tg","el"].forEach(function(id){ $(id).addEventListener("input", function(){ shown = SHOW; renderPool(); }); });
+["q","lg","ps","ag","tg","el","tm"].forEach(function(id){ $(id).addEventListener("input", function(){ shown = SHOW; renderPool(); }); });
 $("tn").addEventListener("input", saveName);
 $("lbMonthSel").addEventListener("change", loadLeaderboard);
 
