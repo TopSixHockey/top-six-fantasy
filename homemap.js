@@ -186,6 +186,8 @@
   function oppKey(name, lg) {
     var ks = Object.keys(T).filter(function (k) { return lgOf(k) === lg; }), n = ap(name);
     for (var i = 0; i < ks.length; i++) if (ap(nm(ks[i])) === n) return ks[i];
+    /* a city on its own ("vs Lincoln") matches the one team whose name starts with it */
+    var pre = ks.filter(function (k) { return ap(nm(k)).indexOf(n + " ") === 0; }); if (pre.length === 1) return pre[0];
     var last = n.split(" ").pop(), hit = ks.filter(function (k) { return ap(nm(k)).split(" ").pop() === last; });
     if (hit.length === 1) return hit[0];
     var first = n.split(" ")[0]; hit = hit.filter(function (k) { return ap(nm(k)).indexOf(first) >= 0; });
