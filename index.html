@@ -2829,7 +2829,7 @@ function bdPaint() {
   var bl = window.tsLG && window.tsLG[BD.key];   // team logo (or flag) beside the heading
   if (!bl && typeof WJC_FLAG !== "undefined" && WJC_FLAG[BD.key]) { var bfm = String(WJC_FLAG[BD.key]).match(/src="([^"]+)"/); if (bfm) bl = bfm[1]; }
   if (!bl) { var btl = document.getElementById("teamLogo"); if (btl && btl.getAttribute("src") && typeof curKey !== "undefined" && curKey === BD.key) bl = btl.getAttribute("src"); }
-  var h = '<h2 style="display:flex;align-items:center;gap:12px">' + (bl ? '<img class="bd-logo" alt="" src="' + bdEsc(bl) + '" style="' + (/^wjc_/.test(BD.key) ? 'border:1.5px solid #fff;border-radius:3px;' : '') + 'height:36px;width:auto;max-width:60px;object-fit:contain;flex:none">' : '') + '<span>' + bdEsc(team) + ' message board</span></h2>';
+  var h = '<h2 style="display:flex;align-items:center;gap:12px">' + (bl ? '<img class="bd-logo" alt="" src="' + bdEsc(bl) + '" style="' + (/^wjc_/.test(BD.key) ? 'border:1.5px solid #fff;border-radius:3px;' : '') + (BD.key === 'peterborough' ? 'filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);' : '') + 'height:36px;width:auto;max-width:60px;object-fit:contain;flex:none">' : '') + '<span>' + bdEsc(team) + ' message board</span></h2>';
   if (!BD.sb) h += '<p class="bd-note">The message board is unavailable right now.</p>';
   else if (BD.user) {
     var av = BD.me && BD.me.avatar_url;
