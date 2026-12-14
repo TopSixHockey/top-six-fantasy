@@ -1,5 +1,34 @@
 {
  "ohl": [],
  "qmjhl": [],
- "whl": []
+ "whl": [
+  {
+   "away": "Calgary Hitmen",
+   "et": "21:00",
+   "home": "Wenatchee Wild",
+   "id": "1023430",
+   "time": "18:00"
+  },
+  {
+   "away": "Edmonton Oil Kings",
+   "et": "20:00",
+   "home": "Moose Jaw Warriors",
+   "id": "1023427",
+   "time": "19:00"
+  },
+  {
+   "away": "Swift Current Broncos",
+   "et": "20:00",
+   "home": "Saskatoon Blades",
+   "id": "1023428",
+   "time": "19:00"
+  },
+  {
+   "away": "Medicine Hat Tigers",
+   "et": "20:00",
+   "home": "Red Deer Rebels",
+   "id": "1023429",
+   "time": "19:00"
+  }
+ ]
 }
