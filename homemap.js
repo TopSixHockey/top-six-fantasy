@@ -1050,7 +1050,7 @@
       h2.style.display = "flex"; h2.style.alignItems = "center"; h2.style.gap = "12px"; h2.insertBefore(im, h2.firstChild); outl(im);
     }
     // logos that blend into their board colour get a thin white outline
-    var BD_OUT = { ncaa_bostonuniversity: 1 };
+    var BD_OUT = { ncaa_bostonuniversity: 1, peterborough: 1 };
     function outl(im) { var f = BD_OUT[BD.key] ? "drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)" : ""; if (im.style.filter !== f) im.style.filter = f; }
     function start() { var b = document.getElementById("board"); if (!b) { setTimeout(start, 500); return; } new MutationObserver(fix).observe(b, { childList: true, subtree: true }); fix(); setTimeout(fix, 1500); setTimeout(fix, 4000); }
     start();
