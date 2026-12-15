@@ -3547,14 +3547,14 @@ function closeNhl() { if (nhlBox) { nhlBox.remove(); nhlBox = null; } document.r
 function nhlKey(e) { if (e.key === "Escape") closeNhl(); }
 function openNhl(k) {
   closeHist(); closeFut(); closeAlum(); closeNhl(); alumCss();
-  var list = nhlList(k), short = injEsc(C[k][0].split(" ").slice(-1)[0]), T = NHL_ALUM.t || {};
+  var list = nhlList(k), ntdp = /^ushl_usntdp/.test(k), short = ntdp ? "NTDP" : injEsc(C[k][0].split(" ").slice(-1)[0]), T = NHL_ALUM.t || {};
   var body = '<div class="fcg" style="margin-top:24px">' + list.map(function (r) {
     var c = NHL_C[r[1]] || [T[r[1]] || r[1], "#1b2a3a", "#1b2a3a", "#c5ced8", "#c5ced8", "#ffffff", "#1b2a3a"];
     var parts = String(r[0]).split(" "), last = parts.length > 1 ? parts.slice(1).join(" ") : r[0];
     return '<div class="p">' + jersey(r[3] == null ? "" : r[3], c, last) + '<div class="nm">' + injEsc(r[0]) + '</div><div class="fcm">' + (r[4] ? injEsc(r[4]) + " &middot; " : "") + injEsc(T[r[1]] || c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(r[2])) + "</div></div>";
   }).join("") + '</div>';
   nhlBox = document.createElement("div"); nhlBox.id = "hist";
-  nhlBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NHL</span><span class="hm">' + injEsc(C[k][0]) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + body + '</div></div>';
+  nhlBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NHL</span><span class="hm">' + (ntdp ? "U.S. National Team Development Program" : injEsc(C[k][0])) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + (ntdp ? '<div class="fcm" style="text-align:center;font-size:.78rem;opacity:.8;margin:14px auto 0;max-width:520px;line-height:1.35">These NHL players are alumni of the U.S. National Team Development Program. This list does not say whether they played for the U17 or U18 team.</div>' : "") + body + '</div></div>';
   document.body.appendChild(nhlBox);
   var box = nhlBox;
   box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeNhl(); });
