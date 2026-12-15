@@ -738,11 +738,11 @@ def fill_numbers(lu, cur):
         full.setdefault(nz("%s %s" % (v[0], v[1])), n)
         last.setdefault(nz(v[1]), []).append(n)
 
-    def fix(q, sec=None):
+    def fix(q, sec=None, force=False):
         if isinstance(q, list) and len(q) > 1:
             nm = nz(q[1])
             n = full.get(nm)            # a name that is already on the site wins over a number read from the graphic
-            if n is None and nm and not isinstance(q[0], int):
+            if n is None and nm and (force or not isinstance(q[0], int)):   # force: the number read is shared with another player (a typo on the card)
                 tok = nm.split(" ")[-1]
                 cand = [x for k, ns in last.items() if k == tok or k.endswith(" " + tok) for x in ns]
                 if len(cand) > 1 and " " in nm:   # two players with that last name: use the first name or initial ("G. Garry")
@@ -763,6 +763,25 @@ def fill_numbers(lu, cur):
         fix(q, "G")
     for q in lu.get("S") or []:
         fix(q)
+    # A number that appears twice is usually a typo on the graphic (Dartmouth's card, Dec 13, 2026, listed Silverberg as #7 like Nikora).
+    # Look those players up on the roster by initial / last name; anything the roster cannot settle is still flagged for review by check().
+    seen = {}
+    for sec, groups in (("F", lu.get("F") or []), ("D", lu.get("D") or [])):
+        for grp in groups:
+            for q in grp:
+                if isinstance(q, list) and q and isinstance(q[0], int) and q[0] != 0:
+                    seen.setdefault(q[0], []).append((q, sec))
+    for q in lu.get("G") or []:
+        if isinstance(q, list) and q and isinstance(q[0], int) and q[0] != 0:
+            seen.setdefault(q[0], []).append((q, "G"))
+    for n0, qs in seen.items():
+        if len(qs) > 1:
+            for q, sec in qs:
+                before = q[0]
+                q[0] = None
+                fix(q, sec, True)
+                if q[0] is None:
+                    q[0] = before
 
 
 def pdate(created):
