@@ -26,15 +26,17 @@ NTDP = ["ushl_usntdp17", "ushl_usntdp18"]
 EXTRA = {
     # Shane's rules: Hamilton = Brantford, Mississauga Steelheads = Brampton; not Plymouth (Flint), Belleville (Brantford),
     # St. Michael's Majors (Brampton) or the Brampton Battalion (North Bay)
-    "OHL": {"mississauga steelheads": "brampton", "hamilton bulldogs": "hamilton", "hamilton": "hamilton", "mississauga icedogs": "niagara"},
-    "WHL": {"kootenay ice": "whl_wenatchee", "kootenay": "whl_wenatchee", "winnipeg": "whl_wenatchee", "winnipeg ice": "whl_wenatchee", "chilliwack bruins": "whl_victoria"},
-    "QMJHL": {"cape breton screaming eagles": "qmjhl_capbreton", "p e i rocket": "qmjhl_charlottetown", "pei rocket": "qmjhl_charlottetown",
+    "OHL": {"mississauga steelheads": "brampton", "hamilton bulldogs": "hamilton", "hamilton": "hamilton"},
+    # Winnipeg Ice = Wenatchee (not Kootenay); PEI Rocket = Charlottetown; not Chilliwack Bruins (Victoria)
+    "WHL": {"winnipeg": "whl_wenatchee", "winnipeg ice": "whl_wenatchee"},
+    "QMJHL": {"cape breton screaming eagles": "qmjhl_capbreton", "p e i rocket": "qmjhl_charlottetown", "pei rocket": "qmjhl_charlottetown", "p e i": "qmjhl_charlottetown", "pei": "qmjhl_charlottetown",
               "saint jean sea dogs": "qmjhl_saintjohn"},
     "USHL": {}, "NCAA": {},
 }
 # Old teams that share a city with a site team but are not counted as that team (never matched by city)
 NOT_SAME = {"OHL": {"brampton battalion", "mississauga st michael s majors", "st michael s majors", "st michael s", "toronto st michael s majors",
-                    "plymouth whalers", "belleville bulls"},
+                    "plymouth whalers", "belleville bulls", "mississauga icedogs"},
+            "WHL": {"kootenay ice", "kootenay", "chilliwack bruins", "chilliwack"},
             "QMJHL": {"montreal junior", "montreal juniors", "junior de montreal", "st john s fog devils"}}
 # NHL spellings of schools that do not reduce to the site name by the rules in school()
 NCAA_ALIAS = {
@@ -106,9 +108,9 @@ def team_keys(lg, team, names, alias, season=""):
     if not ks and t in alias and in_lg(alias[t]): ks = [alias[t]]
     if not ks and lg == "OHL" and t in ("brampton", "mississauga") and yr:
         # City only: "Brampton" before 2024-25 is the Battalion (left out); "Mississauga" from 2012-13 is the Steelheads
-        # (now Brampton), 2007-08 to 2011-12 the St. Michael's Majors (left out), before that the IceDogs (now Niagara)
+        # (now Brampton); before that the St. Michael's Majors and the IceDogs (both left out)
         if t == "brampton": ks = ["brampton"] if yr >= 2024 else []
-        else: ks = ["brampton"] if yr >= 2012 else ["niagara"] if yr < 2007 else []
+        else: ks = ["brampton"] if yr >= 2012 else []
         if not ks: return []
     if not ks and t in EXTRA.get(lg, {}) and EXTRA[lg][t] in names: ks = [EXTRA[lg][t]]
     if not ks:
