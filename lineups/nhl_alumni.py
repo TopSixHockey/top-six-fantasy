@@ -25,9 +25,9 @@ NTDP = ["ushl_usntdp17", "ushl_usntdp18"]
 # Former names of teams that are on the site (same franchise, renamed or moved). Keys that are not on the site are ignored.
 EXTRA = {
     "OHL": {"mississauga steelheads": "brampton", "mississauga st michael s majors": "brampton", "st michael s majors": "brampton",
-            "hamilton bulldogs": "hamilton", "belleville bulls": "hamilton", "brampton battalion": "northbay", "plymouth whalers": "flint"},
-    "WHL": {"kootenay ice": "whl_wenatchee", "winnipeg ice": "whl_wenatchee", "chilliwack bruins": "whl_victoria"},
-    "QMJHL": {"cape breton screaming eagles": "qmjhl_capebreton", "p e i rocket": "qmjhl_charlottetown", "pei rocket": "qmjhl_charlottetown",
+            "hamilton bulldogs": "hamilton", "belleville bulls": "hamilton", "brampton battalion": "northbay", "plymouth whalers": "flint", "plymouth": "flint", "st michael s": "brampton", "belleville": "hamilton"},
+    "WHL": {"kootenay ice": "whl_wenatchee", "kootenay": "whl_wenatchee", "winnipeg": "whl_wenatchee", "winnipeg ice": "whl_wenatchee", "chilliwack bruins": "whl_victoria"},
+    "QMJHL": {"cape breton screaming eagles": "qmjhl_capbreton", "st john s": "qmjhl_blainville", "montreal": "qmjhl_blainville", "p e i rocket": "qmjhl_charlottetown", "pei rocket": "qmjhl_charlottetown",
               "saint jean sea dogs": "qmjhl_saintjohn"},
     "USHL": {}, "NCAA": {},
 }
@@ -41,7 +41,8 @@ NCAA_ALIAS = {
     "us military academy": "army", "united states military academy": "army", "army west point": "army",
     "us air force academy": "airforce", "united states air force academy": "airforce", "air force academy": "airforce",
     "connecticut": "uconn", "new hampshire": "unh", "miami": "miamioh", "miami of ohio": "miamioh",
-    "minnesota duluth": "minnesotaduluth", "st cloud state": "stcloudstate", "st lawrence": "stlawrence",
+    "minnesota duluth": "minnesotaduluth", "miami university ohio": "miamioh", "umass amherst": "umass",
+    "minnesota state university mankato": "minnesotastate", "minnesota state mankato": "minnesotastate", "st cloud state": "stcloudstate", "st lawrence": "stlawrence",
     "michigan technological": "michigantech", "lake superior state": "lakesuperiorstate", "bowling green state": "bowlinggreen",
 }
 
@@ -61,10 +62,10 @@ def season_txt(s):
 
 def school(name):
     """'Univ. of Wisconsin' -> 'wisconsin', 'Michigan State Univ.' -> 'michigan state'; 'Boston University' / 'Boston College' stay."""
-    t = nrm(name)
+    t = re.sub(r"\buniv\b", "university", nrm(name))
     t = re.sub(r"^(the )?(univ|university|college) of ", "", t)
     if t not in ("boston university", "boston college", "colorado college"):
-        t = re.sub(r" (univ|university|college)$", "", t)
+        t = re.sub(r" (university|college)$", "", t)
     return t
 
 
@@ -86,8 +87,9 @@ def ncaa_keys(team, names):
     return hit[:1]
 
 
-def team_keys(lg, team, names, alias):
+def team_keys(lg, team, names, alias, season=""):
     t = nrm(team)
+    yr = int(season[:4]) if season[:4].isdigit() else 0
     if lg == "USHL" and re.search(r"ntdp|national|team usa|usa hockey", t):
         return [k for k in NTDP if k in names]
     if lg == "NCAA":
@@ -96,7 +98,22 @@ def team_keys(lg, team, names, alias):
     def in_lg(k): return k.startswith(pre) if pre else not k.startswith(("whl_", "qmjhl_", "ushl_", "ncaa_", "wjc_", "pwhl_"))
     ks = [k for k, v in names.items() if in_lg(k) and nrm(v) == t]
     if not ks and t in alias and in_lg(alias[t]): ks = [alias[t]]
+    if not ks and lg == "OHL" and t in ("brampton", "mississauga") and yr:
+        # Brampton Battalion (to 2012-13) became North Bay; Mississauga IceDogs (to 2006-07) became Niagara;
+        # Mississauga St. Michael's Majors / Steelheads (2007-08 to 2023-24) became Brampton
+        ks = ["northbay"] if t == "brampton" and yr < 2013 else ["niagara"] if t == "mississauga" and yr < 2007 else ["brampton"]
     if not ks and t in EXTRA.get(lg, {}) and EXTRA[lg][t] in names: ks = [EXTRA[lg][t]]
+    if not ks:
+        # The NHL often gives only the city ("London", "Cape Breton Screaming Eagles" -> "Cape Breton"):
+        # drop words from the end until exactly one site team in this league starts with what is left
+        w = t.split()
+        while w and not ks:
+            pre_t = " ".join(w)
+            if len(pre_t) >= 4:
+                hit = [k for k, v in names.items() if in_lg(k) and (nrm(v) + " ").startswith(pre_t + " ")]
+                if len(hit) == 1: ks = hit
+                elif len(hit) > 1: break
+            w = w[:-1]
     return ks[:1]
 
 
@@ -159,7 +176,7 @@ def main(dry=False):
     for p in roster:
         per = {}
         for lg, team, season, gp in (cache.get(str(p["id"])) or {}).get("t", []):
-            ks = team_keys(lg, team, names, alias)
+            ks = team_keys(lg, team, names, alias, season)
             if not ks:
                 unknown["%s|%s" % (lg, team)] = unknown.get("%s|%s" % (lg, team), 0) + 1
                 continue
