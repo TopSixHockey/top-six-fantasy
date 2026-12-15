@@ -61,15 +61,17 @@ def xget(path, params):
 
 def recent_photo_posts(handle, since, extra="", limit=20, replies=False, since_id=None):
     """Posts by the account that have an attachment, newest first. Uses recent search, so X bills only for the posts returned."""
-    q = ("from:%s has:images -is:retweet%s %s" % (handle, "" if replies else " -is:reply", extra)).strip()  # some teams post their lines as a reply in a game-day thread
+    q = ("from:%s has:media -is:retweet%s %s" % (handle, "" if replies else " -is:reply", extra)).strip()  # some teams post their lines as a reply in a game-day thread
     d = xget("/tweets/search/recent", {"query": q, "max_results": max(10, min(limit, 100)), **({"since_id": since_id} if since_id else {"start_time": since.strftime("%Y-%m-%dT%H:%M:%SZ")}),
-                                       "tweet.fields": "created_at", "expansions": "attachments.media_keys", "media.fields": "type,url"})
+                                       "tweet.fields": "created_at", "expansions": "attachments.media_keys", "media.fields": "type,url,preview_image_url"})
     media = {m["media_key"]: m for m in d.get("includes", {}).get("media", [])}
     out, withmedia = [], 0
     for t in d.get("data", []):
         keys = t.get("attachments", {}).get("media_keys", [])
         withmedia += 1 if keys else 0
         imgs = [media[k]["url"] for k in keys if k in media and media[k].get("type") == "photo" and media[k].get("url")]
+        if not imgs:  # no photo: try the still frame (poster image) of a video or GIF; the video itself is never downloaded or watched
+            imgs = [media[k]["preview_image_url"] for k in keys if k in media and media[k].get("type") in ("video", "animated_gif") and media[k].get("preview_image_url")]
         if imgs:
             out.append({"id": t["id"], "created": t["created_at"], "text": t.get("text", ""), "images": imgs})
     return out, {"posts": len(d.get("data", [])), "with_media": withmedia, "media": len(media), "types": sorted({str(m.get("type")) for m in media.values()}), "newest_id": (d.get("meta") or {}).get("newest_id")}  # newest first
