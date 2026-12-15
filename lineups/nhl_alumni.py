@@ -24,13 +24,18 @@ PRE = {"OHL": "", "WHL": "whl_", "QMJHL": "qmjhl_", "USHL": "ushl_", "NCAA": "nc
 NTDP = ["ushl_usntdp17", "ushl_usntdp18"]
 # Former names of teams that are on the site (same franchise, renamed or moved). Keys that are not on the site are ignored.
 EXTRA = {
-    "OHL": {"mississauga steelheads": "brampton", "mississauga st michael s majors": "brampton", "st michael s majors": "brampton",
-            "hamilton bulldogs": "hamilton", "belleville bulls": "hamilton", "brampton battalion": "northbay", "plymouth whalers": "flint", "plymouth": "flint", "st michael s": "brampton", "belleville": "hamilton"},
+    # Shane's rules: Hamilton = Brantford, Mississauga Steelheads = Brampton; not Plymouth (Flint), Belleville (Brantford),
+    # St. Michael's Majors (Brampton) or the Brampton Battalion (North Bay)
+    "OHL": {"mississauga steelheads": "brampton", "hamilton bulldogs": "hamilton", "hamilton": "hamilton", "mississauga icedogs": "niagara"},
     "WHL": {"kootenay ice": "whl_wenatchee", "kootenay": "whl_wenatchee", "winnipeg": "whl_wenatchee", "winnipeg ice": "whl_wenatchee", "chilliwack bruins": "whl_victoria"},
-    "QMJHL": {"cape breton screaming eagles": "qmjhl_capbreton", "st john s": "qmjhl_blainville", "montreal": "qmjhl_blainville", "p e i rocket": "qmjhl_charlottetown", "pei rocket": "qmjhl_charlottetown",
+    "QMJHL": {"cape breton screaming eagles": "qmjhl_capbreton", "p e i rocket": "qmjhl_charlottetown", "pei rocket": "qmjhl_charlottetown",
               "saint jean sea dogs": "qmjhl_saintjohn"},
     "USHL": {}, "NCAA": {},
 }
+# Old teams that share a city with a site team but are not counted as that team (never matched by city)
+NOT_SAME = {"OHL": {"brampton battalion", "mississauga st michael s majors", "st michael s majors", "st michael s", "toronto st michael s majors",
+                    "plymouth whalers", "belleville bulls"},
+            "QMJHL": {"montreal junior", "montreal juniors", "junior de montreal", "st john s fog devils"}}
 # NHL spellings of schools that do not reduce to the site name by the rules in school()
 NCAA_ALIAS = {
     "rensselaer polytechnic institute": "rpi", "rensselaer polytechnic inst": "rpi", "rensselaer": "rpi",
@@ -94,14 +99,17 @@ def team_keys(lg, team, names, alias, season=""):
         return [k for k in NTDP if k in names]
     if lg == "NCAA":
         return ncaa_keys(team, names)
+    if t in NOT_SAME.get(lg, ()): return []
     pre = PRE[lg]
     def in_lg(k): return k.startswith(pre) if pre else not k.startswith(("whl_", "qmjhl_", "ushl_", "ncaa_", "wjc_", "pwhl_"))
     ks = [k for k, v in names.items() if in_lg(k) and nrm(v) == t]
     if not ks and t in alias and in_lg(alias[t]): ks = [alias[t]]
     if not ks and lg == "OHL" and t in ("brampton", "mississauga") and yr:
-        # Brampton Battalion (to 2012-13) became North Bay; Mississauga IceDogs (to 2006-07) became Niagara;
-        # Mississauga St. Michael's Majors / Steelheads (2007-08 to 2023-24) became Brampton
-        ks = ["northbay"] if t == "brampton" and yr < 2013 else ["niagara"] if t == "mississauga" and yr < 2007 else ["brampton"]
+        # City only: "Brampton" before 2024-25 is the Battalion (left out); "Mississauga" from 2012-13 is the Steelheads
+        # (now Brampton), 2007-08 to 2011-12 the St. Michael's Majors (left out), before that the IceDogs (now Niagara)
+        if t == "brampton": ks = ["brampton"] if yr >= 2024 else []
+        else: ks = ["brampton"] if yr >= 2012 else ["niagara"] if yr < 2007 else []
+        if not ks: return []
     if not ks and t in EXTRA.get(lg, {}) and EXTRA[lg][t] in names: ks = [EXTRA[lg][t]]
     if not ks:
         # The NHL often gives only the city ("London", "Cape Breton Screaming Eagles" -> "Cape Breton"):
