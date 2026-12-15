@@ -3504,6 +3504,64 @@ function openAlum(k) {
   }
 }
 (function () { var r2 = render; render = function (k) { r2(k); closeAlum(); alumTab(k); }; if (typeof curKey !== "undefined" && curKey) alumTab(curKey); })();
+/* Alumni in the NHL: on OHL / WHL / QMJHL / USHL / NCAA team pages (not PWHL or World Juniors), players on a current NHL roster
+   who played at least one regular-season game for this team. NHL_ALUM is kept by lineups/nhl_alumni.py (NHL rosters and each
+   player's career from the NHL's own site): {"t": {abbr: NHL team name}, "a": {team key: [[name, abbr, seasons, number, pos], ...]}} */
+var NHL_ALUM = {"t":{},"a":{}};
+/* NHL dark-jersey colours (placeholders until the real NHL jerseys are added): [name, body, yoke, stripe1, stripe2, number, number outline] */
+var NHL_C = {
+ ANA:["Anaheim Ducks","#111111","#111111","#fc4c02","#b9975b","#fc4c02","#ffffff"], BOS:["Boston Bruins","#111111","#111111","#ffb81c","#ffb81c","#ffb81c","#ffffff"],
+ BUF:["Buffalo Sabres","#003087","#003087","#ffb81c","#ffffff","#ffffff","#ffb81c"], CGY:["Calgary Flames","#c8102e","#c8102e","#f1be48","#111111","#ffffff","#111111"],
+ CAR:["Carolina Hurricanes","#c8102e","#c8102e","#111111","#ffffff","#ffffff","#111111"], CHI:["Chicago Blackhawks","#cf0a2c","#cf0a2c","#111111","#ffffff","#ffffff","#111111"],
+ COL:["Colorado Avalanche","#6f263d","#6f263d","#236192","#a2aaad","#ffffff","#236192"], CBJ:["Columbus Blue Jackets","#002654","#002654","#ce1126","#ffffff","#ffffff","#ce1126"],
+ DAL:["Dallas Stars","#006847","#006847","#8f8f8c","#111111","#ffffff","#111111"], DET:["Detroit Red Wings","#ce1126","#ce1126","#ffffff","#ffffff","#ffffff","#ce1126"],
+ EDM:["Edmonton Oilers","#00205b","#00205b","#fc4c00","#ffffff","#ffffff","#fc4c00"], FLA:["Florida Panthers","#c8102e","#c8102e","#041e42","#b9975b","#ffffff","#041e42"],
+ LAK:["Los Angeles Kings","#111111","#111111","#a2aaad","#ffffff","#ffffff","#a2aaad"], MIN:["Minnesota Wild","#154734","#154734","#a6192e","#ddcba4","#ddcba4","#a6192e"],
+ MTL:["Montréal Canadiens","#af1e2d","#af1e2d","#192168","#ffffff","#ffffff","#192168"], NSH:["Nashville Predators","#ffb81c","#ffb81c","#041e42","#ffffff","#041e42","#ffffff"],
+ NJD:["New Jersey Devils","#ce1126","#ce1126","#111111","#ffffff","#ffffff","#111111"], NYI:["New York Islanders","#00539b","#00539b","#f47d30","#ffffff","#ffffff","#f47d30"],
+ NYR:["New York Rangers","#0038a8","#0038a8","#ce1126","#ffffff","#ce1126","#ffffff"], OTT:["Ottawa Senators","#111111","#111111","#c52032","#c2912c","#c52032","#ffffff"],
+ PHI:["Philadelphia Flyers","#f74902","#f74902","#111111","#ffffff","#ffffff","#111111"], PIT:["Pittsburgh Penguins","#111111","#111111","#fcb514","#ffffff","#fcb514","#ffffff"],
+ SJS:["San Jose Sharks","#006d75","#006d75","#111111","#ffffff","#ffffff","#111111"], SEA:["Seattle Kraken","#001628","#001628","#99d9d9","#e9072b","#ffffff","#99d9d9"],
+ STL:["St. Louis Blues","#002f87","#002f87","#fcb514","#ffffff","#ffffff","#fcb514"], TBL:["Tampa Bay Lightning","#002868","#002868","#ffffff","#ffffff","#ffffff","#002868"],
+ TOR:["Toronto Maple Leafs","#00205b","#00205b","#ffffff","#ffffff","#ffffff","#00205b"], UTA:["Utah Mammoth","#010101","#010101","#6cace4","#ffffff","#ffffff","#6cace4"],
+ VAN:["Vancouver Canucks","#00205b","#00205b","#00843d","#ffffff","#ffffff","#00843d"], VGK:["Vegas Golden Knights","#b4975a","#b4975a","#333f42","#111111","#333f42","#ffffff"],
+ WSH:["Washington Capitals","#c8102e","#c8102e","#041e42","#ffffff","#ffffff","#041e42"], WPG:["Winnipeg Jets","#041e42","#041e42","#a2aaad","#ffffff","#ffffff","#004c97"]
+};
+function nhlList(k) {
+  if (!k || /^(wjc_|pwhl_)/.test(k) || !C[k] || typeof NHL_ALUM === "undefined") return [];
+  return ((NHL_ALUM.a || {})[k] || []).slice();
+}
+function nhlTab(k) {
+  var old = document.getElementById("nhlTab"); if (old) old.remove();
+  if (!nhlList(k).length) return;
+  alumCss();
+  if (!document.getElementById("nhlCss")) { var st = document.createElement("style"); st.id = "nhlCss"; st.textContent = "#nhlTab{position:absolute;top:46px;right:12px;z-index:4;background:rgba(15,28,40,.86);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.74rem;line-height:1;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}#nhlTab:hover{background:rgba(15,28,40,1)}"; document.head.appendChild(st); }
+  var rk = document.querySelector(".rink"); if (!rk) return;
+  var b = document.createElement("button"); b.id = "nhlTab"; b.type = "button"; b.textContent = "Alumni in the NHL";
+  b.addEventListener("click", function () { openNhl(k); });
+  var at = document.getElementById("alumTab");   /* right beside "Alumni in the NCAA" */
+  if (at && at.parentNode === rk) rk.insertBefore(b, at.nextSibling); else rk.appendChild(b);
+}
+var nhlBox = null;
+function closeNhl() { if (nhlBox) { nhlBox.remove(); nhlBox = null; } document.removeEventListener("keydown", nhlKey); }
+function nhlKey(e) { if (e.key === "Escape") closeNhl(); }
+function openNhl(k) {
+  closeHist(); closeFut(); closeAlum(); closeNhl(); alumCss();
+  var list = nhlList(k), short = injEsc(C[k][0].split(" ").slice(-1)[0]), T = NHL_ALUM.t || {};
+  var body = '<div class="fcg" style="margin-top:24px">' + list.map(function (r) {
+    var c = NHL_C[r[1]] || [T[r[1]] || r[1], "#1b2a3a", "#1b2a3a", "#c5ced8", "#c5ced8", "#ffffff", "#1b2a3a"];
+    var parts = String(r[0]).split(" "), last = parts.length > 1 ? parts.slice(1).join(" ") : r[0];
+    return '<div class="p">' + jersey(r[3] == null ? "" : r[3], c, last) + '<div class="nm">' + injEsc(r[0]) + '</div><div class="fcm">' + (r[4] ? injEsc(r[4]) + " &middot; " : "") + injEsc(T[r[1]] || c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(r[2])) + "</div></div>";
+  }).join("") + '</div>';
+  nhlBox = document.createElement("div"); nhlBox.id = "hist";
+  nhlBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NHL</span><span class="hm">' + injEsc(C[k][0]) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + body + '</div></div>';
+  document.body.appendChild(nhlBox);
+  var box = nhlBox;
+  box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeNhl(); });
+  document.addEventListener("keydown", nhlKey);
+}
+(function () { var r2 = render; render = function (k) { r2(k); closeNhl(); nhlTab(k); }; if (typeof curKey !== "undefined" && curKey) nhlTab(curKey); })();
+
 function divOf(k) { return WJC_C[k] ? "WJC" : IND_ON && IND_C[k] ? "NCAA_IND" : AHA_ON && AHA_C[k] ? "NCAA_AHA" : ECAC_ON && ECAC_C[k] ? "NCAA_ECAC" : CCHA_ON && CCHA_C[k] ? "NCAA_CCHA" : NCHC_ON && NCHC_C[k] ? "NCAA_NCHC" : (HE_C[k] ? "NCAA_HE" : leagueOf(k)); }
 function fillTeams(lg, pick) {
   sel.innerHTML = "";
