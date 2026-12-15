@@ -1,0 +1,56 @@
+name: Alumni in the NHL
+
+# Once a day: reads every NHL team's current roster from the NHL's own site, looks up each new player's career once
+# (kept in lineups/nhl_alumni_cache.json) and refreshes var NHL_ALUM in index.html, which builds each OHL / WHL /
+# QMJHL / USHL / NCAA team's "Alumni in the NHL" list. Rosters are read fresh every day, so trades and call-ups show up.
+on:
+  schedule:
+    - cron: "40 10 * * *"   # 5:40 AM Eastern in winter, after the NCAA alumni run
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = look players up and report only; apply = also update the site"
+        default: "apply"
+        type: choice
+        options: [dry, apply]
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+concurrency:
+  group: nhl-alumni
+  cancel-in-progress: false
+
+jobs:
+  alumni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read NHL rosters and players' junior / college teams
+        env:
+          MODE: ${{ github.event.inputs.mode || 'apply' }}
+        run: |
+          python -c "import playwright" 2>/dev/null || pip install --quiet playwright
+          if [ "$MODE" = "dry" ]; then python lineups/nhl_alumni.py --dry; else python lineups/nhl_alumni.py; fi
+      - name: Commit changes
+        if: ${{ github.event.inputs.mode != 'dry' }}
+        run: |
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add index.html lineups/nhl_alumni_cache.json
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "Alumni in the NHL: refresh"
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort || true
+            git reset --hard origin/main
+            python lineups/nhl_alumni.py || true
+          done
+          exit 1
