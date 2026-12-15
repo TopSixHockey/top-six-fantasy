@@ -3531,9 +3531,17 @@ function nhlList(k) {
   if (!k || /^(wjc_|pwhl_)/.test(k) || !C[k] || typeof NHL_ALUM === "undefined") return [];
   return ((NHL_ALUM.a || {})[k] || []).slice();
 }
+/* Private until Shane says to publish: the button shows only after visiting a page with ?nhlalum=1 (remembered on that browser;
+   ?nhlalum=0 forgets it). To publish for everyone, set NHL_PUBLIC = true. */
+var NHL_PUBLIC = false;
+function nhlOn() {
+  var q = location.search, on = /[?&]nhlalum=1(&|$)/.test(q);
+  try { if (on) localStorage.setItem("tsNhlAlum", "1"); if (/[?&]nhlalum=0(&|$)/.test(q)) localStorage.removeItem("tsNhlAlum"); on = on || localStorage.getItem("tsNhlAlum") === "1"; } catch (e) {}
+  return NHL_PUBLIC || on;
+}
 function nhlTab(k) {
   var old = document.getElementById("nhlTab"); if (old) old.remove();
-  if (!nhlList(k).length) return;
+  if (!nhlList(k).length || !nhlOn()) return;
   alumCss();
   if (!document.getElementById("nhlCss")) { var st = document.createElement("style"); st.id = "nhlCss"; st.textContent = "#nhlTab{position:absolute;top:46px;right:12px;z-index:4;background:rgba(15,28,40,.86);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.74rem;line-height:1;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}#nhlTab:hover{background:rgba(15,28,40,1)}"; document.head.appendChild(st); }
   var rk = document.querySelector(".rink"); if (!rk) return;
