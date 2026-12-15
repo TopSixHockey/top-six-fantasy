@@ -49,7 +49,7 @@ WORKFLOWS = {
     # The CHL bot only runs every 10 minutes from about 6 AM to midnight ET (two runs overnight, which GitHub sometimes delays), so it is only checked from 7 AM.
     "update-lineups.yml": ("CHL lineup bot (Update lineups)", 60, (7, 24)),
     "ncaa-lines-watch.yml": ("NCAA lineup reader (NCAA lines watcher)", 25, (11, 24)),
-    "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", 45, (11, 24)),
+    "post-ncaa-x.yml": ("NCAA X poster (Post NCAA lineups to X)", None, (11, 24)),   # no gap check: it runs on every lineup push, and GitHub often skips its 15-minute schedule when nothing is waiting (false alarm Dec 13, 2026). Lineups not posted within POST_MIN are still reported, and so are failing runs.
     "nightly-stats.yml": ("Nightly stats (USHL, NCAA, PWHL)", 1700, (6, 24)),
 }
 # Prices for the nightly spending estimate (USD). X: docs.x.com/x-api/getting-started/pricing. Claude Sonnet 5.5: per million tokens.
@@ -305,7 +305,7 @@ def check_bots(now, alerts, state):
             continue
         newest = iso(runs[0]["created_at"]).astimezone(ET)
         warm = now.hour > h0 or now.minute >= 45        # give each bot time to start up in the morning
-        if h0 <= now.hour < h1 and warm and ago(newest, now) > gap:
+        if gap and h0 <= now.hour < h1 and warm and ago(newest, now) > gap:
             alerts.append(("bot:stale:" + wf, "%s has not run for %d minutes (last run %s)." % (label, ago(newest, now), t_et(newest))))
         done = [r for r in runs if r.get("status") == "completed"]
         if len(done) >= 2 and all(r.get("conclusion") == "failure" for r in done[:2]):
