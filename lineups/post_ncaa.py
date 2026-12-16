@@ -471,6 +471,8 @@ def fix_backups(items, state, tweets, colors, caps, creds, shooter):
 
 # PWHL lineups are posted to X only for games from this day on (owner decision, Dec 12, 2026: nothing for the games already played that day)
 PWHL_X_START = "2026-12-13"
+# USHL lineups are posted to X only for the two US NTDP teams (owner decision, Dec 16, 2026); every other USHL team is website only
+USHL_X_KEYS = {"ushl_usntdp17", "ushl_usntdp18"}
 
 
 def main(argv):
@@ -485,7 +487,7 @@ def main(argv):
     import shots
     shooter = shots.Shooter().__enter__()
     try:
-        items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i and i["key"] not in IND_KEYS and not (i["key"].startswith("pwhl_") and i["date_only"] < PWHL_X_START)]   # Independent: website only, no X posts (owner decision, Dec 8, 2026)
+        items = [i for i in (item_from(r) for r in shooter.page.evaluate(READ)) if i and i["key"] not in IND_KEYS and not (i["key"].startswith("ushl_") and i["key"] not in USHL_X_KEYS) and not (i["key"].startswith("pwhl_") and i["date_only"] < PWHL_X_START)]   # Independent: website only, no X posts (owner decision, Dec 8, 2026)
         # Hockey East is public (Dec 5, 2026): its lineups are posted like the other conferences.
         # ECAC is public (Dec 5, 2026): its lineups are posted like the other conferences.
         by_key = {i["key"]: i for i in items}
