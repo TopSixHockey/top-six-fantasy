@@ -25,13 +25,15 @@ def hemfix(j,p,fill=True):
             if r[1]>hR+1: j[y,hR+2:r[1]+1]=False
         if not fill: continue
         seg=slice(hL,hR+1)
-        j[y,seg]|=(sat[y,seg]>60)|(lum[y,seg]<90)|((lum[y,seg]>225)&(sat[y,seg]<20)&j[y,cx]&(lum[y,cx]>225))
+        j[y,seg]|=(sat[y,seg]>60)|(lum[y,seg]<90)|((lum[y,seg]>225)&(sat[y,seg]<20)&j[y,cx]&(lum[y,cx]>225)&(y<y0+0.5*(b0-y0)))
     return j
-def neckfix(j,p,pad=60):
+def neckfix(j,p,pad=30):
     """Collar: fill the white collar between the piping on top and the shoulders below."""
     H,W=j.shape; rows=np.where(j.any(1))[0]; t0,b0=rows.min(),rows.max(); zt=t0+int(0.14*(b0-t0))
     top=np.zeros_like(j); top[t0:zt]=j[t0:zt]
-    cols=np.where(top[:t0+int(0.03*(b0-t0))].any(0))[0]   # piping columns (the highest part)
+    pz=top.copy(); pz[t0+int(0.06*(b0-t0)):]=False
+    blue=pz&(p[:,:,2]>p[:,:,0]+40)   # the coloured piping on top of the collar
+    cols=np.where(blue.any(0))[0] if blue.sum()>50 else np.where(top[:t0+int(0.03*(b0-t0))].any(0))[0]
     if not len(cols): return j
     x0=max(cols.min()-pad,0); x1=min(cols.max()+pad,W-1)
     sub=top.copy(); sub[:, :x0]=False; sub[:, x1+1:]=False
@@ -44,13 +46,28 @@ def neckfix(j,p,pad=60):
     cs,_=cv2.findContours(sub.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
     hull=np.zeros_like(j,np.uint8); cv2.fillPoly(hull,[cv2.convexHull(np.vstack(cs))],1)
     hull[:, :x0]=0; hull[:, x1+1:]=0; hull[zt:]=0
+    def first(x):
+        ys=np.where(j[:zt,x])[0]; return ys[0] if len(ys) else None
+    side_fill=[]
+    for side in (0,1):   # beside the piping: collar edge runs straight from the piping tip down to the shoulder
+        xt=cols.min() if side==0 else cols.max(); xs_=max(xt-pad,0) if side==0 else min(xt+pad,W-1)
+        yt=first(xt); ys_=first(xs_)
+        if yt is None or ys_ is None: continue
+        rng=range(xs_,xt) if side==0 else range(xt+1,xs_+1)
+        for x in rng:
+            yl=int(round(yt+(ys_-yt)*(x-xt)/(xs_-xt))); f=first(x)
+            if f is not None and f>yl: side_fill.append((x,yl,f))
+        if side==0: hull[:, :xt]=0
+        else: hull[:, xt+1:]=0
     for x in range(cols.min(),cols.max()+1):   # nothing above the piping (that is the neck opening)
         ys=np.where(top[:,x])[0]
         if len(ys):
             y=ys[0]
             while y+1<zt and top[y+1,x]: y+=1
             hull[:y+1,x]=0
-    return j|(hull>0)
+    j=j|(hull>0)
+    for x,yl,f in side_fill: j[yl:f,x]=True
+    return j
 
 def tidy(j,n=2):
     """Round off one-pixel steps on the outline."""
