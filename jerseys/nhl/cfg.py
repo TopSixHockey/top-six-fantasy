@@ -22,4 +22,7 @@ T={
  'MTL':s('tpl_mtl','SUZUKI','14',name='Montréal Canadiens',ey=(15,725),ex=(10,682),bx=(692,1368),gy=(800,1030),dx=(20,680),lx=(715,1365),fill=1,nt=3),
  'NSH':s('tpl_nsh','STAMKOS','91',name='Nashville Predators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),cc=1,gl=-8,gd=-12),
  'NJD':s('tpl_njd','HUGHES','86',name='New Jersey Devils',ey=(64,705),gy=(775,1248),dx=(632,1250),lx=(4,622)),
+ 'NYI':s('tpl_nyi','BARZAL','13',name='New York Islanders',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'NYR':s('tpl_nyr','ZIBANEJAD','93',name='New York Rangers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'OTT':s('tpl_ott','STUTZLE','18',name='Ottawa Senators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[13.6,45.8,19.4,59.3],[100.0,45.6,108.6,59.3]]),
 }

@@ -35,7 +35,8 @@ for k,c in T.items():
     cx=lambda a:(a[0]+a[2])/2; cy=lambda a:(a[1]+a[3])/2; h=lambda a:a[3]-a[1]
     sl=[a for a in cs if (cx(a)<30 or cx(a)>90) and 15<cy(a)<50 and 8<h(a)<22 and (a[2]-a[0])<22]
     def U(bs): return [min(b[0] for b in bs),min(b[1] for b in bs),max(b[2] for b in bs),max(b[3] for b in bs)]
-    L=U([a for a in sl if cx(a)<60]); R=U([a for a in sl if cx(a)>60])
+    if c.get('slo'): L,R=c['slo']   # sleeve number boxes measured by hand [x0,y0,x1,y1] in viewBox units
+    else: L=U([a for a in sl if cx(a)<60]); R=U([a for a in sl if cx(a)>60])
     md,ml=G['md'],G['ml']
     nmw=sum(ml[ch][1] for ch in c['nm']); gl=c.get('gl',3); f=(nb[3]-nb[1])/44
     nsx=(nb[2]-nb[0])/((nmw+gl*(len(c['nm'])-1))*f)
@@ -43,6 +44,7 @@ for k,c in T.items():
     usx=(ub[2]-ub[0])/((nuw+gd*(len(c['num'])-1))*fd)
     sh=((L[3]-L[1])+(R[3]-R[1]))/2; st=(L[1]+R[1])/2; fs=sh/72
     ssx=(L[2]-L[0])/(((nuw+3*(len(c['num'])-1)) if c.get('sf') else md[c['num'][0]][1])*fs)
+    if c.get('slo'): ssx=(R[2]-R[0])/(md[c['num'][-1]][1]*fs)
     p={'d':'nhl'+k.lower()+'d','l':'nhl'+k.lower()+'l','ix':G['ix'],'iw':G['iw'],
        'nm':[round((nb[0]+nb[2])/2,2),round(nb[1],2),round(nb[3]-nb[1],2),round(nsx,3),gl,70],
        'nu':[round((ub[0]+ub[2])/2,2),round(ub[1],2),round(ub[3]-ub[1],2),round(usx,3),gd],
