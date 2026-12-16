@@ -45,7 +45,7 @@ jobs:
           git config user.name "Top Six Hockey bot"
           git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3; do
-            git add index.html lineups/nhl_alumni_cache.json
+            git add index.html lineups/nhl_alumni_cache.json jerseys/nhl/logos
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
             git commit -m "Alumni in the NHL: refresh"
             if git pull --rebase origin main && git push; then exit 0; fi
