@@ -6,6 +6,7 @@ JH=int(os.environ.get('JH','220'))
 def jmask(p,NT=30,grow=False,nmax=246,smooth=0,peel=0):
     H,W,_=p.shape; img=np.ascontiguousarray(p.astype(np.uint8)[:,:,::-1])
     m=np.zeros((H,W),np.uint8); bgd=np.zeros((1,65),np.float64); fgd=np.zeros((1,65),np.float64)
+    cv2.setRNGSeed(0)   # GrabCut's start is random; fix it so every run cuts the same
     cv2.grabCut(img,m,(4,4,W-8,H-8),bgd,fgd,6,cv2.GC_INIT_WITH_RECT)
     j=(m==1)|(m==3)
     lab,n=ndi.label(j); s=ndi.sum(j,lab,range(1,n+1)); j=lab==(np.argmax(s)+1)
