@@ -2243,6 +2243,7 @@ function openHistWjc(k, n, nm, d) {
   document.addEventListener("keydown", histKey);
 }
 function popHtml(k, n, nm) {
+  if (/^nhlp_/.test(k)) return NHLP[k] ? nhlPop(k, n, nm, NHLP[k]) : "";
   var d = PL[k] && PL[k][n]; if (!d) return "";
   if (d.wjc) return popWjc(k, n, nm, d);
   if (k.indexOf("ushl_") === 0) d = ushlStat(k, n, nm, d);
@@ -2455,6 +2456,7 @@ function histUnified(reg, xr, g, lg) {
   return h + "</tbody></table></div>";
 }
 async function openHist(el) {
+  if (/^nhlp_/.test(el.getAttribute("data-k") || "")) { openHistNhl(el); return; }
   var k = el.getAttribute("data-k") || curKey, n = el.getAttribute("data-n"), nm = el.getAttribute("data-nm"), d = PL[k] && PL[k][n]; if (!d) return;
   hidePop(); closeHist(); histNm = nm || "";
   if (d.wjc) { openHistWjc(k, n, nm, d); return; }
@@ -2504,7 +2506,7 @@ var popFor = null;
 function hidePop() { pop.style.display = "none"; popFor = null; }
 function showPop(el) {
   var pk = el.getAttribute("data-k") || curKey, html = popHtml(pk, el.getAttribute("data-n"), el.getAttribute("data-nm")); if (!html) return;
-  pop.innerHTML = html; pop.style.background = (pk === "wjc_sweden" ? "#005293" : (C[pk] && C[pk][1])) || "#232f5a"; pop.style.display = "block"; popFor = el;
+  pop.innerHTML = html; pop.style.background = (pk === "wjc_sweden" ? "#005293" : (C[pk] && C[pk][1]) || (NHLP[pk] && nhlBg(NHLP[pk].ab))) || "#232f5a"; pop.style.display = "block"; popFor = el;
   var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   var x = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2));
   var y = r.bottom + 6; if (y + h > window.innerHeight - 6) y = Math.max(6, r.top - h - 6);
@@ -3555,16 +3557,55 @@ function nhlTab(k) {
   var at = document.getElementById("alumTab");   /* right beside "Alumni in the NCAA" */
   if (at && at.parentNode === rk) rk.insertBefore(b, at.nextSibling); else rk.appendChild(b);
 }
+/* Alumni in the NHL: player pop-ups (data in NHL_ALUM.p: birth date, size, birthplace, NHL draft, NHL seasons) */
+var NHLP = {};
+var NHL_CUR = (function () { var d = new Date(), y = d.getFullYear() - (d.getMonth() < 8 ? 1 : 0); return y + "-" + String(y + 1).slice(2); })();
+function nhlBg(ab) { var c = NHL_C[ab]; if (!c) return "#232f5a"; var ok = [c[1], c[2], c[6]].filter(function (h) { if (!/^#[0-9a-f]{6}$/i.test(h || "")) return false; var v = parseInt(h.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255; return 0.299 * r + 0.587 * g + 0.114 * b < 120; }); return ok[0] || "#232f5a"; }
+function nhlCurSt(d) {
+  var g = d.pos === "G", cur = (d.rows || []).filter(function (r) { return r[0] === NHL_CUR; });
+  if (!cur.length) return g ? [0, "-", "-", 0, 0, 0, 0] : [0, 0, 0, 0, 0, 0];
+  if (cur.length === 1) return cur[0].slice(2);
+  var s = g ? [0, 0, 0, 0, 0, 0, 0] : [0, 0, 0, 0, 0, 0];   /* traded this season: add the teams together */
+  cur.forEach(function (r) { var v = r.slice(2); if (g) { s[0] += +v[0]; s[1] += (parseFloat(v[1]) || 0) * v[0]; s[2] += (parseFloat(v[2]) || 0) * v[0]; for (var i = 3; i < 7; i++) s[i] += +v[i]; } else for (var j = 0; j < 6; j++) s[j] += +v[j]; });
+  if (g) { s[1] = s[0] ? (s[1] / s[0]).toFixed(2) : "-"; s[2] = s[0] ? (s[2] / s[0]).toFixed(3).replace(/^0/, "") : "-"; }
+  return s;
+}
+function nhlPop(k, n, nm, d) {
+  var a = (d.dob || "").split("-"), g = d.pos === "G";
+  var lab = g ? ["GP", "GAA", "SV%", "W", "L", "OTL", "SO"] : ["GP", "G", "A", "PTS", "+/-", "PIM"];
+  var st = '<div class="pst">' + nhlCurSt(d).map(function (v, i) { return '<div><b>' + lab[i] + '</b><span>' + (!g && i === 4 && v > 0 ? "+" + v : v) + '</span></div>'; }).join("") + '</div>';
+  return '<div class="ph"><span class="pn">' + nm + '</span><span class="pm">' + (n !== "" && n != null ? '#' + n + ' · ' : '') + d.pos + '</span></div>' +
+    (d.dob ? '<div class="pr"><i>Born</i>' + MON[+a[1] - 1] + ' ' + (+a[2]) + ', ' + a[0] + ' (' + ageOf(d.dob) + ')</div>' : '') +
+    (d.ht ? '<div class="pr"><i>' + (d.wt ? 'Size' : 'Height') + '</i>' + d.ht + (d.wt ? ' · ' + d.wt + ' lb' : '') + '</div>' : '') +
+    (d.home ? '<div class="pr"><i>From</i><span>' + d.home + flagImg(d.home) + '</span></div>' : '') +
+    (d.nhl && d.nhl !== "Undrafted" ? '<div class="pr"><i class="tp">NHL Draft</i><span>' + d.nhl.replace(/(\d{4} · )Round 1,/, '$1<b class="tp">Round 1</b>,') + '</span></div>' : '<div class="pr"><i>NHL Draft</i><span>Undrafted</span></div>') +
+    '<div class="pt">' + NHL_CUR + ' NHL regular season</div>' + st + '<div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for past seasons</div>';
+}
+function openHistNhl(el) {   /* this NHL season and the four before it */
+  var pk = el.getAttribute("data-k"), n = el.getAttribute("data-n"), nm = el.getAttribute("data-nm"), d = NHLP[pk]; if (!d) return;
+  hidePop(); closeHist(); histNm = nm || "";
+  var g = d.pos === "G";
+  var xr = (d.rows || []).map(function (r) { return ["NHL", r[0], r[1]].concat(r.slice(2).map(function (x, i) { return !g && i === 4 && x > 0 ? "+" + x : x; })); });
+  var body = xr.length ? '<div class="ht">Past Regular Seasons</div>' + histUnified([], xr, g, "NHL") : '<div class="hs">No NHL games in the last five seasons.</div>';
+  histBox = document.createElement("div"); histBox.id = "hist";
+  histBox.innerHTML = '<div class="hb" style="background:' + nhlBg(d.ab) + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + injEsc(nm) + '</span><span class="hm">' + (n ? '#' + injEsc(n) + " &middot; " : "") + injEsc(d.pos) + flagImg(d.home) + '</span></div><div class="hc">' + body + '</div></div>';
+  document.body.appendChild(histBox);
+  var box = histBox;
+  box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeHist(); });
+  document.addEventListener("keydown", histKey);
+}
 var nhlBox = null;
-function closeNhl() { if (nhlBox) { nhlBox.remove(); nhlBox = null; } document.removeEventListener("keydown", nhlKey); }
-function nhlKey(e) { if (e.key === "Escape") closeNhl(); }
+function closeNhl() { hidePop(); if (nhlBox) { nhlBox.remove(); nhlBox = null; } document.removeEventListener("keydown", nhlKey); }
+function nhlKey(e) { if (e.key === "Escape" && !histBox) closeNhl(); }
 function openNhl(k) {
   closeHist(); closeFut(); closeAlum(); closeNhl(); alumCss();
   var list = nhlList(k), ntdp = /^ushl_usntdp/.test(k), short = ntdp ? "NTDP" : injEsc(C[k][0].split(" ").slice(-1)[0]), T = NHL_ALUM.t || {};
   var body = '<div class="fcg" style="margin-top:24px">' + list.map(function (r) {
     var c = NHL_C[r[1]] || [T[r[1]] || r[1], "#1b2a3a", "#1b2a3a", "#c5ced8", "#c5ced8", "#ffffff", "#1b2a3a"];
     var parts = String(r[0]).split(" "), last = parts.length > 1 ? parts.slice(1).join(" ") : r[0];
-    return '<div class="p">' + jersey(r[3] == null ? "" : r[3], c, last) + '<div class="nm">' + injEsc(r[0]) + '</div><div class="fcm">' + (r[4] ? injEsc(r[4]) + " &middot; " : "") + injEsc(T[r[1]] || c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(r[2])) + "</div></div>";
+    var pr = r[5] != null && (NHL_ALUM.p || {})[r[5]], pk = "nhlp_" + r[5], nn = r[3] == null ? "" : String(r[3]);
+    if (pr) NHLP[pk] = { ab: r[1], pos: r[4] || "", dob: pr[0], ht: pr[1], wt: pr[2], home: pr[3], nhl: pr[4], rows: pr[5] || [] };
+    return '<div class="p' + (pr ? ' hv' : '') + '"' + (pr ? ' data-k="' + pk + '" data-n="' + nn + '" data-nm="' + injEsc(r[0]) + '"' : '') + '>' + jersey(r[3] == null ? "" : r[3], c, last) + '<div class="nm">' + injEsc(r[0]) + '</div><div class="fcm">' + (r[4] ? injEsc(r[4]) + " &middot; " : "") + injEsc(T[r[1]] || c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(r[2])) + "</div></div>";
   }).join("") + '</div>';
   nhlBox = document.createElement("div"); nhlBox.id = "hist";
   nhlBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NHL</span><span class="hm">' + (ntdp ? "U.S. National Team Development Program" : injEsc(C[k][0])) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + (ntdp ? '<div class="fcm" style="text-align:center;font-size:.78rem;opacity:.8;margin:14px auto 0;max-width:520px;line-height:1.35">These NHL players are alumni of the U.S. National Team Development Program.</div>' : "") + body + '</div></div>';
@@ -3572,6 +3613,15 @@ function openNhl(k) {
   var box = nhlBox;
   box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeNhl(); });
   document.addEventListener("keydown", nhlKey);
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  function tgt(e) { var t = e.target; while (t && t !== box) { if (t.classList && t.classList.contains("hv")) return t; t = t.parentNode; } return null; }
+  if (canHover) {
+    box.addEventListener("mouseover", function (e) { var t = tgt(e); if (t) { if (popFor !== t) showPop(t); } else hidePop(); });
+    box.addEventListener("mouseleave", hidePop);
+    box.addEventListener("click", function (e) { var t = tgt(e); if (t) openHist(t); });
+  } else {
+    box.addEventListener("click", function (e) { var t = tgt(e); if (t && popFor !== t) showPop(t); else if (t) openHist(t); else hidePop(); });
+  }
 }
 (function () { var r2 = render; render = function (k) { r2(k); closeNhl(); nhlTab(k); }; if (typeof curKey !== "undefined" && curKey) nhlTab(curKey); })();
 
