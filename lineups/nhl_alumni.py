@@ -6,7 +6,8 @@
    rows with at least one game in the OHL, WHL, QMJHL, USHL or NCAA. Junior and college history does not change, so each
    player is read once; failed look-ups are retried on the next run. Rosters are read fresh every run (trades, call-ups).
 3. Matches those team names to the site's teams (names read from index.html in headless Chrome, like ncaa_alumni.py)
-   and writes var NHL_ALUM = {"t": {abbr: NHL team name}, "a": {site key: [[name, abbr, seasons, number, pos], ...]}}
+   and writes var NHL_ALUM = {"t": {abbr: NHL team name}, "a": {site key: [[name, abbr, seasons, number, pos, NHL id], ...]},
+   "p": {NHL id: [birth date, height, weight, birthplace, NHL draft, NHL seasons (this one and the four before it)]}}
    into index.html. The page builds each team's "Alumni in the NHL" list from it (not PWHL or World Juniors teams).
 
 Usage: python lineups/nhl_alumni.py [--dry]
@@ -137,6 +138,62 @@ def career(pid):
     return rows
 
 
+# Pop-up details for the "Alumni in the NHL" cards
+PROV = {"Ontario": "ON", "Quebec": "QC", "Québec": "QC", "British Columbia": "BC", "Alberta": "AB", "Manitoba": "MB", "Saskatchewan": "SK",
+        "Nova Scotia": "NS", "New Brunswick": "NB", "Newfoundland and Labrador": "NL", "Newfoundland": "NL", "Prince Edward Island": "PE",
+        "Yukon": "YT", "Northwest Territories": "NT", "Nunavut": "NU",
+        "Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO", "Connecticut": "CT", "Delaware": "DE",
+        "District of Columbia": "DC", "Florida": "FL", "Georgia": "GA", "Hawaii": "HI", "Idaho": "ID", "Illinois": "IL", "Indiana": "IN", "Iowa": "IA",
+        "Kansas": "KS", "Kentucky": "KY", "Louisiana": "LA", "Maine": "ME", "Maryland": "MD", "Massachusetts": "MA", "Michigan": "MI", "Minnesota": "MN",
+        "Mississippi": "MS", "Missouri": "MO", "Montana": "MT", "Nebraska": "NE", "Nevada": "NV", "New Hampshire": "NH", "New Jersey": "NJ",
+        "New Mexico": "NM", "New York": "NY", "North Carolina": "NC", "North Dakota": "ND", "Ohio": "OH", "Oklahoma": "OK", "Oregon": "OR",
+        "Pennsylvania": "PA", "Rhode Island": "RI", "South Carolina": "SC", "South Dakota": "SD", "Tennessee": "TN", "Texas": "TX", "Utah": "UT",
+        "Vermont": "VT", "Virginia": "VA", "Washington": "WA", "West Virginia": "WV", "Wisconsin": "WI", "Wyoming": "WY"}
+OLD_TEAMS = {"ARI": "Arizona Coyotes", "PHX": "Phoenix Coyotes", "ATL": "Atlanta Thrashers"}
+
+
+def season_start():
+    t = time.gmtime()
+    return t.tm_year if t.tm_mon >= 9 else t.tm_year - 1
+
+
+def profile(pid, teams):
+    """Pop-up details: birth date, size, birthplace, NHL draft, and NHL regular seasons (this one and the four before it)."""
+    d = na.get_json("%s/player/%s/landing" % (API, pid))
+    hi = int(d.get("heightInInches") or 0)
+    ht = "%d'%d\"" % (hi // 12, hi % 12) if hi else ""
+    city = (d.get("birthCity") or {}).get("default", "")
+    prov = (d.get("birthStateProvince") or {}).get("default", "")
+    ctry = d.get("birthCountry") or ""
+    tail = PROV.get(prov, prov) if ctry in ("CAN", "USA") and prov else ctry
+    home = ", ".join(x for x in (city, tail) if x)
+    dd = d.get("draftDetails") or {}
+    if dd.get("year"):
+        ab = dd.get("teamAbbrev") or ""
+        draft = "%d · Round %d, #%d · %s" % (dd["year"], int(dd.get("round") or 0), int(dd.get("overallPick") or 0), teams.get(ab) or OLD_TEAMS.get(ab) or ab)
+    else:
+        draft = "Undrafted"
+    s0 = season_start()
+    first = (s0 - 4) * 10000 + (s0 - 3)
+    g = d.get("position") == "G"
+    rows = []
+    for r in d.get("seasonTotals") or []:
+        if r.get("leagueAbbrev") != "NHL" or r.get("gameTypeId") != 2 or int(r.get("season") or 0) < first:
+            continue
+        tm = (r.get("teamName") or {}).get("default", "")
+        gp = int(r.get("gamesPlayed") or 0)
+        if g:
+            gaa, sv = r.get("goalsAgainstAvg"), r.get("savePctg")
+            rows.append([season_txt(r.get("season")), tm, gp, "%.2f" % gaa if gaa is not None else "-",
+                         ("%.3f" % sv).lstrip("0") if sv is not None else "-", int(r.get("wins") or 0), int(r.get("losses") or 0),
+                         int(r.get("otLosses") or 0), int(r.get("shutouts") or 0)])
+        else:
+            rows.append([season_txt(r.get("season")), tm, gp, int(r.get("goals") or 0), int(r.get("assists") or 0), int(r.get("points") or 0),
+                         int(r.get("plusMinus") or 0), int(r.get("pim") or 0)])
+    rows.reverse()   # newest season first
+    return [d.get("birthDate") or "", ht, int(d.get("weightInPounds") or 0), home, draft, rows]
+
+
 def main(dry=False):
     na.JS_DUMP = """
 () => {
@@ -192,7 +249,7 @@ def main(dry=False):
                 continue
             for k in ks: per.setdefault(k, []).append(season)
         for k, ss in per.items():
-            out.setdefault(k, []).append([p["name"], p["ab"], na.seasons_txt(ss), p["num"], p["pos"]])
+            out.setdefault(k, []).append([p["name"], p["ab"], na.seasons_txt(ss), p["num"], p["pos"], p["id"]])
     for k in out:
         out[k].sort(key=lambda r: (teams.get(r[1], r[1]), r[0].split(" ")[-1], r[0]))
     if unknown:
@@ -204,9 +261,25 @@ def main(dry=False):
     print("Most NHL alumni: " + ", ".join("%s %d" % (k, len(v)) for k, v in sorted(out.items(), key=lambda x: -len(x[1]))[:15]))
     for k in ("london", "whl_portland", "qmjhl_halifax", "ushl_usntdp18", "ncaa_bostonuniversity", "ncaa_michigan"):
         if k in out: print("  %s: %s" % (k, "; ".join("%s (%s, %s)" % (r[0], r[1], r[2]) for r in out[k][:8])))
+    # Pop-up details, read fresh every run (this season's stats change daily); a failed read keeps the last good copy
+    ids = sorted({r[5] for v in out.values() for r in v})
+    def pwork(pid):
+        try: return pid, profile(pid, teams)
+        except Exception: return pid, None
+    got = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        for pid, pr in ex.map(pwork, ids):
+            if pr is not None:
+                cache.setdefault(str(pid), {})["p"] = pr
+                got += 1
+    profs = {str(pid): cache[str(pid)]["p"] for pid in ids if (cache.get(str(pid)) or {}).get("p")}
+    print("Pop-up details read: %d of %d players (%d kept from an earlier run)" % (got, len(ids), len(profs) - got))
+    if profs:
+        k0 = sorted(profs)[0]
+        print("  e.g. %s: %s" % (k0, json.dumps(profs[k0], ensure_ascii=False)[:300]))
     if dry: return
     json.dump(cache, open(CACHE, "w"), indent=0, ensure_ascii=False, sort_keys=True)
-    data = {"t": teams, "a": out}
+    data = {"t": teams, "a": out, "p": profs}
     raw = open(INDEX, "rb").read().decode("utf-8")
     i = raw.find("var NHL_ALUM = ")
     if i < 0: print("index.html has no var NHL_ALUM placeholder"); return
