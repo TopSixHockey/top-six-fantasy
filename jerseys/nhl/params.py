@@ -37,9 +37,9 @@ for k,c in T.items():
     def U(bs): return [min(b[0] for b in bs),min(b[1] for b in bs),max(b[2] for b in bs),max(b[3] for b in bs)]
     L=U([a for a in sl if cx(a)<60]); R=U([a for a in sl if cx(a)>60])
     md,ml=G['md'],G['ml']
-    nmw=sum(ml[ch][1] for ch in c['nm']); gl=3; f=(nb[3]-nb[1])/44
+    nmw=sum(ml[ch][1] for ch in c['nm']); gl=c.get('gl',3); f=(nb[3]-nb[1])/44
     nsx=(nb[2]-nb[0])/((nmw+gl*(len(c['nm'])-1))*f)
-    nuw=sum(md[ch][1] for ch in c['num']); gd=4; fd=(ub[3]-ub[1])/72
+    nuw=sum(md[ch][1] for ch in c['num']); gd=c.get('gd',4); fd=(ub[3]-ub[1])/72
     usx=(ub[2]-ub[0])/((nuw+gd*(len(c['num'])-1))*fd)
     sh=((L[3]-L[1])+(R[3]-R[1]))/2; st=(L[1]+R[1])/2; fs=sh/72
     ssx=(L[2]-L[0])/(((nuw+3*(len(c['num'])-1)) if c.get('sf') else md[c['num'][0]][1])*fs)

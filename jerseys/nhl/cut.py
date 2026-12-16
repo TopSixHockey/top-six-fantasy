@@ -55,7 +55,7 @@ def segs(v,thr=0):
         if x>thr and st is None: st=i
         if x<=thr and st is not None: r.append([st,i]); st=None
     return r
-def glyphs(panel,chars,Ht,fill):
+def glyphs(panel,chars,Ht,fill,cc=False):
     bgc=np.median(np.concatenate([panel[:,:6].reshape(-1,3),panel[:,-6:].reshape(-1,3),panel[-6:].reshape(-1,3)]),0); d=np.sqrt(((panel-bgc)**2).sum(2)); g=d>45
     g=ndi.binary_opening(g,iterations=1)
     lab,n=ndi.label(g); sz=ndi.sum(g,lab,range(1,n+1)); keep=[]
@@ -65,6 +65,14 @@ def glyphs(panel,chars,Ht,fill):
     g=np.isin(lab,keep)
     rws=[r for r in segs(g.sum(1),2) if r[1]-r[0]>20]
     bx=[]
+    if cc:
+        lab2,_=ndi.label(g); cb=[]
+        for sl in ndi.find_objects(lab2):
+            if sl is None or sl[0].stop-sl[0].start<20: continue
+            cb.append([sl[0].start,sl[0].stop,sl[1].start,sl[1].stop])
+        for (t,b) in rws:
+            bx+=sorted([c for c in cb if c[0]>=t-2 and c[1]<=b+2],key=lambda c:c[2])
+        rws=[]
     for (t,b) in rws:
         cs=[c for c in segs(g[t:b].sum(0),0) if c[1]-c[0]>3]
         for c in cs: bx.append([t,b,c[0],c[1]])
@@ -79,6 +87,9 @@ def glyphs(panel,chars,Ht,fill):
         sub=g[t:b,l:r]; rr=np.where(sub.any(1))[0]; t,b=t+rr.min(),t+rr.max()+1
         t=max(t-1,0);l=max(l-1,0);b+=1;r+=1
         a=al[t:b,l:r].copy(); rgb=panel[t:b,l:r].copy()
+        if cc:
+            sub=g[t:b,l:r]; ll,_=ndi.label(sub); cnt=np.bincount(ll.ravel()); cnt[0]=0
+            a=a*(ll==np.argmax(cnt))
         if fill:
             o=g[t:b,l:r]; ol,on=ndi.label(o)
             fills=[ndi.binary_fill_holes(ol==i) for i in range(1,on+1)]
@@ -145,8 +156,8 @@ def run(key):
         comps.append([ax,ay,bx_,by,int(cnt)])
     Image.fromarray((dm*255).astype('uint8')).save(out+'/diff.png')
     gy0,gy1=c['gy']
-    ds,md=glyphs(im[gy0:gy1,c['dx'][0]:c['dx'][1]],'0123456789',72,c.get('fill'))
-    ls,ml=glyphs(im[gy0:gy1,c['lx'][0]:c['lx'][1]],'ABCDEFGHIJKLMNOPQRSTUVWXYZ',44,c.get('fill'))
+    ds,md=glyphs(im[gy0:gy1,c['dx'][0]:c['dx'][1]],'0123456789',72,c.get('fill'),c.get('cc'))
+    ls,ml=glyphs(im[gy0:gy1,c['lx'][0]:c['lx'][1]],'ABCDEFGHIJKLMNOPQRSTUVWXYZ',44,c.get('fill'),c.get('cc'))
     Ix,Iw=ml['I']; ml['-']=[Ix,Iw,15,0.47,0.61]; ml["'"]=[Ix,Iw,6,0.04,0.3]; ml['’']=ml["'"]
     ds.save(out+'/d.webp','WEBP',quality=62,method=6); ls.save(out+'/l.webp','WEBP',quality=62,method=6)
     json.dump({'k':k,'ox':int(bb[2]-x0),'oy':int(bb[0]-y0),'ix':round(ix,2),'iw':round(iw,2),'comps':comps,'md':md,'ml':ml,'dW':ds.width,'lW':ls.width},open(out+'/geo.json','w'))

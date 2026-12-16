@@ -20,4 +20,6 @@ T={
  'LAK':s('tpl_lak','KEMPE','9',name='Los Angeles Kings'),
  'FLA':s('tpl_fla','BARKOV','16',name='Florida Panthers',ey=(15,700),ex=(10,682),bx=(692,1368),gy=(815,1015),dx=(20,680),lx=(715,1365),fill=1,sf=1,nt=7,erase_blank=[(755,190,840,280),(1210,190,1300,280)]),
  'MTL':s('tpl_mtl','SUZUKI','14',name='Montréal Canadiens',ey=(15,725),ex=(10,682),bx=(692,1368),gy=(800,1030),dx=(20,680),lx=(715,1365),fill=1,nt=3),
+ 'NSH':s('tpl_nsh','STAMKOS','91',name='Nashville Predators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),cc=1,gl=-8,gd=-12),
+ 'NJD':s('tpl_njd','HUGHES','86',name='New Jersey Devils',ey=(64,705),gy=(775,1248),dx=(632,1250),lx=(4,622)),
 }
