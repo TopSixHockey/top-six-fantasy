@@ -105,6 +105,7 @@ def apply(j,p,c):
         elif f=='hemtrim': j=hemfix(j,p,fill=False)
         elif f=='neck': j=neckfix(j,p)
         elif f=='neckclean': j=neckclean(j,p)
+        elif f=='necksmooth': j=necksmooth(j,p)
     return tidy(j,2) if c.get('fix') else j
 
 def neckclean(j,p,pad=27,tipband=10):
@@ -132,4 +133,16 @@ def neckclean(j,p,pad=27,tipband=10):
         rng=range(0,xs) if side==0 else range(xs+1,W)
         for x in rng:   # past the shoulder point: nothing grey above the coloured shoulder
             if tb[x]<10**6: j[:tb[x],x]&=~(sat[:tb[x],x]<40)
+    return j
+
+def necksmooth(j,p,win=15):
+    """Smooth the top edge of the collar: fills nicks left where a seam crosses the collar."""
+    H,W=j.shape; rows=np.where(j.any(1))[0]; t0,b0=rows.min(),rows.max(); zt=t0+int(0.14*(b0-t0))
+    cols=np.where(j.any(0))[0]; c0,c1=cols.min(),cols.max(); xa=c0+int(0.2*(c1-c0)); xb=c0+int(0.8*(c1-c0))
+    xs=np.arange(xa,xb+1); top=np.array([np.where(j[:,x])[0][0] for x in xs])
+    sm=ndi.median_filter(top,win,mode='nearest')
+    for x,a,b in zip(xs,top,sm):
+        if b<zt:
+            j[:b,x]=False
+            if b<a: j[b:a,x]=True
     return j

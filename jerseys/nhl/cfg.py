@@ -30,7 +30,7 @@ T={
  'SJS':s('tpl_sjs','CELEBRINI','71',name='San Jose Sharks',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'SEA':s('tpl_sea','BENIERS','10',name='Seattle Kraken',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'STL':s('tpl_stl','THOMAS','18',name='St. Louis Blues',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
- 'TBL':s('tpl_tbl','POINT','21',name='Tampa Bay Lightning',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'TBL':s('tpl_tbl','POINT','21',name='Tampa Bay Lightning',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),fix=['necksmooth']),
  'TOR':s('tpl_tor','MATTHEWS','34',name='Toronto Maple Leafs',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'UTA':s('tpl_uta','COOLEY','92',name='Utah Mammoth',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'VAN':s('tpl_van','PETTERSSON','40',name='Vancouver Canucks',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
