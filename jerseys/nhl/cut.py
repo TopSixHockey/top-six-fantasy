@@ -3,7 +3,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 sys.path.insert(0,'.'); from cfg import T
 JH=int(os.environ.get('JH','220'))
-def jmask(p,NT=30):
+def jmask(p,NT=30,grow=False):
     H,W,_=p.shape; img=np.ascontiguousarray(p.astype(np.uint8)[:,:,::-1])
     m=np.zeros((H,W),np.uint8); bgd=np.zeros((1,65),np.float64); fgd=np.zeros((1,65),np.float64)
     cv2.grabCut(img,m,(4,4,W-8,H-8),bgd,fgd,6,cv2.GC_INIT_WITH_RECT)
@@ -12,6 +12,11 @@ def jmask(p,NT=30):
     j=ndi.binary_fill_holes(j)
     bgc=np.median(p[~ndi.binary_dilation(j,iterations=6)].reshape(-1,3),0)
     lum=p.mean(2); sat=p.max(2)-p.min(2); bl=bgc.mean()
+    if grow:   # add strongly coloured areas (e.g. a hem GrabCut dropped) that touch the jersey
+        far=(np.sqrt(((p-bgc)**2).sum(2))>55)&(sat>40)|(lum>bl+25)
+        fl,fn=ndi.label(far|(lum<70)); jd=ndi.binary_dilation(j,iterations=10)
+        keep=set(np.unique(fl[jd&(far|(lum<70))]))-{0}
+        j=ndi.binary_fill_holes(j|np.isin(fl,list(keep)))
     cs,_=cv2.findContours(j.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
     hull=np.zeros(j.shape,np.uint8); cv2.fillPoly(hull,[cv2.convexHull(np.vstack(cs))],1)
     ob=~ndi.binary_dilation(hull>0,iterations=4); rb=np.tile(bgc,(H,1)).astype(float)
@@ -116,7 +121,7 @@ def run(key):
         sub=bl[Y0:Y1,X0:X1].astype(np.uint8); bodyc=np.median(sub.reshape(-1,3),0)
         mk=(np.sqrt(((sub-bodyc)**2).sum(2))>60).astype(np.uint8); mk=cv2.dilate(mk,np.ones((5,5),np.uint8))
         bl[Y0:Y1,X0:X1]=cv2.inpaint(np.ascontiguousarray(sub[:,:,::-1]),mk,5,cv2.INPAINT_TELEA)[:,:,::-1]
-    me=jmask(ex,c.get('nt',30)); mb=jmask(bl,c.get('nt',30)); eb=bbox(me); bb=bbox(mb)
+    me=jmask(ex,c.get('nt',30),c.get('grow')); mb=jmask(bl,c.get('nt',30),c.get('grow')); eb=bbox(me); bb=bbox(mb)
     E=np.array(Image.fromarray(ex[eb[0]:eb[1],eb[2]:eb[3]].astype('uint8')).resize((bb[3]-bb[2],bb[1]-bb[0]),Image.BILINEAR)).astype(int)
     B=bl[bb[0]:bb[1],bb[2]:bb[3]]; inside=mb[bb[0]:bb[1],bb[2]:bb[3]]
     if c.get('blank')=='example':
