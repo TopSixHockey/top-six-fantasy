@@ -52,6 +52,9 @@ for k,c in T.items():
        'nm':[round((nb[0]+nb[2])/2,2),round(nb[1],2),round(nb[3]-nb[1],2),round(nsx,3),gl,70],
        'nu':[round((ub[0]+ub[2])/2,2),round(ub[1],2),round(ub[3]-ub[1],2),round(usx,3),gd],
        'sl':[round(cx(L),2),round(cx(R),2),round(st,2),round(sh,2),round(ssx,3)]}
+    if c.get('nmdy'): p['nm'][1]=round(p['nm'][1]+c['nmdy'],2)   # move the name up (negative) or down, viewBox units
+    if c.get('nus'):   # scale the back number about its centre
+        h0=p['nu'][2]; p['nu'][2]=round(h0*c['nus'],2); p['nu'][1]=round(p['nu'][1]-(p['nu'][2]-h0)/2,2)
     if c.get('sf'): p['sf']=3
     if c.get('np'): p['np']=c['np']
     if c.get('sk'): p['sk']=c['sk']   # sleeve numbers: skew in degrees, or 'r<deg>' to rotate (e.g. shoulder numbers)   # nameplate [colour, side padding, top, height]
