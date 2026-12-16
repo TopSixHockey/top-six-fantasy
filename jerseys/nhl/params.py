@@ -56,8 +56,10 @@ for k,c in T.items():
     if c.get('nus'):   # scale the back number about its centre
         h0=p['nu'][2]; p['nu'][2]=round(h0*c['nus'],2); p['nu'][1]=round(p['nu'][1]-(p['nu'][2]-h0)/2,2)
     if c.get('nudy'): p['nu'][1]=round(p['nu'][1]+c['nudy'],2)   # move the back number up (negative) or down
-    if c.get('nmdx'): p['nm'][0]=round(p['nm'][0]+c['nmdx'],2)   # move the name right (positive) or left
+    if c.get('nms'):   # scale the name about its centre
+        h0=p['nm'][2]; p['nm'][2]=round(h0*c['nms'],2); p['nm'][1]=round(p['nm'][1]-(p['nm'][2]-h0)/2,2)
     if c.get('nk'): p['nk']=c['nk']   # skew the back number (degrees; positive straightens a right lean)
+    if c.get('nmdx'): p['nm'][0]=round(p['nm'][0]+c['nmdx'],2)   # move the name right (positive) or left
     if c.get('sf'): p['sf']=3
     if c.get('np'): p['np']=c['np']
     if c.get('sk'): p['sk']=c['sk']   # sleeve numbers: skew in degrees, or 'r<deg>' to rotate (e.g. shoulder numbers)   # nameplate [colour, side padding, top, height]

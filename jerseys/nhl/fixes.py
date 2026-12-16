@@ -106,6 +106,7 @@ def apply(j,p,c):
         elif f=='neck': j=neckfix(j,p)
         elif f=='neckclean': j=neckclean(j,p)
         elif f=='necksmooth': j=necksmooth(j,p)
+        elif f=='hemext': j=hemext(j,p)
     return tidy(j,2) if c.get('fix') else j
 
 def neckclean(j,p,pad=27,tipband=10):
@@ -145,4 +146,21 @@ def necksmooth(j,p,win=15):
         if b<zt:
             j[:b,x]=False
             if b<a: j[b:a,x]=True
+    return j
+
+def hemext(j,p,maxrows=90,dark=150):
+    """White hem on a light sheet: carry the body down over the hem until the dark cast shadow below it."""
+    H,W=j.shape; lum=p.mean(2); cx=W//2
+    rows=np.where(j[:,cx])[0]; yb=rows.max()
+    r=j[yb-6]; l=cx; rr=cx
+    while l>0 and r[l-1]: l-=1
+    while rr<W-1 and r[rr+1]: rr+=1
+    xs=list(range(l,rr+1)); st=[]
+    for x in xs:   # first dark pixel below the hem, a few rows down at least (seams are dark too)
+        y=yb+8
+        while y<min(H,yb+maxrows) and lum[y,x]>=dark: y+=1
+        st.append(y)
+    st=ndi.median_filter(np.array(st),31,mode='nearest')
+    for x,y in zip(xs,st):
+        if y<min(H,yb+maxrows): j[yb:y,x]=True
     return j
