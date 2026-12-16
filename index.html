@@ -2408,7 +2408,7 @@ if (AHA_ON) { [["Army","ncaa_army"],["Army West Point","ncaa_army"],["Bentley","
 function histLogo(name) {
   if (!TLK) { TLK = {}; for (var k in C) TLK[injNrm(C[k][0])] = k; for (var a in TLA) TLK[a] = TLA[a]; }
   var k2 = TLK[injNrm(name)];
-  if (!k2) { var nab = nhlAbOf(name); if (nab) return '<img class="tl" src="jerseys/nhl/logos/' + nab + '.svg" alt="" style="width:31.7px!important;height:31.7px!important" onload="histEdge(this)">'; }
+  if (!k2) { var nab = nhlAbOf(name); if (nab) return '<img class="tl" src="jerseys/nhl/logos/' + nab + '.svg" alt="" style="width:31.7px!important;height:31.7px!important;margin-top:-4.85px!important;margin-bottom:-4.85px!important" onload="histEdge(this)">'; }
   if (!k2 || !window.tsLogoSrc) return "";
   var s = window.tsLogoSrc(k2); return s ? '<img class="tl" data-k="' + k2 + '" src="' + s + '" alt="" onload="histEdge(this)">' : "";
 }
