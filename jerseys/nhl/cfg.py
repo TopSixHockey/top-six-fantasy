@@ -34,4 +34,7 @@ T={
  'TOR':s('tpl_tor','MATTHEWS','34',name='Toronto Maple Leafs',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'UTA':s('tpl_uta','COOLEY','92',name='Utah Mammoth',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'VAN':s('tpl_van','PETTERSSON','40',name='Vancouver Canucks',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'VGK':s('tpl_vgk','EICHEL','9',name='Vegas Golden Knights',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),sleeve_fill='#f4f4f4'),
+ 'WSH':s('tpl_wsh','WILSON','43',name='Washington Capitals',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'WPG':s('tpl_wpg','SCHEIFELE','55',name='Winnipeg Jets',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
 }

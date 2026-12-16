@@ -13,5 +13,5 @@ Adding a team: save its sheet as `tpl_<abbr>.png`, add a line to `cfg.py` (team 
 `python3 cut.py <ABBR> && python3 params.py && python3 mock.py <ABBR> && python3 build_js.py`, check `mock.jpg`,
 then upload the three webp files and replace the NHL JERSEYS block in index.html.
 
-Teams done: ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN.
-Still on placeholder colours: VGK, WPG, WSH.
+Teams done: ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN VGK WPG WSH.
+All 32 NHL teams have jerseys.
