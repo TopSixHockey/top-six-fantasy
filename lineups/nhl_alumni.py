@@ -194,6 +194,32 @@ def profile(pid, teams):
     return [d.get("birthDate") or "", ht, int(d.get("weightInPounds") or 0), home, draft, rows]
 
 
+LOGO_DIR = os.path.join(ROOT, "jerseys", "nhl", "logos")
+
+
+def logos(abbrs):
+    """NHL team logos for the past-seasons table (jerseys/nhl/logos/<abbr>.svg), downloaded once from the NHL's site."""
+    import urllib.request
+    os.makedirs(LOGO_DIR, exist_ok=True)
+    have = []
+    for ab in abbrs:
+        path = os.path.join(LOGO_DIR, ab + ".svg")
+        if not os.path.exists(path):
+            for var in ("dark", "light"):   # the dark-background version suits the coloured pop-ups
+                try:
+                    req = urllib.request.Request("https://assets.nhle.com/logos/nhl/svg/%s_%s.svg" % (ab, var), headers={"User-Agent": "Mozilla/5.0"})
+                    b = urllib.request.urlopen(req, timeout=20).read()
+                    if b"<svg" in b[:2000]:
+                        open(path, "wb").write(b)
+                        print("  logo saved: %s (%s)" % (ab, var))
+                        break
+                except Exception as e:
+                    print("  logo %s_%s failed: %s" % (ab, var, str(e)[:80]))
+        if os.path.exists(path):
+            have.append(ab)
+    return have
+
+
 def main(dry=False):
     na.JS_DUMP = """
 () => {
@@ -279,7 +305,7 @@ def main(dry=False):
         print("  e.g. %s: %s" % (k0, json.dumps(profs[k0], ensure_ascii=False)[:300]))
     if dry: return
     json.dump(cache, open(CACHE, "w"), indent=0, ensure_ascii=False, sort_keys=True)
-    data = {"t": teams, "a": out, "p": profs}
+    data = {"t": teams, "a": out, "p": profs, "l": logos(sorted(set(teams) | {"ARI"}))}
     raw = open(INDEX, "rb").read().decode("utf-8")
     i = raw.find("var NHL_ALUM = ")
     if i < 0: print("index.html has no var NHL_ALUM placeholder"); return
