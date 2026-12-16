@@ -1,98 +1,70 @@
 {
  "ohl": [
   {
-   "away": "Flint Firebirds",
+   "away": "Brampton Steelheads",
    "et": "19:00",
-   "home": "Owen Sound Attack",
-   "id": "29314",
+   "home": "Barrie Colts",
+   "id": "29317",
    "time": "19:00"
   },
   {
    "away": "Guelph Storm",
+   "et": "19:00",
+   "home": "North Bay Battalion",
+   "id": "29318",
+   "time": "19:00"
+  },
+  {
+   "away": "Niagara IceDogs",
    "et": "19:05",
-   "home": "Sudbury Wolves",
-   "id": "29316",
+   "home": "Peterborough Petes",
+   "id": "29319",
    "time": "19:05"
   },
   {
-   "away": "Saginaw Spirit",
+   "away": "Soo Greyhounds",
    "et": "19:05",
-   "home": "Sarnia Sting",
-   "id": "29315",
+   "home": "Saginaw Spirit",
+   "id": "29320",
    "time": "19:05"
   }
  ],
  "qmjhl": [
   {
-   "away": "Saint John, Sea Dogs",
-   "et": "10:00",
-   "home": "Charlottetown, Islanders",
-   "id": "32762",
-   "time": "11:00"
-  },
-  {
-   "away": "Newfoundland, Regiment",
+   "away": "Halifax, Mooseheads",
    "et": "18:00",
-   "home": "Cape Breton, Eagles",
-   "id": "32728",
+   "home": "Moncton, Wildcats",
+   "id": "32923",
    "time": "19:00"
   },
   {
-   "away": "Qu\u00e9bec, Remparts",
+   "away": "Baie-Comeau, Drakkar",
    "et": "19:00",
-   "home": "Chicoutimi, Saguen\u00e9ens",
-   "id": "32793",
+   "home": "Rimouski, Oc\u00e9anic",
+   "id": "33020",
    "time": "19:00"
   },
   {
-   "away": "Gatineau, Olympiques",
+   "away": "Val-d'Or, Foreurs",
    "et": "19:00",
-   "home": "Blainville-Boisbriand, Armada",
-   "id": "32699",
+   "home": "Shawinigan, Cataractes",
+   "id": "33114",
+   "time": "19:00"
+  },
+  {
+   "away": "Rouyn-Noranda, Huskies",
+   "et": "19:00",
+   "home": "Drummondville, Voltigeurs",
+   "id": "32825",
    "time": "19:00"
   }
  ],
  "whl": [
   {
-   "away": "Spokane Chiefs",
-   "et": "20:35",
-   "home": "Penticton Vees",
-   "id": "1023435",
-   "time": "18:35"
-  },
-  {
-   "away": "Prince Albert Raiders",
-   "et": "19:00",
-   "home": "Brandon Wheat Kings",
-   "id": "1023431",
-   "time": "19:00"
-  },
-  {
-   "away": "Lethbridge Hurricanes",
-   "et": "20:00",
-   "home": "Swift Current Broncos",
-   "id": "1023436",
-   "time": "19:00"
-  },
-  {
-   "away": "Kamloops Blazers",
-   "et": "20:00",
-   "home": "Medicine Hat Tigers",
-   "id": "1023434",
-   "time": "19:00"
-  },
-  {
-   "away": "Prince George Cougars",
+   "away": "Vancouver Giants",
    "et": "21:05",
-   "home": "Kelowna Rockets",
-   "id": "1023433",
-   "time": "19:05"
-  },
-  {
-   "away": "Calgary Hitmen",
-   "et": "22:05",
-   "home": "Everett Silvertips",
-   "id": "1023432",
+   "home": "Victoria Royals",
+   "id": "1023437",
    "time": "19:05"
   }
  ]
