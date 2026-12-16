@@ -6,7 +6,8 @@ name: Lineup watchdog
 on:
   schedule:
     - cron: "*/15 * * * *"
-    - cron: "41 6 * * *"     # nightly summary, about 1:40 AM Eastern
+    - cron: "0 8 * * *"      # nightly summary at 4 AM Eastern: 08:00 UTC in summer (EDT) ...
+    - cron: "0 9 * * *"      # ... 09:00 UTC in winter (EST); the step below only sends it when it is 4 AM in Toronto
   workflow_dispatch:
     inputs:
       summary:
@@ -42,8 +43,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          SUMMARY: ${{ github.event.schedule == '41 6 * * *' || github.event.inputs.summary == 'true' }}
+          SCHEDULE: ${{ github.event.schedule }}
+          SUMMARY_INPUT: ${{ github.event.inputs.summary }}
         run: |
+          SUMMARY=false
+          if [ "$SUMMARY_INPUT" = "true" ]; then SUMMARY=true; fi
+          if [ "$SCHEDULE" = "0 8 * * *" ] || [ "$SCHEDULE" = "0 9 * * *" ]; then
+            if [ "$(TZ=America/Toronto date +%H)" = "04" ]; then SUMMARY=true; fi
+          fi
           if [ "$SUMMARY" = "true" ]; then python lineups/watchdog.py --summary; else python lineups/watchdog.py; fi
       - name: Open an issue (GitHub e-mails it to you)
         env:
