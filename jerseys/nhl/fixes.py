@@ -109,6 +109,7 @@ def apply(j,p,c):
         elif f=='hemext': j=hemext(j,p)
         elif f=='edgefit': j=edgefit(j,p)
         elif f=='hemfit': j=hemfit(j,p)
+        elif f=='shadow': j=shadow(j,p)
     return tidy(j,2) if c.get('fix') else j
 
 def neckclean(j,p,pad=27,tipband=10):
@@ -230,4 +231,20 @@ def hemfit(j,p,corner=10):
     for y,r in hr:
         if y>b0-corner or (sat[y,r[0]+4]>40 and sat[y,r[1]-4]>40): continue
         j[y,r[0]:hL]=False; j[y,hR+1:r[1]+1]=False; j[y,hL:hR+1]=True
+    return j
+
+def shadow(j,p,maxrun=45):
+    """Dark grey cast shadow right under coloured or white cloth (cuffs, hem): strip it off the bottom of each column."""
+    H,W=j.shape; lum=p.mean(2); sat=p.max(2)-p.min(2)
+    rows=np.where(j.any(1))[0]; ytop=rows.min()+int(0.55*(rows.max()-rows.min()))
+    for x in range(W):
+        col=j[:,x]; y=H-1
+        while y>=ytop:
+            if col[y]:
+                yb=y; y2=y
+                while y2>=ytop and col[y2] and sat[y2,x]<15 and 20<lum[y2,x]<205 and yb-y2<maxrun: y2-=1
+                if y2<yb and col[y2] and (sat[y2,x]>20 or lum[y2,x]>180 or lum[y2,x]<=20): j[y2+1:yb+1,x]=False
+                y=y2
+                while y>=ytop and col[y]: y-=1
+            y-=1
     return j

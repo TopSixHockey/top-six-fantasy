@@ -23,7 +23,7 @@ T={
  'NSH':s('tpl_nsh','STAMKOS','91',name='Nashville Predators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),cc=1,gl=-8,gd=-12,nk=16,nmdx=1.5,kern=1),
  'NJD':s('tpl_njd','HUGHES','86',name='New Jersey Devils',ey=(64,705),gy=(775,1248),dx=(632,1250),lx=(4,622)),
  'NYI':s('tpl_nyi','BARZAL','13',name='New York Islanders',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),fix=['edgefit','hemfit']),
- 'NYR':s('tpl_nyr','ZIBANEJAD','93',name='New York Rangers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'NYR':s('tpl_nyr','ZIBANEJAD','93',name='New York Rangers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),fix=['shadow','hemfit']),
  'OTT':s('tpl_ott','STUTZLE','18',name='Ottawa Senators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[13.6,45.8,19.4,59.3],[100.0,45.6,108.6,59.3]]),
  'PHI':s('tpl_phi','MICHKOV','39',name='Philadelphia Flyers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),nmo=[38.3,28.6,83.1,40.3],nuo=[32.9,45.4,88.1,93.4],np=['#f4f4f4',3.1,27.3,15.1],sleeve_fill='#141414'),
  'PIT':s('tpl_pit','CROSBY','87',name='Pittsburgh Penguins',nmdy=-2,ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),sleeve_fill='#141414'),
