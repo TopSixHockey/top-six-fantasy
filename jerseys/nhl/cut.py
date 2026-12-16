@@ -1,7 +1,7 @@
 import sys, json, os, numpy as np, cv2
 from PIL import Image
 from scipy import ndimage as ndi
-sys.path.insert(0,'.'); from cfg import T
+sys.path.insert(0,'.'); from cfg import T; import fixes
 JH=int(os.environ.get('JH','220'))
 def jmask(p,NT=30,grow=False,nmax=246,smooth=0,peel=0):
     H,W,_=p.shape; img=np.ascontiguousarray(p.astype(np.uint8)[:,:,::-1])
@@ -163,7 +163,7 @@ def run(key):
         sub=bl[Y0:Y1,X0:X1].astype(np.uint8); bodyc=np.median(sub.reshape(-1,3),0)
         mk=(np.sqrt(((sub-bodyc)**2).sum(2))>60).astype(np.uint8); mk=cv2.dilate(mk,np.ones((5,5),np.uint8))
         bl[Y0:Y1,X0:X1]=cv2.inpaint(np.ascontiguousarray(sub[:,:,::-1]),mk,5,cv2.INPAINT_TELEA)[:,:,::-1]
-    me=jmask(ex,c.get('nt',30),c.get('grow'),c.get('nmax',246),c.get('smooth',0),c.get('peel',0)); mb=jmask(bl,c.get('nt',30),c.get('grow'),c.get('nmax',246),c.get('smooth',0),c.get('peel',0)); eb=bbox(me); bb=bbox(mb)
+    me=jmask(ex,c.get('nt',30),c.get('grow'),c.get('nmax',246),c.get('smooth',0),c.get('peel',0)); mb=jmask(bl,c.get('nt',30),c.get('grow'),c.get('nmax',246),c.get('smooth',0),c.get('peel',0)); me=fixes.apply(me,ex,c); mb=fixes.apply(mb,bl,c); eb=bbox(me); bb=bbox(mb)
     E=np.array(Image.fromarray(ex[eb[0]:eb[1],eb[2]:eb[3]].astype('uint8')).resize((bb[3]-bb[2],bb[1]-bb[0]),Image.BILINEAR)).astype(int)
     B=bl[bb[0]:bb[1],bb[2]:bb[3]]; inside=mb[bb[0]:bb[1],bb[2]:bb[3]]
     if c.get('blank')=='example':
