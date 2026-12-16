@@ -19,9 +19,14 @@ for k in (sys.argv[1:] or T):
     can=Image.new('RGBA',(120*K,122*K),(235,235,235,255))
     J=Image.open(f'out/{k}/j.webp').convert('RGBA').resize((round(p['iw']*K),122*K),Image.LANCZOS); can.alpha_composite(J,(round(p['ix']*K),0))
     D=Image.open(f'out/{k}/d.webp').convert('RGBA'); L=Image.open(f'out/{k}/l.webp').convert('RGBA')
+    if p.get('np'):
+        col,pad,top,hh=p['np']; f=p['nm'][2]/44; w=(sum(G['ml'][ch][1] for ch in c['nm'])+p['nm'][4]*(len(c['nm'])-1))*f*p['nm'][3]
+        ImageDraw.Draw(can).rectangle([(p['nm'][0]-w/2-pad)*K,top*K,(p['nm'][0]+w/2+pad)*K,(top+hh)*K],fill=col)
     gl(can,L,G['ml'],44,c['nm'],*p['nm'])
     gl(can,D,G['md'],72,c['num'],*p['nu'])
     sl=p['sl']; ds=c['num']
+    import os
+    if os.path.exists(f'out/{k}/s.webp'): D=Image.open(f'out/{k}/s.webp').convert('RGBA')
     if p.get('sf'):
         gl(can,D,G['md'],72,ds,sl[0],sl[2],sl[3],sl[4],3); gl(can,D,G['md'],72,ds,sl[1],sl[2],sl[3],sl[4],3)
     else:

@@ -25,4 +25,6 @@ T={
  'NYI':s('tpl_nyi','BARZAL','13',name='New York Islanders',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'NYR':s('tpl_nyr','ZIBANEJAD','93',name='New York Rangers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'OTT':s('tpl_ott','STUTZLE','18',name='Ottawa Senators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[13.6,45.8,19.4,59.3],[100.0,45.6,108.6,59.3]]),
+ 'PHI':s('tpl_phi','MICHKOV','39',name='Philadelphia Flyers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),nmo=[38.3,28.6,83.1,40.3],nuo=[32.9,45.4,88.1,93.4],np=['#f4f4f4',3.1,27.3,15.1],sleeve_fill='#141414'),
+ 'PIT':s('tpl_pit','CROSBY','87',name='Pittsburgh Penguins',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),sleeve_fill='#141414'),
 }

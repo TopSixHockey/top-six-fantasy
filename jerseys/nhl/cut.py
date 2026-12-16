@@ -159,6 +159,11 @@ def run(key):
     ds,md=glyphs(im[gy0:gy1,c['dx'][0]:c['dx'][1]],'0123456789',72,c.get('fill'),c.get('cc'))
     ls,ml=glyphs(im[gy0:gy1,c['lx'][0]:c['lx'][1]],'ABCDEFGHIJKLMNOPQRSTUVWXYZ',44,c.get('fill'),c.get('cc'))
     Ix,Iw=ml['I']; ml['-']=[Ix,Iw,15,0.47,0.61]; ml["'"]=[Ix,Iw,6,0.04,0.3]; ml['’']=ml["'"]
+    if c.get('sleeve_fill'):   # sleeve numbers drawn in another colour than the back number
+        A=np.array(ds).astype(int); op=A[:,:,3]>200; fc=np.median(A[op][:,:3],0)
+        near=np.sqrt(((A[:,:,:3]-fc)**2).sum(2))<110; tc=np.array([int(c['sleeve_fill'][i:i+2],16) for i in (1,3,5)])
+        A[near,:3]=tc; Image.fromarray(A.astype('uint8'),'RGBA').save(out+'/s.webp','WEBP',quality=62,method=6)
+    elif os.path.exists(out+'/s.webp'): os.remove(out+'/s.webp')
     ds.save(out+'/d.webp','WEBP',quality=62,method=6); ls.save(out+'/l.webp','WEBP',quality=62,method=6)
     json.dump({'k':k,'ox':int(bb[2]-x0),'oy':int(bb[0]-y0),'ix':round(ix,2),'iw':round(iw,2),'comps':comps,'md':md,'ml':ml,'dW':ds.width,'lW':ls.width},open(out+'/geo.json','w'))
     print(key,'ix',round(ix,2),'iw',round(iw,2),'comps',len(comps),[os.path.getsize(out+'/'+f) for f in ('j.webp','d.webp','l.webp')])

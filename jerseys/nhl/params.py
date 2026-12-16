@@ -30,10 +30,12 @@ for k,c in T.items():
         sub=dm[a:b]; cols=np.where(sub[:,band].any(0))[0]; xi=np.where(band)[0][cols]; return X(xi.min()),X(xi.max()+1)
     nx0,nx1=xr(na,nb_); ux0,ux1=xr(ua,ub_)
     nb=[nx0,Y(na),nx1,Y(nb_)]; ub=[ux0,Y(ua),ux1,Y(ub_)]
+    if c.get('nmo'): nb=c['nmo']   # name box measured by hand (e.g. letters on a nameplate)
+    if c.get('nuo'): ub=c['nuo']
     # sleeves: comps outside the body
     cs=[a for a in G['comps'] if a[4]>150]
     cx=lambda a:(a[0]+a[2])/2; cy=lambda a:(a[1]+a[3])/2; h=lambda a:a[3]-a[1]
-    sl=[a for a in cs if (cx(a)<30 or cx(a)>90) and 15<cy(a)<50 and 8<h(a)<22 and (a[2]-a[0])<22]
+    sl=[a for a in cs if (cx(a)<30 or cx(a)>90) and 15<cy(a)<50 and 8<h(a)<22 and 3<(a[2]-a[0])<22]
     def U(bs): return [min(b[0] for b in bs),min(b[1] for b in bs),max(b[2] for b in bs),max(b[3] for b in bs)]
     if c.get('slo'): L,R=c['slo']   # sleeve number boxes measured by hand [x0,y0,x1,y1] in viewBox units
     else: L=U([a for a in sl if cx(a)<60]); R=U([a for a in sl if cx(a)>60])
@@ -50,5 +52,6 @@ for k,c in T.items():
        'nu':[round((ub[0]+ub[2])/2,2),round(ub[1],2),round(ub[3]-ub[1],2),round(usx,3),gd],
        'sl':[round(cx(L),2),round(cx(R),2),round(st,2),round(sh,2),round(ssx,3)]}
     if c.get('sf'): p['sf']=3
+    if c.get('np'): p['np']=c['np']   # nameplate [colour, side padding, top, height]
     P[k]=p; print(k,p['nm'],p['nu'],p['sl'])
 json.dump(P,open('P.json','w'))
