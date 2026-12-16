@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script>(function(){try{var s=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){s=true;break}}if(s&&localStorage.getItem("tsh_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<script>/* map home: hide the lineup page from the very first paint, so it never flashes before the map appears (the same switch is made again further down the page) */try{var q0=new URLSearchParams(location.search).get("map");if(q0==="1")sessionStorage.removeItem("mapPreview");if(q0==="off")sessionStorage.setItem("mapPreview","0");if(sessionStorage.getItem("mapPreview")!=="0"&&location.pathname==="/"&&!/[?&]team=/.test(location.search)&&!/lineups/.test(location.search)){document.documentElement.classList.add("maphome");var hs0=document.createElement("style");hs0.textContent="html.maphome main,html.maphome #contactUs{display:none!important}";document.head.appendChild(hs0);}}catch(e){}</script>
 <script src="/consent.js"></script>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9cnhN3GPIv2XWzMpDGYtN-AQioD2ihJeWMmy1YJaY_8" />
