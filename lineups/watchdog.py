@@ -349,30 +349,58 @@ def check_bots(now, alerts, state):
 X_ACCOUNT = "TopSixHockey6"
 
 
-def top_posts(day, n=5):
-    """Markdown lines: the n lineup posts with the most views between 6 AM ET on 'day' and 6 AM ET the next day (fewer if fewer were posted).
-    Read from the account's X timeline with the app-only token (X_BEARER_TOKEN). Never raises: a problem is reported in the text."""
-    tok = os.environ.get("X_BEARER_TOKEN", "")
-    if not tok:
-        return ["- Not available: the X_BEARER_TOKEN secret is not set for this workflow."]
-    hdr = {"Authorization": "Bearer " + tok, "User-Agent": "TopSixWatchdog"}
+def _enc(s):
+    return urllib.parse.quote(str(s), safe="~")
 
-    def get(path, params):
-        req = urllib.request.Request("https://api.x.com/2" + path + "?" + urllib.parse.urlencode(params), headers=hdr)
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read())
+
+def _oauth1(method, url, params):
+    """OAuth 1.0a user-context header (the same four X secrets the posting bots use), needed to read a post's private numbers."""
+    import base64, hmac, time, uuid
+    ck, cs, tok, ts = (os.environ.get(k, "") for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET"))
+    p = {"oauth_consumer_key": ck, "oauth_nonce": uuid.uuid4().hex, "oauth_signature_method": "HMAC-SHA1",
+         "oauth_timestamp": str(int(time.time())), "oauth_token": tok, "oauth_version": "1.0"}
+    allp = dict(p)
+    allp.update(params)
+    base = "&".join([method.upper(), _enc(url), _enc("&".join("%s=%s" % (_enc(k), _enc(v)) for k, v in sorted(allp.items())))])
+    p["oauth_signature"] = base64.b64encode(hmac.new(("%s&%s" % (_enc(cs), _enc(ts))).encode(), base.encode(), hashlib.sha1).digest()).decode()
+    return "OAuth " + ", ".join('%s="%s"' % (_enc(k), _enc(v)) for k, v in sorted(p.items()))
+
+
+def _x_get(path, params):
+    url = "https://api.x.com/2" + path
+    q = "&".join("%s=%s" % (_enc(k), _enc(v)) for k, v in params.items())
+    req = urllib.request.Request(url + ("?" + q if q else ""), headers={"Authorization": _oauth1("GET", url, params), "User-Agent": "TopSixWatchdog"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def top_posts(day, n=5):
+    """Markdown lines: the n lineup posts with the most views between 6 AM ET on 'day' and 6 AM ET the next day (fewer if fewer were
+    posted), then the totals (views, likes, reposts, profile visits, detail expands) over all that day's lineup posts.
+    Read from the account's own X timeline. Never raises: a problem is reported in the text."""
+    if not os.environ.get("X_API_KEY") or not os.environ.get("X_ACCESS_TOKEN"):
+        return ["- Not available: the X secrets are not set for this workflow."]
     try:
         start = datetime.datetime.combine(day, datetime.time(6, 0), tzinfo=ET)
         end = start + datetime.timedelta(days=1)
-        uid = get("/users/by/username/" + X_ACCOUNT, {})["data"]["id"]
+        uid = _x_get("/users/me", {})["data"]["id"]
+        private = True
         posts, token = [], None
         for _ in range(3):
-            p = {"max_results": 100, "exclude": "replies,retweets", "tweet.fields": "created_at,public_metrics",
+            p = {"max_results": 100, "exclude": "replies,retweets",
+                 "tweet.fields": "created_at,public_metrics,non_public_metrics,organic_metrics",
                  "start_time": start.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                  "end_time": end.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
             if token:
                 p["pagination_token"] = token
-            j = get("/users/%s/tweets" % uid, p)
+            try:
+                j = _x_get("/users/%s/tweets" % uid, p)
+            except urllib.error.HTTPError:
+                if not private:
+                    raise
+                private = False                      # the private numbers were refused: fall back to the public ones
+                p["tweet.fields"] = "created_at,public_metrics"
+                j = _x_get("/users/%s/tweets" % uid, p)
             posts += j.get("data", [])
             token = (j.get("meta") or {}).get("next_token")
             if not token:
@@ -380,19 +408,39 @@ def top_posts(day, n=5):
         posts = [x for x in posts if "lines" in (x.get("text") or "").split("\n")[0]]   # lineup posts: "<team> lines vs/at <opp>"
         if not posts:
             return ["- No lineup posts were found on X for this day."]
-        posts.sort(key=lambda x: -(x.get("public_metrics") or {}).get("impression_count", 0))
+
+        def num(x, key):
+            pub, npm, org = x.get("public_metrics") or {}, x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}
+            for d in (npm, org, pub):
+                if key in d:
+                    return d[key]
+            return 0
+
+        def views(x):
+            return num(x, "impression_count")
+        posts.sort(key=lambda x: -views(x))
         out = []
         for i, x in enumerate(posts[:n], 1):
-            m = x.get("public_metrics") or {}
             title = (x.get("text") or "").split("\n")[0].replace("\U0001F3D2", "").strip()
             out.append("%d. **%s** - %s views, %s likes, %s reposts ([post](https://x.com/%s/status/%s))"
-                       % (i, title, format(m.get("impression_count", 0), ","), m.get("like_count", 0), m.get("retweet_count", 0), X_ACCOUNT, x["id"]))
+                       % (i, title, format(views(x), ","), num(x, "like_count"), num(x, "retweet_count"), X_ACCOUNT, x["id"]))
         out.append("")
-        out.append("(%d lineup posts that day; views as counted by X at the time of this summary.)" % len(posts))
+        out.append("### Totals across all %d lineup posts" % len(posts))
+        out.append("- **Views:** %s" % format(sum(views(x) for x in posts), ","))
+        out.append("- **Likes:** %s" % format(sum(num(x, "like_count") for x in posts), ","))
+        out.append("- **Reposts:** %s" % format(sum(num(x, "retweet_count") for x in posts), ","))
+        if private:
+            out.append("- **Profile visits:** %s" % format(sum(num(x, "user_profile_clicks") for x in posts), ","))
+            ex = [k for x in posts for d in (x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}) for k in d if "expand" in k]
+            if ex:
+                out.append("- **Detail expands:** %s" % format(sum(num(x, k) for x in posts for k in set(ex)), ","))
+            else:
+                out.append("- **Detail expands:** not available (the X API does not report this number; it is only in the X app's analytics)")
+        else:
+            out.append("- **Profile visits / detail expands:** not available (X refused the private numbers for this account)")
         return out
     except Exception as e:
-        return ["- Could not read the posts' views from X: %s" % str(e)[:200]]
-
+        return ["- Could not read the posts' numbers from X: %s" % str(e)[:200]]
 
 
 def write_issue(title, body):
