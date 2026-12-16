@@ -213,6 +213,8 @@ def check_ncaa(now, alerts, report, state, mute):
             continue
         if key in IND_KEYS:
             continue
+        if key.startswith("ushl_") and key not in ("ushl_usntdp17", "ushl_usntdp18"):   # USHL: X posts only for the U17/U18 US NTDP teams (owner decision, Dec 16, 2026)
+            continue
         if key.startswith("pwhl_") and g[2].isoformat() < PWHL_X_START:   # no PWHL X posts before this day (owner decision)
             continue
         gid = game_id(key, g[0], g[1], g[2].isoformat())
