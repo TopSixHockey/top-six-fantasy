@@ -32,6 +32,17 @@ def jmask(p,NT=30,grow=False):
     dist=ndi.distance_transform_edt(j)
     j&=~((yy>yb)&(dist<18)&(sat<22)&(lum<rbl-3)&(dd<80))
     j=ndi.binary_opening(j,iterations=2); lab,n=ndi.label(j); s=ndi.sum(j,lab,range(1,n+1)); j=lab==(np.argmax(s)+1)
+    # neck opening: background seen through the collar (light grey, touching the top edge in the middle)
+    rows=np.where(j.any(1))[0]; cols=np.where(j.any(0))[0]; t0=rows.min(); hh=rows.max()-t0; c0,c1=cols.min(),cols.max(); ww=c1-c0
+    zone=np.zeros_like(j); zone[t0:t0+int(hh*.2),c0+int(ww*.25):c0+int(ww*.75)]=True
+    if bl<240:   # not on a white-background sheet
+        for x in range(c0+int(ww*.22),c0+int(ww*.78)):
+            ys=np.where(j[t0:t0+int(hh*.22),x])[0]
+            if not len(ys): continue
+            y=t0+ys.min()
+            while y<t0+int(hh*.22) and j[y,x] and sat[y,x]<30 and lum[y,x]>rbl[y,0]-45 and lum[y,x]<246:
+                j[y,x]=False; y+=1
+        j=ndi.binary_opening(j,iterations=1); lab,n=ndi.label(j); s_=ndi.sum(j,lab,range(1,n+1)); j=lab==(np.argmax(s_)+1)
     rows=np.where(j.any(1))[0]; wd=j.sum(1); bot=rows.max(); base=np.median(wd[bot-int(0.06*(bot-rows.min())):bot-3])
     yc=bot
     while yc>rows.min() and wd[yc]<base*1.25: yc-=1
