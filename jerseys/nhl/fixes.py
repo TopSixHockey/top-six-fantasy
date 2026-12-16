@@ -104,4 +104,32 @@ def apply(j,p,c):
         elif f=='hem': j=hemfix(j,p)
         elif f=='hemtrim': j=hemfix(j,p,fill=False)
         elif f=='neck': j=neckfix(j,p)
+        elif f=='neckclean': j=neckclean(j,p)
     return tidy(j,2) if c.get('fix') else j
+
+def neckclean(j,p,pad=27,tipband=10):
+    """Collar on a light sheet (grey/white collar): keep the collar under its coloured piping, drop the backdrop
+    inside the piping's U and beside the collar."""
+    H,W=j.shape; sat=p.max(2)-p.min(2)
+    rows=np.where(j.any(1))[0]; t0,b0=rows.min(),rows.max(); zt=t0+int(0.14*(b0-t0))
+    col=(sat>60)&j
+    tb=np.full(W,10**6)
+    for x in range(W):
+        ys=np.where(col[t0:zt,x])[0]
+        if len(ys): tb[x]=t0+ys[0]
+    ytop=tb.min(); pc=np.where(tb<=ytop+tipband)[0]
+    if not len(pc): return j
+    xa,xb=pc.min(),pc.max()
+    for x in range(xa,xb+1):   # inside the U: nothing above the piping
+        if tb[x]<10**6: j[:tb[x],x]=False
+    for side in (0,1):
+        xt=xa if side==0 else xb; xs=xt-pad if side==0 else xt+pad
+        if xs<0 or xs>=W or tb[xs]==10**6: continue
+        yt=tb[xt]; ys=tb[xs]
+        for x in (range(xs,xt) if side==0 else range(xt+1,xs+1)):
+            yl=int(round(yt+(ys-yt)*(x-xt)/(xs-xt))); j[:max(yl,0),x]=False
+            if tb[x]<10**6 and tb[x]>yl: j[yl:tb[x],x]=True   # the collar runs straight from the tip to the shoulder
+        rng=range(0,xs) if side==0 else range(xs+1,W)
+        for x in rng:   # past the shoulder point: nothing grey above the coloured shoulder
+            if tb[x]<10**6: j[:tb[x],x]&=~(sat[:tb[x],x]<40)
+    return j

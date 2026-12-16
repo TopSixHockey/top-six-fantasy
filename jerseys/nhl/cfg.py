@@ -10,7 +10,7 @@ T={
  'CHI':s('tpl_chi','FRONDELL','16',name='Chicago Blackhawks',nmdy=-2,nudy=-1.5),
  'BUF':s('tpl_buf','THOMPSON','72',name='Buffalo Sabres',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'CBJ':s('tpl_cbj','FANTILLI','19',name='Columbus Blue Jackets',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
- 'COL':s('tpl_col','LANDESKOG','92',name='Colorado Avalanche',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[13.8,29.3,22.4,45.1],[97.8,29.3,106.4,45.1]]),
+ 'COL':s('tpl_col','LANDESKOG','92',name='Colorado Avalanche',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[13.8,29.3,22.4,45.1],[97.8,29.3,106.4,45.1]],nmax=160,fix=['neckclean']),
  'DAL':s('tpl_dal','RANTANEN','96',name='Dallas Stars',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'DET':s('tpl_det','RAYMOND','23',name='Detroit Red Wings'),
  'CGY':s('tpl_cgy','FARABEE','86',name='Calgary Flames',nmdy=-2,nudy=-1.5,ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
