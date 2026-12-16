@@ -15,7 +15,7 @@ T={
  'DET':s('tpl_det','RAYMOND','23',name='Detroit Red Wings'),
  'CGY':s('tpl_cgy','FARABEE','86',name='Calgary Flames',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'EDM':s('tpl_edm','MCDAVID','97',name='Edmonton Oilers'),
- 'CAR':s('tpl_car','AHO','20',name='Carolina Hurricanes',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
+ 'CAR':s('tpl_car','AHO','20',name='Carolina Hurricanes',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),nmax=256),
  'MIN':s('tpl_min','BOLDY','12',name='Minnesota Wild',blank='example'),
  'LAK':s('tpl_lak','KEMPE','9',name='Los Angeles Kings'),
  'FLA':s('tpl_fla','BARKOV','16',name='Florida Panthers',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[30.9,2.55,37.0,15.55],[83.3,2.4,89.4,15.4]],sk=['r70','r-70'],ssx=1.0),

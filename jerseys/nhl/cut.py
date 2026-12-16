@@ -3,7 +3,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 sys.path.insert(0,'.'); from cfg import T
 JH=int(os.environ.get('JH','220'))
-def jmask(p,NT=30,grow=False):
+def jmask(p,NT=30,grow=False,nmax=246):
     H,W,_=p.shape; img=np.ascontiguousarray(p.astype(np.uint8)[:,:,::-1])
     m=np.zeros((H,W),np.uint8); bgd=np.zeros((1,65),np.float64); fgd=np.zeros((1,65),np.float64)
     cv2.grabCut(img,m,(4,4,W-8,H-8),bgd,fgd,6,cv2.GC_INIT_WITH_RECT)
@@ -40,7 +40,7 @@ def jmask(p,NT=30,grow=False):
             ys=np.where(j[t0:t0+int(hh*.22),x])[0]
             if not len(ys): continue
             y=t0+ys.min()
-            while y<t0+int(hh*.22) and j[y,x] and sat[y,x]<30 and lum[y,x]>rbl[y,0]-45 and lum[y,x]<246:
+            while y<t0+int(hh*.22) and j[y,x] and sat[y,x]<30 and lum[y,x]>rbl[y,0]-45 and lum[y,x]<nmax:
                 j[y,x]=False; y+=1
         j=ndi.binary_opening(j,iterations=1); lab,n=ndi.label(j); s_=ndi.sum(j,lab,range(1,n+1)); j=lab==(np.argmax(s_)+1)
     rows=np.where(j.any(1))[0]; wd=j.sum(1); bot=rows.max(); base=np.median(wd[bot-int(0.06*(bot-rows.min())):bot-3])
@@ -132,7 +132,7 @@ def run(key):
         sub=bl[Y0:Y1,X0:X1].astype(np.uint8); bodyc=np.median(sub.reshape(-1,3),0)
         mk=(np.sqrt(((sub-bodyc)**2).sum(2))>60).astype(np.uint8); mk=cv2.dilate(mk,np.ones((5,5),np.uint8))
         bl[Y0:Y1,X0:X1]=cv2.inpaint(np.ascontiguousarray(sub[:,:,::-1]),mk,5,cv2.INPAINT_TELEA)[:,:,::-1]
-    me=jmask(ex,c.get('nt',30),c.get('grow')); mb=jmask(bl,c.get('nt',30),c.get('grow')); eb=bbox(me); bb=bbox(mb)
+    me=jmask(ex,c.get('nt',30),c.get('grow'),c.get('nmax',246)); mb=jmask(bl,c.get('nt',30),c.get('grow'),c.get('nmax',246)); eb=bbox(me); bb=bbox(mb)
     E=np.array(Image.fromarray(ex[eb[0]:eb[1],eb[2]:eb[3]].astype('uint8')).resize((bb[3]-bb[2],bb[1]-bb[0]),Image.BILINEAR)).astype(int)
     B=bl[bb[0]:bb[1],bb[2]:bb[3]]; inside=mb[bb[0]:bb[1],bb[2]:bb[3]]
     if c.get('blank')=='example':
