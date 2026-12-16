@@ -345,6 +345,56 @@ def check_bots(now, alerts, state):
 
 
 # ---------------------------------------------------------------- output
+
+X_ACCOUNT = "TopSixHockey6"
+
+
+def top_posts(day, n=5):
+    """Markdown lines: the n lineup posts with the most views between 6 AM ET on 'day' and 6 AM ET the next day (fewer if fewer were posted).
+    Read from the account's X timeline with the app-only token (X_BEARER_TOKEN). Never raises: a problem is reported in the text."""
+    tok = os.environ.get("X_BEARER_TOKEN", "")
+    if not tok:
+        return ["- Not available: the X_BEARER_TOKEN secret is not set for this workflow."]
+    hdr = {"Authorization": "Bearer " + tok, "User-Agent": "TopSixWatchdog"}
+
+    def get(path, params):
+        req = urllib.request.Request("https://api.x.com/2" + path + "?" + urllib.parse.urlencode(params), headers=hdr)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    try:
+        start = datetime.datetime.combine(day, datetime.time(6, 0), tzinfo=ET)
+        end = start + datetime.timedelta(days=1)
+        uid = get("/users/by/username/" + X_ACCOUNT, {})["data"]["id"]
+        posts, token = [], None
+        for _ in range(3):
+            p = {"max_results": 100, "exclude": "replies,retweets", "tweet.fields": "created_at,public_metrics",
+                 "start_time": start.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "end_time": end.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            if token:
+                p["pagination_token"] = token
+            j = get("/users/%s/tweets" % uid, p)
+            posts += j.get("data", [])
+            token = (j.get("meta") or {}).get("next_token")
+            if not token:
+                break
+        posts = [x for x in posts if "lines" in (x.get("text") or "").split("\n")[0]]   # lineup posts: "<team> lines vs/at <opp>"
+        if not posts:
+            return ["- No lineup posts were found on X for this day."]
+        posts.sort(key=lambda x: -(x.get("public_metrics") or {}).get("impression_count", 0))
+        out = []
+        for i, x in enumerate(posts[:n], 1):
+            m = x.get("public_metrics") or {}
+            title = (x.get("text") or "").split("\n")[0].replace("\U0001F3D2", "").strip()
+            out.append("%d. **%s** - %s views, %s likes, %s reposts ([post](https://x.com/%s/status/%s))"
+                       % (i, title, format(m.get("impression_count", 0), ","), m.get("like_count", 0), m.get("retweet_count", 0), X_ACCOUNT, x["id"]))
+        out.append("")
+        out.append("(%d lineup posts that day; views as counted by X at the time of this summary.)" % len(posts))
+        return out
+    except Exception as e:
+        return ["- Could not read the posts' views from X: %s" % str(e)[:200]]
+
+
+
 def write_issue(title, body):
     with open(os.path.join(OUT, "watchdog_title.txt"), "w", encoding="utf-8") as f:
         f.write(title)
@@ -376,6 +426,7 @@ def main(argv):
                 lines.append("")
         else:
             lines += ["No games were recorded for this day.", ""]
+        lines += ["### Top 5 most-viewed lineup posts on X"] + top_posts(day) + [""]
         c = state.get("cost", {}).get(str(day), {})
         xr, xp, xu = c.get("x_reads", 0) * X_READ, c.get("x_posts", 0) * X_POST, c.get("x_replies", 0) * X_POST_URL
         ci, co = c.get("tok_in", 0) / 1e6 * CLAUDE_IN, c.get("tok_out", 0) / 1e6 * CLAUDE_OUT
