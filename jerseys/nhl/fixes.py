@@ -242,8 +242,8 @@ def shadow(j,p,maxrun=45):
         while y>=ytop:
             if col[y]:
                 yb=y; y2=y
-                while y2>=ytop and col[y2] and sat[y2,x]<15 and 20<lum[y2,x]<205 and yb-y2<maxrun: y2-=1
-                if y2<yb and col[y2] and (sat[y2,x]>20 or lum[y2,x]>180 or lum[y2,x]<=20): j[y2+1:yb+1,x]=False
+                while y2>=ytop and col[y2] and sat[y2,x]<25 and 20<lum[y2,x]<225 and yb-y2<maxrun: y2-=1
+                if y2<yb and col[y2] and (sat[y2,x]>=25 or lum[y2,x]>=225 or lum[y2,x]<=20): j[y2+1:yb+1,x]=False
                 y=y2
                 while y>=ytop and col[y]: y-=1
             y-=1
