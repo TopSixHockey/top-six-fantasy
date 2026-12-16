@@ -29,6 +29,10 @@ for k in (sys.argv[1:] or T):
     if os.path.exists(f'out/{k}/s.webp'): D=Image.open(f'out/{k}/s.webp').convert('RGBA')
     if p.get('sf'):
         gl(can,D,G['md'],72,ds,sl[0],sl[2],sl[3],sl[4],3); gl(can,D,G['md'],72,ds,sl[1],sl[2],sl[3],sl[4],3)
+    elif p.get('sk') and str(p['sk'][0]).startswith('r'):
+        for ch,cxs,ang in ((ds[0],sl[0],p['sk'][0]),(ds[-1],sl[1],p['sk'][1])):
+            lay=Image.new('RGBA',can.size,(0,0,0,0)); gl(lay,D,G['md'],72,ch,cxs,sl[2],sl[3],sl[4],0)
+            lay=lay.rotate(-float(ang[1:]),center=(cxs*K,(sl[2]+sl[3]/2)*K),resample=Image.BICUBIC); can.alpha_composite(lay)
     else:
         gl(can,D,G['md'],72,ds[0],sl[0],sl[2],sl[3],sl[4],0); gl(can,D,G['md'],72,ds[-1],sl[1],sl[2],sl[3],sl[4],0)
     im=Image.open(c['img']).convert('RGB'); ex=im.crop((c['ex'][0],c['ey'][0],c['ex'][1],c['ey'][1])).resize((120*K,round(120*K*(c['ey'][1]-c['ey'][0])/(c['ex'][1]-c['ex'][0]))))

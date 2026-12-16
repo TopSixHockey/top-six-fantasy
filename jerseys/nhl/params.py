@@ -47,11 +47,13 @@ for k,c in T.items():
     sh=((L[3]-L[1])+(R[3]-R[1]))/2; st=(L[1]+R[1])/2; fs=sh/72
     ssx=(L[2]-L[0])/(((nuw+3*(len(c['num'])-1)) if c.get('sf') else md[c['num'][0]][1])*fs)
     if c.get('slo'): ssx=(R[2]-R[0])/(md[c['num'][-1]][1]*fs)
+    if c.get('ssx'): ssx=c['ssx']
     p={'d':'nhl'+k.lower()+'d','l':'nhl'+k.lower()+'l','ix':G['ix'],'iw':G['iw'],
        'nm':[round((nb[0]+nb[2])/2,2),round(nb[1],2),round(nb[3]-nb[1],2),round(nsx,3),gl,70],
        'nu':[round((ub[0]+ub[2])/2,2),round(ub[1],2),round(ub[3]-ub[1],2),round(usx,3),gd],
        'sl':[round(cx(L),2),round(cx(R),2),round(st,2),round(sh,2),round(ssx,3)]}
     if c.get('sf'): p['sf']=3
-    if c.get('np'): p['np']=c['np']   # nameplate [colour, side padding, top, height]
+    if c.get('np'): p['np']=c['np']
+    if c.get('sk'): p['sk']=c['sk']   # sleeve numbers: skew in degrees, or 'r<deg>' to rotate (e.g. shoulder numbers)   # nameplate [colour, side padding, top, height]
     P[k]=p; print(k,p['nm'],p['nu'],p['sl'])
 json.dump(P,open('P.json','w'))
