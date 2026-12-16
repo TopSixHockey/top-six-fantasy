@@ -41,6 +41,7 @@ jobs:
       - name: Check lineups and bots
         env:
           GH_TOKEN: ${{ github.token }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           SUMMARY: ${{ github.event.schedule == '41 6 * * *' || github.event.inputs.summary == 'true' }}
         run: |
           if [ "$SUMMARY" = "true" ]; then python lineups/watchdog.py --summary; else python lineups/watchdog.py; fi
