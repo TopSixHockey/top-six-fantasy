@@ -103,7 +103,7 @@ def segs(v,thr=0):
         if x>thr and st is None: st=i
         if x<=thr and st is not None: r.append([st,i]); st=None
     return r
-def glyphs(panel,chars,Ht,fill,cc=False):
+def glyphs(panel,chars,Ht,fill,cc=False,degrey=False):
     bgc=np.median(np.concatenate([panel[:,:6].reshape(-1,3),panel[:,-6:].reshape(-1,3),panel[-6:].reshape(-1,3)]),0); d=np.sqrt(((panel-bgc)**2).sum(2)); g=d>45
     g=ndi.binary_opening(g,iterations=1)
     lab,n=ndi.label(g); sz=ndi.sum(g,lab,range(1,n+1)); keep=[]
@@ -145,7 +145,12 @@ def glyphs(panel,chars,Ht,fill,cc=False):
                 oi=int(np.argmax([f_.sum() for f_ in fills])); A=fills[oi].copy()
                 for i,f_ in enumerate(fills):
                     if i!=oi and (f_&A).sum()>0.9*f_.sum(): A&=~(f_&~(ol==i+1))   # counters inside inner rings
+                if degrey: A&=~((d[t:b,l:r]<28)&~o)   # leave out backdrop showing through counters
                 a=np.maximum(a,ndi.gaussian_filter(A.astype(float),0.6))
+        if degrey:   # grey backdrop and soft cast shadow around the glyph: not part of the lettering
+            lm=rgb.mean(2); st=rgb.max(2)-rgb.min(2)
+            gry=(st<25)&(lm>70)&(lm<222); gry=ndi.binary_opening(gry,iterations=1)|((st<25)&(lm>70)&(lm<200))
+            a=a*~gry
         arr=np.dstack([rgb,np.clip(a,0,1)*255]).astype('uint8'); arr[arr[:,:,3]<4]=0
         gi=Image.fromarray(arr,'RGBA'); w=max(1,round(gi.width*Ht/gi.height)); gi=gi.resize((w,Ht),Image.LANCZOS)
         pieces.append((x,gi)); m[ch]=[x,w]; x+=w+2
@@ -204,8 +209,8 @@ def run(key):
         comps.append([ax,ay,bx_,by,int(cnt)])
     Image.fromarray((dm*255).astype('uint8')).save(out+'/diff.png')
     gy0,gy1=c['gy']
-    ds,md=glyphs(im[gy0:gy1,c['dx'][0]:c['dx'][1]],'0123456789',72,c.get('fill'),c.get('cc'))
-    ls,ml=glyphs(im[gy0:gy1,c['lx'][0]:c['lx'][1]],'ABCDEFGHIJKLMNOPQRSTUVWXYZ',44,c.get('fill'),c.get('cc'))
+    ds,md=glyphs(im[gy0:gy1,c['dx'][0]:c['dx'][1]],'0123456789',72,c.get('fill'),c.get('cc'),c.get('degrey'))
+    ls,ml=glyphs(im[gy0:gy1,c['lx'][0]:c['lx'][1]],'ABCDEFGHIJKLMNOPQRSTUVWXYZ',44,c.get('fill'),c.get('cc'),c.get('degrey'))
     Ix,Iw=ml['I']; ml['-']=[Ix,Iw,15,0.47,0.61]; ml["'"]=[Ix,Iw,6,0.04,0.3]; ml['’']=ml["'"]
     if c.get('sleeve_fill'):   # sleeve numbers drawn in another colour than the back number
         A=np.array(ds).astype(int); op=A[:,:,3]>200; fc=np.median(A[op][:,:3],0)

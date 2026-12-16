@@ -5,7 +5,7 @@ S=dict(ey=(60,732),ex=(4,622),bx=(632,1250),gy=(800,1250),dx=(4,622),lx=(632,125
 def s(img,nm,num,**k):
     d=dict(S); d.update(img=U+img+'.png',nm=nm,num=num); d.update(k); return d
 T={
- 'ANA':s('tpl_ana','CARLSSON','91',name='Anaheim Ducks',fill=1),
+ 'ANA':s('tpl_ana','CARLSSON','91',name='Anaheim Ducks',fill=1,degrey=1),
  'BOS':s('tpl_bos','HAGENS','44',name='Boston Bruins',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),grow=1,smooth=41,peel=8),
  'CHI':s('tpl_chi','FRONDELL','16',name='Chicago Blackhawks',nmdy=-2,nudy=-1.5),
  'BUF':s('tpl_buf','THOMPSON','72',name='Buffalo Sabres',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
