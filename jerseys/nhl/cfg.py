@@ -1,0 +1,23 @@
+# NHL jersey templates: one entry per team (template file, example name/number, crop boxes)
+import os
+U=os.path.dirname(os.path.abspath(__file__))+'/'
+S=dict(ey=(60,732),ex=(4,622),bx=(632,1250),gy=(800,1250),dx=(4,622),lx=(632,1250))
+def s(img,nm,num,**k):
+    d=dict(S); d.update(img=U+img+'.png',nm=nm,num=num); d.update(k); return d
+T={
+ 'ANA':s('tpl_ana','CARLSSON','91',name='Anaheim Ducks',fill=1),
+ 'BOS':s('tpl_bos','HAGENS','44',name='Boston Bruins'),
+ 'CHI':s('tpl_chi','FRONDELL','16',name='Chicago Blackhawks'),
+ 'BUF':s('tpl_buf','THOMPSON','72',name='Buffalo Sabres'),
+ 'CBJ':s('tpl_cbj_col','KNIES','89',name='Columbus Blue Jackets',ey=(40,443),gy=(498,614),bx=(632,1250)),
+ 'COL':s('tpl_cbj_col','LANDESKOG','92',name='Colorado Avalanche',ey=(666,1073),gy=(1124,1244)),
+ 'DAL':s('tpl_dal','RANTANEN','96',name='Dallas Stars'),
+ 'DET':s('tpl_det','RAYMOND','23',name='Detroit Red Wings'),
+ 'CGY':s('tpl_cgy','FROST','16',name='Calgary Flames'),
+ 'EDM':s('tpl_edm','MCDAVID','97',name='Edmonton Oilers'),
+ 'CAR':s('tpl_car','AHO','20',name='Carolina Hurricanes'),
+ 'MIN':s('tpl_min','BOLDY','12',name='Minnesota Wild',blank='example'),
+ 'LAK':s('tpl_lak','KEMPE','9',name='Los Angeles Kings'),
+ 'FLA':s('tpl_fla','BARKOV','16',name='Florida Panthers',ey=(15,700),ex=(10,682),bx=(692,1368),gy=(815,1015),dx=(20,680),lx=(715,1365),fill=1,sf=1,nt=7,erase_blank=[(755,190,840,280),(1210,190,1300,280)]),
+ 'MTL':s('tpl_mtl','SUZUKI','14',name='Montréal Canadiens',ey=(15,725),ex=(10,682),bx=(692,1368),gy=(800,1030),dx=(20,680),lx=(715,1365),fill=1,nt=3),
+}
