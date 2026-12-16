@@ -107,6 +107,8 @@ def apply(j,p,c):
         elif f=='neckclean': j=neckclean(j,p)
         elif f=='necksmooth': j=necksmooth(j,p)
         elif f=='hemext': j=hemext(j,p)
+        elif f=='edgefit': j=edgefit(j,p)
+        elif f=='hemfit': j=hemfit(j,p)
     return tidy(j,2) if c.get('fix') else j
 
 def neckclean(j,p,pad=27,tipband=10):
@@ -163,4 +165,69 @@ def hemext(j,p,maxrows=90,dark=150):
     st=ndi.median_filter(np.array(st),31,mode='nearest')
     for x,y in zip(xs,st):
         if y<min(H,yb+maxrows): j[yb:y,x]=True
+    return j
+
+def edgefit(j,p,fitrows=80):
+    """Light (white) lower sleeves on a light sheet: draw the outer sleeve edge as a straight line carried on
+    from the coloured part of the sleeve above, down to the cuff."""
+    H,W=j.shape; sat=p.max(2)-p.min(2)
+    rows=np.where(j.any(1))[0]; t0,b0=rows.min(),rows.max(); hh=b0-t0
+    for side in (0,1):
+        ys=[];E=[];rel=[]
+        for y in range(t0+int(0.3*hh),b0+1):
+            xs=np.where(j[y])[0]
+            if not len(xs): continue
+            e=xs[0] if side==0 else xs[-1]; xi=min(max(e+(4 if side==0 else -4),0),W-1)
+            ys.append(y); E.append(e); rel.append(sat[y,xi]>40)
+        ys=np.array(ys); E=np.array(E,float); rel=np.array(rel)
+        if rel.sum()<20: continue
+        last=np.where(rel)[0][-1]
+        idx=np.where(rel[:last+1])[0][-fitrows:]
+        a,b=np.polyfit(ys[idx],E[idx],1)
+        # the sleeve's lowest row: where the outer run ends (the cuff)
+        lum=p.mean(2); found=[]
+        for i in range(last+1,len(ys)):   # the white sleeve's own edge: walk out from inside while the cloth stays bright
+            y=ys[i]; e0=int(round(a*y+b))
+            if abs(e0-E[i])>25: break   # past the cuff: the outline jumps to the hem
+            x=e0+(15 if side==0 else -15); st=-1 if side==0 else 1
+            while 0<x<W-1 and lum[y,x+st]>228: x+=st
+            found.append((i,x))
+        if found:   # straight taper from the last coloured row to where the white cloth ends at the cuff
+            ex=np.array([f[1] for f in found],float); n=len(ex); eb=np.median(ex[int(n*0.6):int(n*0.9)+1])
+            yb_=ys[found[int(n*0.75)][0]]; y0_=ys[last]; e0_=E[last]
+            found=[(i,int(round(e0_+(eb-e0_)*(ys[i]-y0_)/max(yb_-y0_,1)))) for i,_ in found]
+        for i,e in found:
+            y=ys[i]
+            if side==0: j[y,:e]=False; j[y,e:int(E[i])]=True
+            else: j[y,e+1:]=False; j[y,int(E[i])+1:e+1]=True
+        for i in range(0,last):   # light stripes in between: straight across
+            if not rel[i]:
+                k=i
+                while k<last and not rel[k]: k+=1
+                if i>0:
+                    for q in range(i,k):
+                        e=int(round(E[i-1]+(E[k]-E[i-1])*(q-i+1)/(k-i+1))); y=ys[q]
+                        if side==0: j[y,:e]=False; j[y,e:int(E[q])]=True
+                        else: j[y,e+1:]=False; j[y,int(E[q])+1:e+1]=True
+    return j
+
+def hemfit(j,p,corner=10):
+    """White hem: straight sides, carried down from the coloured stripes just above it."""
+    H,W=j.shape; sat=p.max(2)-p.min(2); cx=W//2
+    rows=np.where(j[:,cx])[0]; t0,b0=rows.min(),rows.max()
+    def run(y):
+        r=j[y]; l=cx; rr=cx
+        if not r[cx]: return None
+        while l>0 and r[l-1]: l-=1
+        while rr<W-1 and r[rr+1]: rr+=1
+        return l,rr
+    hr=[(y,run(y)) for y in range(t0+int(0.7*(b0-t0)),b0+1)]
+    hr=[(y,r) for y,r in hr if r and r[0]>0.1*W]
+    if not hr: return j
+    col=[(y,r) for y,r in hr if sat[y,r[0]+4]>40 and sat[y,r[1]-4]>40]
+    if len(col)<5: return j
+    hL=int(np.median([r[0] for y,r in col])); hR=int(np.median([r[1] for y,r in col]))
+    for y,r in hr:
+        if y>b0-corner or (sat[y,r[0]+4]>40 and sat[y,r[1]-4]>40): continue
+        j[y,r[0]:hL]=False; j[y,hR+1:r[1]+1]=False; j[y,hL:hR+1]=True
     return j
