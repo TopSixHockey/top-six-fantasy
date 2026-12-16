@@ -3255,8 +3255,6 @@ var NCAA_HIST = {};
     });
   });
 })();
-/* final score of each NCAA team's last game: [team goals, opponent goals, optional "OT"/"SO"] */
-L.ncaa_michiganstate.score = [1, 5]; L.ncaa_michigan.score = [4, 5, "OT"]; L.ncaa_wisconsin.score = [2, 5]; L.ncaa_notredame.score = [7, 5]; L.ncaa_ohiostate.score = [4, 1]; L.ncaa_minnesota.score = [5, 1];
 /* Penn State lineup (source: Penn State Men’s Hockey lineup sheet on X for the Nov 21 game; stats, birth dates, draft info and past seasons from Elite Prospects) */
 (function () {
   var K = "ncaa_pennstate";
@@ -3276,7 +3274,6 @@ L.ncaa_michiganstate.score = [1, 5]; L.ncaa_michigan.score = [4, 5, "OT"]; L.nca
   L[K].score = [4, 0];
   CAP[K] = { "19": "C", "29": "C" };
 })();
-L.ncaa_pennstate.score = [4, 0];
 /* Minnesota lineup (source: Minnesota Men’s Hockey “Projected Lines” post on X for the Nov 14 game vs Alaska Anchorage; jersey numbers, class and hometowns from gophersports.com roster; stats, birth dates, draft info and past seasons from Elite Prospects) */
 (function () {
   var K = "ncaa_minnesota";
@@ -3289,6 +3286,8 @@ L.ncaa_pennstate.score = [4, 0];
   L[K].score = [5, 1];
   CAP[K] = { "74": "C", "4": "A", "18": "A" };
 })();
+/* final score of each NCAA team's last game: [team goals, opponent goals, optional "OT"/"SO"] */
+L.ncaa_michiganstate.score = [1, 5]; L.ncaa_michigan.score = [4, 5, "OT"]; L.ncaa_wisconsin.score = [2, 5]; L.ncaa_notredame.score = [7, 5]; L.ncaa_ohiostate.score = [4, 1]; L.ncaa_minnesota.score = [5, 1]; L.ncaa_pennstate.score = [4, 0];
 /* NHL Draft eligibility (source: Elite Prospects draft center 2027/2028/2029 lists; refreshed weekly) */
 [["ncaa_michigan", "8", "Top Prospect · Eligible for the 2027 NHL Draft"], ["ncaa_notredame", "34", "Top Prospect · Eligible for the 2027 NHL Draft"]].forEach(function (c) { if (PL[c[0]] && PL[c[0]][c[1]] && !PL[c[0]][c[1]].nhl) PL[c[0]][c[1]].nhl = c[2]; });
 /* NCAA commitments missing from CHL player pop-ups */
