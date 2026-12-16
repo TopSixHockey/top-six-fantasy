@@ -6,7 +6,7 @@ def s(img,nm,num,**k):
     d=dict(S); d.update(img=U+img+'.png',nm=nm,num=num); d.update(k); return d
 T={
  'ANA':s('tpl_ana','CARLSSON','91',name='Anaheim Ducks',fill=1),
- 'BOS':s('tpl_bos','HAGENS','44',name='Boston Bruins',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),grow=1),
+ 'BOS':s('tpl_bos','HAGENS','44',name='Boston Bruins',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),grow=1,smooth=41,peel=8),
  'CHI':s('tpl_chi','FRONDELL','16',name='Chicago Blackhawks',nmdy=-2,nudy=-1.5),
  'BUF':s('tpl_buf','THOMPSON','72',name='Buffalo Sabres',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
  'CBJ':s('tpl_cbj','FANTILLI','19',name='Columbus Blue Jackets',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),
@@ -17,9 +17,9 @@ T={
  'EDM':s('tpl_edm','MCDAVID','97',name='Edmonton Oilers'),
  'CAR':s('tpl_car','AHO','20',name='Carolina Hurricanes',nmdy=-2,ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),nmax=256),
  'MIN':s('tpl_min','BOLDY','12',name='Minnesota Wild',blank='example',nudy=3),
- 'LAK':s('tpl_lak','KEMPE','9',name='Los Angeles Kings'),
+ 'LAK':s('tpl_lak','KEMPE','9',name='Los Angeles Kings',smooth=201),
  'FLA':s('tpl_fla','BARKOV','16',name='Florida Panthers',nus=1.1,nudy=2,ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),slo=[[30.9,2.55,37.0,15.55],[83.3,2.4,89.4,15.4]],sk=['r70','r-70'],ssx=1.0),
- 'MTL':s('tpl_mtl','SUZUKI','14',name='Montréal Canadiens',ey=(15,725),ex=(10,682),bx=(692,1368),gy=(800,1030),dx=(20,680),lx=(715,1365),fill=1,nt=3,nudy=-2),
+ 'MTL':s('tpl_mtl','SUZUKI','14',name='Montréal Canadiens',ey=(15,725),ex=(10,682),bx=(692,1368),gy=(800,1030),dx=(20,680),lx=(715,1365),fill=1,nt=3,nudy=-2,smooth=41),
  'NSH':s('tpl_nsh','STAMKOS','91',name='Nashville Predators',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622),cc=1,gl=-8,gd=-12,nk=16,nmdx=1.5),
  'NJD':s('tpl_njd','HUGHES','86',name='New Jersey Devils',ey=(64,705),gy=(775,1248),dx=(632,1250),lx=(4,622)),
  'NYI':s('tpl_nyi','BARZAL','13',name='New York Islanders',ey=(66,705),gy=(785,1248),dx=(632,1250),lx=(4,622)),

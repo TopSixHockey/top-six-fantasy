@@ -3,7 +3,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 sys.path.insert(0,'.'); from cfg import T
 JH=int(os.environ.get('JH','220'))
-def jmask(p,NT=30,grow=False,nmax=246):
+def jmask(p,NT=30,grow=False,nmax=246,smooth=0,peel=0):
     H,W,_=p.shape; img=np.ascontiguousarray(p.astype(np.uint8)[:,:,::-1])
     m=np.zeros((H,W),np.uint8); bgd=np.zeros((1,65),np.float64); fgd=np.zeros((1,65),np.float64)
     cv2.grabCut(img,m,(4,4,W-8,H-8),bgd,fgd,6,cv2.GC_INIT_WITH_RECT)
@@ -13,7 +13,7 @@ def jmask(p,NT=30,grow=False,nmax=246):
     bgc=np.median(p[~ndi.binary_dilation(j,iterations=6)].reshape(-1,3),0)
     lum=p.mean(2); sat=p.max(2)-p.min(2); bl=bgc.mean()
     if grow:   # add strongly coloured areas (e.g. a hem GrabCut dropped) that touch the jersey
-        far=(np.sqrt(((p-bgc)**2).sum(2))>55)&(sat>40)|(lum>bl+25)
+        far=(np.sqrt(((p-bgc)**2).sum(2))>55)&(sat>40)|(lum>max(bl+25,230))   # 230: the light grey backdrop near the shoulders is not white trim
         fl,fn=ndi.label(far|(lum<70)); jd=ndi.binary_dilation(j,iterations=10)
         keep=set(np.unique(fl[jd&(far|(lum<70))]))-{0}
         j=ndi.binary_fill_holes(j|np.isin(fl,list(keep)))
@@ -79,6 +79,21 @@ def jmask(p,NT=30,grow=False,nmax=246):
                 while y>=ytop and col[y]: y-=1
             y-=1
     j=ndi.binary_opening(j,iterations=1); lab,n=ndi.label(j); s=ndi.sum(j,lab,range(1,n+1)); j=ndi.binary_fill_holes(lab==(np.argmax(s)+1))
+    if peel:   # dark jersey: peel light grey backdrop off the upper outline (shoulders), up to `peel` px deep
+        rows=np.where(j.any(1))[0]; ytop=rows.min()+int(0.45*(rows.max()-rows.min())); up=np.zeros_like(j); up[:ytop]=True
+        for _ in range(peel):
+            edge=j&~ndi.binary_erosion(j)&up&(lum>150)&(sat<25)
+            if not edge.any(): break
+            j&=~edge
+    if smooth:   # straighten the outer edge row by row: trims bits sticking out, fills notches (e.g. white trim on a white sheet)
+        rows=np.where(j.any(1))[0]; t0,b0=rows.min(),rows.max()
+        L=np.array([np.where(j[y])[0].min() for y in range(t0,b0+1)]); R=np.array([np.where(j[y])[0].max() for y in range(t0,b0+1)])
+        Lm=ndi.median_filter(L,smooth,mode='nearest'); Rm=ndi.median_filter(R,smooth,mode='nearest')
+        for i,y in enumerate(range(t0,b0+1)):
+            if not (t0+0.3*(b0-t0)<y<t0+0.75*(b0-t0)): continue   # sleeve-trim zone only
+            j[y,:Lm[i]]=False; j[y,Rm[i]+1:]=False
+            if Lm[i]<L[i]: j[y,Lm[i]:L[i]]=True
+            if Rm[i]>R[i]: j[y,R[i]+1:Rm[i]+1]=True
     return j
 def bbox(m): r=np.where(m.any(1))[0]; c=np.where(m.any(0))[0]; return r.min(),r.max()+1,c.min(),c.max()+1
 def segs(v,thr=0):
@@ -148,7 +163,7 @@ def run(key):
         sub=bl[Y0:Y1,X0:X1].astype(np.uint8); bodyc=np.median(sub.reshape(-1,3),0)
         mk=(np.sqrt(((sub-bodyc)**2).sum(2))>60).astype(np.uint8); mk=cv2.dilate(mk,np.ones((5,5),np.uint8))
         bl[Y0:Y1,X0:X1]=cv2.inpaint(np.ascontiguousarray(sub[:,:,::-1]),mk,5,cv2.INPAINT_TELEA)[:,:,::-1]
-    me=jmask(ex,c.get('nt',30),c.get('grow'),c.get('nmax',246)); mb=jmask(bl,c.get('nt',30),c.get('grow'),c.get('nmax',246)); eb=bbox(me); bb=bbox(mb)
+    me=jmask(ex,c.get('nt',30),c.get('grow'),c.get('nmax',246),c.get('smooth',0),c.get('peel',0)); mb=jmask(bl,c.get('nt',30),c.get('grow'),c.get('nmax',246),c.get('smooth',0),c.get('peel',0)); eb=bbox(me); bb=bbox(mb)
     E=np.array(Image.fromarray(ex[eb[0]:eb[1],eb[2]:eb[3]].astype('uint8')).resize((bb[3]-bb[2],bb[1]-bb[0]),Image.BILINEAR)).astype(int)
     B=bl[bb[0]:bb[1],bb[2]:bb[3]]; inside=mb[bb[0]:bb[1],bb[2]:bb[3]]
     if c.get('blank')=='example':
