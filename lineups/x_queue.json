@@ -1,1 +1,133 @@
-[]
+[
+ {
+  "id": "ohl:29314:home",
+  "lg": "ohl",
+  "key": "owensound",
+  "team": "Owen Sound Attack",
+  "opp": "Flint Firebirds",
+  "vsat": "vs",
+  "start": "2026-12-16T19:00:00-05:00",
+  "local": "2026-12-16T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Pierce",
+      "Mbuyi"
+     ],
+     [
+      27,
+      "Jace",
+      "Voortman"
+     ],
+     [
+      34,
+      "Harry",
+      "Nansi"
+     ]
+    ],
+    [
+     [
+      7,
+      "Lucas",
+      "Prud'homme"
+     ],
+     [
+      93,
+      "Brenner",
+      "Lammens"
+     ],
+     [
+      33,
+      "Jeremy",
+      "Freeman"
+     ]
+    ],
+    [
+     [
+      17,
+      "Dillon",
+      "Atkinson"
+     ],
+     [
+      9,
+      "Ethan",
+      "Kindree"
+     ],
+     [
+      6,
+      "Brody",
+      "Cook"
+     ]
+    ],
+    [
+     "h",
+     [
+      88,
+      "Alexander",
+      "Lisi"
+     ],
+     [
+      13,
+      "Alex",
+      "Taylor"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Julian",
+      "Brown"
+     ],
+     [
+      43,
+      "Max",
+      "Fransen"
+     ]
+    ],
+    [
+     [
+      12,
+      "John",
+      "Banks"
+     ],
+     [
+      8,
+      "Caden",
+      "Bell"
+     ]
+    ],
+    [
+     [
+      23,
+      "Cameron",
+      "Merrick"
+     ],
+     [
+      44,
+      "Adrian",
+      "Manzo"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Ryerson",
+     "Leenders"
+    ],
+    [
+     29,
+     "Maksim",
+     "Corovic"
+    ]
+   ]
+  },
+  "queued": "2026-12-16T17:43:15.811037-05:00"
+ }
+]
