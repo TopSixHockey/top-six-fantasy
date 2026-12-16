@@ -63,6 +63,22 @@ def jmask(p,NT=30,grow=False,nmax=246):
     sh=j&(dist<16)&(sat<20)&(lum<bl-3)&(lum>bl-110)&(np.sqrt(((p-bgc)**2).sum(2))<70)
     j=j&~sh; j=ndi.binary_opening(j,iterations=2)
     lab,n=ndi.label(j); s=ndi.sum(j,lab,range(1,n+1)); j=ndi.binary_fill_holes(lab==(np.argmax(s)+1))
+    # cast shadow under cuffs and hem: grey, a bit darker than the background, at the bottom of each column run
+    rows=np.where(j.any(1))[0]; ytop=rows.min()+int(0.55*(rows.max()-rows.min()))
+    shd=(sat<18)&(lum<rbl-3)&(lum>rbl-100)
+    for x in range(W):
+        col=j[:,x]; y=H-1
+        while y>=ytop:
+            if col[y]:
+                yb=y; y2=y
+                while y2>=ytop and col[y2] and sat[y2,x]<18 and 45<lum[y2,x]<rbl[y2,0]-3 and yb-y2<40: y2-=1
+                if y2>=8 and col[y2-8:y2+1].all() and (lum[y2-8:y2+1,x]<45).all():   # dark grey shadow under a black hem or cuff
+                    j[y2+1:yb+1,x]=False; y=y2
+                else:
+                    while y>=ytop and col[y] and shd[y,x] and yb-y<40: j[y,x]=False; y-=1
+                while y>=ytop and col[y]: y-=1
+            y-=1
+    j=ndi.binary_opening(j,iterations=1); lab,n=ndi.label(j); s=ndi.sum(j,lab,range(1,n+1)); j=ndi.binary_fill_holes(lab==(np.argmax(s)+1))
     return j
 def bbox(m): r=np.where(m.any(1))[0]; c=np.where(m.any(0))[0]; return r.min(),r.max()+1,c.min(),c.max()+1
 def segs(v,thr=0):
