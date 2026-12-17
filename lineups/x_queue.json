@@ -1,1 +1,270 @@
-[]
+[
+ {
+  "id": "qmjhl:32923:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_moncton",
+  "team": "Moncton Wildcats",
+  "opp": "Halifax Mooseheads",
+  "vsat": "vs",
+  "start": "2026-12-17T18:00:00-05:00",
+  "local": "2026-12-17T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      13,
+      "Noah",
+      "Survilas"
+     ],
+     [
+      9,
+      "Liam",
+      "Kilfoil"
+     ],
+     [
+      86,
+      "Niko",
+      "Tournas"
+     ]
+    ],
+    [
+     [
+      63,
+      "Jack",
+      "Good"
+     ],
+     [
+      12,
+      "Jiko",
+      "Laitinen"
+     ],
+     [
+      22,
+      "Rian",
+      "Chudzinski"
+     ]
+    ],
+    [
+     [
+      26,
+      "Spencer",
+      "Thornborough"
+     ],
+     [
+      15,
+      "Ethan",
+      "Dean"
+     ],
+     [
+      72,
+      "Liam",
+      "Bursaw"
+     ]
+    ],
+    [
+     [
+      14,
+      "Charlie",
+      "Benigno"
+     ],
+     [
+      10,
+      "William",
+      "Manchuso"
+     ],
+     [
+      28,
+      "Marc",
+      "MacPhee"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      24,
+      "Adam",
+      "Fortier-Gendron"
+     ],
+     [
+      33,
+      "Jake",
+      "Boguniecki"
+     ]
+    ],
+    [
+     [
+      3,
+      "Myles",
+      "Brosnan"
+     ],
+     [
+      7,
+      "Jackson",
+      "Batchilder"
+     ]
+    ],
+    [
+     [
+      6,
+      "Christopher",
+      "Baird-Gajdos"
+     ],
+     [
+      19,
+      "Shayne",
+      "Gould"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Jacoby",
+     "Weiner"
+    ],
+    [
+     50,
+     "Yegor",
+     "Rybkin"
+    ]
+   ]
+  },
+  "queued": "2026-12-17T16:02:44.314021-05:00"
+ },
+ {
+  "id": "qmjhl:32923:away",
+  "lg": "qmjhl",
+  "key": "qmjhl_halifax",
+  "team": "Halifax Mooseheads",
+  "opp": "Moncton Wildcats",
+  "vsat": "at",
+  "start": "2026-12-17T18:00:00-05:00",
+  "local": "2026-12-17T19:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      55,
+      "Shawn",
+      "Carrier"
+     ],
+     [
+      71,
+      "Nathan",
+      "Langlois"
+     ],
+     [
+      12,
+      "William",
+      "Bent"
+     ]
+    ],
+    [
+     [
+      88,
+      "Quinn",
+      "Kennedy"
+     ],
+     [
+      16,
+      "Mateo",
+      "Nobert"
+     ],
+     [
+      10,
+      "Oleg",
+      "Kulebiakin"
+     ]
+    ],
+    [
+     [
+      43,
+      "Evan",
+      "Nee"
+     ],
+     [
+      20,
+      "Daniel",
+      "Walters"
+     ],
+     [
+      17,
+      "Patrick",
+      "McNab"
+     ]
+    ],
+    [
+     [
+      92,
+      "Jayden",
+      "Napon"
+     ],
+     [
+      28,
+      "Cole",
+      "MacLeod"
+     ],
+     [
+      86,
+      "Jackson",
+      "Smail"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Brady",
+      "Smith"
+     ],
+     [
+      26,
+      "Owen",
+      "Phillips"
+     ]
+    ],
+    [
+     [
+      23,
+      "Cameron",
+      "Minella"
+     ],
+     [
+      77,
+      "Malik",
+      "L'Italien"
+     ]
+    ],
+    [
+     [
+      51,
+      "Eddy",
+      "Doyle"
+     ],
+     [
+      79,
+      "Duncan",
+      "Anderson"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Jack",
+     "Fichthorn"
+    ],
+    [
+     35,
+     "Carson",
+     "Mertz"
+    ]
+   ]
+  },
+  "queued": "2026-12-17T16:02:44.314021-05:00"
+ }
+]
