@@ -293,14 +293,18 @@ def names_of(cur):
     return m
 
 
-def build_lines(lu, cur):
-    """New F, D, G, S in the site's shape [number, first, last]. Names already on the site are kept as they are spelled there."""
+def build_lines(lu, cur, ros=None):
+    """New F, D, G, S in the site's shape [number, first, last]. Names already on the site are kept as they are spelled there;
+    a new player's full name comes from the league roster (ros: [(number, first, last)]) when the number is on it."""
     nm, flagged = names_of(cur), []
+    rn = {n: (f, l) for n, f, l in (ros or [])}
 
     def pl(q):
         n, full = q[0], str(q[1] or "")
         if n in nm:
             return [n, nm[n][0], nm[n][1]]
+        if n in rn and _nz(full).split()[-1:] == _nz(rn[n][1]).split()[-1:]:
+            return [n, rn[n][0], rn[n][1]]
         parts = full.split(" ", 1)
         flagged.append("%s %s" % (n, full))
         return [n, parts[0], parts[1] if len(parts) > 1 else ""]
@@ -491,7 +495,7 @@ def apply_changes(html, cands, today):
             cd = parse_game_date(cur["game"])
             if cd and pdt < cd:
                 raise ValueError("the post is older than the lines on the site")
-            F, D, G, S, flagged = build_lines(lu, cur)
+            F, D, G, S, flagged = build_lines(lu, cur, ushl_roster(key) if key.startswith(("ushl_", "pwhl_")) else None)
             F = [[None, g[0], None] if len(g) == 1 else g for g in F]   # a lone 13th forward sits in the centre of a fifth line
             game = "Last game: <b>%s %s</b> \u00b7 %s" % (lu["home_away"], lu["opponent"], fmt_date(pdt))
             note = "Lines are from the team's lineup post on X for the %s game %s %s." % (fmt_date(pdt)[:-6], lu["home_away"], lu["opponent"])
@@ -947,8 +951,12 @@ def main():
                                 diffs.append("scratches")
                             new = sorted({p2[0] for p2 in flat(dict(lu, S=[]))} - cur["roster"]) if cur["roster"] else []   # scratches are not checked
                             if new and key.startswith(("ushl_", "pwhl_")):   # a new number is fine when that player is on the league's roster (the team website)
-                                known = {_nz("%s %s" % (f, l)) for n, f, l in ushl_roster(key)}
-                                new = [n for n in new if not any(isinstance(q, list) and len(q) > 1 and q[0] == n and _nz(q[1]) in known for q in flat(lu))]
+                                ros = ushl_roster(key)
+                                known = {_nz("%s %s" % (f, l)) for n, f, l in ros}
+                                by_num = {n: _nz(l) for n, f, l in ros}
+                                # graphics often show only the last name ("#3 FECTEAU"): same number and last name on the league roster counts too
+                                new = [n for n in new if not any(isinstance(q, list) and len(q) > 1 and q[0] == n and (_nz(q[1]) in known or (by_num.get(n) and _nz(q[1]).split()[-1:] == by_num[n].split()[-1:]))
+                                                                  for q in flat(lu))]
                             row["new_numbers"] = new
                             row.pop("raw", None)
                             cd = parse_game_date(cur["game"])
