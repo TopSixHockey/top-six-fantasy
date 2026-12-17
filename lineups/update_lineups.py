@@ -478,6 +478,12 @@ def refresh_injuries(src, state, now):
         if lg == "ohl":                # WHL suspensions come from chl.ca/whl/discipline/ (whl_discipline below)
             src, ch = update_susp(src, lg, asof, susp, url)
             if ch: print("suspensions updated:", lg, asof, sum(len(v) for v in susp.values())); changed = True
+    try:
+        import pwhl_injuries          # PWHL: LTIR moves from thepwhl.com news releases (lineups/pwhl_injuries.json)
+        src, ch = pwhl_injuries.refresh(src, state, now, update_inj)
+        if ch: print("injuries updated: pwhl"); changed = True
+    except Exception as e:
+        print("PWHL injuries failed:", e)
     return src, changed
 
 # ------------------------------------------------- WHL suspensions (discipline page)

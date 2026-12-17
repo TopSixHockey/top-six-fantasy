@@ -1,0 +1,102 @@
+{
+ "about": "PWHL players on long-term injured reserve (LTIR), kept by lineups/pwhl_injuries.py from thepwhl.com news releases. Safe to edit by hand: delete a player who is back, or set season/personal. URLs in seen are not read again.",
+ "seen": [],
+ "players": [
+  {
+   "key": "pwhl_montreal",
+   "num": 29,
+   "first": "Marie-Philip",
+   "last": "Poulin",
+   "pos": "F",
+   "injury": "Lower body",
+   "since": "2026-12-03",
+   "season": true,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/04/montreal-victoire-announce-2026-27-roster"
+  },
+  {
+   "key": "pwhl_montreal",
+   "num": 22,
+   "first": "Jessica",
+   "last": "DiGirolamo",
+   "pos": "D",
+   "injury": "Under evaluation",
+   "since": "2026-12-03",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/04/montreal-victoire-announce-2026-27-roster"
+  },
+  {
+   "key": "pwhl_montreal",
+   "num": 17,
+   "first": "Erica",
+   "last": "Rieder",
+   "pos": "D",
+   "injury": "Upper body",
+   "since": "2026-12-03",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/04/montreal-victoire-announce-2026-27-roster"
+  },
+  {
+   "key": "pwhl_montreal",
+   "num": 19,
+   "first": "Kaitlin",
+   "last": "Willoughby",
+   "pos": "F",
+   "injury": "Upper body",
+   "since": "2026-12-05",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/08/victoire-place-kaitlin-willoughby-on-ltir-sign-gabrielle-de-serres-to-a-10-day-contract"
+  },
+  {
+   "key": "pwhl_newyork",
+   "num": 2,
+   "first": "Dayle",
+   "last": "Ross",
+   "pos": "D",
+   "injury": "Lower body",
+   "since": "2026-12-03",
+   "season": true,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/04/new-york-sirens-announce-2026-27-roster"
+  },
+  {
+   "key": "pwhl_ottawa",
+   "num": 23,
+   "first": "Sarah",
+   "last": "Wozniewicz",
+   "pos": "F",
+   "injury": "Upper body",
+   "since": "2026-12-13",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/ottawa-charge/news/2026/december/14/charge-place-wozniewicz-on-ltir"
+  },
+  {
+   "key": "pwhl_sanjose",
+   "num": 30,
+   "first": "Corinne",
+   "last": "Schroeder",
+   "pos": "G",
+   "injury": "Lower body",
+   "since": "2026-12-03",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/san-jose-sea-lions/news/2026/november/18/san-jose-sea-lions-place-corinne-schroeder-on-ltir-sign-sandra-abstreiter"
+  },
+  {
+   "key": "pwhl_vancouver",
+   "num": 38,
+   "first": "Emerance",
+   "last": "Maschmeyer",
+   "pos": "G",
+   "injury": "Personal reasons",
+   "since": "2026-12-03",
+   "season": false,
+   "personal": true,
+   "src": "https://www.thepwhl.com/en/teams/vancouver-goldeneyes/news/2026/december/04/vancouver-goldeneyes-announce-2026-27-roster"
+  }
+ ]
+}
