@@ -78,7 +78,7 @@ jobs:
         run: |
           git config user.name "Top Six Hockey bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html lineups/schedule.json lineups/state.json lineups/x_queue.json lineups/ncaa_susp.json
+          git add index.html lineups/schedule.json lineups/state.json lineups/x_queue.json lineups/ncaa_susp.json lineups/pwhl_injuries.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Auto-update lineups"
           git pull --rebase origin main
