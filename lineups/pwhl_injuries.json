@@ -1,6 +1,32 @@
 {
  "about": "PWHL players on long-term injured reserve (LTIR), kept by lineups/pwhl_injuries.py from thepwhl.com news releases. Safe to edit by hand: delete a player who is back, or set season/personal. URLs in seen are not read again.",
- "seen": [],
+ "seen": [
+  "https://www.thepwhl.com/en/news/2026/november/10/pwhl-unveils-expansion-team-identities-ahead-of-their-inaugural-seasons",
+  "https://www.thepwhl.com/en/news/2026/november/19/pwhl-announces-largest-takeover-tour-to-date-with-24-games-across-19-cities",
+  "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/03/montreal-victoire-announce-training-camp-roster-updates-dec-3-2026",
+  "https://www.thepwhl.com/en/news/2026/december/04/san-jose-sea-lions-announce-inaugural-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/vegas-vanguards/news/2026/december/04/vegas-vanguards-announce-inaugural-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/04/montreal-victoire-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/seattle-torrent/news/2026/december/04/seattle-torrent-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/vancouver-goldeneyes/news/2026/december/04/vancouver-goldeneyes-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/boston-fleet/news/2026/december/04/boston-fleet-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/news/2026/december/04/minnesota-frost-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/ottawa-charge/news/2026/december/04/ottawa-charge-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/04/new-york-sirens-announce-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/detroit-clutch/news/2026/december/04/detroit-clutch-announce-inaugural-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/hamilton-havoc/news/2026/december/04/hamilton-havoc-announce-inaugural-2026-27-roster",
+  "https://www.thepwhl.com/en/teams/minnesota-frost/news/2026/december/08/minnesota-frost-sign-veteran-sidney-morin-to-extension",
+  "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/08/new-york-sirens-sign-draft-pick-naomi-boucher",
+  "https://www.thepwhl.com/en/teams/boston-fleet/news/2026/december/08/fleet-extend-liz-schepers-through-2028-29",
+  "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/08/victoire-place-kaitlin-willoughby-on-ltir-sign-gabrielle-de-serres-to-a-10-day-contract",
+  "https://www.thepwhl.com/en/teams/seattle-torrent/news/2026/december/11/torrent-extend-anna-wilgren-and-hannah-murphy-through-2027-28",
+  "https://www.thepwhl.com/en/news/2026/december/14/pwhl-returns-with-expanded-mentorship-program-for-girls-in-hockey",
+  "https://www.thepwhl.com/en/teams/san-jose-sea-lions/news/2026/december/14/sea-lions-sign-emmy-fecteau-and-anneke-rankila-to-10-day-contracts",
+  "https://www.thepwhl.com/en/teams/ottawa-charge/news/2026/december/14/charge-place-wozniewicz-on-ltir",
+  "https://www.thepwhl.com/en/news/2026/december/14/pwhl-weekly-notebook-dec-14",
+  "https://www.thepwhl.com/en/news/2026/december/14/kirsten-simms-named-pwhl-player-of-the-week",
+  "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/15/montreal-victoire-sign-forward-jessymaude-drapeau"
+ ],
  "players": [
   {
    "key": "pwhl_montreal",
