@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29320:home",
+  "lg": "ohl",
+  "key": "saginaw",
+  "team": "Saginaw Spirit",
+  "opp": "Soo Greyhounds",
+  "vsat": "vs",
+  "start": "2026-12-17T19:05:00-05:00",
+  "local": "2026-12-17T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      66,
+      "Braidy",
+      "Wassilyn"
+     ],
+     [
+      92,
+      "Parker",
+      "Vaughan"
+     ],
+     [
+      98,
+      "Nikita",
+      "Klepov"
+     ]
+    ],
+    [
+     [
+      88,
+      "Ryan",
+      "Hanrahan"
+     ],
+     [
+      95,
+      "Gensen",
+      "Geldart"
+     ],
+     [
+      42,
+      "Jacob",
+      "Cloutier"
+     ]
+    ],
+    [
+     [
+      12,
+      "Hudson",
+      "Leenders"
+     ],
+     [
+      18,
+      "Drew",
+      "Bate"
+     ],
+     [
+      62,
+      "Brody",
+      "Pepoy"
+     ]
+    ],
+    [
+     "h",
+     [
+      86,
+      "Kyler",
+      "Lauder"
+     ],
+     [
+      90,
+      "Sawyer",
+      "Schmidt"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      24,
+      "Tyler",
+      "Martyniuk"
+     ],
+     [
+      4,
+      "Levi",
+      "Harper"
+     ]
+    ],
+    [
+     [
+      5,
+      "Josh",
+      "Glavin"
+     ],
+     [
+      11,
+      "Drew",
+      "Roscoe"
+     ]
+    ],
+    [
+     [
+      7,
+      "Gordei",
+      "Khotkov"
+     ],
+     [
+      2,
+      "Kade",
+      "Meyer"
+     ]
+    ],
+    [
+     [
+      17,
+      "Xander",
+      "Velliaris"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     63,
+     "Stepan",
+     "Shurygin"
+    ],
+    [
+     32,
+     "Egor",
+     "Sokolov"
+    ]
+   ]
+  },
+  "queued": "2026-12-17T17:59:26.432925-05:00"
+ }
+]
