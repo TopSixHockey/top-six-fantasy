@@ -2224,7 +2224,7 @@ function popWjc(k, n, nm, d) {
   }).join("");
   var b = d.b || [], a = (b[0] || "").split("-"), nh = d.nhl || "";
   if (!nh) d.r.forEach(function (r) { if (!nh && r[3]) { var q = r[3].split("|"), s = PL[q[0]] && PL[q[0]][q[1]]; if (s && s.nhl) nh = s.nhl; } });
-  return '<div class="ph"><span class="pn">' + nm + '</span><span class="pm">#' + n + ' · ' + d.pos + '</span></div>' +
+  return '<div class="ph"><span class="pn">' + nm + '</span><span class="pm">#' + n + ' · ' + d.pos + '</span>' + (CAP[k] && CAP[k][n] ? '<span class="pi">' + (CAP[k][n] === "C" ? "Captain" : "Assistant Captain") + '</span>' : '') + '</div>' +
     (b[0] ? '<div class="pr"><i>Born</i>' + MON[+a[1] - 1] + ' ' + (+a[2]) + ', ' + a[0] + ' (' + ageOf(b[0]) + ')</div>' : '') +
     (b[1] ? '<div class="pr"><i>Size</i>' + b[1] + ' · ' + b[2] + ' lb</div>' : '') +
     (b[3] ? '<div class="pr"><i>From</i><span>' + b[3] + flagImg(b[3]) + '</span></div>' : '') +
