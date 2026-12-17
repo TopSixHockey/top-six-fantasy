@@ -2525,7 +2525,7 @@ function showPop(el) {
   }
   window.addEventListener("scroll", hidePop, { passive: true });
 })();
-function pl(p, c) { var hv = PL[curKey] && PL[curKey][p[0]]; return '<div class="p' + (hv ? ' hv' : '') + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + (p[1] + ' ' + p[2]).replace(/"/g, '&quot;') + '"' : '') + '>' + jersey(p[0], c, p[2]) + '<div class="nm"' + (/[^ ]{13,}/.test(p[1] + ' ' + p[2]) && WJC_PREVIEW[curKey] ? ' style="font-size:.5rem"' : /[^ ]{11,}/.test(p[1] + ' ' + p[2]) ? ' style="font-size:.64rem"' : '') + '>' + p[1] + (WJC_PREVIEW[curKey] && /[^ ]{13,}/.test(WJC_PREVIEW[curKey].map(function (q) { return q[1] + ' ' + q[2]; }).join(' | ')) ? '<br>' : ' ') + '<span class="lnm">' + p[2] + (inScr ? injMark(curKey, p) + susMark(curKey, p) : '') + '</span></div></div>'; }
+function pl(p, c) { var hv = PL[curKey] && PL[curKey][p[0]]; return '<div class="p' + (hv ? ' hv' : '') + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + (p[1] + ' ' + p[2]).replace(/"/g, '&quot;') + '"' : '') + '>' + jersey(p[0] == null || p[0] === "" ? 0 : p[0], c, p[2]) + '<div class="nm"' + (/[^ ]{13,}/.test(p[1] + ' ' + p[2]) && WJC_PREVIEW[curKey] ? ' style="font-size:.5rem"' : /[^ ]{11,}/.test(p[1] + ' ' + p[2]) ? ' style="font-size:.64rem"' : '') + '>' + p[1] + (WJC_PREVIEW[curKey] && /[^ ]{13,}/.test(WJC_PREVIEW[curKey].map(function (q) { return q[1] + ' ' + q[2]; }).join(' | ')) ? '<br>' : ' ') + '<span class="lnm">' + p[2] + (inScr ? injMark(curKey, p) + susMark(curKey, p) : '') + '</span></div></div>'; }
 function cols(labels) { return '<div class="cols">' + labels.map(function (t) { return '<div class="ch">' + t + '</div>'; }).join("") + '</div>'; }
 function rows(list, c, f3) { return list.map(function (r) { return '<div class="row' + (f3 && r.length === 2 ? ' mid' : '') + '">' + r.map(function (p) { return p === "h" ? '<div class="p h"></div>' : p ? pl(p, c) : '<div class="p"></div>'; }).join("") + '</div>'; }).join(""); }
 function goalieSec(G, c) { if (G && G.length > 2) return '<div class="sec">Goalies</div><div class="cols g3"><div class="ch st">Starter</div><div class="ch bk">Backup</div></div><div class="row g3">' + G.slice(0, 3).map(function (p) { return pl(p, c); }).join("") + '</div>'; return section("Goalies", ["Starter", "Backup"], [G], c); }
@@ -3390,7 +3390,7 @@ function openFut(k) { futMergeUshl();
   var body = FUT[k].map(function (g) {
     return '<div class="ht">' + g.season + '</div><div class="fcg">' + g.p.map(function (p) {
       var c = C[p[4]];
-      var hv = PL[p[4]] && PL[p[4]][p[0]]; return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + p[1] + " " + p[2] + '" data-k="' + p[4] + '"' : "") + '>' + jersey(p[0], c, p[2]) + '<div class="nm">' + p[1] + " " + p[2] + '</div><div class="fcm">' + p[3] + " &middot; " + injEsc(c[0]) + " (" + leagueOf(p[4]) + ")</div></div>";
+      var hv = PL[p[4]] && PL[p[4]][p[0]]; return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + p[1] + " " + p[2] + '" data-k="' + p[4] + '"' : "") + '>' + jersey(p[0] == null || p[0] === "" ? 0 : p[0], c, p[2]) + '<div class="nm">' + p[1] + " " + p[2] + '</div><div class="fcm">' + p[3] + " &middot; " + injEsc(c[0]) + " (" + leagueOf(p[4]) + ")</div></div>";
     }).join("") + "</div>";
   }).join("");
   futBox = document.createElement("div"); futBox.id = "hist";
@@ -3489,7 +3489,7 @@ function openAlum(k) {
   var list = alumList(k), short = injEsc(C[k][0].split(" ").slice(-1)[0]);
   var body = '<div class="fcg" style="margin-top:24px">' + list.map(function (p) {
     var c = C[p[4]], hv = PL[p[4]] && PL[p[4]][p[0]];
-    return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + injEsc(p[1] + " " + p[2]) + '" data-k="' + p[4] + '"' : "") + '>' + jersey(p[0], c, p[2]) + '<div class="nm">' + injEsc(p[1] + " " + p[2]) + '</div><div class="fcm">' + (p[3] ? injEsc(p[3]) + " &middot; " : "") + injEsc(c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(p[5])) + "</div></div>";
+    return '<div class="p' + (hv ? " hv" : "") + '"' + (hv ? ' data-n="' + p[0] + '" data-nm="' + injEsc(p[1] + " " + p[2]) + '" data-k="' + p[4] + '"' : "") + '>' + jersey(p[0] == null || p[0] === "" ? 0 : p[0], c, p[2]) + '<div class="nm">' + injEsc(p[1] + " " + p[2]) + '</div><div class="fcm">' + (p[3] ? injEsc(p[3]) + " &middot; " : "") + injEsc(c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(p[5])) + "</div></div>";
   }).join("") + '</div>';
   alumBox = document.createElement("div"); alumBox.id = "hist";
   alumBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NCAA</span><span class="hm">' + injEsc(C[k][0]) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + body + '</div></div>';
@@ -3612,7 +3612,7 @@ function openNhl(k) {
     var parts = String(r[0]).split(" "), last = parts.length > 1 ? parts.slice(1).join(" ") : r[0];
     var pr = r[5] != null && (NHL_ALUM.p || {})[r[5]], pk = "nhlp_" + r[5], nn = r[3] == null ? "" : String(r[3]);
     if (pr) NHLP[pk] = { ab: r[1], pos: r[4] || "", dob: pr[0], ht: pr[1], wt: pr[2], home: pr[3], nhl: pr[4], rows: pr[5] || [] };
-    return '<div class="p' + (pr ? ' hv' : '') + '"' + (pr ? ' data-k="' + pk + '" data-n="' + nn + '" data-nm="' + injEsc(r[0]) + '"' : '') + '>' + jersey(r[3] == null ? "" : r[3], c, last) + '<div class="nm">' + injEsc(r[0]) + '</div><div class="fcm">' + (r[4] ? injEsc(r[4]) + " &middot; " : "") + injEsc(T[r[1]] || c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(r[2])) + "</div></div>";
+    return '<div class="p' + (pr ? ' hv' : '') + '"' + (pr ? ' data-k="' + pk + '" data-n="' + nn + '" data-nm="' + injEsc(r[0]) + '"' : '') + '>' + jersey(r[3] == null || r[3] === "" ? 0 : r[3], c, last) + '<div class="nm">' + injEsc(r[0]) + '</div><div class="fcm">' + (r[4] ? injEsc(r[4]) + " &middot; " : "") + injEsc(T[r[1]] || c[0]) + '</div><div class="fcm fcs">' + short + " " + injEsc(alumYrs(r[2])) + "</div></div>";
   }).join("") + '</div>';
   nhlBox = document.createElement("div"); nhlBox.id = "hist";
   nhlBox.innerHTML = '<div class="hb fut alum" style="background-color:#0b1d3a"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">Alumni in the NHL</span><span class="hm">' + (ntdp ? "U.S. National Team Development Program" : injEsc(C[k][0])) + '</span>' + (window.tsLogoSrc && window.tsLogoSrc(k) ? '<img class="tl" data-k="' + k + '" src="' + window.tsLogoSrc(k) + '" alt="" onload="histEdge(this)">' : "") + '</div><div class="hc">' + (ntdp ? '<div class="fcm" style="text-align:center;font-size:.78rem;opacity:.8;margin:14px auto 0;max-width:520px;line-height:1.35">These NHL players are alumni of the U.S. National Team Development Program.</div>' : "") + body + '</div></div>';
