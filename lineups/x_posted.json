@@ -1,9 +1,4 @@
 [
- "bf:2026-11-22:brampton",
- "bf:2026-11-22:flint",
- "bf:2026-11-22:hamilton",
- "bf:2026-11-22:kingston",
- "bf:2026-11-22:london",
  "bf:2026-11-22:niagara",
  "bf:2026-11-22:northbay",
  "bf:2026-11-22:oshawa",
@@ -496,5 +491,12 @@
  "whl:1023432:home",
  "whl:1023432:away",
  "qmjhl:32923:home",
- "qmjhl:32923:away"
+ "qmjhl:32923:away",
+ "ohl:29318:away",
+ "qmjhl:33020:home",
+ "qmjhl:33020:away",
+ "qmjhl:33114:home",
+ "qmjhl:33114:away",
+ "qmjhl:32825:home",
+ "qmjhl:32825:away"
 ]
