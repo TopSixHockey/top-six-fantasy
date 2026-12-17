@@ -531,7 +531,7 @@ function ymd(s){ var a = String(s).split("-"); return new Date(+a[0], +a[1] - 1,
 function startTxt(l){ var c = CONTESTS[l]; return c ? ymd(c.starts_on).toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" }) : ""; }
 function dlTxt(l){ var c = CONTESTS[l]; if (!c) return ""; var d = ymd(c.starts_on); d.setDate(d.getDate() - 1); return d.toLocaleDateString("en-CA", { month: "long", day: "numeric" }); }   // lock deadline: midnight at the end of this day
 function canUnlock(){ return !!(entry && entry.locked_at && notStarted(entry.league)); }
-function contestLine(l){ var c = CONTESTS[l]; if (c && l === "PWHL") return c.note || ""; return c ? (c.label || "Contest") + " starts " + startTxt(l) + (c.note ? " · " + c.note : "") : ""; }
+function contestLine(l){ var c = CONTESTS[l]; return c ? (c.label || "Contest") + " starts " + startTxt(l) + (c.note ? " · " + c.note : "") : ""; }
 function notStarted(l){ var c = CONTESTS[l]; return !!c && new Date() < ymd(c.starts_on); }
 async function loadContests(){ try { var r = await SB.from("contests").select("*"); if (!r.error) r.data.forEach(function(c){ CONTESTS[c.league] = c; }); } catch (e) {} }
 var entries = {}, active = null, picking = false, pendingPick = null;   // entries: league -> this user's team in that league
@@ -851,7 +851,7 @@ var lbMode = "season", lbLeague = "OHL", lbPicked = false;
 function lbStyle(){
   document.querySelectorAll("#lbLeagues .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.lbl === lbLeague); });
   $("lbTitle").textContent = "Leaderboard · " + lbLeague;
-  var hf = $("lbHalf"); if (hf){ var cc = CONTESTS[lbLeague]; hf.textContent = cc && lbLeague === "PWHL" ? "Points count from when each team locks." : cc ? "The 2nd half of the season " + (notStarted(lbLeague) ? "starts" : "started") + " " + startTxt(lbLeague) + "." : ""; hf.style.display = cc ? "" : "none"; }
+  var hf = $("lbHalf"); if (hf){ var cc = CONTESTS[lbLeague]; hf.textContent = cc ? (lbLeague === "PWHL" ? "The PWHL contest " : "The 2nd half of the season ") + (notStarted(lbLeague) ? "starts" : "started") + " " + startTxt(lbLeague) + "." : ""; hf.style.display = cc ? "" : "none"; }
 }
 function monthOptions(){
   var out = [], d = new Date(), y = d.getFullYear(), m = d.getMonth();
@@ -879,7 +879,7 @@ function lbRows(rows){
 }
 async function loadLeaderboard(){
   lbStyle();
-  var lt = $("lbTest"); if (lt){ var ns = lbMode === "season" && notStarted(lbLeague); lt.style.display = ns ? "" : "none"; if (ns) lt.textContent = "Testing only: the points showing right now are just for testing. Everyone's points reset to 0.0 on " + startTxt(lbLeague) + (CONTESTS[lbLeague].tentative ? " (tentative)" : "") + ", when the real 2nd-half contest begins."; }
+  var lt = $("lbTest"); if (lt){ var ns = lbMode === "season" && notStarted(lbLeague); lt.style.display = ns ? "" : "none"; if (ns) lt.textContent = "Testing only: the points showing right now are just for testing. Everyone's points reset to 0.0 on " + startTxt(lbLeague) + (CONTESTS[lbLeague].tentative ? " (tentative)" : "") + ", when the real " + (lbLeague === "PWHL" ? "" : "2nd-half ") + "contest begins."; }
   $("lb").innerHTML = '<tr><td colspan="4" class="why">Loading…</td></tr>';
   var r;
   if (lbMode === "month"){
