@@ -2258,7 +2258,7 @@ function popHtml(k, n, nm) {
     (d.od && !/^\s*undrafted\s*$/i.test(d.od[1]) ? '<div class="pr"><i>' + d.od[0] + '</i>' + d.od[1] + '</div>' : '') +
     (!d.nhl || d.nhl === "Undrafted" || /^\d{4} · Round (?!\d+, #\d+)/.test(d.nhl) ? '' : '<div class="pr"><i class="tp">NHL Draft</i><span>' + d.nhl.replace("Top Prospect", '<b class="tp">Top Prospect</b>').replace(/(\d{4} · )Round 1,/, '$1<b class="tp">Round 1</b>,') + '</span></div>') +
     (d.ncaa ? '<div class="pr"><i>NCAA</i><span>' + d.ncaa + ncaaLogoImg(d.ncaa) + '</span></div>' : '') +
-    (function () { var q = String(nm).split(" "), e = injFor(k, [n, q.slice(0, -1).join(" "), q[q.length - 1]]); return e ? '<div class="pr"><i>Injury</i><span style="color:#ff7b7b;font-weight:700">' + injEsc(e[3]) + ' · ' + injEsc(e[4]) + '</span></div>' : ''; })() + (function () { var q = String(nm).split(" "), e = susFor(k, [n, q.slice(0, -1).join(" "), q[q.length - 1]]); return e ? '<div class="pr"><i>Suspension</i><span style="color:#ff7b7b;font-weight:700">' + (e[3] && e[3] !== "Suspended" ? "Suspended · " + injEsc(e[3]) : "Suspended") + '</span></div>' : ''; })() + '<div class="pt">2026-27 regular season</div>' + st + ('<div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for past seasons</div>');
+    (function () { var q = String(nm).split(" "), e = injFor(k, [n, q.slice(0, -1).join(" "), q[q.length - 1]]); return e ? '<div class="pr"><i>' + (/^Personal/.test(e[3]) ? "Status" : "Injury") + '</i><span style="color:#ff7b7b;font-weight:700">' + injEsc(e[3]) + ' · ' + injEsc(e[4]) + '</span></div>' : ''; })() + (function () { var q = String(nm).split(" "), e = susFor(k, [n, q.slice(0, -1).join(" "), q[q.length - 1]]); return e ? '<div class="pr"><i>Suspension</i><span style="color:#ff7b7b;font-weight:700">' + (e[3] && e[3] !== "Suspended" ? "Suspended · " + injEsc(e[3]) : "Suspended") + '</span></div>' : ''; })() + '<div class="pt">2026-27 regular season</div>' + st + ('<div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for past seasons</div>');
 }
 
 /* ---- past seasons pop-up (click a player) ---- */
@@ -2545,7 +2545,7 @@ function injFor(k, p) {
   } catch (x) {}
   return null;
 }
-function injMark(k, p) { var e = injFor(k, p); return e ? ' <span class="inj" title="' + injEsc("Injured: " + e[3] + " · " + e[4]) + '">\u271A</span>' : ""; }
+function injMark(k, p) { var e = injFor(k, p); return e ? ' <span class="inj" title="' + injEsc((/^Personal/.test(e[3]) ? "Out: " : "Injured: ") + e[3] + " · " + e[4]) + '">\u271A</span>' : ""; }
 /* suspensions: OHL/WHL weekly reports (var SUSP, kept by the lineup bot) and QMJHL lineup cards ("U" tag on a scratch) */
 var SUS_ICON = '<svg class="sus" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="22"><circle cx="50" cy="50" r="39"/><line x1="77.6" y1="22.4" x2="22.4" y2="77.6"/></g><g fill="none" stroke="#e0241b" stroke-width="15"><circle cx="50" cy="50" r="39"/><line x1="77.6" y1="22.4" x2="22.4" y2="77.6"/></g></svg>';
 function susDay(k) {
