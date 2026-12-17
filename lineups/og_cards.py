@@ -2,7 +2,9 @@
 """Share pages for every team: /<league>/<team-name>/ plus a lineup picture for link previews.
 
 A share page is a tiny HTML page. Crawlers (X, Facebook, iMessage...) read its preview tags and show the
-team's lineup picture; visitors are sent straight on to the normal site with that team selected (/?team=key).
+team's lineup picture. Since Dec 17, 2026 it is a real page Google can index (team_pages.py: heading, last game,
+lineup picture, the lines as text, a button into the full site at /?team=key, links to the league's other teams);
+it no longer redirects, because Google treated the redirect as a copy of the home page and indexed nothing.
 Pictures live in /og/<league>-<team>.jpg and are re-drawn only when that team's lineup changes.
 
   python lineups/og_cards.py --needs-images   exit 0 if any picture is missing or out of date
@@ -33,7 +35,8 @@ const C={}; for(const m of s.matchAll(/^ ([a-z_]+):\["([^"]+)"((?:,"#[0-9a-fA-F]
 function grabLine(name){const k='var '+name+' = ';const i=s.indexOf(k);if(i<0)return {};const e=s.indexOf('\n',i);try{return vm.runInNewContext('('+s.slice(i+k.length,e).replace(/[;\s]+$/,'')+')');}catch(x){return {};}}
 const P=grabLine('PWHL_DATA'),PC=grabLine('PWHL_C');
 for(const k in PC){C[k]=[PC[k][0]].concat(PC[k].slice(1).filter(x=>/^#/.test(x)));}
-console.log(JSON.stringify({L:Object.assign(grab('L'),P),C}));
+const CAP=grabLine('CAP');for(const k in P){if(P[k]&&P[k].cap)CAP[k]=P[k].cap;}
+console.log(JSON.stringify({L:Object.assign(grab('L'),P),C,CAP}));
 """
 
 def lg_of(key):
@@ -56,7 +59,9 @@ def load():
         lg = lg_of(key)
         sig = hashlib.sha1(json.dumps([e.get("F"), e.get("D"), e.get("G"), e.get("game"), "layout3"], sort_keys=True).encode()).hexdigest()[:10]
         teams[key] = {"key": key, "name": c[0], "colors": c[1:], "lg": lg, "slug": "%s-%s" % (lg, slug(c[0])),
-                      "game": re.sub(r"<[^>]+>", "", e.get("game", "")), "sig": sig}
+                      "game": re.sub(r"<[^>]+>", "", e.get("game", "")), "sig": sig,
+                      "game_html": e.get("game", ""), "e": {k: e.get(k) for k in ("F", "D", "G", "S")},
+                      "cap": (d.get("CAP") or {}).get(key) or {}}
     return teams
 
 def img_path(t): return os.path.join(OGDIR, t["slug"] + ".jpg")
@@ -183,7 +188,12 @@ def make_pages(teams):
         url = "%s/%s/%s/" % (SITE, t["lg"], t["slug"][len(t["lg"]) + 1:])
         desc = "%s lines: forwards, defence pairings, goalies and scratches. %s." % (t["name"], t["game"]) if t["game"] else \
                "%s lines: forwards, defence pairings, goalies and scratches." % t["name"]
-        txt = PAGE.format(name=html.escape(t["name"]), desc=html.escape(desc, quote=True), url=url, img=img, key=t["key"])
+        try:
+            import team_pages
+            txt = team_pages.render(t, teams, url, img if have else None, desc, SITE)
+        except Exception as ex:
+            print("og: team page fallback for", t["key"], ex)
+            txt = PAGE.format(name=html.escape(t["name"]), desc=html.escape(desc, quote=True), url=url, img=img, key=t["key"])
         if write_if_changed(os.path.join(ROOT, t["lg"], t["slug"][len(t["lg"]) + 1:], "index.html"), txt): changed += 1
         urls.append(url)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
