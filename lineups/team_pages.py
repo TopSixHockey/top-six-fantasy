@@ -8,9 +8,9 @@ Visitors from X, shared links and bookmarks still go to /?team=key as before; on
 import html, re
 
 # Teams whose page turns into the full site in place for visitors (same address, same content Google reads).
-# Testing on Sudbury first (Dec 17, 2026); add keys here, or set LIVE_ALL = True, to switch on more teams.
+# Tested on Sudbury first, then switched on for every team (Dec 17, 2026). LIVE_ALL = False goes back to the LIVE set only.
 LIVE = {"sudbury"}
-LIVE_ALL = False
+LIVE_ALL = True
 
 LIVE_JS = """<script>
 (function () {
