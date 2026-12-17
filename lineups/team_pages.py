@@ -7,6 +7,39 @@ Visitors from X, shared links and bookmarks still go to /?team=key as before; on
 """
 import html, re
 
+# Teams whose page turns into the full site in place for visitors (same address, same content Google reads).
+# Testing on Sudbury first (Dec 17, 2026); add keys here, or set LIVE_ALL = True, to switch on more teams.
+LIVE = {"sudbury"}
+LIVE_ALL = False
+
+LIVE_JS = """<script>
+(function () {
+  /* Load the full Top Six Hockey site right here, on this team, without leaving this address.
+     Google reads the same page (the text above is the same lineup), so nothing is hidden from it.
+     ?static=1 shows the plain page. If the site can't load, the plain page stays. */
+  var KEY = %s, URL = %s, TITLE = %s, DESC = %s, root = document.documentElement;
+  function show() { root.classList.remove("tsload"); }
+  if (!window.fetch || /[?&]static=1/.test(location.search)) { show(); return; }
+  var t = setTimeout(show, 8000);
+  fetch("/index.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+    clearTimeout(t);
+    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    var m0 = /<title>([\\s\\S]*?)<\\/title>/i.exec(h), orig = m0 ? m0[1] : "Top Six Hockey";
+    /* once the visitor switches to another team, the tab title goes back to the site's usual one */
+    var back = "<script>(function(){var iv=setInterval(function(){try{if(typeof curKey!==\\"undefined\\"&&curKey&&curKey!==" + JSON.stringify(KEY) + "){document.title=" + JSON.stringify(orig).replace(/</g, "\\\\u003c") + ";clearInterval(iv);}}catch(e){}},1000);})();<\\/script>";
+    h = h.replace(/<\\/body>(?![\\s\\S]*<\\/body>)/i, back + "</body>");
+    h = h.replace(/<head>/i, '<head><base href="/">')
+         .replace(/<link rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + URL + '">')
+         .replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + esc(TITLE) + "</title>")
+         .replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + esc(DESC) + '">');
+    if (!/[?&]team=/.test(location.search))
+      history.replaceState(null, "", location.pathname + (location.search ? location.search + "&" : "?") + "team=" + KEY + location.hash);
+    document.open(); document.write(h); document.close();
+  }).catch(show);
+})();
+</script>
+"""
+
 LG_LABEL = {"ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "pwhl": "PWHL", "ushl": "USHL", "ncaa": "NCAA"}
 
 CSS = """:root{--bg:#0b1220;--card:#121b2f;--line:#22304d;--mut:#9aa6bf;--gold:#f2b705;--team:%s}
@@ -71,7 +104,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:image" content="{img}">
 <script type="application/ld+json">{ld}</script>
 <style>{css}</style>
-</head>
+{live_head}</head>
 <body>
 <div class="wrap">
 """
@@ -123,10 +156,13 @@ def render(t, teams, url, img, desc, site="https://topsixhockey.ca", fallback_im
     if col.lower() in ("#0b1220", "#000000", "#000", "#111111", "#111"):
         col = "#f2b705"
     full = "/?team=%s" % key
+    live = LIVE_ALL or key in LIVE
+    live_head = ('<script>document.documentElement.className += " tsload";</script>\n'
+                 '<style>html.tsload body{visibility:hidden}html.tsload{background:#0b1220}</style>\n') if live else ""
     ld = ('{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
           '{"@type":"ListItem","position":1,"name":"Top Six Hockey","item":"%s/"},'
           '{"@type":"ListItem","position":2,"name":"%s","item":"%s"}]}') % (site, name.replace('"', ""), url)
-    h = [HEAD.format(name=E(name), desc=E(desc, quote=True), url=url, img=img or fallback_img or site + "/image.jpg", ld=ld, css=CSS % col)]
+    h = [HEAD.format(name=E(name), desc=E(desc, quote=True), url=url, img=img or fallback_img or site + "/image.jpg", ld=ld, css=CSS % col, live_head=live_head)]
     h.append('<header>\n  <img src="/logo.webp?v=2" alt="Top Six Hockey logo" width="46" height="46">\n'
              '  <a class="brand" href="/">Top Six Hockey</a>\n  <nav>OHL · WHL · QMJHL · USHL · NCAA · PWHL</nav>\n</header>\n')
     h.append('<div class="crumbs"><a href="/">Home</a> › %s › %s</div>\n' % (label, E(name)))
@@ -160,5 +196,9 @@ def render(t, teams, url, img, desc, site="https://topsixhockey.ca", fallback_im
         h.append("".join('  <li><a href="/%s/%s/">%s lines</a></li>\n' % (o["lg"], o["slug"][len(o["lg"]) + 1:], E(o["name"])) for o in others))
         h.append("</ul>\n")
     h.append('<p class="note">The %s lines are updated for every game. Top Six Hockey shows the most recent lineup for every OHL, WHL, QMJHL, USHL, NCAA and PWHL team. '
-             '<a href="%s" style="color:var(--gold)">See the full %s lineup</a>.</p>\n</div>\n</body></html>\n' % (E(name), full, E(name)))
+             '<a href="%s" style="color:var(--gold)">See the full %s lineup</a>.</p>\n</div>\n' % (E(name), full, E(name)))
+    if live:
+        import json as _j
+        h.append(LIVE_JS % (_j.dumps(key), _j.dumps(url), _j.dumps("%s Line Combinations | Top Six Hockey" % name), _j.dumps(desc)))
+    h.append("</body></html>\n")
     return "".join(h)
