@@ -138,7 +138,7 @@ h2{font-size:20px;margin:28px 0 10px}
   fetch("/index.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
     clearTimeout(t);
     var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
-    var m0 = /<title>([\s\S]*?)<\/title>/i.exec(h), orig = m0 ? m0[1] : "Top Six Hockey";
+    var m0 = /<title>([\s\S]*?)<\/title>/i.exec(h), orig = (m0 ? m0[1] : "Top Six Hockey").replace(/&amp;/g, "&");
     /* once the visitor switches to another team, the tab title goes back to the site's usual one */
     var back = "<script>(function(){var iv=setInterval(function(){try{if(typeof curKey!==\"undefined\"&&curKey&&curKey!==" + JSON.stringify(KEY) + "){document.title=" + JSON.stringify(orig).replace(/</g, "\\u003c") + ";clearInterval(iv);}}catch(e){}},1000);})();<\/script>";
     h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, back + "</body>");

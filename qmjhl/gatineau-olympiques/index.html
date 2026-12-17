@@ -58,6 +58,8 @@ h2{font-size:20px;margin:28px 0 10px}
 .more a:hover{color:var(--gold)}
 .note{color:var(--mut);font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:600px){h1{font-size:24px}.more{columns:1}.pl{padding:8px 7px;font-size:14px}.pl .n{min-width:22px}header nav{display:none}}</style>
+<script>document.documentElement.className += " tsload";</script>
+<style>html.tsload body{visibility:hidden}html.tsload{background:#0b1220}</style>
 </head>
 <body>
 <div class="wrap">
@@ -122,4 +124,30 @@ h2{font-size:20px;margin:28px 0 10px}
 </ul>
 <p class="note">The Gatineau Olympiques lines are updated for every game. Top Six Hockey shows the most recent lineup for every OHL, WHL, QMJHL, USHL, NCAA and PWHL team. <a href="/?team=qmjhl_gatineau" style="color:var(--gold)">See the full Gatineau Olympiques lineup</a>.</p>
 </div>
+<script>
+(function () {
+  /* Load the full Top Six Hockey site right here, on this team, without leaving this address.
+     Google reads the same page (the text above is the same lineup), so nothing is hidden from it.
+     ?static=1 shows the plain page. If the site can't load, the plain page stays. */
+  var KEY = "qmjhl_gatineau", URL = "https://topsixhockey.ca/qmjhl/gatineau-olympiques/", TITLE = "Gatineau Olympiques Line Combinations | Top Six Hockey", DESC = "Gatineau Olympiques lines: forwards, defence pairings, goalies and scratches. Last game: at Blainville-Boisbriand Armada \u00b7 Dec 16, 2026.", root = document.documentElement;
+  function show() { root.classList.remove("tsload"); }
+  if (!window.fetch || /[?&]static=1/.test(location.search)) { show(); return; }
+  var t = setTimeout(show, 8000);
+  fetch("/index.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+    clearTimeout(t);
+    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    var m0 = /<title>([\s\S]*?)<\/title>/i.exec(h), orig = (m0 ? m0[1] : "Top Six Hockey").replace(/&amp;/g, "&");
+    /* once the visitor switches to another team, the tab title goes back to the site's usual one */
+    var back = "<script>(function(){var iv=setInterval(function(){try{if(typeof curKey!==\"undefined\"&&curKey&&curKey!==" + JSON.stringify(KEY) + "){document.title=" + JSON.stringify(orig).replace(/</g, "\\u003c") + ";clearInterval(iv);}}catch(e){}},1000);})();<\/script>";
+    h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, back + "</body>");
+    h = h.replace(/<head>/i, '<head><base href="/">')
+         .replace(/<link rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + URL + '">')
+         .replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(TITLE) + "</title>")
+         .replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + esc(DESC) + '">');
+    if (!/[?&]team=/.test(location.search))
+      history.replaceState(null, "", location.pathname + (location.search ? location.search + "&" : "?") + "team=" + KEY + location.hash);
+    document.open(); document.write(h); document.close();
+  }).catch(show);
+})();
+</script>
 </body></html>
