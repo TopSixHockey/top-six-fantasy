@@ -2,7 +2,7 @@
 """PWHL injuries for Top Six Hockey: players on long-term injured reserve (LTIR).
 
 The PWHL has no injury report. Teams announce every LTIR move in a news release on thepwhl.com, so this
-reads the league's news page, opens each new release that mentions LTIR, and keeps the list of players
+reads the league's news page once a day (overnight), opens each new release that mentions LTIR, and keeps the list of players
 currently on LTIR in lineups/pwhl_injuries.json. The list is written into index.html as INJ.PWHL, which
 the site already uses for the injury cross in the scratches and the "Injury" row in player pop-ups.
 
@@ -28,7 +28,7 @@ DATA = os.path.join(ROOT, "lineups", "pwhl_injuries.json")
 BASE = "https://www.thepwhl.com"
 NEWS = BASE + "/en/news"
 UA = {"User-Agent": "Mozilla/5.0 (TopSixHockey lineup bot)"}
-EVERY_H = 3                      # read the news page every 3 hours
+RUN_HOURS = (1, 6)               # once a day, overnight: the first lineup-bot run between 1 and 6 AM Eastern
 LTIR_DAYS = 28                   # 2026-27: a player on LTIR must sit out at least 28 days
 SEASON_START = "2026-12-03"      # LTIR placed before roster compliance (Dec. 3) counts from that day
 MAX_NEW = 25                     # articles opened per run, at most
@@ -343,7 +343,8 @@ def clear_dressed(d, pw, log=print):
 
 def refresh(src, state, now, update_inj, force=False):
     """Called by update_lineups.py. Returns (src, changed)."""
-    if not force and now.timestamp() - state.get("inj:pwhl", 0) < EVERY_H * 3600:
+    day = now.date().isoformat()
+    if not force and (not (RUN_HOURS[0] <= now.hour < RUN_HOURS[1]) or state.get("inj:pwhl:day") == day):
         return src, False
     pw = pwhl_data(src)
     d = load()
@@ -353,7 +354,7 @@ def refresh(src, state, now, update_inj, force=False):
     except Exception as e:
         print("PWHL injuries: news page failed:", e)
     ch = clear_dressed(d, pw) or ch
-    state["inj:pwhl"] = now.timestamp()
+    state["inj:pwhl:day"] = day
     if ch: save(d)
     today = now.date()
     asof = today.strftime("%B ") + str(today.day) + today.strftime(", %Y")
