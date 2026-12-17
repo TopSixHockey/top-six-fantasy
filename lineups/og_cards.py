@@ -18,8 +18,8 @@ INDEX = os.path.join(ROOT, "index.html")
 OGDIR = os.path.join(ROOT, "og")
 STATE = os.path.join(OGDIR, "state.json")
 SITE = "https://topsixhockey.ca"
-ENABLED = {"ohl", "whl", "qmjhl", "pwhl"}                      # leagues that get share pages (more are switched on later)
-LG_DIR = {"whl_": "whl", "qmjhl_": "qmjhl", "pwhl_": "pwhl"}
+ENABLED = {"ohl", "whl", "qmjhl", "pwhl", "ushl", "ncaa"}                      # leagues that get share pages (more are switched on later)
+LG_DIR = {"whl_": "whl", "qmjhl_": "qmjhl", "pwhl_": "pwhl", "ushl_": "ushl", "ncaa_": "ncaa", "wjc_": "wjc"}
 STATIC_PAGES = ["/", "/fantasy/", "/privacy.html"]
 
 NODE = r"""
@@ -35,8 +35,16 @@ const C={}; for(const m of s.matchAll(/^ ([a-z_]+):\["([^"]+)"((?:,"#[0-9a-fA-F]
 function grabLine(name){const k='var '+name+' = ';const i=s.indexOf(k);if(i<0)return {};const e=s.indexOf('\n',i);try{return vm.runInNewContext('('+s.slice(i+k.length,e).replace(/[;\s]+$/,'')+')');}catch(x){return {};}}
 const P=grabLine('PWHL_DATA'),PC=grabLine('PWHL_C');
 for(const k in PC){C[k]=[PC[k][0]].concat(PC[k].slice(1).filter(x=>/^#/.test(x)));}
-const CAP=grabLine('CAP');for(const k in P){if(P[k]&&P[k].cap)CAP[k]=P[k].cap;}
-console.log(JSON.stringify({L:Object.assign(grab('L'),P),C,CAP}));
+// USHL (USHL_DATA), NCAA conferences other than the Big Ten (NCHC_DATA, keyed by .k), Big Ten (L.ncaa_x = {...} blocks and L[K] lines)
+const U=grabLine('USHL_DATA'),NH=grabLine('NCHC_DATA');const XL={},XC={};
+for(const k in U){XL[k]=U[k];if(U[k]&&U[k].cap)XC[k]=U[k].cap;}
+for(const a in NH){const v=NH[a];if(v&&v.k){XL[v.k]=v;if(v.cap)XC[v.k]=v.cap;}}
+for(const m of s.matchAll(/\bL\.(ncaa_[a-z0-9]+) = \{[\s\S]*?\n  \};/g)){try{const sb={};vm.runInNewContext('this.__r='+m[0].slice(m[0].indexOf('{')).replace(/;\s*$/,''),sb);XL[m[1]]=sb.__r;}catch(x){}}
+for(const m of s.matchAll(/var K = "(ncaa_[a-z0-9]+)";\s*L\[K\] = (\{[^\n]*\});/g)){try{XL[m[1]]=vm.runInNewContext('('+m[2]+')');}catch(x){}}
+for(const m of s.matchAll(/\bCAP\.(ncaa_[a-z0-9]+) = (\{[^\n]*\});/g)){try{XC[m[1]]=vm.runInNewContext('('+m[2]+')');}catch(x){}}
+for(const n of ['NCHC_C','HE_C','CCHA_C','ECAC_C','AHA_C','IND_C','USHL_C']){const o=grabLine(n);for(const k in o){if(!C[k])C[k]=[o[k][0]].concat(o[k].slice(1).filter(x=>/^#/.test(x)));}}
+const CAP=Object.assign(grabLine('CAP'),XC);for(const k in P){if(P[k]&&P[k].cap)CAP[k]=P[k].cap;}
+console.log(JSON.stringify({L:Object.assign(grab('L'),XL,P),C,CAP}));
 """
 
 def lg_of(key):

@@ -7,7 +7,7 @@ Visitors from X, shared links and bookmarks still go to /?team=key as before; on
 """
 import html, re
 
-LG_LABEL = {"ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "pwhl": "PWHL"}
+LG_LABEL = {"ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "pwhl": "PWHL", "ushl": "USHL", "ncaa": "NCAA"}
 
 CSS = """:root{--bg:#0b1220;--card:#121b2f;--line:#22304d;--mut:#9aa6bf;--gold:#f2b705;--team:%s}
 *{box-sizing:border-box}
