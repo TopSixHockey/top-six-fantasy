@@ -1927,11 +1927,11 @@
  },
  "ohl:29314:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29314:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29315:away": {
   "done": true,
