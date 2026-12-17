@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29320:away",
+  "lg": "ohl",
+  "key": "soo",
+  "team": "Soo Greyhounds",
+  "opp": "Saginaw Spirit",
+  "vsat": "at",
+  "start": "2026-12-17T19:05:00-05:00",
+  "local": "2026-12-17T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      93,
+      "Jeremy",
+      "Martin"
+     ],
+     [
+      24,
+      "Quinn",
+      "McKenzie"
+     ],
+     [
+      77,
+      "Colin",
+      "Fitzgerald"
+     ]
+    ],
+    [
+     [
+      28,
+      "Christopher",
+      "Brown"
+     ],
+     [
+      83,
+      "Trevor",
+      "Daley Jr"
+     ],
+     [
+      13,
+      "Travis",
+      "Hayes"
+     ]
+    ],
+    [
+     [
+      85,
+      "Alexander",
+      "Milojevic"
+     ],
+     [
+      91,
+      "Noah",
+      "Laus"
+     ],
+     [
+      89,
+      "Ryan",
+      "Kaczynski"
+     ]
+    ],
+    [
+     [
+      11,
+      "Nolan",
+      "Long"
+     ],
+     [
+      22,
+      "Doman",
+      "Szongoth"
+     ],
+     [
+      20,
+      "Cam",
+      "Anderson"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      8,
+      "Charlie",
+      "Ashcroft"
+     ],
+     [
+      16,
+      "Spencer",
+      "Evans"
+     ]
+    ],
+    [
+     [
+      17,
+      "Christopher",
+      "Weiss"
+     ],
+     [
+      3,
+      "Oliver",
+      "Turner"
+     ]
+    ],
+    [
+     [
+      74,
+      "Jaden",
+      "Licastro"
+     ],
+     [
+      14,
+      "Callum",
+      "Croskery"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     2,
+     "David",
+     "Vermirovsky"
+    ],
+    [
+     30,
+     "William",
+     "Camputaro"
+    ]
+   ]
+  },
+  "queued": "2026-12-17T17:20:29.339077-05:00"
+ }
+]
