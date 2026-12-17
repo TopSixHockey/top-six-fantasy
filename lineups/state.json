@@ -1935,11 +1935,11 @@
  },
  "ohl:29315:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29315:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29316:away": {
   "done": true,
