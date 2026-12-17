@@ -121,7 +121,7 @@ jobs:
           python lineups/og_cards.py --pages
           git config user.name "Top Six Hockey bot"
           git config user.email "actions@users.noreply.github.com"
-          for d in og ohl whl qmjhl pwhl; do [ -e "$d" ] && git add "$d"; done
+          for d in og ohl whl qmjhl pwhl ushl ncaa; do [ -e "$d" ] && git add "$d"; done
           git add sitemap.xml
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update team share pages"
