@@ -1,7 +1,4 @@
 [
- "bf:2026-11-22:niagara",
- "bf:2026-11-22:northbay",
- "bf:2026-11-22:oshawa",
  "bf:2026-11-22:ottawa",
  "bf:2026-11-22:peterborough",
  "bf:2026-11-22:sarnia",
@@ -498,5 +495,8 @@
  "qmjhl:33114:home",
  "qmjhl:33114:away",
  "qmjhl:32825:home",
- "qmjhl:32825:away"
+ "qmjhl:32825:away",
+ "ohl:29317:away",
+ "ohl:29319:home",
+ "ohl:29319:away"
 ]
