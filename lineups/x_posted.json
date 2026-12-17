@@ -1,5 +1,4 @@
 [
- "bf:2026-11-22:ottawa",
  "bf:2026-11-22:peterborough",
  "bf:2026-11-22:sarnia",
  "bf:2026-11-22:whl_calgary",
@@ -498,5 +497,6 @@
  "qmjhl:32825:away",
  "ohl:29317:away",
  "ohl:29319:home",
- "ohl:29319:away"
+ "ohl:29319:away",
+ "ohl:29318:home"
 ]
