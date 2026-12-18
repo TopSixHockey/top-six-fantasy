@@ -1,6 +1,4 @@
 [
- "bf:2026-11-22:whl_kamloops",
- "bf:2026-11-22:whl_medhat",
  "bf:2026-11-22:whl_saskatoon",
  "bf:2026-11-22:whl_swift",
  "bf:2026-11-22:whl_vancouver",
@@ -498,5 +496,7 @@
  "ohl:29318:home",
  "ohl:29320:away",
  "ohl:29317:home",
- "ohl:29320:home"
+ "ohl:29320:home",
+ "whl:1023437:home",
+ "whl:1023437:away"
 ]
