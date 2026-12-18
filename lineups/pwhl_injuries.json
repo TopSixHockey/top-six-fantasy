@@ -29,7 +29,13 @@
   "https://www.thepwhl.com/en/news/2026/december/15/mr-zov-s-shootout-magic-leads-ottawa-over-san-jose",
   "https://www.thepwhl.com/en/news/2026/december/16/boston-battles-back-in-3-2-win-over-montr-al",
   "https://www.thepwhl.com/en/news/2026/december/16/dec-16-montreal-at-boston-pregame-primer",
-  "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/16/new-york-sirens-host-hispanic-celebration-game-on-december-19"
+  "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/16/new-york-sirens-host-hispanic-celebration-game-on-december-19",
+  "https://www.thepwhl.com/en/teams/san-jose-sea-lions/news/2026/december/17/sea-lions-place-mariah-keopple-on-ltir",
+  "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/17/sirens-place-lauren-bernard-on-ltir",
+  "https://www.thepwhl.com/en/news/2026/december/17/hamilton-makes-history-in-shootout-win-over-san-jose",
+  "https://www.thepwhl.com/en/news/2026/december/17/rooney-freezes-out-vancouver-in-2-0-minnesota-win",
+  "https://www.thepwhl.com/en/news/2026/december/17/dec-17-vancouver-at-minnesota-pregame-primer",
+  "https://www.thepwhl.com/en/news/2026/december/17/dec-17-san-jose-at-hamilton-pregame-primer"
  ],
  "players": [
   {
@@ -127,6 +133,30 @@
    "season": false,
    "personal": true,
    "src": "https://www.thepwhl.com/en/teams/vancouver-goldeneyes/news/2026/december/04/vancouver-goldeneyes-announce-2026-27-roster"
+  },
+  {
+   "key": "pwhl_sanjose",
+   "num": 2,
+   "first": "Mariah",
+   "last": "Keopple",
+   "pos": "D",
+   "injury": "Upper body",
+   "since": "2026-12-12",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/san-jose-sea-lions/news/2026/december/17/sea-lions-place-mariah-keopple-on-ltir"
+  },
+  {
+   "key": "pwhl_newyork",
+   "num": 16,
+   "first": "Lauren",
+   "last": "Bernard",
+   "pos": "D",
+   "injury": "Upper body",
+   "since": "2026-12-15",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/17/sirens-place-lauren-bernard-on-ltir"
   }
  ]
 }
