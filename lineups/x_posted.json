@@ -1,10 +1,4 @@
 [
- "bf:2026-11-22:whl_saskatoon",
- "bf:2026-11-22:whl_swift",
- "bf:2026-11-22:whl_vancouver",
- "bf:2026-11-22:qmjhl_chicoutimi",
- "bf:2026-11-22:qmjhl_drummondville",
- "bf:2026-11-22:qmjhl_gatineau",
  "bf:2026-11-22:qmjhl_halifax",
  "bf:2026-11-22:qmjhl_moncton",
  "bf:2026-11-22:qmjhl_newfoundland",
@@ -498,5 +492,11 @@
  "ohl:29317:home",
  "ohl:29320:home",
  "whl:1023437:home",
- "whl:1023437:away"
+ "whl:1023437:away",
+ "qmjhl:32924:home",
+ "qmjhl:32924:away",
+ "qmjhl:32891:home",
+ "qmjhl:32891:away",
+ "qmjhl:33085:home",
+ "qmjhl:33085:away"
 ]
