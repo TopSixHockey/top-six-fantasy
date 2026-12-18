@@ -7,6 +7,7 @@
   "2026-11-07|Maxim Leblanc",
   "2026-11-20|Teddy Drury",
   "2026-11-22|Cohen Paquet",
+  "2026-11-22|Wyatt Blace",
   "2026-11-27|Rafael Cloutier",
   "2026-11-27|William Manchuso",
   "2026-11-29|Mathieu Perron",
@@ -2315,6 +2316,14 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:32891:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32891:home": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:32919:away": {
   "done": true,
   "flipped": true
@@ -2354,6 +2363,14 @@
  "qmjhl:32923:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:32924:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:32924:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:32952:away": {
   "done": true,
@@ -2566,6 +2583,14 @@
  "qmjhl:33084:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:33085:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33085:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33108:away": {
   "done": true,
