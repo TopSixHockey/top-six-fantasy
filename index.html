@@ -2576,7 +2576,7 @@ var WJC_AWAY = {"whl_kelowna|9":"czechia","whl_kelowna|10":"czechia","whl_kelown
 function wjcScr(k, n) { var s = L[k] && L[k].S, f = false; (function w(a) { if (f || !Array.isArray(a)) return; if (a.length >= 3 && typeof a[1] === "string" && typeof a[2] === "string") { if (String(a[0]) === String(n)) f = true; return; } a.forEach(w); })(s); return f; }
 function wjcFor(k, n) { if (new Date() >= WJC_END || /^wjc_/.test(k)) return ""; return WJC_AWAY[k + "|" + n] || ""; }
 function wjcMark(k, p) { var c = wjcFor(k, p[0]); return c ? '<span class="iihf" title="Away at the World Juniors · ' + WJC_NAT[c] + '">IIHF</span>' : ""; }
-function popHtml(k, n, nm) { var h = popHtml0(k, n, nm), c = wjcFor(k, n); if (!h || !c || !wjcScr(k, n)) return h; var i = h.indexOf("</div>"); if (i < 0) return h; return h.slice(0, i + 6) + '<div class="pr"><i>Status</i><span style="font-weight:700"><span class="iihf">IIHF</span> Away at the World Juniors · ' + WJC_NAT[c] + '</span></div>' + h.slice(i + 6); }
+function popHtml(k, n, nm) { var h = popHtml0(k, n, nm), c = wjcFor(k, n); if (!h || !c || !wjcScr(k, n)) return h; var row = '<div class="pr"><i>World Junior</i><span style="color:#ff7b7b;font-weight:700">' + WJC_NAT[c] + '</span></div>', i = h.indexOf('<div class="pt">'); if (i < 0) return h + row; return h.slice(0, i) + row + h.slice(i); }
 function injArea(k) {
   try {
     if (leagueOf(k) === "NCAA") return "";
