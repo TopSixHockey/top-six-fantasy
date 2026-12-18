@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29325:home",
+  "lg": "ohl",
+  "key": "london",
+  "team": "London Knights",
+  "opp": "Soo Greyhounds",
+  "vsat": "vs",
+  "start": "2026-12-18T19:00:00-05:00",
+  "local": "2026-12-18T19:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      43,
+      "Ryan",
+      "Brown"
+     ],
+     [
+      23,
+      "Carson",
+      "Harmer"
+     ],
+     [
+      11,
+      "Thomas",
+      "Zocco"
+     ]
+    ],
+    [
+     [
+      57,
+      "Marcus",
+      "Nordmark"
+     ],
+     [
+      14,
+      "Evan",
+      "Van Gorp"
+     ],
+     [
+      34,
+      "Cohen",
+      "Bidgood"
+     ]
+    ],
+    [
+     [
+      87,
+      "Jaxon",
+      "Cover"
+     ],
+     [
+      10,
+      "Kane",
+      "Barch"
+     ],
+     [
+      25,
+      "Thomas",
+      "Holtby"
+     ]
+    ],
+    [
+     [
+      96,
+      "Alex",
+      "Campeau"
+     ],
+     [
+      37,
+      "Jake",
+      "Ritson"
+     ],
+     [
+      85,
+      "Evan",
+      "Malkhassian"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      17,
+      "Maksim",
+      "Sokolovskii"
+     ],
+     [
+      44,
+      "Cooper",
+      "McAslan"
+     ]
+    ],
+    [
+     [
+      77,
+      "Caleb",
+      "Mitchell"
+     ],
+     [
+      18,
+      "Jacob",
+      "Vandeven"
+     ]
+    ],
+    [
+     [
+      55,
+      "Jonathan",
+      "Kapageridis"
+     ],
+     [
+      24,
+      "Cody",
+      "Wood"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Arvin",
+     "Jaswal"
+    ],
+    [
+     33,
+     "Brian",
+     "Cooke"
+    ]
+   ]
+  },
+  "queued": "2026-12-18T17:30:24.423119-05:00"
+ }
+]
