@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29334:away",
+  "lg": "ohl",
+  "key": "flint",
+  "team": "Flint Firebirds",
+  "opp": "Saginaw Spirit",
+  "vsat": "at",
+  "start": "2026-12-19T19:05:00-05:00",
+  "local": "2026-12-19T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      88,
+      "Ryland",
+      "Cunningham"
+     ],
+     [
+      81,
+      "Xavier",
+      "Tessier"
+     ],
+     [
+      27,
+      "Josh",
+      "Bonnyman"
+     ]
+    ],
+    [
+     [
+      9,
+      "Cooper",
+      "Williams"
+     ],
+     [
+      44,
+      "Carter",
+      "Beauchesne"
+     ],
+     [
+      86,
+      "Charlie",
+      "Murata"
+     ]
+    ],
+    [
+     [
+      11,
+      "Brady",
+      "Smith"
+     ],
+     [
+      4,
+      "Bryson",
+      "Morgan"
+     ],
+     [
+      3,
+      "Nasean",
+      "Faria"
+     ]
+    ],
+    [
+     [
+      12,
+      "Kieran",
+      "Riley"
+     ],
+     [
+      89,
+      "Charlie",
+      "Hotles"
+     ],
+     [
+      15,
+      "Anton",
+      "Stackow"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Nick",
+      "Bogas"
+     ],
+     [
+      65,
+      "Rylan",
+      "Fellinger"
+     ]
+    ],
+    [
+     [
+      7,
+      "James",
+      "Paul"
+     ],
+     [
+      14,
+      "Luka",
+      "Graziano"
+     ]
+    ],
+    [
+     [
+      54,
+      "Jude",
+      "Bray"
+     ],
+     [
+      79,
+      "Lucas",
+      "Nutting"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     74,
+     "Trenten",
+     "Bennett"
+    ],
+    [
+     55,
+     "Mason",
+     "Courville"
+    ]
+   ]
+  },
+  "queued": "2026-12-19T17:08:58.265474-05:00"
+ }
+]
