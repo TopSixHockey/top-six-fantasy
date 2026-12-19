@@ -84,12 +84,12 @@
  "qmjhl_baiecomeau": "5706b9b54a",
  "qmjhl_blainville": "d9fa36ac6f",
  "qmjhl_capbreton": "79aafd642b",
- "qmjhl_charlottetown": "4d88efb2fc",
+ "qmjhl_charlottetown": "95c7ed698c",
  "qmjhl_chicoutimi": "fb19a948f8",
  "qmjhl_drummondville": "3b3c93ae95",
  "qmjhl_gatineau": "6eb19932bc",
  "qmjhl_halifax": "8fe0989062",
- "qmjhl_moncton": "68daa1bd55",
+ "qmjhl_moncton": "b25fa6706a",
  "qmjhl_newfoundland": "1fb470dd3f",
  "qmjhl_quebec": "ceba47f644",
  "qmjhl_rimouski": "3d228828a1",
@@ -143,5 +143,9 @@
  "whl_vancouver": "8bef9bd636",
  "whl_victoria": "a0c32df15b",
  "whl_wenatchee": "43a90c1490",
- "windsor": "8ae18dfcae"
+ "windsor": "8ae18dfcae",
+ "wjc_canada": "f0090493f5",
+ "wjc_finland": "e72a0d6bef",
+ "wjc_germany": "cb674425f6",
+ "wjc_sweden": "45922dddaa"
 }
