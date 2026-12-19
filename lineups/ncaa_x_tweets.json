@@ -583,5 +583,10 @@
   "tweet": "2134362491194917231",
   "sig": "99d1ae0ecfa0",
   "backup": false
+ },
+ "ncaa:ncaa_maine:49300e28": {
+  "tweet": "2134363502525534714",
+  "sig": "18edf26acc7f",
+  "backup": true
  }
 }
