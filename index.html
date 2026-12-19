@@ -2769,7 +2769,7 @@ function render(k) {
   var c = C[k], d = L[k], out = document.getElementById("out");
   out.style.paddingTop = (!d && typeof WJC_PREVIEW !== "undefined" && WJC_PREVIEW[k] && WJC_PREVIEW[k].length) ? "12px" : "";
   if (d) {
-    document.getElementById("game").innerHTML = String(d.game).replace(/^(Tonight|Today):/, function () { var gm = /\u00b7\s*([A-Za-z]{3} \d{1,2}, \d{4})/.exec(String(d.game)), gd = gm && new Date(gm[1]); return gd && !isNaN(gd) && gd < new Date(new Date().toDateString()) ? "Last game:" : (window.tsTN ? window.tsTN() : "Today") + ":"; });   /* a game day that has passed reads "Last game" even if the label was not updated */
+    document.getElementById("game").innerHTML = String(d.game).replace(/^(Tonight|Today):/, function (m0, w) { var gm = /\u00b7\s*([A-Za-z]{3} \d{1,2}, \d{4})/.exec(String(d.game)), gd = gm && new Date(gm[1]); return gd && !isNaN(gd) && gd < new Date(new Date().toDateString()) ? "Last game:" : w + ":"; });   /* a game day that has passed reads "Last game" even if the label was not updated */
 scStart(k, d);
     document.getElementById("note").textContent = d.note + " Updated " + d.updated + ".";
     out.innerHTML = section("Forwards", ["LW", "C", "RW"], d.F, c) + section("Defence", ["LD", "RD"], d.D, c) + goalieSec(d.G, c) + (d.S === null ? "" : scratches(d.S, c));
