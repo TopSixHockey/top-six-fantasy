@@ -1,1 +1,264 @@
-[]
+[
+ {
+  "id": "ohl:29332:home",
+  "lg": "ohl",
+  "key": "ottawa",
+  "team": "Ottawa 67's",
+  "opp": "Peterborough Petes",
+  "vsat": "vs",
+  "start": "2026-12-19T15:00:00-05:00",
+  "local": "2026-12-19T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Spencer",
+      "Bowes"
+     ],
+     [
+      11,
+      "Reid",
+      "Hayes"
+     ],
+     [
+      17,
+      "Brock",
+      "Chitaroni"
+     ]
+    ],
+    [
+     [
+      24,
+      "Teddy",
+      "Spitznagel"
+     ],
+     [
+      25,
+      "Zach",
+      "Houben"
+     ],
+     [
+      20,
+      "Lucas",
+      "Balanyk"
+     ]
+    ],
+    [
+     [
+      16,
+      "Chase",
+      "Yanni"
+     ],
+     [
+      8,
+      "Jaiden",
+      "Newton"
+     ],
+     [
+      21,
+      "Matthew",
+      "Manza"
+     ]
+    ],
+    [
+     "h",
+     [
+      18,
+      "Brayden",
+      "Krawczyk"
+     ],
+     [
+      9,
+      "Andrew",
+      "Laurin"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Justin",
+      "Handsor"
+     ],
+     [
+      19,
+      "Kohyn",
+      "Eshkawkogan"
+     ]
+    ],
+    [
+     [
+      4,
+      "Kaleb",
+      "Dietsch"
+     ],
+     [
+      22,
+      "Jack",
+      "Johnson"
+     ]
+    ],
+    [
+     [
+      27,
+      "Nolan",
+      "Jackson"
+     ],
+     [
+      36,
+      "Theo",
+      "Avila"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Jaeden",
+     "Nelson"
+    ],
+    [
+     31,
+     "Noah",
+     "LaGambina"
+    ]
+   ]
+  },
+  "queued": "2026-12-19T13:00:35.824071-05:00"
+ },
+ {
+  "id": "ohl:29332:away",
+  "lg": "ohl",
+  "key": "peterborough",
+  "team": "Peterborough Petes",
+  "opp": "Ottawa 67's",
+  "vsat": "at",
+  "start": "2026-12-19T15:00:00-05:00",
+  "local": "2026-12-19T15:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Leon",
+      "Kolarik"
+     ],
+     [
+      10,
+      "Adam",
+      "Levac"
+     ],
+     [
+      24,
+      "Cooper",
+      "Dennis"
+     ]
+    ],
+    [
+     [
+      26,
+      "Aiden",
+      "Young"
+     ],
+     [
+      17,
+      "Lucas",
+      "Karmiris"
+     ],
+     [
+      18,
+      "Francis",
+      "Parish"
+     ]
+    ],
+    [
+     [
+      44,
+      "Yanis",
+      "Lutz"
+     ],
+     [
+      27,
+      "Mason",
+      "Minsky"
+     ],
+     [
+      14,
+      "Mason",
+      "Quinn"
+     ]
+    ],
+    [
+     "h",
+     [
+      25,
+      "Elijah",
+      "Chavez"
+     ],
+     [
+      13,
+      "Jack",
+      "Clarke"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      76,
+      "Camron",
+      "Hankai"
+     ],
+     [
+      15,
+      "Carson",
+      "Cameron"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calum",
+      "Hartnell"
+     ],
+     [
+      72,
+      "Matthew",
+      "Perreault"
+     ]
+    ],
+    [
+     [
+      9,
+      "Jacob",
+      "Xu"
+     ],
+     [
+      7,
+      "Holden",
+      "Carter"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     78,
+     "Aleksei",
+     "Medvedev"
+    ],
+    [
+     31,
+     "Matthew",
+     "Koprowski"
+    ]
+   ]
+  },
+  "queued": "2026-12-19T13:00:35.824071-05:00"
+ }
+]
