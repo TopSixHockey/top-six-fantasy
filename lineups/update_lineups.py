@@ -275,7 +275,8 @@ def set_game_text(src, key, text=None, prefix=None):
     if text is not None:
         blk = re.sub(r'game: "[^"]*"', lambda m: "game: " + js(text), blk, 1)
     elif prefix:
-        blk = re.sub(r'game: "(Tonight|Last game):', 'game: "%s:' % prefix, blk, 1)
+        pat = r'game: "(Tonight|Today):' if prefix in ("Today", "Tonight") else r'game: "(Tonight|Today|Last game):'
+        blk = re.sub(pat, 'game: "%s:' % prefix, blk, 1)
     return src[:b[0]] + blk + src[b[1]:]
 
 def merge_caps(prev, caps, dressed, roster, official=None):
@@ -674,6 +675,12 @@ def local_stamp(g):
 
 def fmt_date(d): return d.strftime("%b ") + str(d.day) + d.strftime(", %Y")
 
+def day_label(g, start):
+    """"Today" for a game that starts at 4:30 PM or earlier (arena local time), "Tonight" for 5:00 PM or later."""
+    try: t = datetime.time.fromisoformat(g["schedule_time"])
+    except Exception: t = start.astimezone(ET).time()
+    return "Today" if t <= datetime.time(16, 30) else "Tonight"
+
 def pdf_text(url):
     try:
         b = get(url, binary=True)
@@ -720,6 +727,9 @@ def main():
                 if st.get("done"):
                     if final and not st.get("flipped"):
                         src = set_game_text(src, key, prefix="Last game"); st["flipped"] = True; changed = True
+                    elif not final:      # keep the Today / Tonight word in step with the puck-drop time
+                        s2 = set_game_text(src, key, prefix=day_label(g, start))
+                        if s2 != src: src = s2; changed = True
                     state[sk] = st; continue
                 due = start - datetime.timedelta(minutes=LEAD_MIN) <= now <= start + datetime.timedelta(hours=GIVE_UP_H)
                 if not due: continue
@@ -766,7 +776,7 @@ def main():
                         scr = [r for r in scr if r[0] != bk[0]]
                         print("backup goalie from scratches:", key, bk[0])
                 d = datetime.date.fromisoformat(g["date_played"])
-                label = "Last game" if final else "Tonight"
+                label = "Last game" if final else day_label(g, start)
                 opp = opp.replace(", ", " ")
                 game = f"{label}: <b>{vsat} {opp}</b> · {fmt_date(d)}"
                 w = cfg["what"]
