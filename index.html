@@ -2252,7 +2252,7 @@ function wjcClub(d) { var g = d.pos === "G"; return d.r.map(function (r) { var s
 function openHistWjc(k, n, nm, d) {
   var g = d.pos === "G", b = d.b || [];
   histBox = document.createElement("div"); histBox.id = "hist";
-  histBox.innerHTML = '<div class="hb" style="background:' + ((k === "wjc_sweden" ? "#005293" : C[k] && C[k][1]) || "#232f5a") + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + injEsc(nm) + '</span><span class="hm">#' + injEsc(n) + " &middot; " + injEsc(d.pos) + flagImg(b[3] || "") + '</span></div><div class="hc"><div class="ht">2026-27 Club Season</div>' + histUnified([], wjcClub(d), g, "NCAA") + '</div></div>';
+  histBox.innerHTML = '<div class="hb" style="background:' + ((k === "wjc_sweden" ? "#005293" : k === "wjc_finland" ? "#003580" : C[k] && C[k][1]) || "#232f5a") + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + injEsc(nm) + '</span><span class="hm">#' + injEsc(n) + " &middot; " + injEsc(d.pos) + flagImg(b[3] || "") + '</span></div><div class="hc"><div class="ht">2026-27 Club Season</div>' + histUnified([], wjcClub(d), g, "NCAA") + '</div></div>';
   document.body.appendChild(histBox);
   var box = histBox;
   box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeHist(); });
@@ -2524,7 +2524,7 @@ var popFor = null;
 function hidePop() { pop.style.display = "none"; popFor = null; }
 function showPop(el) {
   var pk = el.getAttribute("data-k") || curKey, html = popHtml(pk, el.getAttribute("data-n"), el.getAttribute("data-nm")); if (!html) return;
-  pop.innerHTML = html; pop.style.background = (pk === "wjc_sweden" ? "#005293" : (C[pk] && C[pk][1]) || (NHLP[pk] && nhlBg(NHLP[pk].ab))) || "#232f5a"; pop.style.display = "block"; popFor = el;
+  pop.innerHTML = html; pop.style.background = (pk === "wjc_sweden" ? "#005293" : pk === "wjc_finland" ? "#003580" : (C[pk] && C[pk][1]) || (NHLP[pk] && nhlBg(NHLP[pk].ab))) || "#232f5a"; pop.style.display = "block"; popFor = el;
   var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   var x = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2));
   var y = r.bottom + 6; if (y + h > window.innerHeight - 6) y = Math.max(6, r.top - h - 6);
