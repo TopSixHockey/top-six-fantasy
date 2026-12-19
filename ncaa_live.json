@@ -1,0 +1,93 @@
+{
+ "updated": "2026-12-19T01:08:02-05:00",
+ "games": [
+  {
+   "id": 6642653,
+   "date": "2026-12-18",
+   "start": 1797642420,
+   "state": "F",
+   "period": "FINAL (OT)",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "augustana",
+     "name": "Augustana (SD)",
+     "score": 2,
+     "home": true
+    },
+    {
+     "seo": "alas-fairbanks",
+     "name": "Alas. Fairbanks",
+     "score": 1,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643011,
+   "date": "2026-12-19",
+   "start": 1797714000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "maine",
+     "name": "Maine",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "army",
+     "name": "Army West Point",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643451,
+   "date": "2026-12-19",
+   "start": 1797714000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "vermont",
+     "name": "Vermont",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "dartmouth",
+     "name": "Dartmouth",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642654,
+   "date": "2026-12-19",
+   "start": 1797725220,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "augustana",
+     "name": "Augustana (SD)",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "alas-fairbanks",
+     "name": "Alas. Fairbanks",
+     "score": null,
+     "home": false
+    }
+   ]
+  }
+ ]
+}
