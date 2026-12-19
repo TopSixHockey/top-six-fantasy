@@ -460,6 +460,8 @@ def main(argv):
 
     if argv and argv[0] == "--summary":
         day = (now - datetime.timedelta(hours=6)).date()
+        if len(argv) > 1 and argv[1]:
+            day = datetime.date.fromisoformat(argv[1])   # a chosen day, e.g. to re-send a missed summary
         log = [x for x in state.get("log", []) if x.get("day") == str(day)]
         games = [g for g in state.get("games", {}).values() if g.get("day") == str(day)]
         lines = ["Nightly lineup summary for **%s**." % day.strftime("%A, %B %-d"), ""]
