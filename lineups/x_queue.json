@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29330:away",
+  "lg": "ohl",
+  "key": "kitchener",
+  "team": "Kitchener Rangers",
+  "opp": "Guelph Storm",
+  "vsat": "at",
+  "start": "2026-12-19T14:07:00-05:00",
+  "local": "2026-12-19T14:07:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      37,
+      "Tanner",
+      "Lam"
+     ],
+     [
+      98,
+      "Charlie",
+      "Puglisi"
+     ],
+     [
+      86,
+      "Luca",
+      "Romano"
+     ]
+    ],
+    [
+     [
+      11,
+      "Cameron",
+      "Arquette"
+     ],
+     [
+      13,
+      "Haeden",
+      "Ellis"
+     ],
+     [
+      20,
+      "Gabriel",
+      "Chiarot"
+     ]
+    ],
+    [
+     [
+      27,
+      "Charles",
+      "Béland"
+     ],
+     [
+      93,
+      "Jack",
+      "LaBrash"
+     ],
+     [
+      9,
+      "Avry",
+      "Anstis"
+     ]
+    ],
+    [
+     [
+      26,
+      "Evan",
+      "Nicholson"
+     ],
+     [
+      77,
+      "Ian",
+      "Robinson"
+     ],
+     [
+      14,
+      "Jacob",
+      "Lukes"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      89,
+      "Alexander",
+      "Bilecki"
+     ],
+     [
+      55,
+      "Tommy",
+      "Kut"
+     ]
+    ],
+    [
+     [
+      91,
+      "Alex",
+      "Forrest"
+     ],
+     [
+      21,
+      "Kaden",
+      "Schneider"
+     ]
+    ],
+    [
+     [
+      29,
+      "Jiří",
+      "Gombár"
+     ],
+     [
+      2,
+      "Dmitri",
+      "Toporowski"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Mason",
+     "Hriczov"
+    ],
+    [
+     39,
+     "Jason",
+     "Schaubel"
+    ]
+   ]
+  },
+  "queued": "2026-12-19T12:07:34.126077-05:00"
+ }
+]
