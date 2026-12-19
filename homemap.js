@@ -167,7 +167,7 @@
     var seen = {};
     Object.keys(T).forEach(function (k) {
       var d = LD[k]; if (!d || !d.game) return;
-      var g = String(d.game); if (!/^(Tonight|Last game):/.test(g) || g.indexOf(today) < 0) return;
+      var g = String(d.game); if (!/^(Tonight|Today|Last game):/.test(g) || g.indexOf(today) < 0) return;
       var m = g.match(/<b>\s*(at|vs\.?)\s+([^<]+)<\/b>/i); if (!m) return;
       var opp = m[2].trim(), me = nm(k), away = /^at/i.test(m[1]);
       var ok2 = oppKey(opp, lgOf(k));
