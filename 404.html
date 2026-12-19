@@ -3,8 +3,10 @@
 <body>
 <script>
 (function(){
+var W = {canada: 1, czechia: 1, finland: 1, germany: 1, latvia: 1, slovakia: 1, sweden: 1, switzerland: 1, norway: 1, "united-states": "usa"};
 var p = location.pathname.split("/").filter(Boolean);
 if (p[0] === "fantasy" && p[1]) location.replace("/fantasy/" + location.search + "#pl/" + encodeURIComponent(p[1]) + (p[2] ? "/" + encodeURIComponent(p[2]) : ""));
+else if (p[0] === "ohl" && W[p[1]]) location.replace("/?team=wjc_" + (W[p[1]] === 1 ? p[1] : W[p[1]]));   // World Juniors share links from before Dec 18, 2026
 else location.replace("/");
 })();
 </script>
