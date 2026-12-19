@@ -18,7 +18,7 @@ INDEX = os.path.join(ROOT, "index.html")
 OGDIR = os.path.join(ROOT, "og")
 STATE = os.path.join(OGDIR, "state.json")
 SITE = "https://topsixhockey.ca"
-ENABLED = {"ohl", "whl", "qmjhl", "pwhl", "ushl", "ncaa"}                      # leagues that get share pages (more are switched on later)
+ENABLED = {"ohl", "whl", "qmjhl", "pwhl", "ushl", "ncaa", "wjc"}                      # leagues that get share pages (more are switched on later)
 LG_DIR = {"whl_": "whl", "qmjhl_": "qmjhl", "pwhl_": "pwhl", "ushl_": "ushl", "ncaa_": "ncaa", "wjc_": "wjc"}
 STATIC_PAGES = ["/", "/fantasy/", "/privacy.html"]
 
@@ -42,6 +42,8 @@ for(const a in NH){const v=NH[a];if(v&&v.k){XL[v.k]=v;if(v.cap)XC[v.k]=v.cap;}}
 for(const m of s.matchAll(/\bL\.(ncaa_[a-z0-9]+) = \{[\s\S]*?\n  \};/g)){try{const sb={};vm.runInNewContext('this.__r='+m[0].slice(m[0].indexOf('{')).replace(/;\s*$/,''),sb);XL[m[1]]=sb.__r;}catch(x){}}
 for(const m of s.matchAll(/var K = "(ncaa_[a-z0-9]+)";\s*L\[K\] = (\{[^\n]*\});/g)){try{XL[m[1]]=vm.runInNewContext('('+m[2]+')');}catch(x){}}
 for(const m of s.matchAll(/\bCAP\.(ncaa_[a-z0-9]+) = (\{[^\n]*\});/g)){try{XC[m[1]]=vm.runInNewContext('('+m[2]+')');}catch(x){}}
+// World Juniors team names (WJC_C spans several lines)
+for(const n of ['WJC_C']){const o=Object.assign({},grabLine(n),grab(n));for(const k in o){if(!C[k]&&Array.isArray(o[k]))C[k]=[o[k][0]].concat(o[k].slice(1).filter(x=>/^#/.test(x)));}}
 for(const n of ['NCHC_C','HE_C','CCHA_C','ECAC_C','AHA_C','IND_C','USHL_C']){const o=grabLine(n);for(const k in o){if(!C[k])C[k]=[o[k][0]].concat(o[k].slice(1).filter(x=>/^#/.test(x)));}}
 const CAP=Object.assign(grabLine('CAP'),XC);for(const k in P){if(P[k]&&P[k].cap)CAP[k]=P[k].cap;}
 console.log(JSON.stringify({L:Object.assign(grab('L'),XL,P),C,CAP}));

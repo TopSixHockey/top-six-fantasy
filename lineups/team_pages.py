@@ -40,7 +40,7 @@ LIVE_JS = """<script>
 </script>
 """
 
-LG_LABEL = {"ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "pwhl": "PWHL", "ushl": "USHL", "ncaa": "NCAA"}
+LG_LABEL = {"ohl": "OHL", "whl": "WHL", "qmjhl": "QMJHL", "pwhl": "PWHL", "ushl": "USHL", "ncaa": "NCAA", "wjc": "World Juniors"}
 
 CSS = """:root{--bg:#0b1220;--card:#121b2f;--line:#22304d;--mut:#9aa6bf;--gold:#f2b705;--team:%s}
 *{box-sizing:border-box}
