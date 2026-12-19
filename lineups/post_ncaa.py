@@ -457,6 +457,9 @@ def fix_backups(items, state, tweets, colors, caps, creds, shooter):
         add_time(it)
         if not it.get("zone"):
             continue                       # no puck-drop time yet: try again next run
+        if it.get("start") and datetime.datetime.fromisoformat(it["start"]) <= datetime.datetime.now(datetime.timezone.utc):   # owner rule (Dec 19, 2026): never post lines for a game that has already started
+            print(it["team"], "-> the game has already started; not posting it")
+            continue
         if not delete_post(rec["tweet"], creds):
             continue
         out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
@@ -537,6 +540,10 @@ def main(argv):
             add_time(it)
             if not it.get("zone"):           # every post must show the local puck-drop time: hold it and try again next run
                 print(it["team"], "-> held back until its puck-drop time can be found (next run)")
+                continue
+            if it.get("start") and datetime.datetime.fromisoformat(it["start"]) <= datetime.datetime.now(datetime.timezone.utc):   # owner rule (Dec 19, 2026): never post lines for a game that has already started
+                print(it["team"], "-> the game has already started; not posting it")
+                state.append(it["id"])
                 continue
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
             print(it["team"], "->", out, info)
