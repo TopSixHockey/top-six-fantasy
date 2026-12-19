@@ -3829,7 +3829,7 @@ var LGS = { kingston: 0.8 };
   if (!btn || !menu) return;
   var TAGS = null, loading = null;
   function slug(n) { return n.normalize("NFD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
-  function dirOf(k) { var p = /^(whl|qmjhl|ushl|ncaa)_/.exec(k); return p ? p[1] : "ohl"; }   // the folder of the team's share page
+  function dirOf(k) { var p = /^(whl|qmjhl|ushl|ncaa|wjc)_/.exec(k); return p ? p[1] : "ohl"; }   // the folder of the team's share page
   function tags() {
     if (TAGS) return Promise.resolve(TAGS);
     if (!loading) loading = fetch("lineups/team_hashtags.json").then(function (r) { return r.json(); }).then(function (j) { TAGS = j; return j; }).catch(function () { TAGS = {}; return TAGS; });
@@ -3839,7 +3839,7 @@ var LGS = { kingston: 0.8 };
     var k = (typeof curKey !== "undefined" && curKey) || document.getElementById("team").value;
     var nm = (C[k] && C[k][0]) || "Top Six Hockey";
     var live = L[k] && L[k].F;
-    var url = live && !/^(pwhl|wjc|nhlp)_/.test(k) ? "https://topsixhockey.ca/" + dirOf(k) + "/" + slug(nm) + "/" : "https://topsixhockey.ca/?team=" + k;
+    var url = live && !/^(pwhl|nhlp)_/.test(k) ? "https://topsixhockey.ca/" + dirOf(k) + "/" + slug(nm) + "/" : "https://topsixhockey.ca/?team=" + k;
     return { k: k, nm: nm, url: url, lg: leagueOf(k), text: nm + " lines" };
   }
   function setLinks(i, t) {
