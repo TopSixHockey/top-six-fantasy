@@ -796,7 +796,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=48)
     ap.add_argument("--teams", default="")
-    ap.add_argument("--max-images", type=int, default=10, help="most photos to read per team")
+    ap.add_argument("--max-images", type=int, default=30, help="most photos to read per team")
     ap.add_argument("--extra", default="", help="extra X search terms, e.g. (lines OR lineup)")
     ap.add_argument("--limit", type=int, default=20, help="most posts to fetch per team")
     ap.add_argument("--apply", action="store_true", help="write the changed lines into index.html (the workflow then opens a pull request)")
@@ -822,6 +822,7 @@ def main():
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
+    capped = set()   # accounts with more photos than --max-images: their read position is NOT moved forward, so a lineup under newer photos (e.g. arrival pictures) is not skipped
     sin, sout, nscreen, nskip = 0, 0, 0, 0
     lgc = {}   # X reads and Claude tokens per league (ncaa, ushl, pwhl, wjc), for the watchdog's per-league cost line
     def lgadd(k, **kw):
@@ -893,6 +894,7 @@ def main():
             for p in posts:
                 for url in p["images"]:
                     if seen >= a.max_images:
+                        capped.add(ck)
                         break
                     seen += 1
                     rk = rkey(url, key)
@@ -1020,7 +1022,7 @@ def main():
             with open(smp, "a") as f:
                 f.write("### Pull request text\n\n" + text + "\n\n")
     if a.use_state:
-        bad = {tuple(r["_ck"]) for r in rep if r.get("_ck") and (r["status"] in ("ERROR", "NEEDS REVIEW") or (r["status"] == "CHANGED" and r["team"] not in applied))}   # keep reading these posts until they work
+        bad = capped | {tuple(r["_ck"]) for r in rep if r.get("_ck") and (r["status"] in ("ERROR", "NEEDS REVIEW") or (r["status"] == "CHANGED" and r["team"] not in applied))}   # keep reading these posts until they work
         for ck, val in cache.items():
             if ck not in bad and val[1].get("newest_id"):
                 state[skey(ck)] = val[1]["newest_id"]
