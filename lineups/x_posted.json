@@ -1,8 +1,4 @@
 [
- "ohl:29242:home",
- "ohl:29242:away",
- "ohl:29246:home",
- "ohl:29246:away",
  "qmjhl:32984:home",
  "qmjhl:32984:away",
  "qmjhl:33016:home",
@@ -498,5 +494,9 @@
  "ohl:29332:home",
  "ohl:29332:away",
  "ohl:29329:away",
- "ohl:29329:home"
+ "ohl:29329:home",
+ "ohl:29331:home",
+ "ohl:29331:away",
+ "whl:1023450:home",
+ "whl:1023450:away"
 ]
