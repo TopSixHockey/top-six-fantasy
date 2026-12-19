@@ -35,7 +35,9 @@
   "https://www.thepwhl.com/en/news/2026/december/17/hamilton-makes-history-in-shootout-win-over-san-jose",
   "https://www.thepwhl.com/en/news/2026/december/17/rooney-freezes-out-vancouver-in-2-0-minnesota-win",
   "https://www.thepwhl.com/en/news/2026/december/17/dec-17-vancouver-at-minnesota-pregame-primer",
-  "https://www.thepwhl.com/en/news/2026/december/17/dec-17-san-jose-at-hamilton-pregame-primer"
+  "https://www.thepwhl.com/en/news/2026/december/17/dec-17-san-jose-at-hamilton-pregame-primer",
+  "https://www.thepwhl.com/en/teams/detroit-clutch/news/2026/december/18/detroit-clutch-place-hannah-bilka-on-ltir",
+  "https://www.thepwhl.com/en/news/2026/december/18/pwhl-media-house-introduces-new-weekday-show-pdub-daily"
  ],
  "players": [
   {
@@ -157,6 +159,18 @@
    "season": false,
    "personal": false,
    "src": "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/17/sirens-place-lauren-bernard-on-ltir"
+  },
+  {
+   "key": "pwhl_detroit",
+   "num": 19,
+   "first": "Hannah",
+   "last": "Bilka",
+   "pos": "F",
+   "injury": "Lower body",
+   "since": "2026-12-14",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/detroit-clutch/news/2026/december/18/detroit-clutch-place-hannah-bilka-on-ltir"
   }
  ]
 }
