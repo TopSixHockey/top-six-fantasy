@@ -222,7 +222,9 @@
   "2026-12-05|Cam Caron",
   "2026-12-05|Jimmy Dodig",
   "2026-12-11|Rio Treharne",
-  "2026-12-12|Dakotah Bailey"
+  "2026-12-12|Adam Israilov",
+  "2026-12-12|Dakotah Bailey",
+  "2026-12-12|Tanner Morgan"
  ],
  "disc:ushl:rows": [
   {
@@ -4007,6 +4009,14 @@
  "whl:1023448:home": {
   "done": true,
   "flipped": true
+ },
+ "whl:1023449:away": {
+  "done": true,
+  "flipped": false
+ },
+ "whl:1023449:home": {
+  "done": true,
+  "flipped": false
  },
  "whl:1023450:away": {
   "done": true,

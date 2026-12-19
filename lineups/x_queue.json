@@ -1,1 +1,267 @@
-[]
+[
+ {
+  "id": "whl:1023449:home",
+  "lg": "whl",
+  "key": "whl_kelowna",
+  "team": "Kelowna Rockets",
+  "opp": "Wenatchee Wild",
+  "vsat": "vs",
+  "start": "2026-12-19T20:05:00-05:00",
+  "local": "2026-12-19T18:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Dawson",
+      "Gerwing"
+     ],
+     [
+      21,
+      "Owen",
+      "Folstrom"
+     ],
+     [
+      37,
+      "Von",
+      "Lakovic"
+     ]
+    ],
+    [
+     [
+      14,
+      "Cole",
+      "Braunshausen"
+     ],
+     [
+      24,
+      "Colton",
+      "Lien"
+     ],
+     [
+      19,
+      "Ryan",
+      "Oothoudt"
+     ]
+    ],
+    [
+     [
+      29,
+      "Joel",
+      "Ngandu"
+     ],
+     [
+      12,
+      "Antonio",
+      "Correia"
+     ],
+     [
+      17,
+      "Eli",
+      "Barrett"
+     ]
+    ],
+    [
+     "h",
+     [
+      28,
+      "Gabriel",
+      "O'Brien"
+     ],
+     [
+      15,
+      "Drew",
+      "Larioza"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Rowan",
+      "Guest"
+     ],
+     [
+      4,
+      "Peyton",
+      "Kettles"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nate",
+      "Corbet"
+     ],
+     [
+      27,
+      "Jacob",
+      "Henderson"
+     ]
+    ],
+    [
+     [
+      3,
+      "Will",
+      "Kelts"
+     ],
+     [
+      8,
+      "Remy",
+      "Koch"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Linden",
+     "Sobocan"
+    ],
+    [
+     30,
+     "Harrison",
+     "Boettiger"
+    ]
+   ]
+  },
+  "queued": "2026-12-19T18:07:27.237986-05:00"
+ },
+ {
+  "id": "whl:1023449:away",
+  "lg": "whl",
+  "key": "whl_wenatchee",
+  "team": "Wenatchee Wild",
+  "opp": "Kelowna Rockets",
+  "vsat": "at",
+  "start": "2026-12-19T20:05:00-05:00",
+  "local": "2026-12-19T18:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      15,
+      "Levi",
+      "Benson"
+     ],
+     [
+      22,
+      "Ty",
+      "Coupland"
+     ],
+     [
+      8,
+      "Rui",
+      "Han"
+     ]
+    ],
+    [
+     [
+      28,
+      "Caelan",
+      "Joudrey"
+     ],
+     [
+      19,
+      "Kalen",
+      "Miles"
+     ],
+     [
+      6,
+      "Zane",
+      "Torre"
+     ]
+    ],
+    [
+     [
+      13,
+      "Mathias",
+      "Silaban"
+     ],
+     [
+      20,
+      "Alexandre",
+      "Andre"
+     ],
+     [
+      25,
+      "Grady",
+      "Wedman"
+     ]
+    ],
+    [
+     [
+      10,
+      "Chace",
+      "Gregg"
+     ],
+     [
+      14,
+      "Jake",
+      "Mintenko"
+     ],
+     [
+      12,
+      "Riley",
+      "Brown"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      18,
+      "Brayden",
+      "Gregg"
+     ],
+     [
+      21,
+      "Darian",
+      "Rolsing"
+     ]
+    ],
+    [
+     [
+      3,
+      "Ethan",
+      "Parkinson"
+     ],
+     [
+      29,
+      "Isaac",
+      "Poll"
+     ]
+    ],
+    [
+     [
+      7,
+      "Daniel",
+      "Vaillant"
+     ],
+     [
+      11,
+      "Drew",
+      "Smith"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Carsten",
+     "Leyerzapf"
+    ],
+    [
+     30,
+     "Mark",
+     "Djomo"
+    ]
+   ]
+  },
+  "queued": "2026-12-19T18:07:27.237986-05:00"
+ }
+]
