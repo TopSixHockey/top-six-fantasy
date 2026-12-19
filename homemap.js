@@ -170,9 +170,10 @@
       var g = String(d.game); if (!/^(Tonight|Last game):/.test(g) || g.indexOf(today) < 0) return;
       var m = g.match(/<b>\s*(at|vs\.?)\s+([^<]+)<\/b>/i); if (!m) return;
       var opp = m[2].trim(), me = nm(k), away = /^at/i.test(m[1]);
-      var key = [ap(me).split(" ").pop(), ap(opp).split(" ").pop()].sort().join("|");
+      var ok2 = oppKey(opp, lgOf(k));
+      var key = ok2 ? [k, ok2].sort().join("|") : [ap(me).split(" ").pop(), ap(opp).split(" ").pop()].sort().join("|");   /* one card per game, even when the two teams spell each other differently */
       if (seen[key]) return; seen[key] = 1;
-      var ok2 = oppKey(opp, lgOf(k)), A = away ? [k, me] : [ok2, opp], Hm = away ? [ok2, opp] : [k, me];
+      var A = away ? [k, me] : [ok2, opp], Hm = away ? [ok2, opp] : [k, me];
       TON.push({ k: k, g: T[k][2], lg: lgOf(k), a: A, h: Hm, txt: away ? me + " <i>at</i> " + esc(opp) : esc(opp) + " <i>at</i> " + me });
     });
   }
@@ -180,13 +181,19 @@
   function ap(s) { return String(s).toLowerCase().replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'").trim(); }
   function oppKey(name, lg) {
     var ks = Object.keys(T).filter(function (k) { return lgOf(k) === lg; }), n = ap(name);
+    /* names other teams use for these teams in their game lines */
+    if (/ntdp|national team development/.test(n)) { var ag = /18/.test(n) ? "ushl_usntdp18" : (/17/.test(n) ? "ushl_usntdp17" : ""); if (ag && T[ag]) return ag; }
+    var AL = { "alaska fairbanks": "ncaa_alaska", "alaska-fairbanks": "ncaa_alaska", "alaska anchorage": "ncaa_alaskaanchorage" }; if (AL[n] && T[AL[n]]) return AL[n];
     for (var i = 0; i < ks.length; i++) if (ap(nm(ks[i])) === n) return ks[i];
     /* a city on its own ("vs Lincoln") matches the one team whose name starts with it */
     var pre = ks.filter(function (k) { return ap(nm(k)).indexOf(n + " ") === 0; }); if (pre.length === 1) return pre[0];
     var last = n.split(" ").pop(), hit = ks.filter(function (k) { return ap(nm(k)).split(" ").pop() === last; });
     if (hit.length === 1) return hit[0];
     var first = n.split(" ")[0]; hit = hit.filter(function (k) { return ap(nm(k)).indexOf(first) >= 0; });
-    return hit.length === 1 ? hit[0] : null;
+    if (hit.length === 1) return hit[0];
+    /* a shortened name ("Waterloo Black Hawk"): the one team in the league from that city */
+    var city = ks.filter(function (k) { return ap(nm(k)).indexOf(first + " ") === 0; });
+    return city.length === 1 ? city[0] : null;
   }
   function tonightFor(o, isConf) { return TON.filter(function (t) { return !o ? true : isConf ? t.g === o.id : t.lg === o.id; }); }
 
