@@ -823,6 +823,10 @@ def main():
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
     sin, sout, nscreen, nskip = 0, 0, 0, 0
+    lgc = {}   # X reads and Claude tokens per league (ncaa, ushl, pwhl, wjc), for the watchdog's per-league cost line
+    def lgadd(k, **kw):
+        dd = lgc.setdefault(k.split("_")[0] if "_" in k else "other", {})
+        for f, v in kw.items(): dd[f] = dd.get(f, 0) + v
     now = datetime.datetime.now(datetime.timezone.utc)
     plan = None
     if a.use_state and not a.all_day and os.environ.get("GAMEDAY", "on").lower() != "off":
@@ -873,6 +877,7 @@ def main():
             row["_ck"] = list(ck)
             if ck not in cache:
                 cache[ck] = recent_photo_posts(handle, tsince, ck[1], a.limit, ck[2], sid)
+                lgadd(key, reads=cache[ck][1].get("posts", 0) + cache[ck][1].get("media", 0))
             posts, stats = cache[ck]
             row["fetched"] = stats
             if a.explore:
@@ -904,6 +909,7 @@ def main():
                             nscreen += 1
                             sin += suse.get("input_tokens", 0)
                             sout += suse.get("output_tokens", 0)
+                            lgadd(key, haiku_in=suse.get("input_tokens", 0), haiku_out=suse.get("output_tokens", 0))
                         if ans == "no":
                             img, mt, use = None, None, {}
                             lu = {"is_lineup": False, "what": (what or "not a lineup") + " (quick check)"}
@@ -917,6 +923,7 @@ def main():
                     row.setdefault("saw", []).append((lu or {}).get("what"))
                     tin += use.get("input_tokens", 0)
                     tout += use.get("output_tokens", 0)
+                    lgadd(key, tok_in=use.get("input_tokens", 0), tok_out=use.get("output_tokens", 0))
                     if lu and lu.get("is_lineup") and other_team(lu, cur):
                         row.setdefault("saw", [])[-1:] = ["another team's lineup card (skipped)"]   # e.g. the opponent's card posted beside the team's own
                     elif lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
@@ -990,6 +997,8 @@ def main():
     print("Screen tokens (%s): %d in / %d out" % (SCREEN_MODEL, sin, sout))
     print("X posts read: %d" % sum(v[1].get("posts", 0) for v in cache.values()))   # for the watchdog's daily cost estimate
     print("X media read: %d" % sum(v[1].get("media", 0) for v in cache.values()))   # X also bills each image returned
+    for lg, dd in sorted(lgc.items()):
+        print("League cost %s: %s" % (lg, " ".join("%s=%d" % kv for kv in sorted(dd.items()))))
     applied = set()
     if a.apply and cands:
         today = datetime.datetime.now(ET).date()
@@ -1000,6 +1009,7 @@ def main():
             for k in done:
                 i2, o2 = second_read(cands[k], k)
                 cin, cout = cin + i2, cout + o2
+                print("League cost %s: opus_in=%d opus_out=%d" % (k.split("_")[0], i2, o2))
             print("Second-read tokens (%s): %d in / %d out" % (CHECK_MODEL, cin, cout))
         print("\nApplied to index.html: %s" % (", ".join(done) or "nothing"))
         if done:

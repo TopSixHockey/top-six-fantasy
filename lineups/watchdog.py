@@ -331,6 +331,10 @@ def check_bots(now, alerts, state):
             c["x_reads"] = c.get("x_reads", 0) + sum(int(x) for x in re.findall(r"X (?:posts|media) read: (\d+)", log))
             c["x_posts"] = c.get("x_posts", 0) + len(re.findall(r" -> ok \d+", log))
             c["x_replies"] = c.get("x_replies", 0) + len(re.findall(r"reply -> \d+", log))
+            for lg, kv in re.findall(r"League cost (\w+): ([^\n]*)", log):   # per-league reads and tokens from the lineup reader
+                dl = c.setdefault("lg", {}).setdefault(lg.upper(), {})
+                for k, v in re.findall(r"(\w+)=(\d+)", kv):
+                    dl[k] = dl.get(k, 0) + int(v)
             for pat, meaning in SIGNS:
                 if re.search(pat, log, re.I):
                     alerts.append(("bot:sign:%s:%s" % (wf, pat), "%s: %s (%s)" % (label, meaning, r.get("html_url"))))
@@ -494,6 +498,29 @@ def main(argv):
                   "- **Total: %s%.2f**" % (cur, (xr + xp + xu + ci + co) * fx),
                   "", ("Converted at the Bank of Canada rate of %.4f (%s). " % (rate, rdate) if rate else "The exchange rate could not be read, so these are US dollars. ")
                   + "Actual charges are in the X developer console and the Claude console.", ""]
+        # per league: the reader's X reads and Claude tokens, plus each league's lineup posts (and their link replies)
+        per = {}
+        for lg, dl in c.get("lg", {}).items():
+            per[lg] = (dl.get("reads", 0) * X_READ + dl.get("tok_in", 0) / 1e6 * CLAUDE_IN + dl.get("tok_out", 0) / 1e6 * CLAUDE_OUT
+                       + dl.get("haiku_in", 0) / 1e6 * HAIKU_IN + dl.get("haiku_out", 0) / 1e6 * HAIKU_OUT
+                       + dl.get("opus_in", 0) / 1e6 * OPUS_IN + dl.get("opus_out", 0) / 1e6 * OPUS_OUT)
+        npost = {}
+        for g in games:
+            if g.get("posted"):
+                npost[g["lg"].upper()] = npost.get(g["lg"].upper(), 0) + 1
+        tp = sum(npost.values())
+        rshare = min(1.0, c.get("x_replies", 0) / float(tp)) if tp else 0
+        for lg, n in npost.items():
+            per[lg] = per.get(lg, 0) + n * X_POST + n * rshare * X_POST_URL
+        if per:
+            other = (xr + xp + xu + ci + co) - sum(per.values())
+            lines.append("### Spending by league (estimated)")
+            for lg, v in sorted(per.items(), key=lambda kv: -kv[1]):
+                lines.append("- **%s: %s%.2f**%s" % ({"WJC": "World Juniors"}.get(lg, lg), cur, v * fx,
+                             " (%d lineup posts)" % npost[lg] if npost.get(lg) else ""))
+            if other > 0.005:
+                lines.append("- Other (jobs not tied to one league): %s%.2f" % (cur, other * fx))
+            lines += ["", "Each league's share of X reads and Claude use is counted from the lineup reader; posts are counted per lineup posted.", ""]
         lines.append("### Problems reported during the day")
         lines += ["- %s %s" % (x["t"], x["msg"]) for x in log] or ["- none"]
         write_issue("Lineup watchdog: nightly summary for %s" % day.strftime("%b %-d"), "\n".join(lines) + "\n")
