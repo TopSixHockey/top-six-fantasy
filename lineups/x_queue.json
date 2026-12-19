@@ -1,1 +1,259 @@
-[]
+[
+ {
+  "id": "whl:1023441:home",
+  "lg": "whl",
+  "key": "whl_penticton",
+  "team": "Penticton Vees",
+  "opp": "Kelowna Rockets",
+  "vsat": "vs",
+  "start": "2026-12-18T21:05:00-05:00",
+  "local": "2026-12-18T19:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      94,
+      "Noel",
+      "Pakarinen"
+     ],
+     [
+      7,
+      "Tyden",
+      "Bergeson"
+     ],
+     [
+      11,
+      "Gavin",
+      "Katz"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nate",
+      "Pederson"
+     ],
+     [
+      73,
+      "Kadon",
+      "McCann"
+     ],
+     [
+      21,
+      "Tyler",
+      "Deakos"
+     ]
+    ],
+    [
+     [
+      17,
+      "Kash",
+      "Alger-East"
+     ],
+     [
+      92,
+      "Cameron",
+      "Norrie"
+     ],
+     [
+      71,
+      "Carter",
+      "Cunningham"
+     ]
+    ],
+    [
+     null,
+     null,
+     [
+      24,
+      "Noah",
+      "Milford"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      53,
+      "Jackson",
+      "Schneider"
+     ],
+     [
+      81,
+      "Thor",
+      "Liffiton"
+     ]
+    ],
+    [
+     [
+      3,
+      "Parker",
+      "Deraney"
+     ],
+     [
+      84,
+      "Giorgos",
+      "Pantelas"
+     ]
+    ],
+    [
+     [
+      23,
+      "Eli",
+      "Johnson"
+     ],
+     [
+      4,
+      "Sean",
+      "Burick"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Andrew",
+     "Reyelts"
+    ],
+    [
+     39,
+     "Kaenan",
+     "Smith"
+    ]
+   ]
+  },
+  "queued": "2026-12-18T19:07:58.362058-05:00"
+ },
+ {
+  "id": "whl:1023441:away",
+  "lg": "whl",
+  "key": "whl_kelowna",
+  "team": "Kelowna Rockets",
+  "opp": "Penticton Vees",
+  "vsat": "at",
+  "start": "2026-12-18T21:05:00-05:00",
+  "local": "2026-12-18T19:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Dawson",
+      "Gerwing"
+     ],
+     [
+      21,
+      "Owen",
+      "Folstrom"
+     ],
+     [
+      37,
+      "Von",
+      "Lakovic"
+     ]
+    ],
+    [
+     [
+      14,
+      "Cole",
+      "Braunshausen"
+     ],
+     [
+      24,
+      "Colton",
+      "Lien"
+     ],
+     [
+      19,
+      "Ryan",
+      "Oothoudt"
+     ]
+    ],
+    [
+     [
+      29,
+      "Joel",
+      "Ngandu"
+     ],
+     [
+      12,
+      "Antonio",
+      "Correia"
+     ],
+     [
+      17,
+      "Eli",
+      "Barrett"
+     ]
+    ],
+    [
+     "h",
+     [
+      28,
+      "Gabriel",
+      "O'Brien"
+     ],
+     [
+      15,
+      "Drew",
+      "Larioza"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Rowan",
+      "Guest"
+     ],
+     [
+      4,
+      "Peyton",
+      "Kettles"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nate",
+      "Corbet"
+     ],
+     [
+      27,
+      "Jacob",
+      "Henderson"
+     ]
+    ],
+    [
+     [
+      3,
+      "Will",
+      "Kelts"
+     ],
+     [
+      8,
+      "Remy",
+      "Koch"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Harrison",
+     "Boettiger"
+    ],
+    [
+     31,
+     "Linden",
+     "Sobocan"
+    ]
+   ]
+  },
+  "queued": "2026-12-18T19:07:58.362058-05:00"
+ }
+]
