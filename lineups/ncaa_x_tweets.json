@@ -588,5 +588,10 @@
   "tweet": "2134363502525534714",
   "sig": "18edf26acc7f",
   "backup": true
+ },
+ "ncaa:ncaa_army:60ac4c40": {
+  "tweet": "2134386866870997250",
+  "sig": "ff1e8a962698",
+  "backup": false
  }
 }
