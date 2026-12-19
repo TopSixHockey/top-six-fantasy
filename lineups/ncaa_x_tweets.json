@@ -598,5 +598,15 @@
   "tweet": "2134408921502687603",
   "sig": "584e1c587436",
   "backup": false
+ },
+ "ncaa:pwhl_newyork:4acb766a": {
+  "tweet": "2134417498963402996",
+  "sig": "e792d2614480",
+  "backup": false
+ },
+ "ncaa:pwhl_ottawa:e169af26": {
+  "tweet": "2134417554839863557",
+  "sig": "9b777a32cf89",
+  "backup": false
  }
 }
