@@ -6,10 +6,10 @@ name: Lineup watchdog
 on:
   schedule:
     - cron: "*/15 * * * *"
-    - cron: "7 8 * * *"      # extra runs near 4 AM Eastern (08:07 UTC summer, 09:07 UTC winter). The nightly summary goes
-    - cron: "7 9 * * *"      # out on the first scheduled run at or after 4 AM Toronto time (GitHub often delays or skips runs)
+    - cron: "1,16,31,46 9 * * *"    # extra runs from 5 AM Eastern (09:xx UTC in summer, 10:xx UTC in winter). The nightly summary goes
+    - cron: "1,16,31,46 10 * * *"   # out on the first run at or after 5 AM Toronto time (GitHub often delays or skips scheduled runs)
   # GitHub often skips the schedule above for hours overnight, while these jobs keep running: each time one of them
-  # finishes, the nightly summary goes out if it is due (4 AM or later) and has not been sent today. Nothing else runs then.
+  # finishes, the nightly summary goes out if it is due (5 AM or later) and has not been sent today. Nothing else runs then.
   workflow_run:
     workflows: ["Update stats", "Update lineups", "USHL commitments", "Lineup poller", "NCAA live scores"]
     types: [completed]
@@ -60,14 +60,14 @@ jobs:
           SUMMARY_INPUT: ${{ github.event.inputs.summary }}
           DAY_INPUT: ${{ github.event.inputs.day }}
         run: |
-          # The nightly summary goes out on the first scheduled run at or after 4 AM Toronto time that hasn't
+          # The nightly summary goes out on the first scheduled run at or after 5 AM Toronto time that hasn't
           # already sent today's (remembered in .watchdog/summary_sent), because GitHub delays or skips scheduled runs.
           SUMMARY=false
           MARK=""
           TODAY=$(TZ=America/Toronto date +%F)
           DAY="$DAY_INPUT"
           if [ "$SUMMARY_INPUT" = "true" ]; then SUMMARY=true; fi
-          if { [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; } && [ "$(TZ=America/Toronto date +%-H)" -ge 4 ] \
+          if { [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; } && [ "$(TZ=America/Toronto date +%-H)" -ge 5 ] \
              && [ "$(cat .watchdog/summary_sent 2>/dev/null)" != "$TODAY" ]; then SUMMARY=true; fi
           if [ "$SUMMARY" != "true" ] && [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then echo "Summary not due"; exit 0; fi
           if [ "$SUMMARY" = "true" ]; then
