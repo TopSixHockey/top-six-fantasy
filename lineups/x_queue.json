@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29336:away",
+  "lg": "ohl",
+  "key": "peterborough",
+  "team": "Peterborough Petes",
+  "opp": "Oshawa Generals",
+  "vsat": "at",
+  "start": "2026-12-20T18:05:00-05:00",
+  "local": "2026-12-20T18:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      12,
+      "Leon",
+      "Kolarik"
+     ],
+     [
+      10,
+      "Adam",
+      "Levac"
+     ],
+     [
+      24,
+      "Cooper",
+      "Dennis"
+     ]
+    ],
+    [
+     [
+      26,
+      "Aiden",
+      "Young"
+     ],
+     [
+      17,
+      "Lucas",
+      "Karmiris"
+     ],
+     [
+      18,
+      "Francis",
+      "Parish"
+     ]
+    ],
+    [
+     [
+      44,
+      "Yanis",
+      "Lutz"
+     ],
+     [
+      27,
+      "Mason",
+      "Minsky"
+     ],
+     [
+      35,
+      "Landon",
+      "Roulston"
+     ]
+    ],
+    [
+     [
+      25,
+      "Elijah",
+      "Chavez"
+     ],
+     [
+      13,
+      "Jack",
+      "Clarke"
+     ],
+     [
+      14,
+      "Mason",
+      "Quinn"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      76,
+      "Camron",
+      "Hankai"
+     ],
+     [
+      15,
+      "Carson",
+      "Cameron"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calum",
+      "Hartnell"
+     ],
+     [
+      72,
+      "Matthew",
+      "Perreault"
+     ]
+    ],
+    [
+     [
+      9,
+      "Jacob",
+      "Xu"
+     ],
+     [
+      7,
+      "Holden",
+      "Carter"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Matthew",
+     "Koprowski"
+    ],
+    [
+     78,
+     "Aleksei",
+     "Medvedev"
+    ]
+   ]
+  },
+  "queued": "2026-12-20T16:07:03.058649-05:00"
+ }
+]
