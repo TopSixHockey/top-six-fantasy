@@ -401,6 +401,8 @@ def second_read(c, key):
         fill_scratch_numbers(lu2, key)
         for grp in (lu2.get("F") or []) + (lu2.get("D") or []):
             grp[:] = [q for q in grp if not (isinstance(q, list) and q and q[0] is None and not (q[1:] and q[1]))]
+        dn2 = {q[0] for grp in (lu2.get("F") or []) + (lu2.get("D") or []) for q in grp if isinstance(q, list) and q} | {q[0] for q in (lu2.get("G") or []) if isinstance(q, list) and q}
+        lu2["S"] = [q for q in (lu2.get("S") or []) if not (isinstance(q, list) and q and q[0] in dn2 and q[0] not in (0, None))]   # same rule as the first reading: a dressed player (e.g. an "extra skater") is not also a scratch
     except Exception:
         pass
     a = c["lu"]
