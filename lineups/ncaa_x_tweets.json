@@ -613,5 +613,15 @@
   "tweet": "2134426047651205584",
   "sig": "065adf4e01a9",
   "backup": false
+ },
+ "ncaa:pwhl_minnesota:417e8ff8": {
+  "tweet": "2134724920412430353",
+  "sig": "7e3f445e19fc",
+  "backup": false
+ },
+ "ncaa:pwhl_montreal:9a982c7a": {
+  "tweet": "2134724974447636875",
+  "sig": "55382dd091db",
+  "backup": false
  }
 }
