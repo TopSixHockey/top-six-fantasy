@@ -8,6 +8,11 @@ on:
     - cron: "*/15 * * * *"
     - cron: "7 8 * * *"      # extra runs near 4 AM Eastern (08:07 UTC summer, 09:07 UTC winter). The nightly summary goes
     - cron: "7 9 * * *"      # out on the first scheduled run at or after 4 AM Toronto time (GitHub often delays or skips runs)
+  # GitHub often skips the schedule above for hours overnight, while these jobs keep running: each time one of them
+  # finishes, the nightly summary goes out if it is due (4 AM or later) and has not been sent today. Nothing else runs then.
+  workflow_run:
+    workflows: ["Update stats", "Update lineups", "USHL commitments", "Lineup poller", "NCAA live scores"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       summary:
@@ -62,8 +67,9 @@ jobs:
           TODAY=$(TZ=America/Toronto date +%F)
           DAY="$DAY_INPUT"
           if [ "$SUMMARY_INPUT" = "true" ]; then SUMMARY=true; fi
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(TZ=America/Toronto date +%-H)" -ge 4 ] \
+          if { [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; } && [ "$(TZ=America/Toronto date +%-H)" -ge 4 ] \
              && [ "$(cat .watchdog/summary_sent 2>/dev/null)" != "$TODAY" ]; then SUMMARY=true; fi
+          if [ "$SUMMARY" != "true" ] && [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then echo "Summary not due"; exit 0; fi
           if [ "$SUMMARY" = "true" ]; then
             if [ -z "$DAY" ]; then DAY=$(TZ=America/Toronto date -d yesterday +%F); MARK=1; fi
             python lineups/watchdog.py --summary "$DAY"
