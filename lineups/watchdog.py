@@ -295,6 +295,52 @@ def check_pwhl(now, alerts, report, mute):
                                % (name, vsat, opp, t_et(start))))
 
 
+def check_ushl(now, alerts, report):
+    """Today's USHL games (HockeyTech scorebar) for the nightly summary: whether each team's lineup is on the site, and for
+    the U17/U18 NTDP teams (the only USHL teams posted to X) whether it was posted. No alerts: several USHL teams post lines rarely."""
+    src = open(INDEX, encoding="utf-8").read()
+    rows = {k: v for k, v in site_rows(src).items() if k.startswith("ushl_")}
+    posted = set(load(os.path.join(HERE, "ncaa_x_posted.json"), []))
+    today = now.date()
+    url = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=scorebar&numberofdaysahead=1&numberofdaysback=1"
+           "&key=e828f89b243dc43f&client_code=ushl&lang=en&fmt=json")
+    req = urllib.request.Request(url, headers={"User-Agent": "TopSixHockey-watchdog (topsixhockey.ca)", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        t = r.read().decode("utf-8", "replace").strip()
+    d = json.loads(t[1:-1] if t.startswith("(") else t)
+    games = (d.get("SiteKit") or d).get("Scorebar") or []
+
+    def key_of(team):
+        n = _plain(team)
+        if "ntdp" in n or "nationalteam" in n or "usa" == n[:3]:   # the feed says just "USA Hockey NTDP": use the NTDP team whose lineup is for today
+            if "17" in n or "18" in n:
+                return "ushl_usntdp17" if "17" in n else "ushl_usntdp18"
+            today_ = [k for k in ("ushl_usntdp18", "ushl_usntdp17") if k in rows and (parse_game(rows[k][1]) or [None] * 3)[2] == today]
+            return today_[0] if len(today_) == 1 else "ushl_usntdp18"
+        hits = [k for k, v in rows.items() if "ntdp" not in k and (_plain(v[0]) in n or n in _plain(v[0]))]
+        return hits[0] if len(hits) == 1 else None
+    for g in games:
+        if g.get("Date") != today.isoformat():
+            continue
+        try:
+            start = datetime.datetime.fromisoformat(g["GameDateISO8601"]).astimezone(ET)
+        except Exception:
+            continue
+        final = "final" in str(g.get("GameStatusString") or g.get("GameStatus") or "").lower()
+        h, v = g.get("HomeLongName"), g.get("VisitorLongName")
+        for me, opp, vsat in ((h, v, "vs"), (v, h, "at")):
+            key = key_of(me)
+            if not key or key not in rows:
+                continue
+            name, line = rows[key]
+            pg = parse_game(line)
+            have = bool(pg and pg[2] == today)
+            gid = game_id(key, pg[0], pg[1], pg[2].isoformat()) if have else None
+            report.append({"lg": "USHL", "team": name, "game": "%s %s %s (%s)" % (name, vsat, opp, t_et(start)), "start": start.isoformat(),
+                           "on_site": have, "posted": bool(gid and gid in posted), "final": final,
+                           "xoff": key not in ("ushl_usntdp17", "ushl_usntdp18")})
+
+
 def check_bots(now, alerts, state):
     scanned = set(state.get("scanned", []))
     oldest = min(scanned) if scanned else 0   # runs older than anything remembered were counted long ago (or are too old to matter)
@@ -487,9 +533,11 @@ def main(argv):
             for lg in sorted({g["lg"] for g in games}):
                 gl = sorted([g for g in games if g["lg"] == lg], key=lambda g: g["start"])
                 on, po = sum(g["on_site"] for g in gl), sum(g["posted"] for g in gl)
-                lines.append("### %s: %d of %d lineups on the site, %d posted to X" % (lg, on, len(gl), po))
+                lines.append("### %s: %d of %d lineups on the site, %d posted to X%s" % (lg, on, len(gl), po,
+                             " (only the U17 and U18 NTDP teams are posted to X)" if lg == "USHL" else ""))
                 for g in gl:
-                    mark = "posted" if g["posted"] else ("on the site, not posted" if g["on_site"] else "no lineup")
+                    mark = "posted" if g["posted"] else ("on the site (website only, no X post)" if g["on_site"] and g.get("xoff") else
+                                                         "on the site, not posted" if g["on_site"] else "no lineup")
                     lines.append("- %s: %s" % (g["game"], mark))
                 lines.append("")
         else:
@@ -542,7 +590,7 @@ def main(argv):
 
     alerts, report = [], []
     for name, fn, args in (("CHL", check_chl, (now, alerts, report)), ("NCAA", check_ncaa, (now, alerts, report, state, mute)),
-                           ("PWHL", check_pwhl, (now, alerts, report, mute)),
+                           ("PWHL", check_pwhl, (now, alerts, report, mute)), ("USHL", check_ushl, (now, alerts, report)),
                            ("bots", check_bots, (now, alerts, state))):
         try:
             fn(*args)
