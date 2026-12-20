@@ -188,7 +188,7 @@ footer{font-size:.74rem;color:var(--mute);text-align:center;padding:0 12px 20px}
     return el > -0.833;   /* the sun's upper edge is above the horizon: between sunrise and sunset */
   }
   window.tsSunUp = function () { return sunUp(Date.now()); };
-  window.tsTN = function () { return sunUp(Date.now()) ? "Today" : "Tonight"; };
+  window.tsTN = function () { return new Date().getHours() < 17 ? "Today" : "Tonight"; };   /* "Today" until 5pm local, "Tonight" from 5pm */
 })();
 </script>
 </head>
