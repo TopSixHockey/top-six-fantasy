@@ -297,12 +297,21 @@ def check_pwhl(now, alerts, report, mute):
 
 def check_bots(now, alerts, state):
     scanned = set(state.get("scanned", []))
+    oldest = min(scanned) if scanned else 0   # runs older than anything remembered were counted long ago (or are too old to matter)
+    budget = [60]   # at most this many run logs per watchdog run (each takes a few seconds); the rest are read on the next run
     for wf, (label, gap, (h0, h1)) in WORKFLOWS.items():
         try:
-            runs = gh_api("actions/workflows/%s/runs?per_page=12" % wf).get("workflow_runs", [])
+            runs = gh_api("actions/workflows/%s/runs?per_page=100" % wf).get("workflow_runs", [])   # 100, not 12: GitHub can skip watchdog runs for hours while the bots keep running, and every run's costs must be counted
         except Exception as e:
             print("could not list runs of", wf, e)
             continue
+        for pg in (2, 3):   # a long gap: keep reading back until we reach runs already counted
+            if not runs or runs[-1]["id"] in scanned or runs[-1]["id"] < oldest:
+                break
+            try:
+                runs += gh_api("actions/workflows/%s/runs?per_page=100&page=%d" % (wf, pg)).get("workflow_runs", [])
+            except Exception:
+                break
         if not runs:
             continue
         newest = iso(runs[0]["created_at"]).astimezone(ET)
@@ -313,8 +322,11 @@ def check_bots(now, alerts, state):
         if len(done) >= 2 and all(r.get("conclusion") == "failure" for r in done[:2]):
             alerts.append(("bot:failing:" + wf, "%s failed its last two runs: %s" % (label, done[0].get("html_url"))))
         for r in done:
-            if r["id"] in scanned:
+            if r["id"] in scanned or r["id"] < oldest:
                 continue
+            if budget[0] <= 0:
+                continue
+            budget[0] -= 1
             scanned.add(r["id"])
             log = run_log(r["id"])
             # what this run cost (for the nightly summary): X reads, X posts and link replies, Claude tokens
@@ -335,6 +347,8 @@ def check_bots(now, alerts, state):
                 dl = c.setdefault("lg", {}).setdefault(lg.upper(), {})
                 for k, v in re.findall(r"(\w+)=(\d+)", kv):
                     dl[k] = dl.get(k, 0) + int(v)
+            if ago(iso(r["created_at"]).astimezone(ET), now) > 360:
+                continue   # an old run read late (after a long gap): count its costs, but its problems were for hours ago
             for pat, meaning in SIGNS:
                 if re.search(pat, log, re.I):
                     alerts.append(("bot:sign:%s:%s" % (wf, pat), "%s: %s (%s)" % (label, meaning, r.get("html_url"))))
@@ -345,7 +359,7 @@ def check_bots(now, alerts, state):
             for m in re.finditer(r"\b((?:ncaa|ushl|pwhl)_[a-z0-9]+)\s+NEEDS REVIEW\s+(.+)", log):
                 alerts.append(("review:%s:%s" % (m.group(1), now.date()), "%s: lineup found but not put on the site (%s). It needs a person to check it."
                                % (m.group(1), m.group(2).strip()[:120])))
-    state["scanned"] = sorted(scanned)[-600:]
+    state["scanned"] = sorted(scanned)[-6000:]   # several days of runs: a run that dropped off this list would be counted twice
 
 
 # ---------------------------------------------------------------- output
