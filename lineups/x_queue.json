@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29336:home",
+  "lg": "ohl",
+  "key": "oshawa",
+  "team": "Oshawa Generals",
+  "opp": "Peterborough Petes",
+  "vsat": "vs",
+  "start": "2026-12-20T18:05:00-05:00",
+  "local": "2026-12-20T18:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      23,
+      "Mark",
+      "Pape"
+     ],
+     [
+      12,
+      "Harrison",
+      "Franssen"
+     ],
+     [
+      4,
+      "Jacob",
+      "Therrien"
+     ]
+    ],
+    [
+     [
+      37,
+      "Ryan",
+      "Hedley"
+     ],
+     [
+      21,
+      "Tyler",
+      "Hinde"
+     ],
+     [
+      28,
+      "Brennan",
+      "Huyck"
+     ]
+    ],
+    [
+     [
+      78,
+      "Onni",
+      "Kalto"
+     ],
+     [
+      98,
+      "Kane",
+      "Cloutier"
+     ],
+     [
+      96,
+      "Caden",
+      "Taylor"
+     ]
+    ],
+    [
+     [
+      89,
+      "Cole",
+      "Mazzoni"
+     ],
+     [
+      79,
+      "Aiden",
+      "O'Donnell"
+     ],
+     [
+      13,
+      "Grant",
+      "Yingst"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      86,
+      "Leo",
+      "Laschon"
+     ],
+     [
+      43,
+      "Cody",
+      "Costello"
+     ]
+    ],
+    [
+     [
+      11,
+      "Anthony",
+      "Timmerman"
+     ],
+     [
+      7,
+      "Linus",
+      "Funck"
+     ]
+    ],
+    [
+     [
+      18,
+      "Jackson",
+      "Marthaler"
+     ],
+     [
+      5,
+      "Luca",
+      "Diplacido"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Matthew",
+     "Humphries"
+    ],
+    [
+     90,
+     "Isaac",
+     "Gravelle"
+    ]
+   ]
+  },
+  "queued": "2026-12-20T16:21:48.698476-05:00"
+ }
+]
