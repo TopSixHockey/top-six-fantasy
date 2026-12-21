@@ -68,3 +68,13 @@ jobs:
             goalie-games) echo "Goalie game logs were saved in the previous step" ;;
             *)          python stats/update_stats.py update ;;
           esac
+      - name: Hand out season trophies and medals
+        if: steps.gate.outputs.go == 'yes' && github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          # Gives trophies (top 3) and medals (4th-10th, public only) for any private league or public contest that has finished. Safe to run every time.
+          curl -sS -X POST "$SUPABASE_URL/rest/v1/rpc/award_season_trophies" -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" -H "Content-Type: application/json" -d '{}'
+          echo
