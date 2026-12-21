@@ -292,6 +292,7 @@ td.pos{color:var(--ok)}td.neg{color:var(--bad)}td.pts{color:#ff9f43}td.fp{font-w
 .pl-st td.t{font-weight:700}
 .pl-st th .pl-sort{background:none;border:0;padding:0;margin:0;border-radius:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;white-space:nowrap}.pl-st th .pl-sort:hover,.pl-st th .pl-sort.on{color:var(--tx)}
 .pl-empty{text-align:center;color:var(--mute);padding:34px 10px}
+.rec-h{margin:16px 0 6px;font-size:15px}.rec-none{color:var(--mute);padding:4px 0;font-size:14px}.rec-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.rec-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}.rec-top{display:flex;gap:10px;align-items:center}.rec-logo{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}.rec-note{font-size:14px}.rec-chk{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .pl-note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;color:var(--mute)}
 .dr-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
 .dr-bar.me{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
@@ -1291,8 +1292,8 @@ async function plLoadLeague(){
   try { await plChatLoad(); } catch (e) {}
 }
 async function plOpen(){
-  if (!user){ PL.mode = "list"; plRender(); return; }
-  await plLoadLeagues(); await plLoadLeague();
+  if (!user){ PL.mode = "list"; plRender(); await plRecLoad(); plRender(); return; }
+  await Promise.all([plLoadLeagues().then(plLoadLeague), plRecLoad()]);
   if (PL.want && PL.want.team){ if (plTeam(PL.want.team)) PL.teamView = PL.want.team; PL.want = null; }
   if (PL.want){ var wm = PL.want.md ? PL.mu.filter(function(x){ return x.id === PL.want.md; })[0] : null; PL.want = null; if (wm && wm.team_b){ PL.week = wm.week; PL.md = { id: wm.id, day: "tot" }; PL.mdc = {}; plMdLoad(); } }
   plRender();
@@ -1304,16 +1305,17 @@ function plOnAuth(){ PL.leagues = []; PL.mode = "list"; PL.msg = ""; if (!$("plV
 function plRender(){
   navSave();
   var box = $("plBox");
-  if (!user){ box.innerHTML = '<h2>Private leagues</h2><div class="pl-empty">Sign in (on the Build my team tab) to create or join a private head-to-head league with friends.</div>'; return; }
+  if (!user){ box.innerHTML = '<h2>Private leagues</h2><div class="pl-empty">Sign in (on the Build my team tab) to create or join a private head-to-head league with friends.</div>' + plRecHtml(); return; }
   var h = '<div class="pl-top"><span class="sp"></span>';
   PL.leagues.forEach(function(l){ h += '<button class="pill' + (l.id === PL.cur && PL.mode === "list" ? " on" : "") + '" data-plsel="' + esc(l.id) + '">' + esc(l.name) + '</button>'; });
-  h += '<button class="pill add" data-plmode="create">+ Create league</button><button class="pill add" data-plmode="join">Join with code</button></div>';
-  var inLg = PL.mode !== "create" && PL.mode !== "join" && !!plLg();
+  h += '<button class="pill add" data-plmode="create">+ Create league</button><button class="pill add" data-plmode="join">Join with code</button><button class="pill add' + (PL.mode === "find" ? " on" : "") + '" data-plmode="find">Find a league</button></div>';
+  var inLg = PL.mode !== "create" && PL.mode !== "join" && PL.mode !== "find" && !!plLg();
   PL.pills = inLg ? h : "";
   h = (inLg ? "" : h) + plMsgHtml();
   if (PL.mode === "create") h += plCreateHtml();
   else if (PL.mode === "join") h += plJoinHtml();
-  else if (!plLg()) h += '<div class="pl-empty">You are not in any private leagues yet. Create one and invite your friends, or join with a code.</div>';
+  else if (PL.mode === "find"){ h += plRecHtml(); if (!PL.recAt || Date.now() - PL.recAt > 60000){ PL.recAt = Date.now(); plRecLoad().then(function(){ if (PL.mode === "find") plRender(); }); } }
+  else if (!plLg()) h += '<div class="pl-empty">You are not in any private leagues yet. Create one and invite your friends, join with a code, or find a league below that is looking for players.</div>' + plRecHtml();
   else h += plLeagueHtml();
   box.innerHTML = h;
   plSyncTimers(); plChatSync(); if ($("drBar")) plDraftUpdate(true);
@@ -1321,6 +1323,30 @@ if ($("drPre")){ var lgp = plLg(); if (lgp && PL.preFor !== lgp.id){ PL.preFor =
 if (PL.sub === "draft" && PL.mode === "list" && !PL.teamView && plLg() && PL.draftEnteredFor !== plLg().id){ PL.draftEnteredFor = plLg().id; setTimeout(plEnterDraft, 0); }
   plNoticeShow();
   if ($("faList")){ plFaList(); if ($("faPos")){ $("faPos").value = PL.fpos; $("faAge").value = PL.fage; $("faTag").value = PL.ftag; if ($("faShow")) $("faShow").value = PL.fshow; if ($("faPer")) $("faPer").value = PL.fper; } }
+}
+/* ---- Leagues looking for players: commissioners list their league, anyone can browse, signed-in users join without the invite code ---- */
+async function plRecLoad(){ try { var r = await SB.rpc("recruiting_pleagues"); PL.rec = r.error ? [] : (r.data || []); } catch (e) { PL.rec = []; } PL.recAt = Date.now(); }
+function plRecDate(s){ return new Date(s).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }); }
+function plRecHtml(){
+  var h = '<h2 style="margin-top:6px">Leagues looking for players</h2><div class="why" style="margin-bottom:6px">Private leagues whose commissioner is looking for more teams. Commissioners can list their league under League Settings.</div>';
+  if (!PL.rec) return h + '<div class="rec-none">Loading&hellip;</div>';
+  ["OHL", "WHL", "QMJHL", "PWHL"].forEach(function(lgn){
+    var ls = PL.rec.filter(function(x){ return x.chl_league === lgn; });
+    h += '<h3 class="rec-h">' + lgn + ' leagues</h3>';
+    if (!ls.length){ h += '<div class="rec-none">No ' + lgn + ' leagues are looking for players right now.</div>'; return; }
+    h += '<div class="rec-list">';
+    ls.forEach(function(x){
+      var mine = user && (PL.leagues || []).some(function(l){ return l.id === x.id; }), open = x.max_teams - x.teams;
+      var info = [x.scoring_mode === "points" ? "Total fantasy points" : "Categories", x.teams + " of " + x.max_teams + " teams (" + open + " open)", "Week 1: " + plWeekStart(x, 1) + ", " + x.weeks + " weeks", x.draft_at ? "Draft: " + plRecDate(x.draft_at) : "Draft time not set yet", x.commissioner_name ? "Commissioner: " + esc(x.commissioner_name) : ""].filter(Boolean);
+      h += '<div class="rec-card"><div class="rec-top"><img class="rec-logo" src="' + esc(x.logo_url || "/logo-badge.webp?v=2") + '" alt=""><div><b>' + esc(x.name) + '</b><div class="why">' + info.map(function(s){ return '<span class="nw">' + s + '</span>'; }).join(' &middot; ') + '</div></div></div>' + (x.note ? '<div class="rec-note">' + esc(x.note) + '</div>' : '');
+      if (mine) h += '<div class="row"><button class="sec" data-plsel="' + esc(x.id) + '">You&rsquo;re in this league</button></div>';
+      else if (!user) h += '<div class="why">Sign in on the Build my team tab to join.</div>';
+      else h += '<div class="row"><input id="recTeam_' + esc(x.id) + '" maxlength="40" placeholder="Your team name" style="flex:1;max-width:240px"><button data-plact="joinlisted" data-lid="' + esc(x.id) + '">Join league</button></div>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  return h;
 }
 function plOpts(vals, sel){ return vals.map(function(v){ return '<option value="' + v + '"' + (String(v) === String(sel) ? " selected" : "") + '>' + v + '</option>'; }).join(""); }
 function plCreateHtml(){
@@ -1562,6 +1588,9 @@ h += '<h2>Teams (' + PL.teams.length + ' of ' + lg.max_teams + ')</h2><table><th
         '<label>Defence per team<select id="plsD">' + plOpts([2,3,4,5,6,7,8,9,10,11,12], lg.roster_d || 6) + '</select></label>' +
         '<label>Goalies per team<select id="plsG">' + plOpts([1,2,3,4], lg.roster_g || 2) + '</select></label></div>' +
         '<div class="row"><button class="sec" data-plact="save">Save settings</button></div>' +
+        '<h2 style="margin-top:18px">Looking for players</h2><div class="why" style="margin-bottom:8px">List this league under &ldquo;Find a league&rdquo; on the Private leagues page, so anyone can find it and join until it is full or the schedule is set. Your invite code stays private.</div>' +
+        '<label class="rec-chk"><input type="checkbox" id="plsRec"' + (lg.recruiting ? ' checked' : '') + '> List this league as looking for players</label>' +
+        '<div class="row"><input id="plsRecNote" maxlength="200" value="' + esc(lg.recruit_note || "") + '" placeholder="Optional message, e.g. Friendly league, active managers wanted" style="flex:1;max-width:520px"><button class="sec" data-plact="recsave">Save</button></div>' +
         '<h2 style="margin-top:18px">Set the schedule</h2><div class="why" style="margin-bottom:8px">Needs at least 6 teams. This closes the league to new teams and draws the weekly matchups at random. You can reopen it until the draft starts.</div>' +
         '<div class="row" id="plSchedRow"><button data-plact="sched"' + (PL.teams.length < 6 ? " disabled" : "") + '>Set schedule</button></div>';
     } else {
@@ -1903,6 +1932,14 @@ async function plAct(a, el){
   } else if (a === "join"){
     var r2 = await plDo(function(){ return SB.rpc("join_pleague", { p_code: v("pljCode"), p_team: v("pljTeam") }); });
     if (r2 && r2.data){ PL.cur = r2.data; PL.mode = "list"; PL.sub = "matchups"; PL.code = ""; await plLoadLeagues(); await plLoadLeague(); plMsg("You're in!", true); }
+  } else if (a === "recsave"){
+    var recOn = !!($("plsRec") && $("plsRec").checked);
+    await plDo(function(){ return SB.rpc("set_pleague_recruiting", { p_league: lg.id, p_on: recOn, p_note: v("plsRecNote") }); }, recOn ? "Your league is now listed as looking for players." : "Your league is no longer listed.");
+    PL.recAt = 0; await plLoadLeagues(); await plLoadLeague();
+  } else if (a === "joinlisted"){
+    var lid = el.dataset.lid;
+    var r3 = await plDo(function(){ return SB.rpc("join_listed_pleague", { p_league: lid, p_team: v("recTeam_" + lid) }); });
+    if (r3 && r3.data){ PL.cur = r3.data; PL.mode = "list"; PL.sub = "matchups"; PL.recAt = 0; await plLoadLeagues(); await plLoadLeague(); plMsg("You're in!", true); }
   } else if (a === "rename"){
     var me = plMine(); if (me){ await plDo(function(){ return SB.rpc("rename_pteam", { p_team: me.id, p_name: v("plRename") }); }, "Team name saved."); await plLoadLeague(); }
   } else if (a === "logoremove"){
