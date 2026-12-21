@@ -964,6 +964,7 @@ async function applySession(session){
   $("signout").classList.toggle("hide", !user); if ($("profLink")) $("profLink").classList.toggle("hide", !user);
   await loadEntries(); refresh();
   if (typeof plOnAuth === "function") plOnAuth();
+  if (user && typeof plRecPromo === "function") plRecPromo();
 }
 $("login").addEventListener("click", async function(){
   authMsg("");
@@ -2449,6 +2450,39 @@ async function plLoadRoster(){
   try { var nr = await SB.from("pnotices").select("*").eq("kind", "nhl_return").gt("until", new Date().toISOString()); PL.notices = nr.data || []; } catch (e) { PL.notices = []; }
   try { var ij = await SB.from("pinjuries").select("player_id"); PL.inj = {}; (ij.data || []).forEach(function(x){ PL.inj[x.player_id] = true; }); } catch (e) { PL.inj = {}; }
 }
+/* ---- One-time pop-up: tells commissioners of leagues still taking teams about "Looking for players" (shown once per account on this device) ---- */
+async function plRecPromo(){
+  if (!user || PL.promoFor === user.id) return; PL.promoFor = user.id;
+  var key = "tsf_rec_promo_" + user.id;
+  try { if (localStorage.getItem(key)) return; } catch (e) { return; }
+  var r = await SB.from("pleagues").select("id,name,status,recruiting").eq("commissioner", user.id).eq("status", "setup").order("created_at", { ascending: true });
+  var ls = (r.data || []).filter(function(l){ return !l.recruiting; });
+  if (!ls.length || !user) return;
+  (function wait(){ var g = $("gdOv"); if (g && g.classList.contains("on")){ setTimeout(wait, 800); return; } plRecPromoShow(ls); })();
+}
+function plRecPromoShow(ls){
+  if ($("plRecPromo")) return;
+  var names = ls.map(function(l){ return "<b>" + esc(l.name) + "</b>"; }), nm = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+  var h = '<div id="plRecPromo" role="dialog" aria-modal="true" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:480px;width:100%;padding:22px;color:var(--tx);max-height:90vh;overflow:auto">' +
+    '<h2 style="margin:0 0 10px">New: find players for your league</h2>' +
+    '<p style="margin:0 0 10px">' + nm + (ls.length > 1 ? ' are' : ' is') + ' still taking teams. You can now post that your league is <b>Looking for players</b> on Top Six Hockey.</p>' +
+    '<ul style="margin:0 0 10px;padding-left:20px;line-height:1.45">' +
+    '<li>In <b>League Settings</b>, tick <b>List this league as looking for players</b>. You can add a short message, like &ldquo;Friendly league, active managers wanted&rdquo;.</li>' +
+    '<li>Your league then shows under <b>Find a league</b> on the Private leagues tab, in its OHL, WHL, QMJHL or PWHL section, with its scoring, open spots, Week 1 start and draft time.</li>' +
+    '<li>Anyone signed in can join by picking a team name. Your invite code stays private.</li>' +
+    '<li>It comes off the list by itself once the league is full or you set the schedule, and you can unlist it any time.</li></ul>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="pill on" data-rpgo="' + esc(ls[0].id) + '">Go to League Settings</button><button class="pill" data-rpgo="">Maybe later</button></div></div></div>';
+  document.body.insertAdjacentHTML("beforeend", h);
+  $("plRecPromo").addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("[data-rpgo]") : null; if (b) plRecPromoClose(b.dataset.rpgo); });
+}
+function plRecPromoClose(go){
+  try { if (user) localStorage.setItem("tsf_rec_promo_" + user.id, "1"); } catch (e) {}
+  var m = $("plRecPromo"); if (m) m.remove();
+  if (!go) return;
+  PL.cur = go; PL.mode = "list"; PL.sub = "league"; PL.teamView = null; PL.md = null;
+  var tab = document.querySelector('.tab[data-tab="pl"]'); if (tab) tab.click();
+  (function scroll(n){ var c = $("plsRec"); if (c){ c.scrollIntoView({ block: "center" }); return; } if (n < 20) setTimeout(function(){ scroll(n + 1); }, 300); })(0);
+}
 function plSeenN(){ try { return JSON.parse(localStorage.getItem("tsf_seen_notices") || "[]"); } catch (e) { return []; } }
 function plNoticeClose(go){
   var m = $("plNhlModal"); if (m) { try { var s = plSeenN(); (PL.noticeIds || []).forEach(function(i){ if (s.indexOf(i) < 0) s.push(i); }); localStorage.setItem("tsf_seen_notices", JSON.stringify(s.slice(-50))); } catch (e) {} m.remove(); }
@@ -2911,6 +2945,7 @@ navRestore();
     "<h3>1. Create or join a league</h3><ul>" +
     "<li>Open the <b>Private leagues</b> tab and press <b>+ Create league</b>. Choose a name, the junior league (OHL, WHL, QMJHL or PWHL), the number of teams (6 to 16), the scoring type, the Monday that week 1 starts, and how many weeks the season runs. The commissioner can also set how many forwards, defence and goalies each team carries (the default is 12, 6 and 2, which makes 20 players); this is locked once the schedule is set.</li>" +
     "<li>Share the 8-character invite code. Friends press <b>Join with code</b>, enter it and pick a team name.</li>" +
+    "<li>Need more teams? While the league is still taking teams, the commissioner can tick <b>Looking for players</b> in League Settings. The league is then listed under <b>Find a league</b>, where anyone signed in can join it without the code.</li>" +
     "<li>When there are at least 6 teams, the commissioner presses <b>Set schedule</b>. That closes the league to new teams and draws the weekly matchups at random. It can be reopened until the draft starts.</li></ul>" +
     "<h3>2. Scoring</h3><ul>" +
     "<li><b>Total fantasy points:</b> the team with more points that week wins. Players score the same way as in the public game.</li>" +
