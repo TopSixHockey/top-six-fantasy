@@ -33,8 +33,10 @@ body{margin:0;background:#0b1d3a;color:#e8edf3;font:16px/1.6 -apple-system,Blink
 main{max-width:900px;margin:0 auto;padding:22px 18px 70px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .top img{width:42px;height:auto}
-.top a{color:#8fa0b3;text-decoration:none;font-size:14px;border:1px solid #2a4670;border-radius:999px;padding:4px 12px;margin-left:auto}
-.top a:hover{color:#e8edf3}
+.top{flex-wrap:wrap}
+.top .lk{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top .lk a{color:#8fa0b3;text-decoration:none;font-size:14px;border:1px solid #2a4670;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.top .lk a:hover{color:#e8edf3}
 h1{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:0 0 16px}
 .vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .vid button,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0}
@@ -55,7 +57,7 @@ p{max-width:720px}
 </head>
 <body>
 <main>
-<div class="top"><img src="/logo.webp?v=2" alt="Top Six Hockey" width="42" height="55"><strong>Top Six Hockey</strong><a href="/fantasy/">Top Six Fantasy &rarr;</a></div>
+<div class="top"><img src="/logo.webp?v=2" alt="Top Six Hockey" width="42" height="55"><strong>Top Six Hockey</strong><span class="lk"><a href="/videos/">All videos</a><a href="/fantasy/">Top Six Fantasy &rarr;</a></span></div>
 <h1>OHL Fantasy Hockey – Play Free on Top Six Hockey</h1>
 <div class="vid" id="vid"><button type="button" aria-label="Play video: OHL Fantasy Hockey – Play Free on Top Six Hockey"><img src="poster.jpg" alt="Free OHL Fantasy Hockey on Top Six Hockey" width="1280" height="720"><span class="play"></span></button></div>
 <div class="cta"><a class="go" href="/fantasy/">Play Top Six Fantasy free</a><a class="alt" href="/">OHL line combinations</a></div>
