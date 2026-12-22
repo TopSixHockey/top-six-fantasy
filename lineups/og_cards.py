@@ -20,7 +20,7 @@ STATE = os.path.join(OGDIR, "state.json")
 SITE = "https://topsixhockey.ca"
 ENABLED = {"ohl", "whl", "qmjhl", "pwhl", "ushl", "ncaa", "wjc"}                      # leagues that get share pages (more are switched on later)
 LG_DIR = {"whl_": "whl", "qmjhl_": "qmjhl", "pwhl_": "pwhl", "ushl_": "ushl", "ncaa_": "ncaa", "wjc_": "wjc"}
-STATIC_PAGES = ["/", "/fantasy/", "/privacy.html"]
+STATIC_PAGES = ["/", "/fantasy/", "/videos/", "/privacy.html"]
 
 NODE = r"""
 const fs=require('fs'),vm=require('vm');
@@ -190,6 +190,13 @@ def write_if_changed(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(text); return True
 
+def video_pages():
+    """Every video page (videos/<name>/index.html), so a new video is in the sitemap without editing this list."""
+    vd = os.path.join(ROOT, "videos")
+    try: names = sorted(n for n in os.listdir(vd) if os.path.isfile(os.path.join(vd, n, "index.html")))
+    except OSError: names = []
+    return [SITE + "/videos/%s/" % n for n in names]
+
 def make_pages(teams):
     changed = 0; urls = []
     for t in sorted(teams.values(), key=lambda t: t["slug"]):
@@ -207,7 +214,7 @@ def make_pages(teams):
         if write_if_changed(os.path.join(ROOT, t["lg"], t["slug"][len(t["lg"]) + 1:], "index.html"), txt): changed += 1
         urls.append(url)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-         "".join("  <url><loc>%s</loc></url>\n" % u for u in [SITE + p for p in STATIC_PAGES] + urls) + "</urlset>\n"
+         "".join("  <url><loc>%s</loc></url>\n" % u for u in [SITE + p for p in STATIC_PAGES] + video_pages() + urls) + "</urlset>\n"
     if write_if_changed(os.path.join(ROOT, "sitemap.xml"), sm): changed += 1
     print("og: pages written/updated:", changed, "of", len(urls) + 1)
 
