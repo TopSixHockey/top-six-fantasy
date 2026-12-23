@@ -1,0 +1,116 @@
+name: World Juniors lines watcher
+
+# Reads On The Fly's (@OnTheFly1515) World Juniors line-combination graphics on X and puts them on the site.
+# Runs every 10 minutes on game days (11 am to 11 pm Eastern). Each run first checks the schedule in
+# lineups/wjc_lines_watch.py: when no game starts within the next 2.5 hours it stops at once (no X or Claude cost).
+# Posting the new lines to X is off unless WJC_AUTO_POST below is "true".
+on:
+  schedule:
+    - cron: "*/10 16-23 23,26-31 12 *"
+    - cron: "*/10 0-4 24,27-31 12 *"
+    - cron: "*/10 0-4 1 1 *"
+    - cron: "*/10 14-23 2 1 *"
+    - cron: "*/10 16-23 4,5 1 *"
+    - cron: "*/10 0-4 3,5,6 1 *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Put the new lines on the site (off = dry run, only report what it read)"
+        type: boolean
+        default: true
+      force:
+        description: "Read even if no game is close"
+        type: boolean
+        default: false
+      hours:
+        description: "How many hours back to look for posts"
+        default: "6"
+      post:
+        description: "Also post the new lines to X"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: wjc-lines-watch
+  cancel-in-progress: false
+
+env:
+  WJC_AUTO_POST: "false"
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4
+        with:
+          path: lineups/wjc_watch_state.json
+          key: wjc-watch-${{ github.run_id }}
+          restore-keys: wjc-watch-
+      - name: Read On The Fly's lineup posts
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+          FORCE: ${{ inputs.force }}
+          HOURS: ${{ inputs.hours || '6' }}
+        run: |
+          ARGS="--hours $HOURS"
+          if [ "$APPLY" = "true" ]; then ARGS="$ARGS --apply"; fi
+          if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          set -o pipefail
+          python lineups/wjc_lines_watch.py $ARGS | tee lineups/_wjc_log.txt
+          if [ -f lineups/_wjc_post.json ]; then cat lineups/_wjc_post.json >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Check the page and commit
+        id: commit
+        run: |
+          if git diff --quiet -- index.html; then echo "No new lines."; echo "done=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Every inline script must still parse, or nothing is committed.
+          python3 - <<'PY'
+          import re, subprocess, sys
+          s = open("index.html", encoding="utf-8").read()
+          bad = 0
+          for i, m in enumerate(re.finditer(r'<script(?![^>]*(?:application/(?:ld\+)?json|src=))[^>]*>(.*?)</script>', s, re.S)):
+              open("/tmp/s%d.js" % i, "w").write(m.group(1))
+              r = subprocess.run(["node", "--check", "/tmp/s%d.js" % i], capture_output=True, text=True)
+              if r.returncode: print(r.stderr[:500]); bad = 1
+          sys.exit(bad)
+          PY
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          TEAMS=$(sed -n 's/^Updated: \(.*\) (applied)$/\1/p' lineups/_wjc_log.txt | tail -1)
+          git add index.html
+          git commit -m "World Juniors lines: $TEAMS (from On The Fly)"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo "done=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # main moved (another bot committed): redo the reading on top of the newest main
+            git fetch origin main
+            git reset --hard origin/main
+            python lineups/wjc_lines_watch.py --hours 8 --apply --force | tee lineups/_wjc_log.txt
+            if git diff --quiet -- index.html; then echo "Already on main."; echo "done=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git add index.html
+            git commit -m "World Juniors lines: $TEAMS (from On The Fly)"
+          done
+          exit 1
+      - name: Post to X
+        if: steps.commit.outputs.done == 'yes' && (env.WJC_AUTO_POST == 'true' || inputs.post)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CAPS=$(python3 -c "import json; print(json.dumps(json.load(open('lineups/_wjc_post.json'))['captions'], ensure_ascii=False))")
+          gh workflow run post-wjc-x.yml --ref main -f mode=post -f captions="$CAPS"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: lineups/wjc_watch_state.json
+          key: wjc-watch-${{ github.run_id }}-${{ github.run_attempt }}
