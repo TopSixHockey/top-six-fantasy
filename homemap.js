@@ -36,7 +36,7 @@
     pwhl_toronto: [43.64, -79.38, "PWHL"], pwhl_vancouver: [49.28, -123.11, "PWHL"], pwhl_vegas: [36.10, -115.18, "PWHL"],
     // 2027 World Juniors: Group A plays in Red Deer (Marchant Crane Centrium), Group B in Edmonton (Rogers Place)
     wjc_finland: [52.27, -113.81, "WJC"], wjc_germany: [52.27, -113.81, "WJC"], wjc_slovakia: [52.27, -113.81, "WJC"], wjc_sweden: [52.27, -113.81, "WJC"], wjc_usa: [52.27, -113.81, "WJC"],
-    wjc_canada: [53.55, -113.50, "WJC"], wjc_czechia: [53.55, -113.50, "WJC"], wjc_latvia: [53.55, -113.50, "WJC"], wjc_switzerland: [53.55, -113.50, "WJC"],
+    wjc_canada: [53.55, -113.50, "WJC"], wjc_czechia: [53.55, -113.50, "WJC"], wjc_latvia: [53.55, -113.50, "WJC"], wjc_norway: [53.55, -113.50, "WJC"], wjc_switzerland: [53.55, -113.50, "WJC"],
     // NCAA - Big Ten
     ncaa_michiganstate: [42.73, -84.48, "NCAA"], ncaa_michigan: [42.28, -83.74, "NCAA"], ncaa_minnesota: [44.98, -93.23, "NCAA"],
     ncaa_notredame: [41.70, -86.24, "NCAA"], ncaa_ohiostate: [40.00, -83.02, "NCAA"], ncaa_pennstate: [40.80, -77.86, "NCAA"],
@@ -650,13 +650,13 @@
   function wjcHome() {
     var z = "";
     try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    var M = { "Europe/Prague": "wjc_czechia", "Europe/Berlin": "wjc_germany", "Europe/Busingen": "wjc_germany", "Europe/Bratislava": "wjc_slovakia", "Europe/Stockholm": "wjc_sweden", "Europe/Zurich": "wjc_switzerland", "Europe/Helsinki": "wjc_finland", "Europe/Mariehamn": "wjc_finland", "Europe/Riga": "wjc_latvia" };
+    var M = { "Europe/Prague": "wjc_czechia", "Europe/Berlin": "wjc_germany", "Europe/Busingen": "wjc_germany", "Europe/Bratislava": "wjc_slovakia", "Europe/Stockholm": "wjc_sweden", "Europe/Zurich": "wjc_switzerland", "Europe/Helsinki": "wjc_finland", "Europe/Mariehamn": "wjc_finland", "Europe/Riga": "wjc_latvia", "Europe/Oslo": "wjc_norway" };
     if (M[z]) return M[z];
     if (/^Canada\//.test(z) || /^America\/(St_Johns|Halifax|Moncton|Glace_Bay|Goose_Bay|Toronto|Montreal|Nipigon|Thunder_Bay|Rainy_River|Atikokan|Iqaluit|Pangnirtung|Rankin_Inlet|Resolute|Coral_Harbour|Cambridge_Bay|Winnipeg|Regina|Swift_Current|Edmonton|Yellowknife|Inuvik|Vancouver|Dawson_Creek|Fort_Nelson|Creston|Whitehorse|Dawson|Blanc-Sablon)$/.test(z)) return "wjc_canada";
     if (/^US\//.test(z) || z === "Pacific/Honolulu" || /^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Boise|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$/.test(z)) return "wjc_usa";
     var lat = 45, lon = -(new Date().getTimezoneOffset()) / 4;
     if (TZLL[z]) { lat = TZLL[z][0]; lon = TZLL[z][1]; }
-    var P = { wjc_canada: [45.4, -75.7], wjc_usa: [38.9, -77.0], wjc_czechia: [50.1, 14.4], wjc_germany: [52.5, 13.4], wjc_slovakia: [48.1, 17.1], wjc_sweden: [59.3, 18.1], wjc_switzerland: [46.9, 7.4], wjc_finland: [60.2, 24.9], wjc_latvia: [56.9, 24.1] };
+    var P = { wjc_canada: [45.4, -75.7], wjc_usa: [38.9, -77.0], wjc_czechia: [50.1, 14.4], wjc_germany: [52.5, 13.4], wjc_slovakia: [48.1, 17.1], wjc_sweden: [59.3, 18.1], wjc_switzerland: [46.9, 7.4], wjc_finland: [60.2, 24.9], wjc_latvia: [56.9, 24.1], wjc_norway: [59.9, 10.75] };
     var best = "wjc_canada", bd = 1e9, R = Math.PI / 180;
     Object.keys(P).forEach(function (k) {
       if (!T[k]) return;
@@ -1128,7 +1128,7 @@
   /* World Juniors 2027: teams, groups and schedule (Eastern Time; IIHF, Sept 22, 2026). A result goes in as [..., visitorGoals, homeGoals, "OT"/"SO"] */
   function WJD() {
     return WJD.d || (WJD.d = {
-      T: { CAN: ["wjc_canada", "Canada"], CZE: ["wjc_czechia", "Czechia"], FIN: ["wjc_finland", "Finland"], GER: ["wjc_germany", "Germany"], LAT: ["wjc_latvia", "Latvia"], SVK: ["wjc_slovakia", "Slovakia"], SWE: ["wjc_sweden", "Sweden"], SUI: ["wjc_switzerland", "Switzerland"], USA: ["wjc_usa", "United States"], NOR: [null, "Norway", "https://flagcdn.com/w80/no.png"] },
+      T: { CAN: ["wjc_canada", "Canada"], CZE: ["wjc_czechia", "Czechia"], FIN: ["wjc_finland", "Finland"], GER: ["wjc_germany", "Germany"], LAT: ["wjc_latvia", "Latvia"], SVK: ["wjc_slovakia", "Slovakia"], SWE: ["wjc_sweden", "Sweden"], SUI: ["wjc_switzerland", "Switzerland"], USA: ["wjc_usa", "United States"], NOR: ["wjc_norway", "Norway"] },
       R: { SWE: 1, CZE: 2, CAN: 3, FIN: 4, USA: 5, SUI: 6, LAT: 7, SVK: 8, GER: 9 },   // 2026 World Juniors final placing (Norway was promoted from Division I)
       G: { FIN: "Group A", GER: "Group A", SVK: "Group A", SWE: "Group A", USA: "Group A", CAN: "Group B", CZE: "Group B", LAT: "Group B", NOR: "Group B", SUI: "Group B" },
       S: [["2026-12-26","14:00","CZE","NOR"],["2026-12-26","16:30","SWE","FIN"],["2026-12-26","19:00","CAN","SUI"],["2026-12-26","21:30","USA","GER"],["2026-12-27","14:00","LAT","CZE"],["2026-12-27","16:30","SVK","SWE"],["2026-12-27","19:00","SUI","NOR"],["2026-12-27","21:30","GER","FIN"],["2026-12-28","16:30","SVK","USA"],["2026-12-28","19:00","CAN","LAT"],["2026-12-29","14:00","SUI","CZE"],["2026-12-29","16:30","FIN","USA"],["2026-12-29","19:00","NOR","CAN"],["2026-12-29","21:30","SWE","GER"],["2026-12-30","15:00","NOR","LAT"],["2026-12-30","18:30","GER","SVK"],["2026-12-31","14:00","LAT","SUI"],["2026-12-31","16:30","FIN","SVK"],["2026-12-31","19:00","CZE","CAN"],["2026-12-31","21:30","USA","SWE"],["2027-01-02","14:00","","","Quarterfinal 1"],["2027-01-02","16:30","","","Quarterfinal 2"],["2027-01-02","19:00","","","Quarterfinal 3"],["2027-01-02","21:30","","","Quarterfinal 4"],["2027-01-04","17:30","","","Semifinal 1"],["2027-01-04","21:30","","","Semifinal 2"],["2027-01-05","17:30","","","Bronze medal game"],["2027-01-05","21:30","","","Gold medal game"]]
@@ -1290,7 +1290,7 @@
       var wide = document.documentElement.classList.contains("wideprev") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
       card.style.left = wide ? Math.round(16 - rk.getBoundingClientRect().left) + "px" : "";
       // centred preview: as wide as the "Forwards" bar (the card is drawn 20% larger on desktop, so divide that back out)
-      var sec = document.documentElement.classList.contains("tscardc") && document.querySelector("#out .sec");
+      var sec = document.documentElement.classList.contains("tscardc") && (document.querySelector("#out .sec") || document.querySelector("#out > .empty"));   // .empty: a team with no lineup yet ("Coming Soon")
       card.style.width = sec ? Math.round(sec.getBoundingClientRect().width / (window.matchMedia && matchMedia("(min-width:601px)").matches ? 1.2 : 1)) + "px" : "";
       // centred preview: the team logo sits centred in a square at the card's left end (as tall as the card is);
       // the text and buttons are centred in the space to its right
