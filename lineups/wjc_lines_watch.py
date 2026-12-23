@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""World Juniors lines watcher: reads On The Fly's (@OnTheFly1515) lineup graphics on X and puts them on the site.
+
+Runs in GitHub Actions (no computer needed). Each run:
+  1. looks at the World Juniors schedule below; if no game starts within the next WINDOW minutes, it stops (no X or Claude cost),
+  2. reads @OnTheFly1515's new posts with photos (X API, app-only Bearer token),
+  3. has Claude read each "Line Combinations" graphic (one graphic per team), and a second, independent reading checks it,
+  4. writes the team's block (wjc_<team>) in index.html, keeping the site's name spellings, and moves stat pop-ups and
+     captain letters to a player's new number when his number changed,
+  5. prints captions for the X poster in lineups/_wjc_post.json (the workflow posts them when posting is switched on).
+
+Secrets: X_BEARER_TOKEN, ANTHROPIC_API_KEY. Neither is ever printed.
+  python lineups/wjc_lines_watch.py [--apply] [--hours 6] [--force]
+"""
+import argparse, datetime, json, os, re, sys, unicodedata
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from ncaa_lines_watch import recent_photo_posts, fetch_image, http  # noqa: E402
+
+import base64  # noqa: E402
+
+ET = ZoneInfo("America/Toronto")
+HANDLE = "OnTheFly1515"
+MODEL = os.environ.get("LINES_MODEL", "claude-sonnet-5-5")
+CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-opus-5-5")
+WINDOW = 150          # minutes before puck drop when reading starts
+AFTER = 20            # keep reading until this many minutes after puck drop
+STATE = os.path.join(HERE, "wjc_watch_state.json")
+
+TEAMS = {"canada": "wjc_canada", "united states": "wjc_usa", "usa": "wjc_usa", "sweden": "wjc_sweden", "finland": "wjc_finland",
+         "czechia": "wjc_czechia", "czech republic": "wjc_czechia", "slovakia": "wjc_slovakia", "switzerland": "wjc_switzerland",
+         "germany": "wjc_germany", "latvia": "wjc_latvia", "norway": "wjc_norway"}
+NAME = {"wjc_canada": "Canada", "wjc_usa": "USA", "wjc_sweden": "Sweden", "wjc_finland": "Finland", "wjc_czechia": "Czechia",
+        "wjc_slovakia": "Slovakia", "wjc_switzerland": "Switzerland", "wjc_germany": "Germany", "wjc_latvia": "Latvia", "wjc_norway": "Norway"}
+TAG = {"wjc_canada": "#WorldJuniors #TeamCanada", "wjc_usa": "#WorldJuniors #USAHockey", "wjc_sweden": "#WorldJuniors #JuniorKronorna",
+       "wjc_finland": "#WorldJuniors #Leijonat", "wjc_czechia": "#WorldJuniors #CzechHockey", "wjc_slovakia": "#WorldJuniors #SlovakiaHockey",
+       "wjc_switzerland": "#WorldJuniors #SwissHockey", "wjc_germany": "#WorldJuniors #GermanHockey", "wjc_latvia": "#WorldJuniors #LatvianHockey",
+       "wjc_norway": "#WorldJuniors #HockeyGutta"}
+CODE = {"CAN": "wjc_canada", "USA": "wjc_usa", "SWE": "wjc_sweden", "FIN": "wjc_finland", "CZE": "wjc_czechia", "SVK": "wjc_slovakia",
+        "SUI": "wjc_switzerland", "GER": "wjc_germany", "LAT": "wjc_latvia", "NOR": "wjc_norway"}
+
+# Every game, Eastern time. Playoff games have no teams yet ("" = any team): the graphic says who plays.
+GAMES = [("2026-12-23 21:00", "CZE", "USA", True),
+         ("2026-12-26 14:00", "CZE", "NOR"), ("2026-12-26 16:30", "SWE", "FIN"), ("2026-12-26 19:00", "CAN", "SUI"), ("2026-12-26 21:30", "USA", "GER"),
+         ("2026-12-27 14:00", "LAT", "CZE"), ("2026-12-27 16:30", "SVK", "SWE"), ("2026-12-27 19:00", "SUI", "NOR"), ("2026-12-27 21:30", "GER", "FIN"),
+         ("2026-12-28 16:30", "SVK", "USA"), ("2026-12-28 19:00", "CAN", "LAT"),
+         ("2026-12-29 14:00", "SUI", "CZE"), ("2026-12-29 16:30", "FIN", "USA"), ("2026-12-29 19:00", "NOR", "CAN"), ("2026-12-29 21:30", "SWE", "GER"),
+         ("2026-12-30 15:00", "NOR", "LAT"), ("2026-12-30 18:30", "GER", "SVK"),
+         ("2026-12-31 14:00", "LAT", "SUI"), ("2026-12-31 16:30", "FIN", "SVK"), ("2026-12-31 19:00", "CZE", "CAN"), ("2026-12-31 21:30", "USA", "SWE"),
+         ("2027-01-02 12:00", "", ""), ("2027-01-02 14:00", "", ""), ("2027-01-02 16:30", "", ""), ("2027-01-02 19:00", "", ""), ("2027-01-02 21:30", "", ""),
+         ("2027-01-04 17:30", "", ""), ("2027-01-04 21:30", "", ""), ("2027-01-05 17:30", "", ""), ("2027-01-05 21:30", "", "")]
+
+PROMPT = """This image was posted on X by @OnTheFly1515 (post text: "@@TEXT@@"). It may be a World Juniors (IIHF U20) line-combination graphic for ONE national team: a header with the country name, "VS <opponent>", the date and time, then FORWARDS (rows of three: left wing, centre, right wing), DEFENCEMEN (pairs, two per row), GOALTENDERS, and a "Scratches:" line at the bottom.
+Return ONLY a JSON object, no other text:
+{"is_lineup": true or false,
+ "team": "country name in the header",
+ "opponent": "country after VS, or null",
+ "pre_tournament": true if the header says pre-tournament/exhibition, else false,
+ "game_date": "YYYY-MM-DD" or null,
+ "game_time": "time as written, e.g. 7:00 PM EST" or null,
+ "F": forward rows in order, each a list of the players in that row left to right, each player [number, "First Last"]; a row with a single forward (the 13th forward) is a one-player list,
+ "D": defence rows in order, each a list of the players in that row (2, or 1 for a lone defenceman),
+ "G": goalies left to right (starter first), each [number, "First Last"],
+ "S": the players on the Scratches line, each [number, "First Last"], or [] if it says None,
+ "uncertain": ["short note for anything hard to read"]}
+Copy numbers and names exactly as shown, with accents (first name above the last name in the graphic; some last names have two words). Never guess: use null for anything unreadable and say so in "uncertain"."""
+
+
+def nz(s):
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFD", (s or "").replace("ø", "o").replace("Ø", "O")).encode("ascii", "ignore").decode().lower())
+
+
+def claude_read(img, mt, text, model):
+    payload = {"model": model, "max_tokens": 2500, "messages": [{"role": "user", "content": [
+        {"type": "image", "source": {"type": "base64", "media_type": mt, "data": base64.b64encode(img).decode()}},
+        {"type": "text", "text": PROMPT.replace("@@TEXT@@", re.sub(r"\s+", " ", text)[:200].replace('"', "'"))}]}]}
+    body, _ = http("https://api.anthropic.com/v1/messages", {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+                                                               "content-type": "application/json"}, json.dumps(payload).encode(), 180)
+    r = json.loads(body)
+    txt = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
+    m = re.search(r"\{.*\}", txt, re.S)
+    return json.loads(m.group(0)) if m else None
+
+
+def shape(lu):
+    """Numbers only, line by line, for comparing two readings."""
+    return [[[p[0] for p in row] for row in lu.get(k) or []] for k in ("F", "D")] + [[p[0] for p in lu.get("G") or []], sorted(p[0] for p in lu.get("S") or [])]
+
+
+def check(lu):
+    errs = []
+    F, D, G = lu.get("F") or [], lu.get("D") or [], lu.get("G") or []
+    allp = [p for row in F + D for p in row] + list(G) + list(lu.get("S") or [])
+    if sum(len(r) for r in F) < 12: errs.append("fewer than 12 forwards")
+    if sum(len(r) for r in D) < 6: errs.append("fewer than 6 defencemen")
+    if not 1 <= len(G) <= 3: errs.append("goalies: %d" % len(G))
+    if any(len(r) > 3 for r in F) or any(len(r) > 2 for r in D): errs.append("row too long")
+    for p in allp:
+        if not isinstance(p, list) or len(p) != 2 or not isinstance(p[0], int) or not p[1]:
+            errs.append("unreadable player %r" % (p,))
+    n = [p[0] for p in allp if isinstance(p, list) and p and isinstance(p[0], int)]
+    if len(n) != len(set(n)): errs.append("duplicate numbers")
+    return errs
+
+
+# ---------- index.html ----------
+def block_span(html, key):
+    i = html.find(" %s: {\n" % key)
+    if i < 0: raise ValueError("no block for " + key)
+    e = html.find("\n },", i)
+    return i, e + 4
+
+
+def site_players(block):
+    return [(int(a), b, c) for a, b, c in re.findall(r'\[(\d+),"([^"]*)","([^"]*)"\]', block)]
+
+
+def _toks(s):
+    return [nz(t) for t in re.split(r"[\s\-]+", s or "") if nz(t)]
+
+
+def split_name(full, site, popnames):
+    """Keep the site's spelling for a player the site already has (same last word of the last name, and the same first
+    three letters of the first name when two players share a last name); otherwise split the graphic's name."""
+    parts = full.split()
+    ft = _toks(full)
+    if ft:
+        cand = [(f, l) for f, l in site + popnames if _toks(l) and _toks(l)[-1] == ft[-1]]
+        if len(cand) > 1:
+            cand = [(f, l) for f, l in cand if nz(f)[:3] == ft[0][:3]] or cand[:0]
+        if len({nz(f + l) for f, l in cand}) == 1:
+            return cand[0]
+    if len(parts) == 1: return "", parts[0]
+    return parts[0], " ".join(parts[1:])
+
+
+def js_row(n, f, l):
+    return "[%d,%s,%s]" % (n, json.dumps(f, ensure_ascii=False), json.dumps(l, ensure_ascii=False))
+
+
+def write_block(key, lu, site, popnames, note, updated):
+    def P(p): f, l = split_name(p[1], site, popnames); return js_row(p[0], f, l)
+    F = [r for r in lu["F"] if r]
+    rows = []
+    for r in F:
+        if len(r) == 3: rows.append("[" + ",".join(P(p) for p in r) + "]")
+        elif len(r) == 1: rows.append("[null," + P(r[0]) + ",null]")
+        else: rows.append("[" + ",".join(P(p) for p in r) + ",null]")
+    D = "[" + ",".join("[" + ",".join(P(p) for p in r) + "]" for r in lu["D"] if r) + "]"
+    G = "[" + ",".join(P(p) for p in lu["G"]) + "]"
+    S = ("[" + ",".join(P(p) for p in lu["S"]) + "]") if lu.get("S") else "null"
+    return (" %s: {\n  game: \"\", updated: %s,\n  note: %s,\n  F: [\n   %s\n  ],\n  D: %s,\n  G: %s,\n  S: %s\n },"
+            % (key, json.dumps(updated), json.dumps(note, ensure_ascii=False), ",\n   ".join(rows), D, G, S))
+
+
+def popup_lines(html):
+    return [m for m in re.finditer(r"\(function \(\) \{ var ([A-Z]) = (\{.*?\}); for \(var k in \1\)", html)]
+
+
+def remap_numbers(html, key, moves, report):
+    """moves: {old_number: new_number}. Moves pop-up entries and captain letters. Keeps every other byte as it was."""
+    if not moves: return html
+    for m in reversed(popup_lines(html)):
+        raw = m.group(2)
+        try: W = json.loads(raw)
+        except Exception: continue
+        if key not in W: continue
+        if json.dumps(W, ensure_ascii=False, separators=(",", ":")) != raw:
+            report.append("pop-ups for %s are not in the usual format; numbers left as they were" % key); continue
+        old = W[key]; new = {}
+        for k, v in old.items():
+            n = int(k) if k.isdigit() else None
+            new[str(moves[n]) if n in moves else k] = v
+        W[key] = new
+        html = html[:m.start(2)] + json.dumps(W, ensure_ascii=False, separators=(",", ":")) + html[m.end(2):]
+    lines = html.split("\n")
+    for i, ln in enumerate(lines):   # captains: the one line that holds "wjc_canada":{...} with C/A letters
+        if '"wjc_canada":{' in ln and ':"C"' in ln:
+            m = re.search(r'"%s":(\{[^{}]*\})' % key, ln)
+            if m:
+                cap = json.loads(m.group(1))
+                ncap = {str(moves.get(int(k), int(k))): v for k, v in cap.items()}
+                if ncap != cap:
+                    lines[i] = ln[:m.start(1)] + json.dumps(ncap, separators=(",", ":")) + ln[m.end(1):]
+                    report.append("captain letters moved for %s" % key)
+            break
+    html = "\n".join(lines)
+    return html
+
+
+def popup_names(html, key):
+    out = []
+    for m in popup_lines(html):
+        try: W = json.loads(m.group(2))
+        except Exception: continue
+        for k in (W.get(key) or {}):
+            if "|" in k:
+                nm = k.split("|", 1)[1].split()
+                out.append((nm[0], " ".join(nm[1:])))
+    return out
+
+
+def popup_numbers(html, key):
+    out = set()
+    for m in popup_lines(html):
+        try: W = json.loads(m.group(2))
+        except Exception: continue
+        out |= set((W.get(key) or {}).keys())
+    return out
+
+
+def fmt_md(d):
+    return d.strftime("%b ") + str(d.day)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--hours", type=float, default=6)
+    ap.add_argument("--force", action="store_true", help="read even if no game is close")
+    a = ap.parse_args()
+    now = datetime.datetime.now(ET)
+    soon = []
+    for g in GAMES:
+        t = datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+        if t - datetime.timedelta(minutes=WINDOW) <= now <= t + datetime.timedelta(minutes=AFTER):
+            soon.append((t, [CODE[c] for c in g[1:3] if c]))
+    if not soon and not a.force:
+        print("No World Juniors game in the next %d minutes; nothing to read." % WINDOW); return 0
+    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8", newline="").read()
+    want = set(k for _, ks in soon for k in ks) or set(NAME)
+    if any(not ks for _, ks in soon): want = set(NAME)
+    if a.force: want = set(NAME)
+    state = {}
+    if os.path.exists(STATE):
+        try: state = json.load(open(STATE))
+        except Exception: state = {}
+    since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
+    posts, info = recent_photo_posts(HANDLE, since, limit=20, since_id=None)
+    done = set(state.get("done", []))
+    print("Posts with photos in the last %.0f h: %d" % (a.hours, len(posts)))
+    changed, report, captions = [], [], {}
+    for p in reversed(posts):   # oldest first, so a later post for the same team wins
+        if "line combination" not in p["text"].lower():
+            continue
+        for url in p["images"]:
+            rk = p["id"] + "|" + url
+            if rk in done and not a.force: continue
+            cache = state.setdefault("reads", {})
+            if rk in cache:   # read before (each photo is paid for once)
+                lu = cache[rk]
+                if lu is None: continue
+            else:
+                img, mt = fetch_image(url)
+                lu = claude_read(img, mt, p["text"], MODEL)
+                if not lu or not lu.get("is_lineup"):
+                    print("Not a lineup:", url); cache[rk] = None; continue
+                if TEAMS.get((lu.get("team") or "").strip().lower()) and not check(lu):
+                    lu2 = claude_read(img, mt, p["text"], CHECK_MODEL)
+                    if not lu2 or shape(lu2) != shape(lu):
+                        report.append("%s: the second reading did not match the first; not used (it will be read again next run)" % lu.get("team")); continue
+                cache[rk] = lu
+            key = TEAMS.get((lu.get("team") or "").strip().lower())
+            if not key:
+                report.append("unknown team %r in %s" % (lu.get("team"), url)); done.add(rk); continue
+            if key not in want and not a.force:
+                print("Skip %s (no %s game soon)" % (key, NAME[key])); continue
+            errs = check(lu)
+            if errs:
+                report.append("%s: reading failed checks (%s); not used" % (NAME[key], "; ".join(errs))); cache.pop(rk, None); continue
+            if lu.get("uncertain"):
+                report.append("%s notes: %s" % (NAME[key], "; ".join(map(str, lu["uncertain"]))))
+            opp_key = TEAMS.get((lu.get("opponent") or "").strip().lower())
+            opp = NAME.get(opp_key, (lu.get("opponent") or "").title())
+            gd = None
+            try: gd = datetime.date.fromisoformat(lu.get("game_date") or "")
+            except Exception: gd = now.date()
+            exh = bool(lu.get("pre_tournament"))
+            note = "These lines are for the %sgame against %s on %s." % ("exhibition " if exh else "", opp, fmt_md(gd))
+            updated = now.strftime("%b ") + str(now.day) + now.strftime(", %Y")
+            s, e = block_span(html, key)
+            old_block = html[s:e]
+            site = [(f, l) for _, f, l in site_players(old_block)]
+            pop = popup_names(html, key)
+            # number changes for players already on the site (matched by name)
+            moves = {}
+            oldnum = {nz(f + l): n for n, f, l in site_players(old_block)}
+            allp = [q for row in (lu["F"] + lu["D"]) for q in row] + lu["G"] + (lu.get("S") or [])
+            for q in allp:
+                f, l = split_name(q[1], site, pop)
+                o = oldnum.get(nz(f + l))
+                if o is not None and o != q[0]: moves[o] = q[0]
+            new_block = write_block(key, lu, site, pop, note, updated)
+            if new_block == old_block:
+                print("%s: already up to date" % NAME[key]); done.add(rk); continue
+            html = html[:s] + new_block + html[e:]
+            html = remap_numbers(html, key, moves, report)
+            have = popup_numbers(html, key)
+            missing = ["#%d %s" % (q[0], q[1]) for q in allp if str(q[0]) not in have and not any(k.split("|")[0] == "0" and nz(k.split("|", 1)[1]) == nz(q[1]) for k in have if "|" in k)]
+            if missing: report.append("%s players with no stat pop-up yet: %s" % (NAME[key], ", ".join(missing)))
+            print("%s vs %s: new lines (%s)%s" % (NAME[key], opp, note, (" | numbers moved: %s" % moves) if moves else ""))
+            changed.append(key); done.add(rk)
+            when = fmt_md(gd)
+            if lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
+            captions[key] = "🏒 %s lines vs %s\nWorld Juniors%s\n%s\n\n%s" % (NAME[key], opp, " pre-tournament action" if exh else "", when, TAG[key])
+    state["done"] = sorted(done)[-400:]
+    state["reads"] = dict(list(state.get("reads", {}).items())[-200:])
+    json.dump(state, open(STATE, "w"))
+    if a.apply and changed:
+        open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="").write(html)
+    json.dump({"changed": changed, "captions": captions, "report": report}, open(os.path.join(HERE, "_wjc_post.json"), "w"), ensure_ascii=False)
+    for r in report: print("NOTE:", r)
+    print("Updated:", ", ".join(NAME[k] for k in changed) or "nothing", "(applied)" if a.apply else "(dry run)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
