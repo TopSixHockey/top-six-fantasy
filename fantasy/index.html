@@ -67,6 +67,18 @@ button:disabled{background:var(--panel2);color:var(--mute);cursor:not-allowed;bo
 small.note{display:block;color:var(--mute);margin-top:10px}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .auth input{width:100%;margin-bottom:8px}
+.vids{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.vids h3{margin:0 0 4px;font-size:16px}
+.vids .vs{margin:0 0 12px;color:#8fa0b3;font-size:14px}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;margin-bottom:8px}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .play{position:absolute;left:50%;top:50%;width:60px;height:42px;transform:translate(-50%,-50%);border-radius:10px;background:rgba(200,16,46,.92);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.vid .play::after{content:"";position:absolute;left:24px;top:12px;border-left:16px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.vid .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px}
+.vid:hover .play{background:#e01535}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidt{font-size:14px;font-weight:700;margin:0 0 14px}
+.vidt a{color:#4aa3ff;font-weight:600;margin-left:6px;text-decoration:none}
 .hide{display:none}
 #lb td:first-child{width:40px;color:var(--mute)}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
@@ -436,6 +448,13 @@ html[data-theme=light] .ctus a.ctb{color:#fff}   /* the contact box's own style 
       <input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
       <input id="dn" type="text" placeholder="Display name (for new accounts)" maxlength="30">
       <div class="row"><button id="login">Log in</button><button class="sec" id="signup">Create account</button></div>
+      <div class="vids">
+        <h3>&#9654; See how it works</h3>
+        <p class="vs">New here? Watch a quick tour of free fantasy hockey on <span style="white-space:nowrap">Top Six Hockey.</span></p>
+        <button type="button" class="vid" data-yt="0b5A7K-Grqg" aria-label="Play video: OHL Fantasy Hockey – Play Free on Top Six Hockey"><img src="/videos/ohl-fantasy-hockey/poster.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"></span><span class="len">0:34</span></button>
+        <p class="vidt">OHL Fantasy Hockey – <span style="white-space:nowrap">Play Free on Top Six Hockey</span></p>
+        <a href="/videos/" style="color:#4aa3ff;font-size:14px;text-decoration:none">All videos &rarr;</a>
+      </div>
     </div>
     <div id="teamBox" class="hide">
       <h2>My team</h2>
@@ -3009,6 +3028,16 @@ navRestore();
     if (box && !was && hasBtns(box)) box.classList.add("tapon");
   });
 })();
+</script>
+<script>
+/* Sign-in panel videos: load the YouTube player only when a video is clicked. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".vid[data-yt]"); if (!b || b.querySelector("iframe")) return;
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0";
+  f.title = b.getAttribute("aria-label") || "Video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  b.innerHTML = ""; b.appendChild(f); b.style.cursor = "default";
+});
 </script>
 </body>
 </html>
