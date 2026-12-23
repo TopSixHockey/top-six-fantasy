@@ -231,6 +231,8 @@ def main():
     if not soon and not a.force:
         print("No World Juniors game in the next %d minutes; nothing to read." % WINDOW); return 0
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8", newline="").read()
+    crlf = html.count("\r\n") > html.count("\n") // 2   # the file is sometimes saved with Windows line endings (GitHub web editor)
+    html = html.replace("\r\n", "\n")
     want = set(k for _, ks in soon for k in ks) or set(NAME)
     if any(not ks for _, ks in soon): want = set(NAME)
     if a.force: want = set(NAME)
@@ -306,11 +308,12 @@ def main():
             when = fmt_md(gd)
             if lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
             captions[key] = "🏒 %s lines vs %s\nWorld Juniors%s\n%s\n\n%s" % (NAME[key], opp, " pre-tournament action" if exh else "", when, TAG[key])
+    if not a.apply: done = set(state.get("done", []))   # a dry run never marks a post as handled
     state["done"] = sorted(done)[-400:]
     state["reads"] = dict(list(state.get("reads", {}).items())[-200:])
     json.dump(state, open(STATE, "w"))
     if a.apply and changed:
-        open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="").write(html)
+        open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="").write(html.replace("\n", "\r\n") if crlf else html)
     json.dump({"changed": changed, "captions": captions, "report": report}, open(os.path.join(HERE, "_wjc_post.json"), "w"), ensure_ascii=False)
     for r in report: print("NOTE:", r)
     print("Updated:", ", ".join(NAME[k] for k in changed) or "nothing", "(applied)" if a.apply else "(dry run)")
