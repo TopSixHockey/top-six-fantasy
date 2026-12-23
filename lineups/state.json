@@ -202,7 +202,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1798039801.580586,
+ "disc:ushl": 1798047172.51271,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -225,10 +225,75 @@
   "2026-12-11|Rio Treharne",
   "2026-12-12|Adam Israilov",
   "2026-12-12|Dakotah Bailey",
+  "2026-12-12|Keegan Davis",
   "2026-12-12|Tanner Morgan",
   "2026-12-12|Tomas Malinek"
  ],
  "disc:ushl:rows": [
+  {
+   "after": "2026-12-20",
+   "date": "2026-12-19",
+   "desc": "2 games (Helmet Removal, Staged Fight)",
+   "games": 2,
+   "key": "ushl_chicago",
+   "name": "Camillo Milani"
+  },
+  {
+   "after": "2026-12-20",
+   "date": "2026-12-19",
+   "desc": "One game (Staged Fight)",
+   "games": 1,
+   "key": "ushl_siouxcity",
+   "name": "Brock Stevenson"
+  },
+  {
+   "after": "2026-12-19",
+   "date": "2026-12-18",
+   "desc": "One game (Aggressor)",
+   "games": 1,
+   "key": "ushl_desmoines",
+   "name": "Jack Finnegan"
+  },
+  {
+   "after": "2026-12-19",
+   "date": "2026-12-18",
+   "desc": "One game (Spearing)",
+   "games": 1,
+   "key": "ushl_siouxfalls",
+   "name": "Austin Brekelmans"
+  },
+  {
+   "after": "2026-12-19",
+   "date": "2026-12-18",
+   "desc": "One game (Checking from Behind)",
+   "games": 1,
+   "key": "ushl_lincoln",
+   "name": "Coln Feeley"
+  },
+  {
+   "after": "2026-12-19",
+   "date": "2026-12-18",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_usntdp17",
+   "name": "Andrew Krochalk"
+  },
+  {
+   "after": "2026-12-19",
+   "date": "2026-12-18",
+   "desc": "One game (Removing Opponent's Helmet)",
+   "games": 1,
+   "key": "ushl_usntdp18",
+   "name": "Andrew Krochalk"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "One game (Slew-Foot)",
+   "games": 1,
+   "key": "ushl_waterloo",
+   "name": "Keegan Davis"
+  },
   {
    "after": "2026-12-13",
    "date": "2026-12-12",
@@ -268,6 +333,14 @@
    "games": 1,
    "key": "ushl_omaha",
    "name": "Matthew Lynn"
+  },
+  {
+   "after": "2026-12-13",
+   "date": "2026-12-12",
+   "desc": "2 games (Gross Misconduct)",
+   "games": 2,
+   "key": "ushl_omaha",
+   "name": "Stanislav Sanejstr"
   },
   {
    "after": "2026-12-13",
