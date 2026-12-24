@@ -110,8 +110,9 @@ def check(lu):
 def block_span(html, key):
     i = html.find(" %s: {\n" % key)
     if i < 0: raise ValueError("no block for " + key)
-    e = html.find("\n },", i)
-    return i, e + 4
+    m = re.compile(r"\n \},?").search(html, i)   # the last team in the list has no comma after it
+    if not m: raise ValueError("no end of block for " + key)
+    return i, m.end()
 
 
 def site_players(block):
@@ -289,13 +290,16 @@ def main():
             pop = popup_names(html, key)
             # number changes for players already on the site (matched by name)
             moves = {}
-            oldnum = {nz(f + l): n for n, f, l in site_players(old_block)}
+            sp = site_players(old_block)
+            shared = {n for n, _, _ in sp if n and sum(1 for m_, _, _ in sp if m_ == n) > 1}   # two players with one number: don't move it
+            oldnum = {nz(f + l): n for n, f, l in sp if n and n not in shared}
             allp = [q for row in (lu["F"] + lu["D"]) for q in row] + lu["G"] + (lu.get("S") or [])
             for q in allp:
                 f, l = split_name(q[1], site, pop)
                 o = oldnum.get(nz(f + l))
                 if o is not None and o != q[0]: moves[o] = q[0]
             new_block = write_block(key, lu, site, pop, note, updated)
+            if not old_block.endswith(","): new_block = new_block[:-1]
             if new_block == old_block:
                 print("%s: already up to date" % NAME[key]); done.add(rk); continue
             html = html[:s] + new_block + html[e:]
