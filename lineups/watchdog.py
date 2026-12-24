@@ -493,6 +493,12 @@ def top_posts(day, n=5):
         out.append("- **Views:** %s" % format(sum(views(x) for x in posts), ","))
         out.append("- **Likes:** %s" % format(sum(num(x, "like_count") for x in posts), ","))
         out.append("- **Reposts:** %s" % format(sum(num(x, "retweet_count") for x in posts), ","))
+        out.append("- **Bookmarks:** %s" % format(sum(num(x, "bookmark_count") for x in posts), ","))
+        sh = sorted({k for x in posts for d in (x.get("public_metrics") or {}, x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}) for k in d if "share" in k})
+        if sh:
+            out.append("- **Shares:** %s" % format(sum(num(x, k) for x in posts for k in sh), ","))
+        else:
+            out.append("- **Shares:** not available (the X API does not report this number; it is only in the X app's analytics)")
         if private:
             out.append("- **Profile visits:** %s" % format(sum(num(x, "user_profile_clicks") for x in posts), ","))
             ex = [k for x in posts for d in (x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}) for k in d if "expand" in k]
