@@ -1,17 +1,18 @@
 name: World Juniors lines watcher
 
 # Reads On The Fly's (@OnTheFly1515) World Juniors line-combination graphics on X and puts them on the site.
-# Runs every 10 minutes on game days (11 am to 11 pm Eastern). Each run first checks the schedule in
-# lineups/wjc_lines_watch.py: when no game starts within the next 2.5 hours it stops at once (no X or Claude cost).
-# Posting the new lines to X is off unless WJC_AUTO_POST below is "true".
+# GitHub's schedules run late or skip runs, so one run stays up for ~55 minutes and checks every 10 minutes,
+# then starts the next run itself (11 am to midnight Eastern on game days); the hourly cron is a backup.
+# Each check first looks at the schedule in lineups/wjc_lines_watch.py: when no game starts within the next
+# 2.5 hours it stops at once (no X or Claude cost). Posting the new lines to X is off unless WJC_AUTO_POST is "true".
 on:
   schedule:
-    - cron: "*/10 16-23 23,26-31 12 *"
-    - cron: "*/10 0-4 24,27-31 12 *"
-    - cron: "*/10 0-4 1 1 *"
-    - cron: "*/10 14-23 2 1 *"
-    - cron: "*/10 16-23 4,5 1 *"
-    - cron: "*/10 0-4 3,5,6 1 *"
+    - cron: "5 16-23 23,26-31 12 *"
+    - cron: "5 0-4 24,27-31 12 *"
+    - cron: "5 0-4 1 1 *"
+    - cron: "5 14-23 2 1 *"
+    - cron: "5 16-23 4,5 1 *"
+    - cron: "5 0-4 3,5,6 1 *"
   workflow_dispatch:
     inputs:
       apply:
@@ -29,6 +30,10 @@ on:
         description: "Also post the new lines to X"
         type: boolean
         default: false
+      loop:
+        description: "Keep checking every 10 minutes for ~55 minutes, then start the next run"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,7 +49,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 62
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,26 +62,21 @@ jobs:
           path: lineups/wjc_watch_state.json
           key: wjc-watch-${{ github.run_id }}
           restore-keys: wjc-watch-
-      - name: Read On The Fly's lineup posts
+      - name: Read On The Fly's lineup posts, put new lines on the site
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           FORCE: ${{ inputs.force }}
           HOURS: ${{ inputs.hours || '6' }}
+          POST: ${{ inputs.post }}
+          LOOP: ${{ github.event_name == 'schedule' || inputs.loop }}
         run: |
-          ARGS="--hours $HOURS"
-          if [ "$APPLY" = "true" ]; then ARGS="$ARGS --apply"; fi
-          if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
-          set -o pipefail
-          python lineups/wjc_lines_watch.py $ARGS | tee lineups/_wjc_log.txt
-          if [ -f lineups/_wjc_post.json ]; then cat lineups/_wjc_post.json >> "$GITHUB_STEP_SUMMARY"; fi
-      - name: Check the page and commit
-        id: commit
-        run: |
-          if git diff --quiet -- index.html; then echo "No new lines."; echo "done=no" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # Every inline script must still parse, or nothing is committed.
-          python3 - <<'PY'
+          git config user.name "Top Six Hockey bot"
+          git config user.email "actions@users.noreply.github.com"
+          check_page() {
+            python3 - <<'PY'
           import re, subprocess, sys
           s = open("index.html", encoding="utf-8").read()
           bad = 0
@@ -86,29 +86,52 @@ jobs:
               if r.returncode: print(r.stderr[:500]); bad = 1
           sys.exit(bad)
           PY
-          git config user.name "Top Six Hockey bot"
-          git config user.email "actions@users.noreply.github.com"
-          TEAMS=$(sed -n 's/^Updated: \(.*\) (applied)$/\1/p' lineups/_wjc_log.txt | tail -1)
-          git add index.html
-          git commit -m "World Juniors lines: $TEAMS (from On The Fly)"
-          for i in 1 2 3 4 5; do
-            if git push origin HEAD:main; then echo "done=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
-            # main moved (another bot committed): redo the reading on top of the newest main
-            git fetch origin main
-            git reset --hard origin/main
-            python lineups/wjc_lines_watch.py --hours 8 --apply --force | tee lineups/_wjc_log.txt
-            if git diff --quiet -- index.html; then echo "Already on main."; echo "done=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          }
+          one_check() {
+            ARGS="--hours $HOURS"
+            if [ "$APPLY" = "true" ]; then ARGS="$ARGS --apply"; fi
+            if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+            git fetch -q origin main && git reset -q --hard origin/main
+            python lineups/wjc_lines_watch.py $ARGS | tee lineups/_wjc_log.txt || return 0
+            if git diff --quiet -- index.html; then return 0; fi
+            if ! check_page; then echo "A page script no longer parses; nothing committed."; git checkout -- index.html; return 0; fi
+            TEAMS=$(sed -n 's/^Updated: \(.*\) (applied)$/\1/p' lineups/_wjc_log.txt | tail -1)
             git add index.html
-            git commit -m "World Juniors lines: $TEAMS (from On The Fly)"
-          done
-          exit 1
-      - name: Post to X
-        if: steps.commit.outputs.done == 'yes' && (env.WJC_AUTO_POST == 'true' || inputs.post)
+            git commit -q -m "World Juniors lines: $TEAMS (from On The Fly)"
+            PUSHED=no
+            for i in 1 2 3 4 5; do
+              if git push -q origin HEAD:main; then PUSHED=yes; break; fi
+              # main moved (another bot committed): redo it on top of the newest main (readings are cached, so nothing is paid twice)
+              git fetch -q origin main && git reset -q --hard origin/main
+              python lineups/wjc_lines_watch.py --hours 8 --apply --force | tee lineups/_wjc_log.txt || true
+              if git diff --quiet -- index.html; then echo "Already on main."; return 0; fi
+              check_page || { git checkout -- index.html; return 0; }
+              git add index.html
+              git commit -q -m "World Juniors lines: $TEAMS (from On The Fly)"
+            done
+            if [ "$PUSHED" = "yes" ]; then
+              echo "Committed: $TEAMS" | tee -a "$GITHUB_STEP_SUMMARY"
+              if [ "$WJC_AUTO_POST" = "true" ] || [ "$POST" = "true" ]; then
+                CAPS=$(python3 -c "import json; print(json.dumps(json.load(open('lineups/_wjc_post.json'))['captions'], ensure_ascii=False))")
+                gh workflow run post-wjc-x.yml --ref main -f mode=post -f captions="$CAPS" || true
+              fi
+            fi
+          }
+          one_check
+          if [ "$LOOP" = "true" ]; then
+            for n in 1 2 3 4 5; do sleep 540; one_check; done
+          fi
+      - name: Keep the chain going
+        if: always() && (github.event_name == 'schedule' || inputs.loop)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          CAPS=$(python3 -c "import json; print(json.dumps(json.load(open('lineups/_wjc_post.json'))['captions'], ensure_ascii=False))")
-          gh workflow run post-wjc-x.yml --ref main -f mode=post -f captions="$CAPS"
+          H=$(TZ=America/Toronto date +%H); D=$(TZ=America/Toronto date +%Y-%m-%d)
+          case "$D" in 2026-12-23|2026-12-26|2026-12-27|2026-12-28|2026-12-29|2026-12-30|2026-12-31|2027-01-02|2027-01-04|2027-01-05) DAY=yes ;; *) DAY=no ;; esac
+          if [ "$DAY" = "yes" ] && [ "$H" -ge 9 ] && [ "$H" -le 22 ]; then
+            Q=$(gh run list --workflow wjc-lines-watch.yml --repo "${{ github.repository }}" --json status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+            if [ "${Q:-0}" = "0" ]; then gh workflow run wjc-lines-watch.yml --repo "${{ github.repository }}" --ref main -f loop=true || true; fi
+          fi
       - uses: actions/cache/save@v4
         if: always()
         with:
