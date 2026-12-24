@@ -92,9 +92,15 @@ jobs:
             if [ "$APPLY" = "true" ]; then ARGS="$ARGS --apply"; fi
             if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
             git fetch -q origin main && git reset -q --hard origin/main
+            cp lineups/wjc_watch_state.json /tmp/wjc_state.bak 2>/dev/null || true
             python lineups/wjc_lines_watch.py $ARGS | tee lineups/_wjc_log.txt || return 0
             if git diff --quiet -- index.html; then return 0; fi
-            if ! check_page; then echo "A page script no longer parses; nothing committed."; git checkout -- index.html; return 0; fi
+            if ! check_page; then
+              echo "A page script no longer parses; nothing committed." | tee -a "$GITHUB_STEP_SUMMARY"
+              git checkout -- index.html
+              cp /tmp/wjc_state.bak lineups/wjc_watch_state.json 2>/dev/null || true   # so these posts are tried again
+              return 0
+            fi
             TEAMS=$(sed -n 's/^Updated: \(.*\) (applied)$/\1/p' lineups/_wjc_log.txt | tail -1)
             git add index.html
             git commit -q -m "World Juniors lines: $TEAMS (from On The Fly)"
