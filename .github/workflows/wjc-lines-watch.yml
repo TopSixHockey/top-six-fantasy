@@ -128,7 +128,7 @@ jobs:
             for n in 1 2 3 4 5; do sleep 540; one_check; done
           fi
       - name: Keep the chain going
-        if: always() && (github.event_name == 'schedule' || inputs.loop)
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.loop) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
