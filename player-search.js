@@ -2,7 +2,7 @@
    Picking a player opens his team page (?team=<key>&pl=<number>), scrolls to his jersey and opens his pop-up. */
 (function () {
   if (!window.L || !window.C) return;
-  var box = document.querySelector("header .hdrR"); if (!box || document.getElementById("tsps")) return;
+  var box = document.querySelector("header .hdrRow2") || document.querySelector("header .hdrR"); if (!box || document.getElementById("tsps")) return;   /* beside the Follow pill */
   function nz(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function lg(k) { return k.indexOf("wjc_") === 0 ? "World Juniors" : leagueOf(k); }
@@ -24,7 +24,7 @@
   document.head.appendChild(st);
   var w = document.createElement("div"); w.id = "tsps";
   w.innerHTML = '<div class="tsq"><svg class="mg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="tspsQ" type="search" placeholder="Player search" autocomplete="off" spellcheck="false" aria-label="Search for a player"></div><div id="tspsR" role="listbox"></div>';
-  box.appendChild(w);
+  box.insertBefore(w, box.firstChild);
   var q = w.querySelector("#tspsQ"), res = w.querySelector("#tspsR"), hits = [], cur = -1;
   function find(t) {
     if (!ALL) build();
