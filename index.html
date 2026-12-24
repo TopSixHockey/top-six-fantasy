@@ -2443,21 +2443,30 @@ function histYear(r, po) {
 }
 function histFetch(url) { return scJsonp(url).catch(function () { return scJsonp(url); }); }
 async function histLoad(lg, nm, num, team, x) {
-  var ck = lg + "|" + nm + "|" + num + "|" + (x ? 1 : 0); if (HIST[ck]) return HIST[ck];
+  var ck = lg + "|" + nm + "|" + num + "|" + (x ? String(x) : 0); if (HIST[ck]) return HIST[ck];
   var base = "https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&key=" + (lg === "ushl" ? "e828f89b243dc43f" : lg === "pwhl" ? "446521baf8c38984" : "f1aa699db3d81487") + "&lang=en&fmt=json&client_code=" + lg;
-  var q = nm.split(" "), last = q[q.length - 1], want = injNrm(nm), pid = null, bd = "";
-  var terms = [nm, last].map(function (t) { return t.replace(/['\u2019`.]/g, " ").replace(/\s+/g, " ").trim(); });
+  var q = nm.split(" "), last = q[q.length - 1], want = injNrm(nm), pid = null, bd = "", cand = [];
+  var terms = [nm, last].concat(/^(O|Mc|Mac)[A-Z]/.test(last) ? [last.replace(/^(O|Mc|Mac)/, "")] : []).map(function (t) { return t.replace(/['\u2019`.]/g, " ").replace(/\s+/g, " ").trim(); });
   for (var i = 0; i < terms.length && !pid; i++) {
     var s = await histFetch(base + "&view=searchplayers&search_term=" + encodeURIComponent(terms[i]));
     var arr = (s.SiteKit && s.SiteKit.Searchplayers) || [];
     var hit = arr.filter(function (x) { return injNrm(x.first_name + " " + x.last_name) === want; });
-    if (x) { if (typeof x === "string") { var hn = hit.filter(function (h) { return h.birthdate === x; }); if (!hn.length) hn = arr.filter(function (h) { return h.birthdate === x && injNrm(h.last_name) === injNrm(last); }); hit = hn; } if (hit.length === 1) pid = hit[0].player_id; continue; }
+    if (x) {
+      if (typeof x === "string") {   /* matched by birth date: the same person, so nicknames (Cam/Cameron) and duplicate records are fine */
+        var hn = hit.filter(function (h) { return h.birthdate === x; });
+        if (!hn.length) hn = arr.filter(function (h) { return h.birthdate === x && injNrm(h.last_name).replace(/ /g, "") === injNrm(last).replace(/ /g, ""); });
+        var ids = {}; hn.forEach(function (h) { ids[h.player_id] = 1; }); cand = Object.keys(ids); if (cand.length) pid = cand[0];
+      } else if (hit.length === 1) pid = hit[0].player_id;
+      continue;
+    }
     if (hit.length > 1) { var h2 = hit.filter(function (x) { return String(x.jersey_number) === String(num); }); if (h2.length) hit = h2; }
     if (!hit.length) hit = arr.filter(function (x) { return String(x.jersey_number) === String(num) && injNrm(x.last_name) === injNrm(last) && injNrm(x.last_team_name || "") === injNrm(team); });
     if (hit.length) { pid = hit[0].player_id; bd = hit[0].birthdate || ""; }
   }
   if (!pid) return { none: 1 };
   var p = await histFetch(base + "&view=player&category=seasonstats&player_id=" + pid);
+  function hRows(q) { return ((((q || {}).SiteKit || {}).Player || {}).regular || []).filter(function (r) { return r.team_name; }).length; }
+  for (var ci2 = 1; ci2 < cand.length; ci2++) { try { var p2 = await histFetch(base + "&view=player&category=seasonstats&player_id=" + cand[ci2]); if (hRows(p2) > hRows(p)) p = p2; } catch (e) {} }
   var P = (p.SiteKit && p.SiteKit.Player) || {}, cur = String(p.SiteKit && p.SiteKit.Parameters && p.SiteKit.Parameters.season_id);
   function prep(a) { return (a || []).filter(function (r) { return r.team_name && !/^total$/i.test(String(r.season_name || "")); }).sort(function (a, b) { return String(b.max_start_date || "").localeCompare(String(a.max_start_date || "")) || (+b.season_id - +a.season_id); }); }
   var all = prep(P.regular), own = [], foreign = {};
@@ -3456,12 +3465,14 @@ async function openHistNcaa(k, n, nm, d) {
   var chl = [], ush = [];
   if (d.dob) { try { var ur = await histLoad("ushl", nm, n, "", d.dob); if (ur && ur.reg) ush = ur.reg.map(function (x) { var c3 = {}; for (var q in x) c3[q] = x[q]; c3.team_name = (x.team_name || "") + " (USHL)"; return c3; }); } catch (e3) {} }
   if (lg) try {
-    var r = await histLoad(SCLG[lg], nm, n, "", true);
+    var r = d.dob ? await histLoad(SCLG[lg], nm, n, "", d.dob) : null;   /* by birth date first (handles Cam/Cameron), then by exact name */
+    if (!r || !r.reg || !r.reg.length) r = await histLoad(SCLG[lg], nm, n, "", true);
     if (r && r.reg) chl = r.reg.slice();
     var fl = (r && r.foreign) || [];
     for (var fi = 0; fi < fl.length; fi++) {
       try {
-        var o = await histLoad(SCLG[fl[fi]], nm, "", "", true);
+        var o = d.dob ? await histLoad(SCLG[fl[fi]], nm, "", "", d.dob) : null;
+        if (!o || !o.reg || !o.reg.length) o = await histLoad(SCLG[fl[fi]], nm, "", "", true);
         if (o && o.reg) o.reg.forEach(function (x) { var c2 = {}; for (var q in x) c2[q] = x[q]; c2.team_name = (x.team_name || "") + " (" + fl[fi] + ")"; chl.push(c2); });
       } catch (e2) {}
     }
