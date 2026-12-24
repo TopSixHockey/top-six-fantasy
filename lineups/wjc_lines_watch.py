@@ -192,6 +192,30 @@ def remap_numbers(html, key, moves, report):
     return html
 
 
+def rekey_named(html, key, players, report):
+    """Pop-ups kept under "number|First Last" (players with no number, or two players with one number)
+    follow the player to his new number. players: [(number, "First Last")]."""
+    want = {nz(nm): (n, nm) for n, nm in players}
+    for m in reversed(popup_lines(html)):
+        raw = m.group(2)
+        try: W = json.loads(raw)
+        except Exception: continue
+        if key not in W or json.dumps(W, ensure_ascii=False, separators=(",", ":")) != raw: continue
+        new, moved = {}, []
+        for k, v in W[key].items():
+            if "|" in k:
+                o, nm = k.split("|", 1)
+                hit = want.get(nz(nm))
+                if hit and str(hit[0]) != o and ("%d|%s" % (hit[0], nm)) not in W[key]:
+                    k = "%d|%s" % (hit[0], nm); moved.append(k)
+            new[k] = v
+        if moved:
+            W[key] = new
+            html = html[:m.start(2)] + json.dumps(W, ensure_ascii=False, separators=(",", ":")) + html[m.end(2):]
+            report.append("%s pop-ups moved to new numbers: %s" % (NAME.get(key, key), ", ".join(moved)))
+    return html
+
+
 def popup_names(html, key):
     out = []
     for m in popup_lines(html):
@@ -304,8 +328,9 @@ def main():
                 print("%s: already up to date" % NAME[key]); done.add(rk); continue
             html = html[:s] + new_block + html[e:]
             html = remap_numbers(html, key, moves, report)
+            html = rekey_named(html, key, [(q[0], " ".join(split_name(q[1], site, pop))) for q in allp], report)
             have = popup_numbers(html, key)
-            missing = ["#%d %s" % (q[0], q[1]) for q in allp if str(q[0]) not in have and not any(k.split("|")[0] == "0" and nz(k.split("|", 1)[1]) == nz(q[1]) for k in have if "|" in k)]
+            missing = ["#%d %s" % (q[0], q[1]) for q in allp if str(q[0]) not in have and not any(k.split("|")[0] == str(q[0]) and nz(k.split("|", 1)[1]) == nz(q[1]) for k in have if "|" in k)]
             if missing: report.append("%s players with no stat pop-up yet: %s" % (NAME[key], ", ".join(missing)))
             print("%s vs %s: new lines (%s)%s" % (NAME[key], opp, note, (" | numbers moved: %s" % moves) if moves else ""))
             changed.append(key); done.add(rk)
