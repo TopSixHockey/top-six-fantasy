@@ -4,7 +4,7 @@ name: World Juniors lines watcher
 # GitHub's schedules run late or skip runs, so one run stays up for ~55 minutes and checks every 10 minutes,
 # then starts the next run itself (11 am to midnight Eastern on game days); the hourly cron is a backup.
 # Each check first looks at the schedule in lineups/wjc_lines_watch.py: when no game starts within the next
-# 2.5 hours it stops at once (no X or Claude cost). Posting the new lines to X is off unless WJC_AUTO_POST is "true".
+# 2.5 hours it stops at once (no X or Claude cost). New lines are posted to X automatically (WJC_AUTO_POST "true"; Shane turned this on Dec 23).
 on:
   schedule:
     - cron: "5 16-23 23,26-31 12 *"
@@ -44,7 +44,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WJC_AUTO_POST: "false"
+  WJC_AUTO_POST: "true"
 
 jobs:
   watch:
