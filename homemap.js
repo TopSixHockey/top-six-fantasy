@@ -975,6 +975,7 @@
     async function loadWJ() {
       try {
         var j = await (await fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live-wjc/wjc_live.json?t=" + Date.now(), { cache: "no-store" })).json();
+        window.tsWJL = j.games || []; if (window.tsCardSync) try { window.tsCardSync(); } catch (e) {}
         return (j.games || []).map(function (x) {
           var t0 = Date.parse(x.d) || 0, s, tx = String(x.tx || "");
           if (x.st === "scheduled") s = { c: "P", t: hm(t0) };
@@ -1175,6 +1176,28 @@
       if (x[5] != null && x[6] != null) { if (+x[me] > +x[them]) w++; else if (x[7]) o++; else l++; }
       else if (!nx && t0 > now - 3 * 3600000) nx = [x, t0];
     });
+    /* live data (IIHF feed, loaded by the scores box): record from finished games, the score of a game on now or
+       finished today, and the next game */
+    var LV = (window.tsWJL || []).filter(function (x) { return x.h === code || x.g === code; }), sc = "";
+    if (LV.length) {
+      w = 0; l = 0; o = 0; nx = null;
+      var etd = function (ms) { try { return new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Toronto" }); } catch (e) { return ""; } }, today = etd(now);
+      LV.sort(function (a, b) { return (Date.parse(a.d) || 0) - (Date.parse(b.d) || 0); }).forEach(function (x) {
+        var t0 = Date.parse(x.d) || 0, home = x.h === code, mg = +(home ? x.hs : x.gs) || 0, og = +(home ? x.gs : x.hs) || 0, opT = D.T[home ? x.g : x.h], opn = opT ? opT[1] : (home ? x.g : x.h);
+        var fin = x.st !== "scheduled" && x.st !== "inPlay";
+        if (fin) { if (mg > og) w++; else if (x.ot || x.so) o++; else l++; }
+        if (x.st === "scheduled") { if (!nx) nx = [[x.d.slice(0, 10), "", x.h, x.g], t0]; return; }
+        if (x.st !== "inPlay" && etd(t0) !== today) return;
+        var nm = function (n, a, b) { return fin && a > b ? '<span class="w">' + esc(n) + " " + a + "</span>" : esc(n) + " " + a; };
+        var line = nm(D.T[code][1], mg, og) + " &ndash; " + nm(opn, og, mg);
+        if (fin) sc = line + '<span class="sg"> </span><span class="st">Final' + (x.so ? "/SO" : x.ot ? "/OT" : "") + "</span>";
+        else {
+          var tx = String(x.tx || ""), pm = /period\s*(\d)/i.exec(tx), im = /^(\d)\w*\s*intermission/i.exec(tx);
+          var per = im ? "End " + ({ 1: "1st", 2: "2nd", 3: "3rd" }[im[1]] || im[1]) : pm ? ({ 1: "1st", 2: "2nd", 3: "3rd" }[pm[1]] || "OT") : /shoot/i.test(tx) ? "SO" : /overtime/i.test(tx) ? "OT" : tx;
+          sc = line + (per ? '<span class="clk">' + esc(per) + "</span>" : "") + '<span class="sg"> </span><span class="st live">Live</span>';
+        }
+      });
+    }
     var txt = '<div class="tcrec"><span>Record:</span> <b>' + w + "-" + l + "-" + o + "</b> (" + esc(D.G[code] || "") + ")</div>";
     var pr = D.R[code];
     if (pr) {
@@ -1182,6 +1205,7 @@
       var md = MC ? ' <svg class="wjmd" width="15" height="19" viewBox="0 0 15 19" aria-label="' + ["", "Gold", "Silver", "Bronze"][pr] + ' medal" style="vertical-align:-3px;margin-left:3px"><path d="M2 0h4l2.5 6.5L11 0h2l-3.5 8.5h-5z" fill="#c8102e"/><path d="M6 0h3l-1.5 4z" fill="#1f4fa8"/><circle cx="7.5" cy="12.5" r="5.6" fill="' + MC[0] + '" stroke="' + MC[1] + '" stroke-width="1.3"/><text x="7.5" y="15.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + MC[1] + '" font-family="Arial,sans-serif">' + pr + "</text></svg>" : "";
       txt += '<div class="game">2026 result: <b>' + ord + "</b>" + md + "</div>";
     }
+    if (sc) txt += '<div class="score">' + sc + "</div>";
     if (nx) {
       var op = D.T[nx[0][2] === code ? nx[0][3] : nx[0][2]], d = new Date(nx[1]), dt = "", tm = "";
       try { dt = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); tm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) {}
@@ -1356,6 +1380,7 @@
       if (ms.every(function (m) { return card.contains(m.target); })) return;
       clearTimeout(tmr); tmr = setTimeout(sync, 40);
     });
+    window.tsCardSync = sync;
     mo.observe(rk, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "style"] });
     var gw = document.querySelector("main .bar .gwrap"); if (gw) mo.observe(gw, { childList: true, subtree: true, characterData: true });
     sync();
