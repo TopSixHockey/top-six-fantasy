@@ -982,6 +982,7 @@
           else if (x.st === "inPlay") {
             var m = /period\s*(\d)/i.exec(tx), p = m ? ({ 1: "1st", 2: "2nd", 3: "3rd" }[m[1]] || "OT") : /shoot/i.test(tx) ? "SO" : /overtime|^ot/i.test(tx) ? "OT" : tx;
             s = { c: "L", t: /interm|break|end of/i.test(tx) ? tx.replace(/^(\d)\w*\s*intermission$/i, function (_, n) { return "End " + ({ 1: "1st", 2: "2nd", 3: "3rd" }[n] || n); }) : p };
+            if (x.clk) s.t = String(x.clk).replace(/^(\S+)\s+(\d+:\d\d)$/, "$1 · $2");   // TSN's game clock (e.g. "1st 12:34")
           } else s = { c: "F", t: "Final" + (x.so ? "/SO" : x.ot ? "/OT" : "") };
           var a = wjSide(x.h, x.stage || ""), h = wjSide(x.g, x.stage ? "TBD" : "");
           a.g = +x.hs || 0; h.g = +x.gs || 0;
@@ -1194,6 +1195,7 @@
         else {
           var tx = String(x.tx || ""), pm = /period\s*(\d)/i.exec(tx), im = /^(\d)\w*\s*intermission/i.exec(tx);
           var per = im ? "End " + ({ 1: "1st", 2: "2nd", 3: "3rd" }[im[1]] || im[1]) : pm ? ({ 1: "1st", 2: "2nd", 3: "3rd" }[pm[1]] || "OT") : /shoot/i.test(tx) ? "SO" : /overtime/i.test(tx) ? "OT" : tx;
+          if (x.clk) per = String(x.clk).replace(/^(\S+)\s+(\d+:\d\d)$/, "$1 · $2");   // TSN's game clock
           sc = line + (per ? '<span class="clk">' + esc(per) + "</span>" : "") + '<span class="sg"> </span><span class="st live">Live</span>';
         }
       });
