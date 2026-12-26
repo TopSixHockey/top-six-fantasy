@@ -1031,7 +1031,9 @@
       if (force || v !== cur) { cur = v; box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Loading&hellip;</div>'; }
       if (document.hidden && !force) { timer = setTimeout(tick, 15000); return; }
       var next = 120000;
-      try { if (wj) { var wd = wjNext(day); next = paint(wd[0], wd[1], wd[0] === day ? "" : "Next games"); if (next) next = Math.min(next, 600000); } else { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; next = paint(day, games); } }
+      // before 10 am the box keeps the previous day's scores, but if there were no games that day it moves to today right away
+      var today = etDay(Date.now());
+      try { if (wj) { if (day !== today && !wjGames(day).length) day = today; var wd = wjNext(day); next = paint(wd[0], wd[1], wd[0] === day ? "" : "Next games"); if (next) next = Math.min(next, 600000); } else { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; if (!games.length && day !== today) { day = today; games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; } next = paint(day, games); } }
       catch (e) { if (my !== seq) return; if (!box.querySelector(".lvg")) box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Scores aren&rsquo;t available right now.</div>'; }
       timer = setTimeout(tick, next);
     }
