@@ -335,7 +335,10 @@ def main():
             print("%s vs %s: new lines (%s)%s" % (NAME[key], opp, note, (" | numbers moved: %s" % moves) if moves else ""))
             changed.append(key); done.add(rk)
             when = fmt_md(gd)
-            if lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
+            # the time comes from the schedule above (Eastern), not the graphic: On The Fly's graphics have shown times an hour early
+            st = [datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M") for g in GAMES if g[0][:10] == gd.isoformat() and key in [CODE.get(c) for c in g[1:3]]]
+            if st: when += " · " + st[0].strftime("%I:%M %p").lstrip("0") + " ET"
+            elif lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
             captions[key] = "🏒 %s lines vs %s\nWorld Juniors%s\n%s\n\n%s" % (NAME[key], opp, " pre-tournament action" if exh else "", when, TAG[key])
     if not a.apply: done = set(state.get("done", []))   # a dry run never marks a post as handled
     state["done"] = sorted(done)[-400:]
