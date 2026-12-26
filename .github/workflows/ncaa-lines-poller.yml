@@ -36,6 +36,13 @@ jobs:
               echo "World Juniors watcher not running: starting it"
               gh workflow run wjc-lines-watch.yml --repo "${{ github.repository }}" --ref main -f apply=true -f loop=true || true
             fi
+            # live scores: start it if no run of it is going and the last one started more than 50 minutes ago
+            L=$(gh run list --workflow wjc-live-scores.yml --repo "${{ github.repository }}" --limit 1 --json status,createdAt --jq '.[0] | [.status, .createdAt] | join(" ")' || echo "x")
+            LS=${L%% *}; LT=${L#* }
+            if [ -z "$L" ] || { [ "$LS" = "completed" ] && [ $(( $(date +%s) - $(date -d "$LT" +%s 2>/dev/null || echo 0) )) -gt 3000 ]; }; then
+              echo "Starting World Juniors live scores"
+              gh workflow run wjc-live-scores.yml --repo "${{ github.repository }}" --ref main || true
+            fi
           }
           for i in 1 2 3 4 5 6 7 8 9 10 11; do
             gh workflow run ncaa-lines-watch.yml --repo "${{ github.repository }}" --ref main -f apply=true -f auto=true -f use_state=true -f hours=8 || true

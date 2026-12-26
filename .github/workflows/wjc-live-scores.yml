@@ -1,0 +1,61 @@
+name: World Juniors live scores
+
+# Saves every World Juniors game's status and score (from the IIHF's game feed) to wjc_live.json on the separate
+# "live-wjc" branch, which the home page's scores box reads. A separate branch means frequent updates never rebuild the site.
+# Each run checks about every 45 seconds for up to ~55 minutes and stops early when no game is on or near; while a game
+# is on or near it starts the next run itself. The hourly cron (tournament days) and the NCAA poller's backup check also start it.
+on:
+  schedule:
+    - cron: "3 16-23 26-31 12 *"
+    - cron: "3 0-4 27-31 12 *"
+    - cron: "3 0-4 1 1 *"
+    - cron: "3 15-23 2,4,5 1 *"
+    - cron: "3 0-3 3,5,6 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: wjc-live-scores
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poll the IIHF feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p live
+          curl -sf "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/live-wjc/wjc_live.json" -o live/wjc_live.json || rm -f live/wjc_live.json
+          rc=0
+          for i in $(seq 1 70); do
+            cp live/wjc_live.json /tmp/prev.json 2>/dev/null || rm -f /tmp/prev.json
+            rc=0
+            python lineups/wjc_live.py || rc=$?
+            if [ -f live/wjc_live.json ] && ! cmp -s live/wjc_live.json /tmp/prev.json; then
+              d=$(mktemp -d)
+              cp live/wjc_live.json "$d/"
+              (cd "$d" && git init -q -b live-wjc && git add wjc_live.json \
+                && git -c user.name="Top Six Hockey bot" -c user.email="actions@users.noreply.github.com" commit -qm "World Juniors live scores" \
+                && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" live-wjc) || echo "push failed"
+            fi
+            [ "$rc" = "10" ] && break
+            sleep 45
+          done
+          echo "LAST_RC=$rc" >> "$GITHUB_ENV"
+      - name: Keep going while a game is on
+        if: ${{ !cancelled() && env.LAST_RC == '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Q=$(gh run list --workflow wjc-live-scores.yml --repo "${{ github.repository }}" --json status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+          if [ "${Q:-0}" = "0" ]; then gh workflow run wjc-live-scores.yml --repo "${{ github.repository }}" --ref main || true; fi
