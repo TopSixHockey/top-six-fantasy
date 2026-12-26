@@ -176,6 +176,17 @@
       var A = away ? [k, me] : [ok2, opp], Hm = away ? [ok2, opp] : [k, me];
       TON.push({ k: k, g: T[k][2], lg: lgOf(k), a: A, h: Hm, txt: away ? me + " <i>at</i> " + esc(opp) : esc(opp) + " <i>at</i> " + me });
     });
+    /* World Juniors: lineup blocks have no game line, so take today's games from the schedule and list each one
+       once a lineup for either team has been posted today (the IIHF's home team is shown as the home side) */
+    try {
+      var D = WJD(), etd = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+      D.S.forEach(function (x) {
+        if (x[0] !== etd || !D.T[x[2]] || !D.T[x[3]]) return;
+        var hk = D.T[x[2]][0], gk = D.T[x[3]][0], posted = [gk, hk].filter(function (k) { return T[k] && LD[k] && LD[k].updated === today; });
+        if (!posted.length) return;
+        TON.push({ k: posted[0], g: "WJC", lg: "WJC", a: [gk, D.T[x[3]][1]], h: [hk, D.T[x[2]][1]], ms: Date.parse(x[0] + "T" + x[1] + ":00-05:00") || 0, txt: esc(D.T[x[3]][1]) + " <i>at</i> " + esc(D.T[x[2]][1]) });
+      });
+    } catch (e) {}
   }
   /* lower-case, with curly and straight apostrophes treated alike (Ottawa 67’s / 67's) */
   function ap(s) { return String(s).toLowerCase().replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'").trim(); }
@@ -513,10 +524,10 @@
   function gameList(list) {
     if (!list.length) return '<p class="none">No lineups posted for ' + TN().toLowerCase() + ' yet.</p>';
     /* earliest start first; games that are over go to the bottom */
-    list = list.map(function (t, i) { return { t: t, i: i, ms: gtGet(t.h) || gtGet(t.a), f: gtFin(t.h) || gtFin(t.a) ? 1 : 0 }; }).sort(function (a, b) { return (a.f - b.f) || ((a.ms || 9e15) - (b.ms || 9e15)) || (a.i - b.i); });
+    list = list.map(function (t, i) { return { t: t, i: i, ms: t.ms || gtGet(t.h) || gtGet(t.a), f: gtFin(t.h) || gtFin(t.a) ? 1 : 0 }; }).sort(function (a, b) { return (a.f - b.f) || ((a.ms || 9e15) - (b.ms || 9e15)) || (a.i - b.i); });
     return "<ul>" + list.map(function (x) {
       var t = x.t;
-      var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
+      var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; if (!src && p[0] && typeof WJC_FLAG !== "undefined" && WJC_FLAG[p[0]]) { var fm = String(WJC_FLAG[p[0]]).match(/src="([^"]+)"/); if (fm) src = fm[1]; } return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
       var ms = x.ms;
       return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms ? '<span class="gt">' + esc(gtFmt(ms)) + (x.f ? " · Final" : "") + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
