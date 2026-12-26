@@ -101,7 +101,7 @@ def check(lu):
     for p in allp:
         if not isinstance(p, list) or len(p) != 2 or not isinstance(p[0], int) or not p[1]:
             errs.append("unreadable player %r" % (p,))
-    n = [p[0] for p in allp if isinstance(p, list) and p and isinstance(p[0], int)]
+    n = [p[0] for p in allp if isinstance(p, list) and p and isinstance(p[0], int) and p[0] != 0]   # several players with no number (#0) is fine
     if len(n) != len(set(n)): errs.append("duplicate numbers")
     return errs
 
