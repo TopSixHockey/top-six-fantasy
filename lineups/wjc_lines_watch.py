@@ -42,16 +42,16 @@ TAG = {"wjc_canada": "#WorldJuniors #TeamCanada", "wjc_usa": "#WorldJuniors #USA
 CODE = {"CAN": "wjc_canada", "USA": "wjc_usa", "SWE": "wjc_sweden", "FIN": "wjc_finland", "CZE": "wjc_czechia", "SVK": "wjc_slovakia",
         "SUI": "wjc_switzerland", "GER": "wjc_germany", "LAT": "wjc_latvia", "NOR": "wjc_norway"}
 
-# Every game, Eastern time. Playoff games have no teams yet ("" = any team): the graphic says who plays.
+# Every game, Eastern time (from the IIHF schedule: Alberta time + 1 h). Playoff games have no teams yet ("" = any team): the graphic says who plays.
 GAMES = [("2026-12-23 21:00", "CZE", "USA", True),
-         ("2026-12-26 14:00", "CZE", "NOR"), ("2026-12-26 16:30", "SWE", "FIN"), ("2026-12-26 19:00", "CAN", "SUI"), ("2026-12-26 21:30", "USA", "GER"),
-         ("2026-12-27 14:00", "LAT", "CZE"), ("2026-12-27 16:30", "SVK", "SWE"), ("2026-12-27 19:00", "SUI", "NOR"), ("2026-12-27 21:30", "GER", "FIN"),
-         ("2026-12-28 16:30", "SVK", "USA"), ("2026-12-28 19:00", "CAN", "LAT"),
-         ("2026-12-29 14:00", "SUI", "CZE"), ("2026-12-29 16:30", "FIN", "USA"), ("2026-12-29 19:00", "NOR", "CAN"), ("2026-12-29 21:30", "SWE", "GER"),
-         ("2026-12-30 15:00", "NOR", "LAT"), ("2026-12-30 18:30", "GER", "SVK"),
-         ("2026-12-31 14:00", "LAT", "SUI"), ("2026-12-31 16:30", "FIN", "SVK"), ("2026-12-31 19:00", "CZE", "CAN"), ("2026-12-31 21:30", "USA", "SWE"),
-         ("2027-01-02 12:00", "", ""), ("2027-01-02 14:00", "", ""), ("2027-01-02 16:30", "", ""), ("2027-01-02 19:00", "", ""), ("2027-01-02 21:30", "", ""),
-         ("2027-01-04 17:30", "", ""), ("2027-01-04 21:30", "", ""), ("2027-01-05 17:30", "", ""), ("2027-01-05 21:30", "", "")]
+         ("2026-12-26 13:00", "CZE", "NOR"), ("2026-12-26 15:30", "SWE", "FIN"), ("2026-12-26 18:00", "CAN", "SUI"), ("2026-12-26 20:30", "USA", "GER"),
+         ("2026-12-27 13:00", "LAT", "CZE"), ("2026-12-27 15:30", "SVK", "SWE"), ("2026-12-27 18:00", "SUI", "NOR"), ("2026-12-27 20:30", "GER", "FIN"),
+         ("2026-12-28 15:30", "SVK", "USA"), ("2026-12-28 18:00", "CAN", "LAT"),
+         ("2026-12-29 13:00", "SUI", "CZE"), ("2026-12-29 15:30", "FIN", "USA"), ("2026-12-29 18:00", "NOR", "CAN"), ("2026-12-29 20:30", "SWE", "GER"),
+         ("2026-12-30 14:00", "NOR", "LAT"), ("2026-12-30 17:30", "GER", "SVK"),
+         ("2026-12-31 13:00", "LAT", "SUI"), ("2026-12-31 15:30", "FIN", "SVK"), ("2026-12-31 18:00", "CZE", "CAN"), ("2026-12-31 20:30", "USA", "SWE"),
+         ("2027-01-02 11:00", "", ""), ("2027-01-02 13:00", "", ""), ("2027-01-02 15:30", "", ""), ("2027-01-02 18:00", "", ""), ("2027-01-02 20:30", "", ""),
+         ("2027-01-04 16:30", "", ""), ("2027-01-04 20:30", "", ""), ("2027-01-05 16:30", "", ""), ("2027-01-05 20:30", "", "")]
 
 PROMPT = """This image was posted on X by @OnTheFly1515 (post text: "@@TEXT@@"). It may be a World Juniors (IIHF U20) line-combination graphic for ONE national team: a header with the country name, "VS <opponent>", the date and time, then FORWARDS (rows of three: left wing, centre, right wing), DEFENCEMEN (pairs, two per row), GOALTENDERS, and a "Scratches:" line at the bottom.
 Return ONLY a JSON object, no other text:
@@ -335,7 +335,7 @@ def main():
             print("%s vs %s: new lines (%s)%s" % (NAME[key], opp, note, (" | numbers moved: %s" % moves) if moves else ""))
             changed.append(key); done.add(rk)
             when = fmt_md(gd)
-            # the time comes from the schedule above (Eastern), not the graphic: On The Fly's graphics have shown times an hour early
+            # the time comes from the schedule above (Eastern, IIHF times), not the graphic
             st = [datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M") for g in GAMES if g[0][:10] == gd.isoformat() and key in [CODE.get(c) for c in g[1:3]]]
             if not st:   # medal-round games have no teams in the schedule: take the scheduled game nearest the graphic's time
                 m = re.search(r"(\d{1,2})(?::(\d\d))?\s*([AP])\.?M", (lu.get("game_time") or "").upper())
@@ -343,7 +343,7 @@ def main():
                     gm = (int(m.group(1)) % 12 + (12 if m.group(3) == "P" else 0)) * 60 + int(m.group(2) or 0)
                     cands = [datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M") for g in GAMES if g[0][:10] == gd.isoformat() and not any(g[1:3])]
                     cands = [c for c in cands if abs(c.hour * 60 + c.minute - gm) <= 150]
-                    if cands: st = [min(cands, key=lambda c: (abs(c.hour * 60 + c.minute - gm), -(c.hour * 60 + c.minute)))]   # a tie goes to the later game (graphics run early)
+                    if cands: st = [min(cands, key=lambda c: abs(c.hour * 60 + c.minute - gm))]
             if st: when += " · " + st[0].strftime("%I:%M %p").lstrip("0") + " ET"
             elif lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
             captions[key] = "🏒 %s lines vs %s\nWorld Juniors%s\n%s\n\n%s" % (NAME[key], opp, " pre-tournament action" if exh else "", when, TAG[key])
