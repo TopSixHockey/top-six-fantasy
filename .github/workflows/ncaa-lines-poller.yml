@@ -25,8 +25,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Backup for the World Juniors lines watcher (GitHub skipped its scheduled starts on Dec 26): on tournament
+          # game days, 9 am to 11 pm Eastern, start it if no run of it is going or waiting.
+          wjc_backup() {
+            D=$(TZ=America/Toronto date +%F); H=$(TZ=America/Toronto date +%H)
+            case "$D" in 2026-12-2[6-9]|2026-12-3[01]|2027-01-02|2027-01-04|2027-01-05) ;; *) return ;; esac
+            [ "$H" -ge 9 ] && [ "$H" -le 22 ] || return
+            N=$(gh run list --workflow wjc-lines-watch.yml --repo "${{ github.repository }}" --limit 10 --json status --jq '[.[] | select(.status!="completed")] | length' || echo 1)
+            if [ "${N:-1}" = "0" ]; then
+              echo "World Juniors watcher not running: starting it"
+              gh workflow run wjc-lines-watch.yml --repo "${{ github.repository }}" --ref main -f apply=true -f loop=true || true
+            fi
+          }
           for i in 1 2 3 4 5 6 7 8 9 10 11; do
             gh workflow run ncaa-lines-watch.yml --repo "${{ github.repository }}" --ref main -f apply=true -f auto=true -f use_state=true -f hours=8 || true
+            wjc_backup
             sleep 290
           done
       - name: Keep the chain going
