@@ -971,6 +971,23 @@
         return { t0: t0, s: { c: "P", t: hm(t0) }, a: wjSide(x[2], x[4] ? x[4] : ""), h: wjSide(x[3], x[4] ? "TBD" : "") };
       });
     }
+    // live scores from the IIHF feed (copied to the live-wjc branch by "World Juniors live scores"); null if it can't be read
+    async function loadWJ() {
+      try {
+        var j = await (await fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live-wjc/wjc_live.json?t=" + Date.now(), { cache: "no-store" })).json();
+        return (j.games || []).map(function (x) {
+          var t0 = Date.parse(x.d) || 0, s, tx = String(x.tx || "");
+          if (x.st === "scheduled") s = { c: "P", t: hm(t0) };
+          else if (x.st === "inPlay") {
+            var m = /period\s*(\d)/i.exec(tx), p = m ? ({ 1: "1st", 2: "2nd", 3: "3rd" }[m[1]] || "OT") : /shoot/i.test(tx) ? "SO" : /overtime|^ot/i.test(tx) ? "OT" : tx;
+            s = { c: "L", t: /interm|break|end of/i.test(tx) ? tx.replace(/^(\d)\w*\s*intermission$/i, function (_, n) { return "End " + ({ 1: "1st", 2: "2nd", 3: "3rd" }[n] || n); }) : p };
+          } else s = { c: "F", t: "Final" + (x.so ? "/SO" : x.ot ? "/OT" : "") };
+          var a = wjSide(x.h, x.stage || ""), h = wjSide(x.g, x.stage ? "TBD" : "");
+          a.g = +x.hs || 0; h.g = +x.gs || 0;
+          return { day: etDay(t0), t0: t0, s: s, a: a, h: h };
+        });
+      } catch (e) { return null; }
+    }
     // today's games; on a day without any, the next day that has games
     function wjNext(day) {
       var g = wjGames(day); if (g.length) return [day, g];
@@ -1033,7 +1050,16 @@
       var next = 120000;
       // before 10 am the box keeps the previous day's scores, but if there were no games that day it moves to today right away
       var today = etDay(Date.now());
-      try { if (wj) { if (day !== today && !wjGames(day).length) day = today; var wd = wjNext(day); next = paint(wd[0], wd[1], wd[0] === day ? "" : "Next games"); if (next) next = Math.min(next, 600000); } else { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; if (!games.length && day !== today) { day = today; games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; } next = paint(day, games); } }
+      try { if (wj) {
+        var lv = await loadWJ(); if (my !== seq) return;
+        if (lv && lv.length) {
+          var on = function (d) { return lv.filter(function (g) { return g.day === d; }); };
+          if (day !== today && !on(day).length) day = today;
+          var wg = on(day), wday = day;
+          if (!wg.length) { var nx = lv.filter(function (g) { return g.day > day; }).sort(function (x, y) { return x.t0 - y.t0; })[0]; if (nx) { wday = nx.day; wg = on(wday); } }
+          next = paint(wday, wg, wday === day ? "" : "Next games"); if (next) next = Math.min(next, 600000);
+        } else { if (day !== today && !wjGames(day).length) day = today; var wd = wjNext(day); next = paint(wd[0], wd[1], wd[0] === day ? "" : "Next games"); if (next) next = Math.min(next, 600000); }
+      } else { var games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; if (!games.length && day !== today) { day = today; games = code ? await loadHT(code, day) : await loadNC(day); if (my !== seq) return; } next = paint(day, games); } }
       catch (e) { if (my !== seq) return; if (!box.querySelector(".lvg")) box.innerHTML = '<div class="lvh"><b>Scores</b><span>' + esc(dayLabel(day)) + '</span></div><div class="lve">Scores aren&rsquo;t available right now.</div>'; }
       timer = setTimeout(tick, next);
     }
