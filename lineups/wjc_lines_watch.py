@@ -337,6 +337,13 @@ def main():
             when = fmt_md(gd)
             # the time comes from the schedule above (Eastern), not the graphic: On The Fly's graphics have shown times an hour early
             st = [datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M") for g in GAMES if g[0][:10] == gd.isoformat() and key in [CODE.get(c) for c in g[1:3]]]
+            if not st:   # medal-round games have no teams in the schedule: take the scheduled game nearest the graphic's time
+                m = re.search(r"(\d{1,2})(?::(\d\d))?\s*([AP])\.?M", (lu.get("game_time") or "").upper())
+                if m:
+                    gm = (int(m.group(1)) % 12 + (12 if m.group(3) == "P" else 0)) * 60 + int(m.group(2) or 0)
+                    cands = [datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M") for g in GAMES if g[0][:10] == gd.isoformat() and not any(g[1:3])]
+                    cands = [c for c in cands if abs(c.hour * 60 + c.minute - gm) <= 150]
+                    if cands: st = [min(cands, key=lambda c: (abs(c.hour * 60 + c.minute - gm), -(c.hour * 60 + c.minute)))]   # a tie goes to the later game (graphics run early)
             if st: when += " · " + st[0].strftime("%I:%M %p").lstrip("0") + " ET"
             elif lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
             captions[key] = "🏒 %s lines vs %s\nWorld Juniors%s\n%s\n\n%s" % (NAME[key], opp, " pre-tournament action" if exh else "", when, TAG[key])
