@@ -1,5 +1,83 @@
 {
  "ohl": [],
  "qmjhl": [],
- "whl": []
+ "whl": [
+  {
+   "away": "Lethbridge Hurricanes",
+   "et": "15:00",
+   "home": "Calgary Hitmen",
+   "id": "1023454",
+   "time": "14:00"
+  },
+  {
+   "away": "Regina Pats",
+   "et": "16:00",
+   "home": "Brandon Wheat Kings",
+   "id": "1023453",
+   "time": "16:00"
+  },
+  {
+   "away": "Prince Albert Raiders",
+   "et": "17:00",
+   "home": "Saskatoon Blades",
+   "id": "1023459",
+   "time": "16:00"
+  },
+  {
+   "away": "Moose Jaw Warriors",
+   "et": "17:00",
+   "home": "Swift Current Broncos",
+   "id": "1023461",
+   "time": "16:00"
+  },
+  {
+   "away": "Red Deer Rebels",
+   "et": "17:00",
+   "home": "Medicine Hat Tigers",
+   "id": "1023457",
+   "time": "16:00"
+  },
+  {
+   "away": "Kamloops Blazers",
+   "et": "18:00",
+   "home": "Vancouver Giants",
+   "id": "1023462",
+   "time": "16:00"
+  },
+  {
+   "away": "Tri-City Americans",
+   "et": "19:00",
+   "home": "Portland Winterhawks",
+   "id": "1023458",
+   "time": "16:00"
+  },
+  {
+   "away": "Penticton Vees",
+   "et": "18:05",
+   "home": "Kelowna Rockets",
+   "id": "1023456",
+   "time": "16:05"
+  },
+  {
+   "away": "Prince George Cougars",
+   "et": "18:05",
+   "home": "Victoria Royals",
+   "id": "1023463",
+   "time": "16:05"
+  },
+  {
+   "away": "Spokane Chiefs",
+   "et": "19:05",
+   "home": "Seattle Thunderbirds",
+   "id": "1023460",
+   "time": "16:05"
+  },
+  {
+   "away": "Edmonton Oil Kings",
+   "et": "19:05",
+   "home": "Everett Silvertips",
+   "id": "1023455",
+   "time": "16:05"
+  }
+ ]
 }
