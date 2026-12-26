@@ -535,6 +535,8 @@
   function gtLoad() {
     var day = gtDay(); if (GT_DAY === day && Date.now() - GT_AT < 240000) return; /* re-check every few minutes so finished games drop to the bottom */
     if (GT_DAY !== day) { GT = {}; GTM = {}; GTF = {}; } GT_DAY = day; GT_AT = Date.now();
+    /* World Juniors: count today's games from the tournament schedule (no live feed for it) */
+    try { GT.WJC = WJD().S.filter(function (x) { return x[0] === day; }).length; } catch (e) {}
     function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
     var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
