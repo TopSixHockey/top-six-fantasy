@@ -10,9 +10,30 @@ Exit codes: 0 = a game is on or about to start (keep polling), 10 = nothing is h
 import datetime, json, os, sys, urllib.request
 
 FEED = "https://game-center-api.iihf.com/game-center/tournaments/781/schedule"
+# TSN's scoreboard feed (same data as tsn.ca/world-juniors/scores) has the game clock, which the IIHF feed does not
+TSN = "https://next-gen.sports.bellmedia.ca/v2/schedule/sports/hockey/leagues/iihf_juniors?brand=tsn&grouping=%s&lang=en&nbDaysOrWeeksToShow=1"
+TSN_CODE = {"SWI": "SUI", "DEU": "GER", "LVA": "LAT", "SLO": "SVK", "CZR": "CZE"}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "live", "wjc_live.json")
 SOON = 75     # minutes before a puck drop when polling starts (the hourly start always lands inside it)
+
+
+def tsn_clocks(days):
+    """{frozenset of two team codes: "1st 12:34"} for games TSN shows as in progress; {} if TSN can't be read."""
+    out = {}
+    for day in days:
+        try:
+            req = urllib.request.Request(TSN % day, headers={"User-Agent": "Mozilla/5.0 (TopSixHockey scores box; +https://topsixhockey.ca)",
+                                                            "Accept": "application/json", "Origin": "https://www.tsn.ca", "Referer": "https://www.tsn.ca/"})
+            d = json.load(urllib.request.urlopen(req, timeout=15))
+        except Exception as e:
+            print("TSN feed error:", e); continue
+        for g in d.get(day) or []:
+            ev = g.get("event") or {}
+            if ev.get("statusId") != 2: continue
+            a, b = [TSN_CODE.get((ev.get(s) or {}).get("shortName") or "", (ev.get(s) or {}).get("shortName") or "") for s in ("top", "bottom")]
+            if a and b and ev.get("formattedTime"): out[frozenset((a, b))] = str(ev["formattedTime"]).strip()
+    return out
 
 
 def main():
@@ -38,6 +59,11 @@ def main():
             pass
     if not games:
         print("IIHF feed had no games"); return 1
+    if busy and any(x["st"] == "inPlay" for x in games):
+        et = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5)))
+        clk = tsn_clocks(sorted({et.date().isoformat(), (et - datetime.timedelta(hours=6)).date().isoformat()}))
+        for x in games:
+            if x["st"] == "inPlay" and frozenset((x["h"], x["g"])) in clk: x["clk"] = clk[frozenset((x["h"], x["g"]))]
     out = {"games": games}
     old = None
     try: old = json.load(open(OUT))
