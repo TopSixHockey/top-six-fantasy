@@ -30,7 +30,7 @@ def tsn_clocks(days):
             print("TSN feed error:", e); continue
         for g in d.get(day) or []:
             ev = g.get("event") or {}
-            if ev.get("statusId") != 2: continue
+            if ev.get("statusId") not in (2, 3): continue   # 2 = in progress, 3 = intermission ("End 1st")
             a, b = [TSN_CODE.get((ev.get(s) or {}).get("shortName") or "", (ev.get(s) or {}).get("shortName") or "") for s in ("top", "bottom")]
             if a and b and ev.get("formattedTime"): out[frozenset((a, b))] = str(ev["formattedTime"]).strip()
     return out
