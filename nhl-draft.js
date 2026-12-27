@@ -58,7 +58,7 @@
     var d = intlD(p), a = d.b.split("-"), cur = intlRows(d, ["2026-27"]), main = null, lab = ["GP", "G", "A", "PTS", "+/-", "PIM"];
     cur.forEach(function (r) { if (!main || +r[3] > +main[3]) main = r; });
     var st = main ? '<div class="pt">2026-27 regular season &middot; ' + esc(main[2]) + '</div><div class="pst">' + [main[3], main[4], main[5], main[6], intlPm(main[8]), main[7]].map(function (v, i) { return "<div><b>" + lab[i] + "</b><span>" + v + "</span></div>"; }).join("") + "</div>" : '<div class="pt">2026-27 regular season</div><div class="pr"><i>Stats</i><span>No games played yet</span></div>';
-    return '<div class="ph"><span class="pn">' + esc(p[1]) + '</span><span class="pm">#' + p[0] + " &middot; " + esc(p[2]) + "</span></div>" +
+    return '<div class="ph"><span class="pn">' + esc(p[1]) + '</span><span class="pm">#' + (p[7] || 0) + " &middot; " + esc(p[2]) + "</span></div>" +
       '<div class="pr"><i>Born</i>' + MON[+a[1] - 1] + " " + (+a[2]) + ", " + a[0] + " (" + ageOf(d.b) + ")</div>" +
       '<div class="pr"><i>Size</i>' + esc(d.h) + " &middot; " + d.w + " lb</div>" +
       '<div class="pr"><i>From</i><span>' + esc(d.f) + flag(p[3]) + "</span></div>" +
@@ -81,7 +81,7 @@
   }
   function popBox(el) {
     var cd = cards[+el.getAttribute("data-i")], p = cd.p;
-    var h = '<div class="ph"><span class="pn">' + esc(p[1]) + '</span><span class="pm">#' + p[0] + " · " + esc(p[2]) + '</span></div>' +
+    var h = '<div class="ph"><span class="pn">' + esc(p[1]) + '</span><span class="pm">#' + (p[7] || 0) + " · " + esc(p[2]) + '</span></div>' +
       '<div class="pr"><i>From</i><span>' + esc(p[3]) + flag(p[3]) + "</span></div>" +
       '<div class="pr"><i>Team</i><span>' + esc(p[4]) + " (" + esc(p[5]) + ")</span></div>" +
       '<div class="pr"><i class="tp">NHL Draft</i><span>No. ' + p[0] + " · Top Six Hockey draft board</span></div>";
