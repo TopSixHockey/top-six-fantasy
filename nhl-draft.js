@@ -70,10 +70,10 @@
     var cd = cards[+el.getAttribute("data-i")], p = cd.p, d = intlD(p); if (!d) return;
     hidePop(); closeHist();
     var rows = intlRows(d, ["2026-27"]).concat(intlRows(d, +d.b.slice(0, 4) <= 2008 ? ["2025-26", "2024-25"] : ["2025-26"])), lab = ["Season", "Team", "League", "GP", "G", "A", "PTS", "+/-", "PIM"];
-    var body = rows.length ? '<div class="ht">Regular Seasons</div><div class="tw"><table><thead><tr>' + lab.map(function (l) { return "<th>" + l + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td>" + [r[3], r[4], r[5], r[6], intlPm(r[8]), r[7]].map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" : '<div class="hs">No previous seasons yet.</div>';
+    var tf = flag(p[3]).replace('height="11"', 'height="20" style="vertical-align:middle;margin:0 10px 0 0"').replace(/^ /, ""), body = rows.length ? '<div class="ht">Regular Seasons</div><div class="tw"><table><thead><tr>' + lab.map(function (l) { return "<th>" + l + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + tf + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td>" + [r[3], r[4], r[5], r[6], intlPm(r[8]), r[7]].map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" : '<div class="hs">No previous seasons yet.</div>';
     histBox = document.createElement("div"); histBox.id = "hist";
-    histBox.innerHTML = '<div class="hb" style="background:' + bgFor(cd.key, cd.c) + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + esc(p[1]) + '</span><span class="hm">#' + p[0] + " &middot; " + esc(p[2]) + flag(p[3]) + '</span></div><div class="hc">' + body + "</div></div>";
+    histBox.innerHTML = '<div class="hb" style="background:' + bgFor(cd.key, cd.c) + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + esc(p[1]) + '</span><span class="hm">#' + (p[7] || 0) + " &middot; " + esc(p[2]) + flag(p[3]) + '</span></div><div class="hc">' + body + "</div></div>";
     document.body.appendChild(histBox);
     var box = histBox;
     box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeHist(); });
