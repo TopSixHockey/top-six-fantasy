@@ -4,7 +4,7 @@
    To change the Russia jersey: add "wjc_russia" to C (and its jersey to J2) like the other World Juniors teams; until then RU below is used. */
 (function () {
   if (!window.L || !window.PL || !window.C || typeof jersey !== "function") return;
-  var rs = document.createElement("script"); rs.src = "russia-jersey.js?v=1"; rs.onload = rs.onerror = boot; document.head.appendChild(rs);
+  var rs = document.createElement("script"); rs.src = "russia-jersey.js?v=2"; rs.onload = rs.onerror = boot; document.head.appendChild(rs);
   function boot() {
   document.documentElement.classList.add("drftv");
   var AS_OF = "December 27, 2026";
