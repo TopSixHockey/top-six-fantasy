@@ -58,7 +58,7 @@
     ["F", "D", "G", "S"].forEach(function (s) {
       walk(L[k][s], function (r) {
         var nm = r[1] + " " + r[2], d = PL[k] && PL[k][pkey(k, r[0], nm)];
-        if (!d || !d.dob || d.dob < ELO || d.dob > EHI || topSeen[k + "|" + nz(nm)] || topSeen[nz(nm)]) return;
+        if (!d || !d.dob || d.dob < ELO || d.dob > EHI) return;
         var pos = s !== "S" ? s : /G/.test(d.pos) ? "G" : /D/.test(d.pos) ? "D" : "F";
         el[g][pos].push({ k: k, n: r[0], nm: nm, a: nz(r[2]) + nz(r[1]), team: C[k][0] });
       });
