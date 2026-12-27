@@ -50,7 +50,7 @@
     return '<div class="p ' + (hv ? "hv" : "hx") + '" data-i="' + i + '"' + (hv ? ' data-n="' + n + '" data-nm="' + esc(snm) + '" data-k="' + key + '"' : "") + '><span class="rk">' + p[0] + "</span>" + jersey(n, c, last) + '<div class="nm">' + esc(p[1]) + '</div><div class="fcm">' + esc(p[2]) + " &middot; " + esc(p[4]) + " (" + esc(p[5]) + ")</div></div>";
   }).join("") + "</div>";
   /* every other 2027-eligible player (born Sep 16, 2008 - Sep 15, 2009) on a current lineup, by league */
-  var ELO = "2008-09-16", EHI = "2009-09-15", LGO = ["OHL", "WHL", "QMJHL", "USHL"], el = {};
+  var ELO = "2008-09-16", EHI = "2009-09-15", LGO = ["OHL", "WHL", "QMJHL", "USHL", "NCAA"], el = {};
   LGO.forEach(function (g) { el[g] = { F: [], D: [], G: [] }; });
   function lgOf(k) { var m = /^(whl|qmjhl|ushl|ncaa)_/.exec(k); return m ? m[1].toUpperCase() : (k.indexOf("_") < 0 ? "OHL" : null); }
   Object.keys(L).forEach(function (k) {
@@ -69,10 +69,10 @@
     return '<div class="p hv" data-k="' + x.k + '" data-n="' + x.n + '" data-nm="' + esc(x.nm) + '">' + jersey(x.n, c, lastN) + '<div class="nm">' + esc(x.nm) + '</div><div class="fcm">' + esc(x.team) + "</div></div>";
   }
   var eHtml = '<div class="elig"><h2>2027 Draft-Eligible Players</h2><p class="dr-sub">First-time draft eligible players born between September 16, 2008 and September 15, 2009.</p><div class="etabs">' + LGO.map(function (g, gi) { return '<button type="button" class="etab' + (gi ? "" : " on") + '" data-lg="' + g + '">' + g + "</button>"; }).join("") + "</div>" + LGO.map(function (g, gi) {
-    var cols = [["F", "Forwards"], ["D", "Defencemen"], ["G", "Goalies"]], tot = cols.reduce(function (s, c) { return s + el[g][c[0]].length; }, 0);
+    var cols = g === "NCAA" ? [["A", "All"]] : [["F", "Forwards"], ["D", "Defencemen"], ["G", "Goalies"]]; if (g === "NCAA") el[g].A = el[g].F.concat(el[g].D, el[g].G); var tot = cols.reduce(function (s, c) { return s + el[g][c[0]].length; }, 0);
     return '<div class="elg" data-lg="' + g + '"' + (gi ? ' style="display:none"' : "") + ">" + (tot ? cols.map(function (c) {
       var a = el[g][c[0]].sort(function (x, y) { return x.a < y.a ? -1 : x.a > y.a ? 1 : 0; });
-      return a.length ? '<h4 class="eph">' + c[1] + " <small>" + a.length + '</small></h4><div class="drg">' + a.map(eRow).join("") + "</div>" : "";
+      return a.length ? (g === "NCAA" ? '<div class="drg">' : '<h4 class="eph">' + c[1] + " <small>" + a.length + '</small></h4><div class="drg">') + a.map(eRow).join("") + "</div>" : "";
     }).join("") : '<p class="eno">No other draft-eligible players on a current lineup.</p>') + "</div>";
   }).join("") + "</div>";
   out.addEventListener("click", function (e) {
