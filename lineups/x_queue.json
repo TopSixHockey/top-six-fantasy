@@ -1,1 +1,270 @@
-[]
+[
+ {
+  "id": "whl:1023454:home",
+  "lg": "whl",
+  "key": "whl_calgary",
+  "team": "Calgary Hitmen",
+  "opp": "Lethbridge Hurricanes",
+  "vsat": "vs",
+  "start": "2026-12-27T15:00:00-05:00",
+  "local": "2026-12-27T14:00:00",
+  "zone": "America/Edmonton",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Keaton",
+      "Jundt"
+     ],
+     [
+      25,
+      "Charlie",
+      "Kresl"
+     ],
+     [
+      11,
+      "Artem",
+      "Katsuro"
+     ]
+    ],
+    [
+     [
+      15,
+      "Grady",
+      "Anaka"
+     ],
+     [
+      24,
+      "Brett",
+      "Olson"
+     ],
+     [
+      19,
+      "Rylan",
+      "Ng"
+     ]
+    ],
+    [
+     [
+      26,
+      "Shaun",
+      "Hildebrandt"
+     ],
+     [
+      8,
+      "Andrei",
+      "Molgachev"
+     ],
+     [
+      18,
+      "Blake",
+      "Vanek"
+     ]
+    ],
+    [
+     [
+      27,
+      "Julien",
+      "Maze"
+     ],
+     [
+      29,
+      "Brennan",
+      "Brown"
+     ],
+     [
+      36,
+      "Easton",
+      "Mattersdorfer"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Hunter",
+      "Aura"
+     ],
+     [
+      5,
+      "Bode",
+      "Laylin"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calder",
+      "Hamilton"
+     ],
+     [
+      12,
+      "Wyatt",
+      "Pisarczyk"
+     ]
+    ],
+    [
+     [
+      2,
+      "Maden",
+      "Simard"
+     ],
+     [
+      6,
+      "Jakob",
+      "Leander"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Aidan",
+     "Hesse"
+    ],
+    [
+     31,
+     "Eric",
+     "Tu"
+    ]
+   ]
+  },
+  "queued": "2026-12-27T13:02:22.631402-05:00"
+ },
+ {
+  "id": "whl:1023454:away",
+  "lg": "whl",
+  "key": "whl_lethbridge",
+  "team": "Lethbridge Hurricanes",
+  "opp": "Calgary Hitmen",
+  "vsat": "at",
+  "start": "2026-12-27T15:00:00-05:00",
+  "local": "2026-12-27T14:00:00",
+  "zone": "America/Edmonton",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Jake",
+      "Stuart"
+     ],
+     [
+      21,
+      "Logan",
+      "Stuart"
+     ],
+     [
+      23,
+      "Dayne",
+      "Beuker"
+     ]
+    ],
+    [
+     [
+      13,
+      "Enzo",
+      "DiDomenicantonio"
+     ],
+     [
+      29,
+      "Owen",
+      "Berge"
+     ],
+     [
+      16,
+      "Easton",
+      "Daneault"
+     ]
+    ],
+    [
+     [
+      27,
+      "Gavin",
+      "Lesiuk"
+     ],
+     [
+      10,
+      "Ossie",
+      "McIntyre"
+     ],
+     [
+      12,
+      "Tyden",
+      "Lafournaise"
+     ]
+    ],
+    [
+     [
+      22,
+      "Oliver",
+      "Vanha"
+     ],
+     [
+      17,
+      "Kai",
+      "Anderson"
+     ],
+     [
+      26,
+      "Oliver",
+      "Sichtar"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      20,
+      "Dominick",
+      "Byrtus"
+     ],
+     [
+      11,
+      "Kyle",
+      "Heger"
+     ]
+    ],
+    [
+     [
+      4,
+      "Carsen",
+      "Adair"
+     ],
+     [
+      8,
+      "Nathan",
+      "Maloney"
+     ]
+    ],
+    [
+     [
+      7,
+      "Reid",
+      "Soper"
+     ],
+     [
+      3,
+      "Will",
+      "Scott"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Leif",
+     "Oaten"
+    ],
+    [
+     30,
+     "Dylan",
+     "McFadyen"
+    ]
+   ]
+  },
+  "queued": "2026-12-27T13:02:22.631402-05:00"
+ }
+]
