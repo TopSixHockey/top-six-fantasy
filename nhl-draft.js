@@ -4,7 +4,7 @@
    To change the Russia jersey: add "wjc_russia" to C (and its jersey to J2) like the other World Juniors teams; until then RU below is used. */
 (function () {
   if (!window.L || !window.PL || !window.C || typeof jersey !== "function") return;
-  var rs = document.createElement("script"); rs.src = "russia-jersey.js?v=2"; rs.onload = rs.onerror = boot; document.head.appendChild(rs);
+  var rs = document.createElement("script"); rs.src = "russia-jersey.js?v=2"; rs.onload = rs.onerror = boot; document.head.appendChild(rs); var ri = document.createElement("script"); ri.src = "draft-intl.js?v=1"; document.head.appendChild(ri);
   function boot() {
   document.documentElement.classList.add("drftv");
   var AS_OF = "December 27, 2026";
@@ -50,13 +50,44 @@
   }).join("") + "</div>";
   out.innerHTML = html;
   function bgFor(k, c) { var v = k === "wjc_sweden" ? "#005293" : k === "wjc_finland" ? "#003580" : (c && c[1]) || "#232f5a"; return /^#(f|e)[0-9a-f]{5}$/i.test(v) || v === "#fff" ? "#1c3f94" : v; }
+  /* players from leagues not on the site: Born / Size / From / NHL Draft, 2026-27 stats, and a past-seasons window (Elite Prospects data in draft-intl.js) */
+  function intlD(p) { return window.DRINTL && window.DRINTL[p[1]]; }
+  function intlRows(d, ss) { return d.s.map(function (x) { return x.split("|"); }).filter(function (r) { return ss.indexOf(r[0]) >= 0 && /^[1-9]/.test(r[3]); }); }
+  function intlPm(v) { return /^\d+$/.test(v) && +v > 0 ? "+" + v : v; }
+  function intlPop(p) {
+    var d = intlD(p), a = d.b.split("-"), cur = intlRows(d, ["2026-27"]), main = null, lab = ["GP", "G", "A", "PTS", "+/-", "PIM"];
+    cur.forEach(function (r) { if (r[2] === p[5] && (!main || +r[3] > +main[3])) main = r; });
+    if (!main) main = cur[0];
+    var st = main ? '<div class="pt">2026-27 regular season &middot; ' + esc(main[2]) + '</div><div class="pst">' + [main[3], main[4], main[5], main[6], intlPm(main[8]), main[7]].map(function (v, i) { return "<div><b>" + lab[i] + "</b><span>" + v + "</span></div>"; }).join("") + "</div>" : '<div class="pt">2026-27 regular season</div><div class="pr"><i>Stats</i><span>No games played yet</span></div>';
+    cur.forEach(function (r) { if (r !== main) st += '<div class="pr"><i>' + esc(r[2]) + "</i><span>" + r[3] + " GP &middot; " + r[4] + " G &middot; " + r[5] + " A &middot; " + r[6] + " PTS</span></div>"; });
+    return '<div class="ph"><span class="pn">' + esc(p[1]) + '</span><span class="pm">#' + p[0] + " &middot; " + esc(p[2]) + "</span></div>" +
+      '<div class="pr"><i>Born</i>' + MON[+a[1] - 1] + " " + (+a[2]) + ", " + a[0] + " (" + ageOf(d.b) + ")</div>" +
+      '<div class="pr"><i>Size</i>' + esc(d.h) + " &middot; " + d.w + " lb</div>" +
+      '<div class="pr"><i>From</i><span>' + esc(d.f) + flag(p[3]) + "</span></div>" +
+      '<div class="pr"><i class="tp">NHL Draft</i><span>2027 &middot; ' + (d.t === "T" ? '<b class="tp">Top Prospect</b>' : "Eligible") + "</span></div>" +
+      (d.n ? '<div class="pr"><i>NCAA</i><span>' + esc(d.n) + "</span></div>" : "") + st +
+      '<div class="pmore">' + (canHover ? "Click" : "Tap again") + " for past seasons</div>";
+  }
+  function openIntl(el) {
+    var cd = cards[+el.getAttribute("data-i")], p = cd.p, d = intlD(p); if (!d) return;
+    hidePop(); closeHist();
+    var rows = intlRows(d, +d.b.slice(0, 4) <= 2008 ? ["2025-26", "2024-25"] : ["2025-26"]), lab = ["Season", "Team", "League", "GP", "G", "A", "PTS", "+/-", "PIM"];
+    var body = rows.length ? '<div class="ht">Past Regular Seasons</div><div class="tw"><table><thead><tr>' + lab.map(function (l) { return "<th>" + l + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td>" + [r[3], r[4], r[5], r[6], intlPm(r[8]), r[7]].map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" : '<div class="hs">No previous seasons yet.</div>';
+    histBox = document.createElement("div"); histBox.id = "hist";
+    histBox.innerHTML = '<div class="hb" style="background:' + bgFor(cd.key, cd.c) + '"><button class="hx" aria-label="Close">&times;</button><div class="hh"><span class="hn">' + esc(p[1]) + '</span><span class="hm">#' + p[0] + " &middot; " + esc(p[2]) + flag(p[3]) + '</span></div><div class="hc">' + body + "</div></div>";
+    document.body.appendChild(histBox);
+    var box = histBox;
+    box.addEventListener("click", function (e) { if (e.target === box || (e.target.classList && e.target.classList.contains("hx"))) closeHist(); });
+    document.addEventListener("keydown", histKey);
+  }
   function popBox(el) {
     var cd = cards[+el.getAttribute("data-i")], p = cd.p;
     var h = '<div class="ph"><span class="pn">' + esc(p[1]) + '</span><span class="pm">#' + p[0] + " · " + esc(p[2]) + '</span></div>' +
       '<div class="pr"><i>From</i><span>' + esc(p[3]) + flag(p[3]) + "</span></div>" +
       '<div class="pr"><i>Team</i><span>' + esc(p[4]) + " (" + esc(p[5]) + ")</span></div>" +
       '<div class="pr"><i class="tp">NHL Draft</i><span>No. ' + p[0] + " · Top Six Hockey draft board</span></div>";
-    pop.innerHTML = h;pop.innerHTML = h; pop.style.background = bgFor(cd.key, cd.c); pop.style.display = "block"; popFor = el;
+    pop.innerHTML = intlD(p) ? intlPop(p) : h; pop.style.background = bgFor(cd.key, cd.c); pop.style.display = "block"; popFor = el;
     var r = el.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
     var x = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2));
     var y = r.bottom + 6; if (y + ph > window.innerHeight - 6) y = Math.max(6, r.top - ph - 6);
@@ -68,9 +99,9 @@
   if (canHover) {
     out.addEventListener("mouseover", function (e) { var t = tgt(e); if (t) { if (popFor !== t) show(t); } else hidePop(); });
     out.addEventListener("mouseleave", hidePop);
-    out.addEventListener("click", function (e) { var t = tgt(e); if (t && t.classList.contains("hv")) openHist(t); });
+    out.addEventListener("click", function (e) { var t = tgt(e); if (t && t.classList.contains("hv")) openHist(t); else if (t && intlD(cards[+t.getAttribute("data-i")].p)) openIntl(t); });
   } else {
-    out.addEventListener("click", function (e) { var t = tgt(e); if (t && popFor !== t) show(t); else if (t && t.classList.contains("hv")) openHist(t); else hidePop(); });
+    out.addEventListener("click", function (e) { var t = tgt(e); if (t && popFor !== t) show(t); else if (t && t.classList.contains("hv")) openHist(t); else if (t && intlD(cards[+t.getAttribute("data-i")].p)) openIntl(t); else hidePop(); });
   }
   }
 })();
