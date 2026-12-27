@@ -36,6 +36,58 @@ def tsn_clocks(days):
     return out
 
 
+def get(path):
+    req = urllib.request.Request("https://game-center-api.iihf.com/game-center/tournaments/781/" + path, headers={
+        "User-Agent": "Mozilla/5.0 (TopSixHockey scores box; +https://topsixhockey.ca)",
+        "Accept": "application/json", "Origin": "https://www.iihf.com", "Referer": "https://www.iihf.com/"})
+    return json.load(urllib.request.urlopen(req, timeout=20))
+
+
+def player_stats(done):
+    """Tournament stats for the stat pop-ups, from the finished games' line-ups and goal/penalty events, plus the IIHF's
+    own scoring (+/-) and goalie tables. {"ps": {team: {number: [GP, G, A, PTS, +/-, PIM]}},
+    "gs": {team: {number: [GP, GAA, SV%, W, L, OTL, SO]}}}; +/- is "-" for a player the IIHF table doesn't list."""
+    sk, ids, gk_start = {}, {}, {}
+    for n in done:
+        lu, ev = get("games/%d/lineups" % n), get("games/%d/events" % n)
+        for side in ("home", "guest"):
+            team = lu.get(side + "TeamCode")
+            for p in lu.get(side) or []:
+                num = str(p.get("number") or "0"); ids[p.get("playerId")] = (team, num)
+                if p.get("position") == "GK":
+                    if p.get("starting"): gk_start[(n, team)] = num
+                    continue
+                r = sk.setdefault(team, {}).setdefault(num, [0, 0, 0, 0, "-", 0]); r[0] += 1
+        for e in ev.get("events") or []:
+            if e.get("type") == "goal":
+                if e.get("playerId") in ids: t, m = ids[e["playerId"]]; sk.get(t, {}).get(m, [0] * 6)[1] += 1
+                for a in e.get("assistIds") or []:
+                    if a in ids: t, m = ids[a]; sk.get(t, {}).get(m, [0] * 6)[2] += 1
+            elif e.get("type") == "penalty" and e.get("playerId") in ids:
+                t, m = ids[e["playerId"]]
+                if m in sk.get(t, {}): sk[t][m][5] += int(e.get("penaltyMinutes") or 0)
+    for t in sk:
+        for r in sk[t].values(): r[3] = r[1] + r[2]
+    try:
+        for row in get("stats/players/sl").get("rows") or []:
+            r = sk.get(row.get("teamCode"), {}).get(str(row.get("number")))
+            if r:
+                v = str((row.get("values") or {}).get("netResult") or "0").replace("+", "")
+                try: r[4] = int(v)
+                except ValueError: pass
+    except Exception as e:
+        print("scoring table:", e)
+    gs = {}
+    try:
+        for row in get("stats/players/gk").get("rows") or []:
+            v = row.get("values") or {}; gp = int(row.get("gamesPlayed") or 0); w = int(v.get("gamesWon") or 0); t_ = int(v.get("gamesTied") or 0)
+            sv = v.get("svsPerc") or ""
+            gs.setdefault(row.get("teamCode"), {})[str(row.get("number"))] = [gp, v.get("goalsAgainstAvg") or "0.00", ("%.3f" % (float(sv) / 100)).lstrip("0") if sv else ".000", w, max(gp - w - t_, 0), 0, int(v.get("shutouts") or 0)]
+    except Exception as e:
+        print("goalie table:", e)
+    return {"ps": sk, "gs": gs}
+
+
 def main():
     req = urllib.request.Request(FEED, headers={
         "User-Agent": "Mozilla/5.0 (TopSixHockey scores box; +https://topsixhockey.ca)",
@@ -68,6 +120,28 @@ def main():
     old = None
     try: old = json.load(open(OUT))
     except Exception: pass
+    # tournament stats for the pop-ups: worked out again whenever another game has finished
+    done = sorted(x["n"] for x in games if x["st"] not in ("scheduled", "inPlay") and x["n"])
+    if old and old.get("done") == done and "ps" in old:
+        out.update({"done": done, "ps": old["ps"], "gs": old.get("gs", {})})
+    elif done:
+        try:
+            out.update(player_stats(done)); out["done"] = done
+            # an overtime/shootout loss for the goalie who started that game
+            for x in games:
+                if x["n"] in done and (x["ot"] or x["so"]):
+                    loser = x["g"] if x["hs"] > x["gs"] else x["h"]
+                    try:
+                        lu = get("games/%d/lineups" % x["n"]); side = "home" if lu.get("homeTeamCode") == loser else "guest"
+                        st = next((str(p.get("number")) for p in lu.get(side) or [] if p.get("position") == "GK" and p.get("starting")), None)
+                        r = out["gs"].get(loser, {}).get(st)
+                        if r and r[4] > 0: r[4] -= 1; r[5] += 1
+                    except Exception as e:
+                        print("OT loss:", e)
+            print("tournament stats updated for games", done)
+        except Exception as e:
+            print("tournament stats error:", e)
+            if old and "ps" in old: out.update({"done": old.get("done", []), "ps": old["ps"], "gs": old.get("gs", {})})
     if old != out:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         json.dump(out, open(OUT, "w"), separators=(",", ":"))
