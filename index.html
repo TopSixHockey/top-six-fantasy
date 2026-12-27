@@ -2365,7 +2365,8 @@ PL.wjc_finland = {"0":{"wjc":1,"pos":"D","r":[["Liiga","Sport",[9,0,1,1,-1,0]],[
 function pkey(k, n, nm) { return PL[k] && PL[k][n + "|" + nm] ? n + "|" + nm : n; }
 function popWjc(k, n, nm, d) {
   var g = d.pos === "G", lab = g ? ["GP", "GAA", "SV%", "W", "L", "OTL", "SO"] : ["GP", "G", "A", "PTS", "+/-", "PIM"];
-  var body = '<div class="pt">2027 World Juniors</div><div class="pst">' + lab.map(function (x, i) { return '<div><b>' + x + '</b><span>' + (g ? ["0", "0.00", ".000", "0", "0", "0", "0"][i] : "0") + '</span></div>'; }).join("") + '</div><div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for 2026-27 club stats</div>', club = d.r.map(function (r) {
+  var WS = window.tsWJS, cur = WS && (g ? WS.g : WS.s)[k] && (g ? WS.g : WS.s)[k][String(n)];   /* tournament stats (IIHF), loaded with the live scores */
+  var body = '<div class="pt">2027 World Juniors</div><div class="pst">' + lab.map(function (x, i) { return '<div><b>' + x + '</b><span>' + (cur && cur[i] != null ? String(cur[i]) : (g ? ["0", "0.00", ".000", "0", "0", "0", "0"][i] : "0")) + '</span></div>'; }).join("") + '</div><div class="pmore">' + (window.matchMedia && window.matchMedia("(hover: hover)").matches ? "Click" : "Tap again") + ' for 2026-27 club stats</div>', club = d.r.map(function (r) {
     var st = r[2]; if (r[3]) { var q = r[3].split("|"), s = PL[q[0]] && PL[q[0]][q[1]]; if (s && s.st && s.st.length === st.length) st = s.st; }
     return '<div class="pt">2026-27 · ' + r[0] + ' · ' + r[1] + '</div><div class="pst">' + st.map(function (v, i) { return '<div><b>' + lab[i] + '</b><span>' + (!g && i === 4 && v > 0 ? "+" + v : v) + '</span></div>'; }).join("") + '</div>';
   }).join("");

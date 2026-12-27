@@ -987,6 +987,8 @@
       try {
         var j = await (await fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live-wjc/wjc_live.json?t=" + Date.now(), { cache: "no-store" })).json();
         window.tsWJL = j.games || []; if (window.tsCardSync) try { window.tsCardSync(); } catch (e) {}
+        /* tournament stats for the stat pop-ups (index.html popWjc), by team key and sweater number */
+        try { var WT = WJD().T, WS = { s: {}, g: {} }; ["ps", "gs"].forEach(function (f) { var o = j[f] || {}; for (var c in o) if (WT[c]) WS[f === "ps" ? "s" : "g"][WT[c][0]] = o[c]; }); window.tsWJS = WS; } catch (e) {}
         return (j.games || []).map(function (x) {
           var t0 = Date.parse(x.d) || 0, s, tx = String(x.tx || "");
           if (x.st === "scheduled") s = { c: "P", t: hm(t0) };
