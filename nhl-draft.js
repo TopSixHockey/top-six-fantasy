@@ -50,7 +50,7 @@
     return '<div class="p ' + (hv ? "hv" : "hx") + '" data-i="' + i + '"' + (hv ? ' data-n="' + n + '" data-nm="' + esc(snm) + '" data-k="' + key + '"' : "") + '><span class="rk">' + p[0] + "</span>" + jersey(n, c, last) + '<div class="nm">' + esc(p[1]) + '</div><div class="fcm">' + esc(p[2]) + " &middot; " + esc(p[4]) + " (" + esc(p[5]) + ")</div></div>";
   }).join("") + "</div>";
   /* every other 2027-eligible player (born Sep 16, 2008 - Sep 15, 2009) on a current lineup, by league */
-  var ELO = "2008-09-16", EHI = "2009-09-15", LGO = ["OHL", "WHL", "QMJHL", "USHL", "NCAA"], el = {};
+  var ELO = "2008-09-16", EHI = "2009-09-15", LGO = ["OHL", "WHL", "QMJHL", "USHL"], el = {};
   LGO.forEach(function (g) { el[g] = { F: [], D: [], G: [] }; });
   function lgOf(k) { var m = /^(whl|qmjhl|ushl|ncaa)_/.exec(k); return m ? m[1].toUpperCase() : (k.indexOf("_") < 0 ? "OHL" : null); }
   Object.keys(L).forEach(function (k) {
@@ -68,15 +68,21 @@
     var c = colors(x.k), lastN = x.nm.split(" ").slice(1).join(" ") || x.nm;
     return '<div class="p hv" data-k="' + x.k + '" data-n="' + x.n + '" data-nm="' + esc(x.nm) + '">' + jersey(x.n, c, lastN) + '<div class="nm">' + esc(x.nm) + '</div><div class="fcm">' + esc(x.team) + "</div></div>";
   }
-  var eHtml = '<div class="elig"><h2>2027 Draft-Eligible Players</h2><p class="dr-sub">First-time draft eligible players born between September 16, 2008 and September 15, 2009.</p>' + LGO.map(function (g) {
+  var eHtml = '<div class="elig"><h2>2027 Draft-Eligible Players</h2><p class="dr-sub">First-time draft eligible players born between September 16, 2008 and September 15, 2009.</p><div class="etabs">' + LGO.map(function (g, gi) { return '<button type="button" class="etab' + (gi ? "" : " on") + '" data-lg="' + g + '">' + g + "</button>"; }).join("") + "</div>" + LGO.map(function (g, gi) {
     var cols = [["F", "Forwards"], ["D", "Defencemen"], ["G", "Goalies"]], tot = cols.reduce(function (s, c) { return s + el[g][c[0]].length; }, 0);
-    return '<div class="elg"><h3 class="elh">' + g + (tot ? " <small>" + tot + " players</small>" : "") + "</h3>" + (tot ? cols.map(function (c) {
+    return '<div class="elg" data-lg="' + g + '"' + (gi ? ' style="display:none"' : "") + ">" + (tot ? cols.map(function (c) {
       var a = el[g][c[0]].sort(function (x, y) { return x.a < y.a ? -1 : x.a > y.a ? 1 : 0; });
       return a.length ? '<h4 class="eph">' + c[1] + " <small>" + a.length + '</small></h4><div class="drg">' + a.map(eRow).join("") + "</div>" : "";
     }).join("") : '<p class="eno">No other draft-eligible players on a current lineup.</p>') + "</div>";
   }).join("") + "</div>";
+  out.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".etab") : null; if (!b) return;
+    hidePop();
+    out.querySelectorAll(".etab").forEach(function (x) { x.classList.toggle("on", x === b); });
+    out.querySelectorAll(".elg").forEach(function (x) { x.style.display = x.getAttribute("data-lg") === b.getAttribute("data-lg") ? "" : "none"; });
+  });
   var st2 = document.createElement("style");
-  st2.textContent = "#drft .elig{max-width:960px;margin:46px auto 0}#drft .elig>h2{font-size:1.45rem;font-weight:800;text-align:center;margin:0 0 4px}#drft .elg{margin-top:34px}#drft .elh{font-size:1.15rem;font-weight:800;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}#drft .elh small,#drft .eph small{font-weight:600;opacity:.65;font-size:.8em;margin-left:6px;text-transform:none;letter-spacing:0}#drft .eph{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.82);margin:22px 0 0}#drftOut .elg .drg{margin:14px 0 0;max-width:none}#drft .eno{font-size:.85rem;color:rgba(255,255,255,.7);margin:4px 0}@media(max-width:560px){#drftOut .elg .drg{grid-template-columns:repeat(3,minmax(0,1fr))}}";
+  st2.textContent = "#drft .elig{max-width:960px;margin:46px auto 0}#drft .elig>h2{font-size:1.45rem;font-weight:800;text-align:center;margin:0 0 4px}#drft .etabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 4px}#drft .etab{font:inherit;font-weight:800;font-size:.95rem;letter-spacing:.04em;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 22px;cursor:pointer}#drft .etab:hover{background:rgba(255,255,255,.2)}#drft .etab.on{background:#fff;color:#0b1d3a;border-color:#fff}#drft .elg{margin-top:6px}#drft .elh{font-size:1.15rem;font-weight:800;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}#drft .elh small,#drft .eph small{font-weight:600;opacity:.65;font-size:.8em;margin-left:6px;text-transform:none;letter-spacing:0}#drft .eph{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.82);margin:22px 0 0}#drftOut .elg .drg{margin:14px 0 0;max-width:none}#drft .eno{font-size:.85rem;color:rgba(255,255,255,.7);margin:4px 0}@media(max-width:560px){#drftOut .elg .drg{grid-template-columns:repeat(3,minmax(0,1fr))}}";
   document.head.appendChild(st2);
   out.innerHTML = html + '<p class="dr-sub" style="margin-top:28px">The top 50 prospects for the 2027 NHL Draft. This is not an official ranking. It is a general average of multiple public lists.</p>' + eHtml;
   function bgFor(k, c) { var v = k === "wjc_sweden" ? "#005293" : k === "wjc_finland" ? "#003580" : (c && c[1]) || "#232f5a"; return /^#(f|e)[0-9a-f]{5}$/i.test(v) || v === "#fff" ? "#1c3f94" : v; }
