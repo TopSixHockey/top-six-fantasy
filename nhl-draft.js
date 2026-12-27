@@ -46,6 +46,7 @@
     return '<div class="p ' + (hv ? "hv" : "hx") + '" data-i="' + i + '"' + (hv ? ' data-n="' + n + '" data-nm="' + esc(snm) + '" data-k="' + key + '"' : "") + '><span class="rk">' + p[0] + "</span>" + jersey(n, c, last) + '<div class="nm">' + esc(p[1]) + '</div><div class="fcm">' + esc(p[2]) + " &middot; " + esc(p[4]) + " (" + esc(p[5]) + ")</div></div>";
   }).join("") + "</div>";
   out.innerHTML = html;
+  function bgFor(k, c) { var v = k === "wjc_sweden" ? "#005293" : k === "wjc_finland" ? "#003580" : (c && c[1]) || "#232f5a"; return /^#(f|e)[0-9a-f]{5}$/i.test(v) || v === "#fff" ? "#1c3f94" : v; }
   function popBox(el) {
     var cd = cards[+el.getAttribute("data-i")], p = cd.p, a = p[7].split("-"), g = p[2] === "G", s = p[11] || [];
     var lab = g ? ["GP"] : ["GP", "G", "A", "PTS", "PIM"], stats = lab.map(function (l, i) { return '<div><b>' + l + '</b><span>' + (s[i] == null ? "-" : s[i]) + "</span></div>"; }).join("");
@@ -57,7 +58,7 @@
       (p[10] ? '<div class="pr"><i>' + (g ? "Catches" : "Shoots") + "</i>" + p[10] + "</div>" : "") +
       '<div class="pr"><i class="tp">NHL Draft</i><span>No. ' + p[0] + " · 2027 consolidated ranking</span></div>" +
       '<div class="pt">2026-27 · ' + esc(p[5]) + " · " + esc(p[4]) + '</div><div class="pst">' + stats + "</div>";
-    pop.innerHTML = h; pop.style.background = (cd.c && cd.c[1]) || "#232f5a"; pop.style.display = "block"; popFor = el;
+    pop.innerHTML = h; pop.style.background = bgFor(cd.key, cd.c); pop.style.display = "block"; popFor = el;
     var r = el.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
     var x = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2));
     var y = r.bottom + 6; if (y + ph > window.innerHeight - 6) y = Math.max(6, r.top - ph - 6);
