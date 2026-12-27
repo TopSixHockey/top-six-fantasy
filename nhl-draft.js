@@ -64,16 +64,19 @@
       });
     });
   });
-  function eRow(x) { return '<div class="er hv" data-k="' + x.k + '" data-n="' + x.n + '" data-nm="' + esc(x.nm) + '"><i>' + x.n + "</i><b>" + esc(x.nm) + "</b><span>" + esc(x.team) + "</span></div>"; }
+  function eRow(x) {
+    var c = colors(x.k), lastN = x.nm.split(" ").slice(1).join(" ") || x.nm;
+    return '<div class="p hv" data-k="' + x.k + '" data-n="' + x.n + '" data-nm="' + esc(x.nm) + '">' + jersey(x.n, c, lastN) + '<div class="nm">' + esc(x.nm) + '</div><div class="fcm">' + esc(x.team) + "</div></div>";
+  }
   var eHtml = '<div class="elig"><h2>More 2027 Draft-Eligible Players</h2><p class="dr-sub">Born September 16, 2008 to September 15, 2009. Players on a current lineup, by league.</p>' + LGO.map(function (g) {
     var cols = [["F", "Forwards"], ["D", "Defencemen"], ["G", "Goalies"]], tot = cols.reduce(function (s, c) { return s + el[g][c[0]].length; }, 0);
-    return '<div class="elg"><h3 class="elh">' + g + (tot ? " <small>" + tot + " players</small>" : "") + "</h3>" + (tot ? '<div class="elc">' + cols.map(function (c) {
+    return '<div class="elg"><h3 class="elh">' + g + (tot ? " <small>" + tot + " players</small>" : "") + "</h3>" + (tot ? cols.map(function (c) {
       var a = el[g][c[0]].sort(function (x, y) { return x.a < y.a ? -1 : x.a > y.a ? 1 : 0; });
-      return '<div class="ecol"><h4>' + c[1] + " <small>" + a.length + "</small></h4>" + a.map(eRow).join("") + "</div>";
-    }).join("") + "</div>" : '<p class="eno">No other draft-eligible players on a current lineup.</p>') + "</div>";
+      return a.length ? '<h4 class="eph">' + c[1] + " <small>" + a.length + '</small></h4><div class="drg">' + a.map(eRow).join("") + "</div>" : "";
+    }).join("") : '<p class="eno">No other draft-eligible players on a current lineup.</p>') + "</div>";
   }).join("") + "</div>";
   var st2 = document.createElement("style");
-  st2.textContent = "#drft .elig{max-width:960px;margin:46px auto 0}#drft .elig>h2{font-size:1.45rem;font-weight:800;text-align:center;margin:0 0 4px}#drft .elg{margin-top:30px}#drft .elh{font-size:1.15rem;font-weight:800;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}#drft .elh small,#drft .ecol h4 small{font-weight:600;opacity:.65;font-size:.8em;margin-left:6px;text-transform:none;letter-spacing:0}#drft .elc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}#drft .ecol h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.78);margin:6px 0}#drft .er{display:grid;grid-template-columns:30px 1fr;column-gap:8px;padding:5px 6px;border-radius:6px;cursor:pointer;align-items:center}#drft .er:hover{background:rgba(255,255,255,.12)}#drft .er i{grid-row:1/3;font-style:normal;font-weight:700;opacity:.7;text-align:right;font-size:.85rem}#drft .er b{font-weight:700;font-size:.9rem;line-height:1.2;white-space:nowrap}#drft .er span{font-size:.74rem;color:rgba(255,255,255,.66);line-height:1.2;white-space:nowrap}#drft .eno{font-size:.85rem;color:rgba(255,255,255,.7);margin:4px 0}@media(max-width:720px){#drft .elc{grid-template-columns:1fr}}";
+  st2.textContent = "#drft .elig{max-width:960px;margin:46px auto 0}#drft .elig>h2{font-size:1.45rem;font-weight:800;text-align:center;margin:0 0 4px}#drft .elg{margin-top:34px}#drft .elh{font-size:1.15rem;font-weight:800;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.25)}#drft .elh small,#drft .eph small{font-weight:600;opacity:.65;font-size:.8em;margin-left:6px;text-transform:none;letter-spacing:0}#drft .eph{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.82);margin:22px 0 0}#drftOut .elg .drg{margin:14px 0 0;max-width:none}#drft .eno{font-size:.85rem;color:rgba(255,255,255,.7);margin:4px 0}@media(max-width:560px){#drftOut .elg .drg{grid-template-columns:repeat(3,minmax(0,1fr))}}";
   document.head.appendChild(st2);
   out.innerHTML = html + '<p class="dr-sub" style="margin-top:28px">The top 50 prospects for the 2027 NHL Draft. This is not an official ranking. It is a general average of multiple public lists.</p>' + eHtml;
   function bgFor(k, c) { var v = k === "wjc_sweden" ? "#005293" : k === "wjc_finland" ? "#003580" : (c && c[1]) || "#232f5a"; return /^#(f|e)[0-9a-f]{5}$/i.test(v) || v === "#fff" ? "#1c3f94" : v; }
