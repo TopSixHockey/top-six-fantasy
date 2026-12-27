@@ -1194,7 +1194,7 @@
     });
     /* live data (IIHF feed, loaded by the scores box): record from finished games, the score of a game on now or
        finished today, and the next game */
-    var LV = (window.tsWJL || []).filter(function (x) { return x.h === code || x.g === code; }), sc = "";
+    var LV = (window.tsWJL || []).filter(function (x) { return x.h === code || x.g === code; }), sc = "", lg = "";
     if (LV.length) {
       w = 0; l = 0; o = 0; nx = null;
       var etd = function (ms) { try { return new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Toronto" }); } catch (e) { return ""; } }, today = etd(now);
@@ -1203,10 +1203,14 @@
         var fin = x.st !== "scheduled" && x.st !== "inPlay";
         if (fin) { if (mg > og) w++; else if (x.ot || x.so) o++; else l++; }
         if (x.st === "scheduled") { if (!nx) nx = [[x.d.slice(0, 10), "", x.h, x.g], t0]; return; }
-        if (x.st !== "inPlay" && etd(t0) !== today) return;
+        if (x.st !== "inPlay" && etd(t0) !== today && !fin) return;
         var nm = function (n, a, b) { return fin && a > b ? '<span class="w">' + esc(n) + " " + a + "</span>" : esc(n) + " " + a; };
         var line = nm(D.T[code][1], mg, og) + " &ndash; " + nm(opn, og, mg);
-        if (fin) sc = line + '<span class="sg"> </span><span class="st">Final' + (x.so ? "/SO" : x.ot ? "/OT" : "") + "</span>";
+        if (fin) {   // the latest finished game, shown as "Last game" like the other leagues
+          var ld = ""; try { ld = new Date(t0).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Toronto" }); } catch (e) {}
+          lg = '<div class="game">Last game: <b>vs ' + esc(opn) + "</b>" + (ld ? " &middot; " + esc(ld) : "") + "</div>";
+          sc = line + '<span class="sg"> </span><span class="st">Final' + (x.so ? "/SO" : x.ot ? "/OT" : "") + "</span>";
+        }
         else {
           var tx = String(x.tx || ""), pm = /period\s*(\d)/i.exec(tx), im = /^(\d)\w*\s*intermission/i.exec(tx) || /period\s*(\d)\s*ended/i.exec(tx);
           var per = im ? "End " + ({ 1: "1st", 2: "2nd", 3: "3rd" }[im[1]] || im[1]) : pm ? ({ 1: "1st", 2: "2nd", 3: "3rd" }[pm[1]] || "OT") : /shoot/i.test(tx) ? "SO" : /overtime/i.test(tx) ? "OT" : tx;
@@ -1222,6 +1226,7 @@
       var md = MC ? ' <svg class="wjmd" width="15" height="19" viewBox="0 0 15 19" aria-label="' + ["", "Gold", "Silver", "Bronze"][pr] + ' medal" style="vertical-align:-3px;margin-left:3px"><path d="M2 0h4l2.5 6.5L11 0h2l-3.5 8.5h-5z" fill="#c8102e"/><path d="M6 0h3l-1.5 4z" fill="#1f4fa8"/><circle cx="7.5" cy="12.5" r="5.6" fill="' + MC[0] + '" stroke="' + MC[1] + '" stroke-width="1.3"/><text x="7.5" y="15.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + MC[1] + '" font-family="Arial,sans-serif">' + pr + "</text></svg>" : "";
       txt += '<div class="game">2026 result: <b>' + ord + "</b>" + md + "</div>";
     } else if (D.P && D.P[code]) txt += '<div class="game">2026 result: <b>' + esc(D.P[code]) + "</b></div>";
+    if (lg && sc.indexOf("st live") < 0) txt += lg;
     if (sc) txt += '<div class="score">' + sc + "</div>";
     if (nx) {
       var op = D.T[nx[0][2] === code ? nx[0][3] : nx[0][2]], d = new Date(nx[1]), dt = "", tm = "";
