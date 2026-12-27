@@ -64,7 +64,7 @@
       '<div class="pr"><i>Born</i>' + MON[+a[1] - 1] + " " + (+a[2]) + ", " + a[0] + " (" + ageOf(d.b) + ")</div>" +
       '<div class="pr"><i>Size</i>' + esc(d.h) + " &middot; " + d.w + " lb</div>" +
       '<div class="pr"><i>From</i><span>' + esc(d.f) + flag(p[3]) + "</span></div>" +
-      '<div class="pr"><i class="tp">NHL Draft</i><span>2027 &middot; ' + (d.t === "T" ? '<b class="tp">Top Prospect</b>' : "Eligible") + "</span></div>" +
+      '<div class="pr"><i class="tp">NHL Draft</i><span>' + (d.t === "T" ? '<b class="tp">Top Prospect</b> &middot; ' : "") + "Eligible for the 2027 NHL Draft</span></div>" +
       (d.n ? '<div class="pr"><i>NCAA</i><span>' + esc(d.n) + "</span></div>" : "") + st +
       '<div class="pmore">' + (canHover ? "Click" : "Tap again") + " for past seasons</div>";
   }
