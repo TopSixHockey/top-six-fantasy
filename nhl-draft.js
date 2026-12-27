@@ -68,7 +68,7 @@
     var c = colors(x.k), lastN = x.nm.split(" ").slice(1).join(" ") || x.nm;
     return '<div class="p hv" data-k="' + x.k + '" data-n="' + x.n + '" data-nm="' + esc(x.nm) + '">' + jersey(x.n, c, lastN) + '<div class="nm">' + esc(x.nm) + '</div><div class="fcm">' + esc(x.team) + "</div></div>";
   }
-  var eHtml = '<div class="elig"><h2>More 2027 Draft-Eligible Players</h2><p class="dr-sub">Born September 16, 2008 to September 15, 2009. Players on a current lineup, by league.</p>' + LGO.map(function (g) {
+  var eHtml = '<div class="elig"><h2>2027 Draft-Eligible Players</h2><p class="dr-sub">First-time draft eligible players born between September 16, 2008 and September 15, 2009.</p>' + LGO.map(function (g) {
     var cols = [["F", "Forwards"], ["D", "Defencemen"], ["G", "Goalies"]], tot = cols.reduce(function (s, c) { return s + el[g][c[0]].length; }, 0);
     return '<div class="elg"><h3 class="elh">' + g + (tot ? " <small>" + tot + " players</small>" : "") + "</h3>" + (tot ? cols.map(function (c) {
       var a = el[g][c[0]].sort(function (x, y) { return x.a < y.a ? -1 : x.a > y.a ? 1 : 0; });
