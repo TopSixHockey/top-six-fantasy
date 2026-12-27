@@ -54,7 +54,7 @@
   LGO.forEach(function (g) { el[g] = { F: [], D: [], G: [] }; });
   function lgOf(k) { var m = /^(whl|qmjhl|ushl|ncaa)_/.exec(k); return m ? m[1].toUpperCase() : (k.indexOf("_") < 0 ? "OHL" : null); }
   Object.keys(L).forEach(function (k) {
-    var g = lgOf(k); if (!g || !C[k]) return;
+    var g = lgOf(k); if (!g || !el[g] || !C[k]) return;
     ["F", "D", "G", "S"].forEach(function (s) {
       walk(L[k][s], function (r) {
         var nm = r[1] + " " + r[2], d = PL[k] && PL[k][pkey(k, r[0], nm)];
