@@ -28,7 +28,9 @@ GIVE_UP_H = 6      # stop trying this many hours after puck drop
 
 LEAGUES = {
     "ohl": {"client": "ohl", "season": 88, "label": "OHL", "league_id": 1, "keys": None, "what": "sheet",
-            "pdf": "https://cluster.leaguestat.com/game-lineups/ohl/{gid}/{code}_{date}.pdf"},
+            "pdf": "https://cluster.leaguestat.com/game-lineups/ohl/{gid}/{code}_{date}.pdf",
+            # the league also makes one sheet per game with both teams (VIS page, HOM page): used when a team's own sheet is missing or unreadable
+            "alt_pdf": "https://cluster.leaguestat.com/game-lineups/ohl/{gid}/{vis}@{loc}_{date}.pdf"},
     "qmjhl": {"client": "lhjmq", "season": 214, "label": "QMJHL", "league_id": 3, "keys": None, "what": "card", "combined": True,
               "pdf": "https://cluster.leaguestat.com/game-lineups/lhjmq/{gid}/{vis}@{loc}_{date}.pdf"},
     "whl": {"client": "whl", "season": 295, "label": "WHL", "league_id": 2, "keys": None, "what": "card",
@@ -248,6 +250,54 @@ def parse_qmjhl(text):
              if n in players and n not in keep]
         card = {"players": {n: tuple(players[n]) for n in keep}, "order": keep, "F": F, "D": D, "scratch": S}
         out[name] = card
+    return out
+
+# ------------------------------------------------- OHL combined game sheet (both teams, one page each)
+def parse_ohl_sheet(text):
+    """The OHL's league-made sheet KGN@OSH_<date>.pdf holds both rosters, one page per team (VIS first, HOM second).
+    -> {"vis": card, "loc": card}, cards shaped like parse_card's"""
+    pages = [p for p in text.split("\f") if p.strip()]
+    out = {}
+    for i, pg in enumerate(pages[:2]):
+        head = "\n".join(pg.splitlines()[:6])
+        side = "vis" if re.search(r"\bVIS", head) else "loc" if re.search(r"\bHOM", head) else ("vis", "loc")[i]
+        lines = pg.splitlines()
+        players, order, F, D = {}, [], [], []
+        hdr_f = hdr_d = None
+        for l in lines:
+            m = re.match(r"^\s*(GB|GK|\d{1,2})\s+(\d{1,2})\s+([^,\d#][^,]*?),\s*(.+?)(?:\s{2,}(.*))?\s*$", l)
+            if m and not re.search(r"\bLine \d|\bDef \d", m.group(4)):
+                rest = (m.group(5) or "").strip()
+                mk = re.match(r"^(A|C)\b", rest)
+                n = int(m.group(2))
+                players[n] = [m.group(4).strip(), m.group(3).strip(), "G" if m.group(1) in ("GB", "GK") else "S", False, mk.group(1) if mk else None]
+                order.append(n)
+            if re.search(r"\bLW\b", l) and re.search(r"\bRW\b", l):
+                hdr_f = [l.index("LW"), re.search(r"\sC\s", l[l.index("LW"):]).start() + l.index("LW") + 1 if re.search(r"\sC\s", l[l.index("LW"):]) else l.index("LW") + 8, l.index("RW")]
+            if re.search(r"\bLD\b", l) and re.search(r"\bRD\b", l):
+                hdr_d = [l.index("LD"), l.index("RD")]
+            mm = re.search(r"\b(Line \d|Def \d)\b(.*)$", l)
+            if mm:
+                kind = mm.group(1)
+                hdr = hdr_f if kind.startswith("Line") else hdr_d
+                rest = re.split(r"\b(?:Starting|Substitute)\b", mm.group(2))[0]
+                rest = re.sub(r"#\s*\d+.*$", "", rest)
+                base = mm.start(2)
+                nums = [(base + x.start(), int(x.group())) for x in re.finditer(r"\d+", rest)]
+                if nums and hdr:
+                    row = [None] * len(hdr)
+                    for pos_, n in nums:
+                        row[min(range(len(hdr)), key=lambda k: abs(hdr[k] - pos_))] = n
+                    (F if kind.startswith("Line") else D).append(row)
+        st = re.search(r"Starting[^#]*#\s*(\d+)", pg, re.S)
+        if st and int(st.group(1)) in players: players[int(st.group(1))][3] = True
+        tail = pg[pg.find("Scratches"):] if "Scratches" in pg else ""
+        tail = tail.split("Hockey Staff")[0]
+        scratch = [[int(a), c.strip(), b.strip()] for a, b, c in re.findall(r"#(\d+)\s+([^,#\n]+?),\s*(.+?)(?=\s{2,}|\n|$)", tail)]
+        snums = {s[0] for s in scratch}
+        lined = {n for row in F + D for n in row if n is not None}
+        keep = [n for n in order if (n in lined or players[n][2] == "G") and n not in snums]
+        out[side] = {"players": {n: tuple(players[n]) for n in keep}, "order": keep, "F": F, "D": D, "scratch": scratch}
     return out
 
 def js(v):
@@ -741,8 +791,16 @@ def main():
                     if not card: print("not posted yet:", tname, gid); continue
                 else:
                     text = pdf_text(cfg["pdf"].format(gid=gid, code=code, date=g["date_played"]))
-                    if not text: print("not posted yet:", tname, gid); continue
-                    card = parse_card(text)
+                    card = parse_card(text) if text else None
+                    if (not card or len(card["players"]) < 12 or len(card["F"]) < 2) and cfg.get("alt_pdf"):
+                        if (lg, gid) not in cache:
+                            t2 = pdf_text(cfg["alt_pdf"].format(gid=gid, vis=g["visiting_team_code"].upper(), loc=g["home_team_code"].upper(), date=g["date_played"]))
+                            try: cache[(lg, gid)] = parse_ohl_sheet(t2) if t2 else None
+                            except Exception as e: print("combined sheet parse failed", gid, e); cache[(lg, gid)] = None
+                        alt = (cache[(lg, gid)] or {}).get("loc" if side == "home" else "vis")
+                        if alt and len(alt["players"]) >= 12 and len(alt["F"]) >= 2:
+                            card = alt; print("using the combined game sheet for", tname, gid)
+                    if not card: print("not posted yet:", tname, gid); continue
                 if len(card["players"]) < 12 or len(card["F"]) < 2:
                     print("could not parse card:", tname, gid); continue
                 ent, caps, nums = build_entry(card)
