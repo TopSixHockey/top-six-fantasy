@@ -142,3 +142,8 @@ jobs:
             N=$(gh run list --workflow lineup-poller.yml --repo "${{ github.repository }}" --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' || echo 1)
             if [ "${N:-1}" = "0" ]; then gh workflow run lineup-poller.yml --repo "${{ github.repository }}" --ref main; fi
           fi
+          # Same safety net for the NCAA lines poller (it was down from 1 AM to 2:35 PM ET on Dec 28 and St. Lawrence's lines were missed). It runs 10 AM to midnight.
+          if [ "$H" -ge 10 ] && [ "$H" -le 23 ]; then
+            M=$(gh run list --workflow ncaa-lines-poller.yml --repo "${{ github.repository }}" --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' || echo 1)
+            if [ "${M:-1}" = "0" ]; then gh workflow run ncaa-lines-poller.yml --repo "${{ github.repository }}" --ref main; fi
+          fi
