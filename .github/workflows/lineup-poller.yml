@@ -38,13 +38,13 @@ jobs:
           done
       - name: Keep the chain going
         # GitHub's hourly start is often hours late, so this run starts the next poller itself
-        # (7 AM to midnight Eastern). The cron above is only a backup.
+        # (5 AM to midnight Eastern). The cron above is only a backup.
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           H=$(TZ=America/Toronto date +%H)
-          if [ "$H" -ge 7 ] && [ "$H" -le 23 ]; then
+          if [ "$H" -ge 5 ] && [ "$H" -le 23 ]; then
             Q=$(gh run list --workflow lineup-poller.yml --repo "${{ github.repository }}" --status queued --json databaseId --jq length)
             if [ "${Q:-0}" = "0" ]; then gh workflow run lineup-poller.yml --repo "${{ github.repository }}" --ref main; fi
           fi
