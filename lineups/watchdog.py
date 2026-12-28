@@ -473,6 +473,41 @@ def top_posts(day, n=5):
         if not posts:
             return ["- No lineup posts were found on X for this day."]
 
+        # shares and detail expands come only from X's separate post-analytics request (GET /2/tweets/analytics)
+        an, an_err = {}, ""
+        try:
+            fmt = "%Y-%m-%dT%H:%M:%SZ"
+            now_utc = datetime.datetime.now(datetime.timezone.utc)
+            ids = [str(x["id"]) for x in posts]
+            for i in range(0, len(ids), 100):
+                j = _x_get("/tweets/analytics", {"ids": ",".join(ids[i:i + 100]),
+                                                 "start_time": start.astimezone(datetime.timezone.utc).strftime(fmt),
+                                                 "end_time": now_utc.strftime(fmt), "granularity": "total",
+                                                 "analytics.fields": "id,shares,detail_expands,timestamped_metrics"})
+                for a in j.get("data") or []:
+                    an[str(a.get("id"))] = a
+                if not j.get("data") and j.get("errors"):
+                    e0 = j["errors"][0]
+                    an_err = str(e0.get("detail") or e0.get("title") or e0)[:160]
+        except urllib.error.HTTPError as e:
+            try:
+                body = e.read().decode("utf-8", "replace")
+            except Exception:
+                body = ""
+            an_err = ("HTTP %s %s" % (e.code, body)).strip()[:160]
+        except Exception as e:
+            an_err = str(e)[:160]
+
+        def anum(x, key):
+            a = an.get(str(x["id"]))
+            if not a:
+                return 0
+            v = a.get(key)
+            if v is None:
+                v = sum(((b.get("metrics") or {}).get(key) or 0) for b in (a.get("timestamped_metrics") or []))
+            return v or 0
+        why = ("X refused the analytics request: %s" % an_err) if an_err else "X's analytics request returned nothing for these posts"
+
         def num(x, key):
             pub, npm, org = x.get("public_metrics") or {}, x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}
             for d in (npm, org, pub):
@@ -495,19 +530,24 @@ def top_posts(day, n=5):
         out.append("- **Reposts:** %s" % format(sum(num(x, "retweet_count") for x in posts), ","))
         out.append("- **Bookmarks:** %s" % format(sum(num(x, "bookmark_count") for x in posts), ","))
         sh = sorted({k for x in posts for d in (x.get("public_metrics") or {}, x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}) for k in d if "share" in k})
-        if sh:
+        if an:
+            out.append("- **Shares:** %s" % format(sum(anum(x, "shares") for x in posts), ","))
+        elif sh:
             out.append("- **Shares:** %s" % format(sum(num(x, k) for x in posts for k in sh), ","))
         else:
-            out.append("- **Shares:** not available (the X API does not report this number; it is only in the X app's analytics)")
+            out.append("- **Shares:** not available (%s)" % why)
         if private:
             out.append("- **Profile visits:** %s" % format(sum(num(x, "user_profile_clicks") for x in posts), ","))
             ex = [k for x in posts for d in (x.get("non_public_metrics") or {}, x.get("organic_metrics") or {}) for k in d if "expand" in k]
-            if ex:
+            if an:
+                out.append("- **Detail expands:** %s" % format(sum(anum(x, "detail_expands") for x in posts), ","))
+            elif ex:
                 out.append("- **Detail expands:** %s" % format(sum(num(x, k) for x in posts for k in set(ex)), ","))
             else:
-                out.append("- **Detail expands:** not available (the X API does not report this number; it is only in the X app's analytics)")
+                out.append("- **Detail expands:** not available (%s)" % why)
         else:
-            out.append("- **Profile visits / detail expands:** not available (X refused the private numbers for this account)")
+            out.append("- **Profile visits:** not available (X refused the private numbers for this account)")
+            out.append("- **Detail expands:** %s" % (format(sum(anum(x, "detail_expands") for x in posts), ",") if an else "not available (%s)" % why))
         return out
     except Exception as e:
         return ["- Could not read the posts' numbers from X: %s" % str(e)[:200]]
