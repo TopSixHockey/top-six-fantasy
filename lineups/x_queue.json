@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29339:away",
+  "lg": "ohl",
+  "key": "kingston",
+  "team": "Kingston Frontenacs",
+  "opp": "Oshawa Generals",
+  "vsat": "at",
+  "start": "2026-12-28T14:05:00-05:00",
+  "local": "2026-12-28T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      86,
+      "Alex",
+      "Misiak"
+     ],
+     [
+      10,
+      "Tomas",
+      "Pobezal"
+     ],
+     [
+      44,
+      "Cole",
+      "Zurawski"
+     ]
+    ],
+    [
+     [
+      7,
+      "Miles",
+      "Reilly"
+     ],
+     [
+      9,
+      "Alex",
+      "McLean"
+     ],
+     [
+      36,
+      "Landon",
+      "Wright"
+     ]
+    ],
+    [
+     [
+      91,
+      "Robin",
+      "Kuzma"
+     ],
+     [
+      41,
+      "Aleks",
+      "Kulemin"
+     ],
+     [
+      74,
+      "Nolan",
+      "Snyder"
+     ]
+    ],
+    [
+     [
+      71,
+      "Roman",
+      "Vanacker"
+     ],
+     [
+      28,
+      "Ty",
+      "Robar"
+     ],
+     [
+      47,
+      "Adam",
+      "Kelly"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      77,
+      "Matthew",
+      "Henderson"
+     ],
+     [
+      27,
+      "Vann",
+      "Williamson"
+     ]
+    ],
+    [
+     [
+      25,
+      "André",
+      "Mondoux"
+     ],
+     [
+      15,
+      "Nolan",
+      "Turnbull"
+     ]
+    ],
+    [
+     [
+      92,
+      "Dante",
+      "D'Andrea"
+     ],
+     [
+      13,
+      "Gavin",
+      "Christie"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Royden",
+     "Smith"
+    ],
+    [
+     76,
+     "Matthew",
+     "Minchak"
+    ]
+   ]
+  },
+  "queued": "2026-12-28T12:34:07.406166-05:00"
+ }
+]
