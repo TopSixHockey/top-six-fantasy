@@ -728,5 +728,15 @@
   "tweet": "2137318459386048653",
   "sig": "1b4a95e2004f",
   "backup": false
+ },
+ "ncaa:ncaa_ferrisstate:0dca2828": {
+  "tweet": "2137639173389476306",
+  "sig": "e0a7162bd47a",
+  "backup": false
+ },
+ "ncaa:ncaa_stlawrence:cd1ea018": {
+  "tweet": "2137639268604399837",
+  "sig": "7feb45899dce",
+  "backup": false
  }
 }
