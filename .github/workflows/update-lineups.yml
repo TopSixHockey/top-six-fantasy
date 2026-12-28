@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # lets the last step restart the lineup poller if it has stopped
 
 concurrency:
   group: update-lineups
@@ -129,3 +130,15 @@ jobs:
           git commit -m "Update team share pages"
           git pull --rebase origin main
           git push
+      - name: Make sure the lineup poller is running
+        if: always()
+        continue-on-error: true   # a safety net only; it must never fail the lineup run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The poller loop can end (GitHub skips its hourly cron for hours at a time). Any lineup run that finds it stopped starts it again.
+          H=$(TZ=America/Toronto date +%H)
+          if [ "$H" -ge 5 ] && [ "$H" -le 23 ]; then
+            N=$(gh run list --workflow lineup-poller.yml --repo "${{ github.repository }}" --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length' || echo 1)
+            if [ "${N:-1}" = "0" ]; then gh workflow run lineup-poller.yml --repo "${{ github.repository }}" --ref main; fi
+          fi
