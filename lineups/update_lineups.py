@@ -118,13 +118,26 @@ def parse_card(text):
         order.append(num)
     F, D = [], []
     hdr_f = hdr_d = None
+    mode, last = "F", 0
     for l in lines[split:]:
         if re.search(r"\bLW\b.*\bC\b.*\bRW\b", l):
-            hdr_f = [l.index("LW"), re.search(r"\bC\b", l).start(), l.index("RW")]; mode = "F"; continue
-        if re.search(r"\bLD\b.*\bRD\b", l):
-            hdr_d = [l.index("LD"), l.index("RD")]; mode = "D"; continue
+            hdr_f = [l.index("LW"), re.search(r"\bC\b", l).start(), l.index("RW")]; mode = "F"; last = 0; continue
+        if re.search(r"\b[LR]D\b", l) and not re.search(r"\b[LR]W\b", l):
+            # the defence header; pdftotext sometimes splits "LD" and "RD" onto separate lines, so a missing
+            # one takes the forward table's column (LD sits under LW, RD under C)
+            ld = l.index("LD") if re.search(r"\bLD\b", l) else None
+            rd = l.index("RD") if re.search(r"\bRD\b", l) else None
+            base = hdr_d or (hdr_f[:2] if hdr_f else None)
+            if ld is not None and rd is not None: hdr_d = [ld, rd]
+            elif base: hdr_d = [ld if ld is not None else base[0], rd if rd is not None else base[1]]
+            mode = "D"; last = 0; continue
         m = re.match(r"^(\s*)(\d)\b(.*)$", l)
         if not m: continue
+        k = int(m.group(2))
+        if mode == "F" and F and k <= last:
+            # the row numbers started over without a defence header being seen: this is the defence table
+            mode = "D"; hdr_d = hdr_d or (hdr_f[:2] if hdr_f else None)
+        last = k
         rest, off = m.group(3), len(m.group(1)) + 1
         nums = [(off + mm.start(), int(mm.group())) for mm in re.finditer(r"\d+", rest)]
         if not nums: continue
@@ -792,17 +805,17 @@ def main():
                 else:
                     text = pdf_text(cfg["pdf"].format(gid=gid, code=code, date=g["date_played"]))
                     card = parse_card(text) if text else None
-                    if (not card or len(card["players"]) < 12 or len(card["F"]) < 2) and cfg.get("alt_pdf"):
+                    if (not card or len(card["players"]) < 12 or len(card["F"]) < 2 or len(card["D"]) < 2) and cfg.get("alt_pdf"):
                         if (lg, gid) not in cache:
                             t2 = pdf_text(cfg["alt_pdf"].format(gid=gid, vis=g["visiting_team_code"].upper(), loc=g["home_team_code"].upper(), date=g["date_played"]))
                             try: cache[(lg, gid)] = parse_ohl_sheet(t2) if t2 else None
                             except Exception as e: print("combined sheet parse failed", gid, e); cache[(lg, gid)] = None
                         alt = (cache[(lg, gid)] or {}).get("loc" if side == "home" else "vis")
-                        if alt and len(alt["players"]) >= 12 and len(alt["F"]) >= 2:
+                        if alt and len(alt["players"]) >= 12 and len(alt["F"]) >= 2 and len(alt["D"]) >= 2:
                             card = alt; print("using the combined game sheet for", tname, gid)
                     if not card: print("not posted yet:", tname, gid); continue
-                if len(card["players"]) < 12 or len(card["F"]) < 2:
-                    print("could not parse card:", tname, gid); continue
+                if len(card["players"]) < 12 or len(card["F"]) < 2 or len(card["D"]) < 2:
+                    print("could not parse card:", tname, gid); continue      # never post a lineup with no defence pairs
                 ent, caps, nums = build_entry(card)
                 scr = []
                 rnums = None                      # jersey numbers still on the roster (None = unknown)
