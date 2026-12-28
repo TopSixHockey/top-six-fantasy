@@ -202,7 +202,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1798479247.406166,
+ "disc:ushl": 1798486565.881919,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -2191,6 +2191,10 @@
   "flipped": true
  },
  "ohl:29339:away": {
+  "done": true,
+  "flipped": false
+ },
+ "ohl:29339:home": {
   "done": true,
   "flipped": false
  },

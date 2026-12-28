@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29339:home",
+  "lg": "ohl",
+  "key": "oshawa",
+  "team": "Oshawa Generals",
+  "opp": "Kingston Frontenacs",
+  "vsat": "vs",
+  "start": "2026-12-28T14:05:00-05:00",
+  "local": "2026-12-28T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      78,
+      "Onni",
+      "Kalto"
+     ],
+     [
+      21,
+      "Tyler",
+      "Hinde"
+     ],
+     [
+      19,
+      "Hudson",
+      "Armstrong"
+     ]
+    ],
+    [
+     [
+      79,
+      "Aiden",
+      "O'Donnell"
+     ],
+     [
+      98,
+      "Kane",
+      "Cloutier"
+     ],
+     [
+      12,
+      "Harrison",
+      "Franssen"
+     ]
+    ],
+    [
+     [
+      23,
+      "Mark",
+      "Pape"
+     ],
+     [
+      37,
+      "Ryan",
+      "Hedley"
+     ],
+     [
+      4,
+      "Jacob",
+      "Therrien"
+     ]
+    ],
+    [
+     [
+      89,
+      "Cole",
+      "Mazzoni"
+     ],
+     [
+      28,
+      "Brennan",
+      "Huyck"
+     ],
+     [
+      81,
+      "Jakub",
+      "Kuklinski"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      86,
+      "Leo",
+      "Laschon"
+     ],
+     [
+      7,
+      "Linus",
+      "Funck"
+     ]
+    ],
+    [
+     [
+      18,
+      "Jackson",
+      "Marthaler"
+     ],
+     [
+      43,
+      "Cody",
+      "Costello"
+     ]
+    ],
+    [
+     [
+      11,
+      "Anthony",
+      "Timmerman"
+     ],
+     [
+      5,
+      "Luca",
+      "Diplacido"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Matthew",
+     "Humphries"
+    ],
+    [
+     90,
+     "Isaac",
+     "Gravelle"
+    ]
+   ]
+  },
+  "queued": "2026-12-28T14:36:05.881919-05:00"
+ }
+]
