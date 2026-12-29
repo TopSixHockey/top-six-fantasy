@@ -68,7 +68,12 @@
   "https://www.thepwhl.com/en/news/2026/december/27/san-jose-defeats-new-york-3-1-for-first-ever-home-win",
   "https://www.thepwhl.com/en/news/2026/december/27/dec-27-minnesota-at-seattle-pregame-primer",
   "https://www.thepwhl.com/en/news/2026/december/27/dec-27-new-york-at-san-jose-pregame-primer",
-  "https://www.thepwhl.com/en/news/2026/december/27/pwhl-suspension-to-new-yorks-katelyn-roberts-rescinded"
+  "https://www.thepwhl.com/en/news/2026/december/27/pwhl-suspension-to-new-yorks-katelyn-roberts-rescinded",
+  "https://www.thepwhl.com/en/teams/ottawa-charge/news/2026/december/28/ottawa-charge-announce-a-series-of-roster-moves",
+  "https://www.thepwhl.com/en/news/2026/december/28/detroit-stays-unbeaten-at-home-with-4-3-win-over-toronto",
+  "https://www.thepwhl.com/en/news/2026/december/28/pwhl-weekly-notebook-dec-28-2026",
+  "https://www.thepwhl.com/en/news/2026/december/28/dec-28-toronto-at-detroit-pregame-primer",
+  "https://www.thepwhl.com/en/news/2026/december/28/hilary-knight-named-pwhl-player-of-the-week"
  ],
  "players": [
   {
@@ -214,6 +219,18 @@
    "season": false,
    "personal": false,
    "src": "https://www.thepwhl.com/en/teams/toronto-sceptres/news/2026/december/21/sceptres-place-renata-fast-on-ltir"
+  },
+  {
+   "key": "pwhl_ottawa",
+   "num": 8,
+   "first": "Kathryn",
+   "last": "Reilly",
+   "pos": "D",
+   "injury": "Undisclosed",
+   "since": "2026-12-28",
+   "season": false,
+   "personal": false,
+   "src": "https://www.thepwhl.com/en/teams/ottawa-charge/news/2026/december/28/ottawa-charge-announce-a-series-of-roster-moves"
   }
  ]
 }
