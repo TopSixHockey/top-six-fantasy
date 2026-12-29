@@ -1,1 +1,274 @@
-[]
+[
+ {
+  "id": "whl:1023464:home",
+  "lg": "whl",
+  "key": "whl_victoria",
+  "team": "Victoria Royals",
+  "opp": "Prince George Cougars",
+  "vsat": "vs",
+  "start": "2026-12-28T21:05:00-05:00",
+  "local": "2026-12-28T19:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      17,
+      "Nolan",
+      "Stewart"
+     ],
+     [
+      19,
+      "Hayden",
+      "Moore"
+     ],
+     [
+      14,
+      "Savin",
+      "Virk"
+     ]
+    ],
+    [
+     [
+      11,
+      "Ludovic",
+      "Perreault"
+     ],
+     [
+      9,
+      "Caleb",
+      "Matthews"
+     ],
+     [
+      88,
+      "Cameron",
+      "Schmidt"
+     ]
+    ],
+    [
+     [
+      73,
+      "Marek",
+      "Peroutka"
+     ],
+     [
+      23,
+      "Ashton",
+      "Brown"
+     ],
+     [
+      53,
+      "Drayden",
+      "Uhrina"
+     ]
+    ],
+    [
+     [
+      91,
+      "Max",
+      "Silver"
+     ],
+     [
+      16,
+      "Wyatt",
+      "Danyleyko"
+     ],
+     [
+      12,
+      "Ryland",
+      "Moore"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      74,
+      "Landon",
+      "Young"
+     ],
+     [
+      44,
+      "Nate",
+      "Yellowaga"
+     ]
+    ],
+    [
+     [
+      24,
+      "Jonas",
+      "Kohn"
+     ],
+     [
+      8,
+      "Axel",
+      "Bisbee"
+     ]
+    ],
+    [
+     [
+      22,
+      "Radoslav",
+      "Dimitrov"
+     ],
+     [
+      7,
+      "Sam",
+      "Schulte"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     1,
+     "Cole",
+     "Prelusky"
+    ],
+    [
+     59,
+     "Vladimir",
+     "Proskurin"
+    ]
+   ]
+  },
+  "queued": "2026-12-28T19:05:27.320561-05:00"
+ },
+ {
+  "id": "whl:1023464:away",
+  "lg": "whl",
+  "key": "whl_pg",
+  "team": "Prince George Cougars",
+  "opp": "Victoria Royals",
+  "vsat": "at",
+  "start": "2026-12-28T21:05:00-05:00",
+  "local": "2026-12-28T19:05:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      17,
+      "Tre",
+      "Peck"
+     ],
+     [
+      23,
+      "Lee",
+      "Shurgot"
+     ],
+     [
+      12,
+      "Jace",
+      "Egland"
+     ]
+    ],
+    [
+     [
+      18,
+      "Dmitri",
+      "Yakutsenak"
+     ],
+     [
+      16,
+      "Kash",
+      "Andresen"
+     ],
+     [
+      28,
+      "Kayden",
+      "Lemire"
+     ]
+    ],
+    [
+     [
+      26,
+      "Koy",
+      "Funk"
+     ],
+     [
+      9,
+      "Cole",
+      "Hajt"
+     ],
+     [
+      19,
+      "Riley",
+      "Ashe"
+     ]
+    ],
+    [
+     "h",
+     [
+      29,
+      "Ryder",
+      "Riedel"
+     ],
+     [
+      11,
+      "Jonathan",
+      "Bitonti"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      15,
+      "Corbin",
+      "Vaughan"
+     ],
+     [
+      25,
+      "Kolten",
+      "Bridgeman"
+     ]
+    ],
+    [
+     [
+      8,
+      "Arsenii",
+      "Anisimov"
+     ],
+     [
+      24,
+      "Jace",
+      "McFaul"
+     ]
+    ],
+    [
+     [
+      6,
+      "Dermot",
+      "Johnston"
+     ],
+     [
+      4,
+      "Ethan",
+      "Popowich"
+     ]
+    ],
+    [
+     [
+      21,
+      "Cooper",
+      "Bratton"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Peyton",
+     "Shore"
+    ],
+    [
+     1,
+     "Kason",
+     "Kobelka"
+    ]
+   ]
+  },
+  "queued": "2026-12-28T19:05:27.320561-05:00"
+ }
+]
