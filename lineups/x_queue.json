@@ -1,1 +1,1073 @@
-[]
+[
+ {
+  "id": "whl:1023466:home",
+  "lg": "whl",
+  "key": "whl_moosejaw",
+  "team": "Moose Jaw Warriors",
+  "opp": "Red Deer Rebels",
+  "vsat": "vs",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Regina",
+  "entry": {
+   "F": [
+    [
+     [
+      34,
+      "Luke",
+      "Moroz"
+     ],
+     [
+      38,
+      "Riley",
+      "Thorpe"
+     ],
+     [
+      22,
+      "Mathieu",
+      "Lajoie"
+     ]
+    ],
+    [
+     [
+      10,
+      "Parker",
+      "Rondeau"
+     ],
+     [
+      14,
+      "Prabh",
+      "Bhathal"
+     ],
+     [
+      19,
+      "Casey",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      39,
+      "Chase",
+      "Petersen"
+     ],
+     [
+      16,
+      "Noah",
+      "Degenstein"
+     ],
+     [
+      36,
+      "Gage",
+      "Nagel"
+     ]
+    ],
+    [
+     [
+      23,
+      "Carson",
+      "Smith"
+     ],
+     [
+      26,
+      "Cash",
+      "Lanigan"
+     ],
+     [
+      18,
+      "Carson",
+      "Deichert"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Nolan",
+      "Paquette"
+     ],
+     [
+      3,
+      "Cohen",
+      "Williams"
+     ]
+    ],
+    [
+     [
+      21,
+      "Griffin",
+      "Darby"
+     ],
+     [
+      8,
+      "Colt",
+      "Carter"
+     ]
+    ],
+    [
+     [
+      37,
+      "Jett",
+      "Prpich"
+     ],
+     [
+      12,
+      "William",
+      "Degagne"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     41,
+     "Jordan",
+     "Switzer"
+    ],
+    [
+     33,
+     "Luke",
+     "McKechnie"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023466:away",
+  "lg": "whl",
+  "key": "whl_reddeer",
+  "team": "Red Deer Rebels",
+  "opp": "Moose Jaw Warriors",
+  "vsat": "at",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Regina",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Jake",
+      "Banicevic"
+     ],
+     [
+      8,
+      "Cole",
+      "Temple"
+     ],
+     [
+      11,
+      "Poul",
+      "Andersen"
+     ]
+    ],
+    [
+     [
+      29,
+      "Keets",
+      "Fawcett"
+     ],
+     [
+      14,
+      "Kalder",
+      "Varga"
+     ],
+     [
+      20,
+      "Patrick",
+      "Sopiarz"
+     ]
+    ],
+    [
+     [
+      18,
+      "Kohen",
+      "Lodge"
+     ],
+     [
+      12,
+      "Chace",
+      "Turchak"
+     ],
+     [
+      27,
+      "Carter",
+      "Cunningham"
+     ]
+    ],
+    [
+     [
+      6,
+      "Noah",
+      "Chadi"
+     ],
+     [
+      15,
+      "Owen",
+      "DeWitt"
+     ],
+     [
+      16,
+      "Nolan",
+      "Schmidt"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      17,
+      "Jaxan",
+      "Hopko"
+     ],
+     [
+      3,
+      "Jake",
+      "Missura"
+     ]
+    ],
+    [
+     [
+      24,
+      "Kaden",
+      "Meyer"
+     ],
+     [
+      7,
+      "Zeb",
+      "Lindgren"
+     ]
+    ],
+    [
+     [
+      26,
+      "Cash",
+      "Arcand-Vandale"
+     ],
+     [
+      28,
+      "Graeme",
+      "Pickering"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Matthew",
+     "Kondro"
+    ],
+    [
+     30,
+     "Nathan",
+     "Salisbury"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023467:home",
+  "lg": "whl",
+  "key": "whl_pa",
+  "team": "Prince Albert Raiders",
+  "opp": "Saskatoon Blades",
+  "vsat": "vs",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Regina",
+  "entry": {
+   "F": [
+    [
+     [
+      29,
+      "Brandon",
+      "Gorzynski"
+     ],
+     [
+      24,
+      "Alisher",
+      "Sarkenov"
+     ],
+     [
+      19,
+      "Malaki",
+      "Martin"
+     ]
+    ],
+    [
+     [
+      15,
+      "Kyle",
+      "Obobaifo"
+     ],
+     [
+      23,
+      "Riley",
+      "Boychuk"
+     ],
+     [
+      28,
+      "Jonah",
+      "Sivertson"
+     ]
+    ],
+    [
+     [
+      22,
+      "Connor",
+      "Howe"
+     ],
+     [
+      21,
+      "Evan",
+      "Smith"
+     ],
+     [
+      32,
+      "Owen",
+      "Corkish"
+     ]
+    ],
+    [
+     [
+      25,
+      "Athens",
+      "Shingoose"
+     ],
+     [
+      17,
+      "Maddix",
+      "McCagherty"
+     ],
+     [
+      18,
+      "Eli",
+      "Molde"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Benett",
+      "Kelly"
+     ]
+    ],
+    [
+     [
+      5,
+      "Henry",
+      "Chmiel"
+     ],
+     [
+      10,
+      "Kade",
+      "Corbet"
+     ]
+    ],
+    [
+     [
+      2,
+      "Liam",
+      "Myhre"
+     ],
+     [
+      3,
+      "Darius",
+      "Hordal"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Steele",
+     "Bass"
+    ],
+    [
+     33,
+     "Chase",
+     "Kettles"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023467:away",
+  "lg": "whl",
+  "key": "whl_saskatoon",
+  "team": "Saskatoon Blades",
+  "opp": "Prince Albert Raiders",
+  "vsat": "at",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Regina",
+  "entry": {
+   "F": [
+    [
+     [
+      77,
+      "Kazden",
+      "Mathies"
+     ],
+     [
+      16,
+      "Cooper",
+      "Williams"
+     ],
+     [
+      66,
+      "Yegor",
+      "Gusev"
+     ]
+    ],
+    [
+     [
+      71,
+      "Ben",
+      "Bowtell"
+     ],
+     [
+      6,
+      "Hayden",
+      "Harsanyi"
+     ],
+     [
+      19,
+      "Trevin",
+      "Vargo"
+     ]
+    ],
+    [
+     [
+      88,
+      "Kain",
+      "Martinuik"
+     ],
+     [
+      25,
+      "Triston",
+      "Mitchell-McElhone"
+     ],
+     [
+      20,
+      "Cohen",
+      "Lewko"
+     ]
+    ],
+    [
+     [
+      28,
+      "Noah",
+      "Fowler"
+     ],
+     [
+      43,
+      "Luke",
+      "Dumas"
+     ],
+     [
+      29,
+      "Braden",
+      "Hordichuk"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Brayden",
+      "Klimpke"
+     ],
+     [
+      3,
+      "Jordan",
+      "Martin"
+     ]
+    ],
+    [
+     [
+      56,
+      "Tyrone",
+      "Sobry"
+     ],
+     [
+      37,
+      "Jack",
+      "Kachkowski"
+     ]
+    ],
+    [
+     [
+      57,
+      "Josh",
+      "Fluker"
+     ],
+     [
+      41,
+      "Jack",
+      "Lavallee"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Koen",
+     "Cleaver"
+    ],
+    [
+     30,
+     "Cash",
+     "Borowski"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023468:home",
+  "lg": "whl",
+  "key": "whl_regina",
+  "team": "Regina Pats",
+  "opp": "Brandon Wheat Kings",
+  "vsat": "vs",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Regina",
+  "entry": {
+   "F": [
+    [
+     [
+      27,
+      "Jett",
+      "Lajoie"
+     ],
+     [
+      43,
+      "Parker",
+      "Trottier"
+     ],
+     [
+      13,
+      "Liam",
+      "Pue"
+     ]
+    ],
+    [
+     [
+      37,
+      "Cohen",
+      "Klassen"
+     ],
+     [
+      20,
+      "Connor",
+      "Bear"
+     ],
+     [
+      57,
+      "Zachary",
+      "Lansard"
+     ]
+    ],
+    [
+     [
+      32,
+      "Mathis",
+      "Paull"
+     ],
+     [
+      21,
+      "Ellis",
+      "Mieyette"
+     ],
+     [
+      18,
+      "Zach",
+      "Moore"
+     ]
+    ],
+    [
+     "h",
+     [
+      39,
+      "Cohen",
+      "Handby"
+     ],
+     [
+      34,
+      "Jake",
+      "Rogers"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      38,
+      "Dayton",
+      "Deschamps"
+     ],
+     [
+      26,
+      "Ossi",
+      "Tukio"
+     ]
+    ],
+    [
+     [
+      55,
+      "Tomas",
+      "Cermak"
+     ],
+     [
+      44,
+      "Matt",
+      "Paranych"
+     ]
+    ],
+    [
+     [
+      25,
+      "Caleb",
+      "Potter"
+     ],
+     [
+      23,
+      "Aiden",
+      "Wagner"
+     ]
+    ],
+    [
+     [
+      42,
+      "Jett",
+      "Deschamps"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Drake",
+     "Mooney"
+    ],
+    [
+     30,
+     "Taylor",
+     "Tabashniuk"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023468:away",
+  "lg": "whl",
+  "key": "whl_brandon",
+  "team": "Brandon Wheat Kings",
+  "opp": "Regina Pats",
+  "vsat": "at",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Regina",
+  "entry": {
+   "F": [
+    [
+     [
+      16,
+      "Aiden",
+      "Foster"
+     ],
+     [
+      9,
+      "Jaxon",
+      "Jacobson"
+     ],
+     [
+      17,
+      "Joby",
+      "Baumuller"
+     ]
+    ],
+    [
+     [
+      11,
+      "Chase",
+      "Surkan"
+     ],
+     [
+      13,
+      "Colin",
+      "Grubb"
+     ],
+     [
+      89,
+      "Kris",
+      "Muissu"
+     ]
+    ],
+    [
+     [
+      22,
+      "Brett",
+      "Wilson"
+     ],
+     [
+      93,
+      "Levi",
+      "Ellingsen"
+     ],
+     [
+      7,
+      "Brady",
+      "Turko"
+     ]
+    ],
+    [
+     [
+      91,
+      "Ryan",
+      "Boyce"
+     ],
+     [
+      19,
+      "Cole",
+      "Hunter"
+     ],
+     [
+      20,
+      "Hudson",
+      "Landmark"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      27,
+      "Ilari",
+      "Kapanen"
+     ],
+     [
+      6,
+      "Cameron",
+      "Allard"
+     ]
+    ],
+    [
+     [
+      12,
+      "Nigel",
+      "Boehm"
+     ],
+     [
+      10,
+      "Connor",
+      "Schmidt"
+     ]
+    ],
+    [
+     [
+      2,
+      "Cole",
+      "Slobodian"
+     ],
+     [
+      8,
+      "Cruz",
+      "Jim"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Ryley",
+     "Budd"
+    ],
+    [
+     30,
+     "Filip",
+     "Ruzicka"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023465:home",
+  "lg": "whl",
+  "key": "whl_lethbridge",
+  "team": "Lethbridge Hurricanes",
+  "opp": "Calgary Hitmen",
+  "vsat": "vs",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Edmonton",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Jake",
+      "Stuart"
+     ],
+     [
+      21,
+      "Logan",
+      "Stuart"
+     ],
+     [
+      23,
+      "Dayne",
+      "Beuker"
+     ]
+    ],
+    [
+     [
+      13,
+      "Enzo",
+      "DiDomenicantonio"
+     ],
+     [
+      29,
+      "Owen",
+      "Berge"
+     ],
+     [
+      16,
+      "Easton",
+      "Daneault"
+     ]
+    ],
+    [
+     [
+      27,
+      "Gavin",
+      "Lesiuk"
+     ],
+     [
+      10,
+      "Ossie",
+      "McIntyre"
+     ],
+     [
+      12,
+      "Tyden",
+      "Lafournaise"
+     ]
+    ],
+    [
+     [
+      22,
+      "Oliver",
+      "Vanha"
+     ],
+     [
+      17,
+      "Kai",
+      "Anderson"
+     ],
+     [
+      26,
+      "Oliver",
+      "Sichtar"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      20,
+      "Dominick",
+      "Byrtus"
+     ],
+     [
+      11,
+      "Kyle",
+      "Heger"
+     ]
+    ],
+    [
+     [
+      7,
+      "Reid",
+      "Soper"
+     ],
+     [
+      8,
+      "Nathan",
+      "Maloney"
+     ]
+    ],
+    [
+     [
+      4,
+      "Carsen",
+      "Adair"
+     ],
+     [
+      3,
+      "Will",
+      "Scott"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Dylan",
+     "McFadyen"
+    ],
+    [
+     31,
+     "Leif",
+     "Oaten"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ },
+ {
+  "id": "whl:1023465:away",
+  "lg": "whl",
+  "key": "whl_calgary",
+  "team": "Calgary Hitmen",
+  "opp": "Lethbridge Hurricanes",
+  "vsat": "at",
+  "start": "2026-12-29T20:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Edmonton",
+  "entry": {
+   "F": [
+    [
+     [
+      21,
+      "Keaton",
+      "Jundt"
+     ],
+     [
+      25,
+      "Charlie",
+      "Kresl"
+     ],
+     [
+      11,
+      "Artem",
+      "Katsuro"
+     ]
+    ],
+    [
+     [
+      15,
+      "Grady",
+      "Anaka"
+     ],
+     [
+      24,
+      "Brett",
+      "Olson"
+     ],
+     [
+      19,
+      "Rylan",
+      "Ng"
+     ]
+    ],
+    [
+     [
+      26,
+      "Shaun",
+      "Hildebrandt"
+     ],
+     [
+      8,
+      "Andrei",
+      "Molgachev"
+     ],
+     [
+      18,
+      "Blake",
+      "Vanek"
+     ]
+    ],
+    [
+     [
+      36,
+      "Easton",
+      "Mattersdorfer"
+     ],
+     [
+      29,
+      "Brennan",
+      "Brown"
+     ],
+     [
+      17,
+      "Landon",
+      "Amrhein"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Hunter",
+      "Aura"
+     ],
+     [
+      5,
+      "Bode",
+      "Laylin"
+     ]
+    ],
+    [
+     [
+      4,
+      "Calder",
+      "Hamilton"
+     ],
+     [
+      12,
+      "Wyatt",
+      "Pisarczyk"
+     ]
+    ],
+    [
+     [
+      2,
+      "Maden",
+      "Simard"
+     ],
+     [
+      10,
+      "Myles",
+      "Furtado"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     31,
+     "Eric",
+     "Tu"
+    ],
+    [
+     30,
+     "Aidan",
+     "Hesse"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T18:04:18.492408-05:00"
+ }
+]
