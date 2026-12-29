@@ -529,7 +529,7 @@
       var t = x.t;
       var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; if (!src && p[0] && typeof WJC_FLAG !== "undefined" && WJC_FLAG[p[0]]) { var fm = String(WJC_FLAG[p[0]]).match(/src="([^"]+)"/); if (fm) src = fm[1]; } return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
       var ms = x.ms;
-      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms ? '<span class="gt">' + esc(gtFmt(ms)) + (x.f ? " · Final" : "") + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
+      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms || x.f ? '<span class="gt">' + (x.f ? "Final" : esc(gtFmt(ms))) + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
   }
   /* ---------- real number of games today (from the league schedules), shown in the panel ---------- */
