@@ -529,7 +529,7 @@
       var t = x.t;
       var row = function (p, at) { var src = p[0] && window.tsLG && window.tsLG[p[0]]; if (!src && p[0] && typeof WJC_FLAG !== "undefined" && WJC_FLAG[p[0]]) { var fm = String(WJC_FLAG[p[0]]).match(/src="([^"]+)"/); if (fm) src = fm[1]; } return '<span class="gr">' + (src ? '<img alt="" src="' + src + '">' : '<span class="nl"></span>') + '<span class="tn">' + esc(p[0] ? nm(p[0]) : p[1]) + '</span><em class="ha">' + (at ? "Home" : "Away") + "</em></span>"; };
       var ms = x.ms;
-      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms || x.f ? '<span class="gt">' + (x.f ? "Final" : esc(gtFmt(ms)) + (ms && ms <= Date.now() ? ' · <span style="white-space:nowrap">In Progress</span>' : "")) + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
+      return '<li><button type="button" class="gm" data-k="' + t.k + '">' + (ms || x.f ? '<span class="gt">' + (x.f ? "Final" : esc(gtFmt(ms)) + (ms && ms <= Date.now() && Date.now() - ms < 14400000 ? ' · <span style="white-space:nowrap">In Progress</span>' : "")) + "</span>" : "") + row(t.a, false) + row(t.h, true) + "</button></li>";
     }).join("") + "</ul>";
   }
   /* ---------- real number of games today (from the league schedules), shown in the panel ---------- */
@@ -548,6 +548,7 @@
     if (GT_DAY !== day) { GT = {}; GTM = {}; GTF = {}; } GT_DAY = day; GT_AT = Date.now();
     /* World Juniors: count today's games from the tournament schedule (no live feed for it) */
     try { GT.WJC = WJD().S.filter(function (x) { return x[0] === day; }).length; } catch (e) {}
+    try { gtWJ(day); } catch (e) {}
     function redraw() { if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST); }
     var HTK = { OHL: ["ohl", "f1aa699db3d81487"], WHL: ["whl", "f1aa699db3d81487"], QMJHL: ["lhjmq", "f1aa699db3d81487"], USHL: ["ushl", "e828f89b243dc43f"], PWHL: ["pwhl", "446521baf8c38984"] };
     if (typeof window.scJsonp === "function") Object.keys(HTK).forEach(function (id) {
@@ -565,6 +566,20 @@
         Object.keys(cs).forEach(function (c) { GT["c:" + c] = (GT["c:" + c] || 0) + 1; });
       });
       GT.NCAA = n; GT.__nc = 1; redraw();
+    }).catch(function () {});
+  }
+  /* World Juniors: finished / in-progress state from the IIHF feed (copied to the live-wjc branch) */
+  function gtWJ(day) {
+    fetch("https://raw.githubusercontent.com/TopSixHockey/top-six-fantasy/live-wjc/wjc_live.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var WT = WJD().T;
+      (j.games || []).forEach(function (x) {
+        var d = Date.parse(x.d) || 0; if (!d) return;
+        var dd = ""; try { dd = new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Toronto" }); } catch (e) {}
+        if (dd !== day) return;
+        var fin = x.st !== "scheduled" && x.st !== "inPlay";
+        [x.h, x.g].forEach(function (c) { var t = WT[c]; if (t) { if (!GTM["k:" + t[0]]) GTM["k:" + t[0]] = d; GTF["k:" + t[0]] = fin; } });
+      });
+      if (GT_LAST && GT_DAY === day) setPanel.apply(null, GT_LAST);
     }).catch(function () {});
   }
   setInterval(function () { if (GT_LAST && !document.hidden) gtLoad(); }, 300000);
