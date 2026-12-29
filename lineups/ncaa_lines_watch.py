@@ -933,7 +933,7 @@ def main():
                     lgadd(key, tok_in=use.get("input_tokens", 0), tok_out=use.get("output_tokens", 0))
                     if lu and lu.get("is_lineup") and other_team(lu, cur):
                         row.setdefault("saw", [])[-1:] = ["another team's lineup card (skipped)"]   # e.g. the opponent's card posted beside the team's own
-                    elif lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
+                    elif lu and lu.get("is_lineup") and not (ntdp and (lu.get("ntdp_team") or "") != ntdp) and not (key.startswith("ushl_") and re.search(r"\bCHL\b|prospect", str(lu.get("opponent") or ""), re.I)) and not (key.startswith("ushl_usntdp") and re.search(r"Canada|Sweden|Finland|Czech|Slovak|Switzerland|Germany|Russia|Latvia|Norway|Denmark|Austria|France|Belarus|Kazakhstan|Hungary|Japan|Italy|Poland|Team USA|National|Under-?\d|\bU-?(?:16|17|18|19|20|21|23)\b", str(lu.get("opponent") or ""), re.I)):  # USHL: skip the CHL-USA Prospects exhibition games
                         try:
                             fill_numbers(lu, cur)
                             normalize(lu, key)
