@@ -697,6 +697,9 @@ def game_day_plan(html, keys, now):
             print("%s schedule could not be read (%s): checking every %s team all day" % (lg, str(e)[:100], lg))
             plan["all_day"] += ks
             plan["fetched"] = 0   # try the schedule again next run
+    # The NTDP also plays college exhibitions (U18 vs Bowling Green on Dec 28, 2026) that are not on the USHL schedule, so the
+    # schedule says "no game today" and their lineup post was never read: check them all day unless a USHL game is listed.
+    plan["all_day"] += [k for k in keys if k.startswith("ushl_usntdp") and k not in plan["games"] and k not in plan["all_day"]]
     try:
         json.dump(plan, open(GAMEDAY, "w"))
     except Exception:
