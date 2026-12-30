@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29347:home",
+  "lg": "ohl",
+  "key": "sudbury",
+  "team": "Sudbury Wolves",
+  "opp": "Brampton Steelheads",
+  "vsat": "vs",
+  "start": "2026-12-30T19:05:00-05:00",
+  "local": "2026-12-30T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      91,
+      "Hudson",
+      "Chitaroni"
+     ],
+     [
+      73,
+      "Kash",
+      "Kwajah"
+     ],
+     [
+      66,
+      "Jean-Cristoph",
+      "Lemieux"
+     ]
+    ],
+    [
+     [
+      77,
+      "Rowan",
+      "Henderson"
+     ],
+     [
+      19,
+      "Blake",
+      "Clayton"
+     ],
+     [
+      97,
+      "Vladimir",
+      "Provorov"
+     ]
+    ],
+    [
+     [
+      86,
+      "Mason",
+      "Walker"
+     ],
+     [
+      9,
+      "Brayden",
+      "Bennett"
+     ],
+     [
+      22,
+      "Norman",
+      "Greene"
+     ]
+    ],
+    [
+     "h",
+     [
+      96,
+      "Parker",
+      "Smith"
+     ],
+     [
+      89,
+      "Patrik",
+      "Ula"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      88,
+      "Genc",
+      "Ula"
+     ],
+     [
+      27,
+      "Hudson",
+      "Martin"
+     ]
+    ],
+    [
+     [
+      2,
+      "Finn",
+      "Kearns"
+     ],
+     [
+      93,
+      "Luca",
+      "Blonda"
+     ]
+    ],
+    [
+     [
+      84,
+      "Artem",
+      "Gonchar"
+     ],
+     [
+      18,
+      "Liam",
+      "Ladds"
+     ]
+    ],
+    [
+     [
+      50,
+      "Ivan",
+      "Belikov"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Paolo",
+     "Frasca"
+    ],
+    [
+     31,
+     "Bjorn",
+     "Bronas"
+    ]
+   ]
+  },
+  "queued": "2026-12-30T17:36:00.648918-05:00"
+ }
+]
