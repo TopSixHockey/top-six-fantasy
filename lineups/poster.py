@@ -40,6 +40,19 @@ def _sat(c):
     return s * (1 - abs(2 * l - 1))          # colourfulness: grey, near-black and near-white all score low
 
 
+TRUE_RED = (206, 17, 38)
+
+
+def _light(c): return colorsys.rgb_to_hls(*(v / 255 for v in c))[1]
+
+
+def _redish(c):
+    """A red, or a pink (a lightened red): never shown as pink on the posts, always as a true red."""
+    h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in c))
+    h *= 360
+    return s > 0.3 and (h >= 320 or h <= 15)
+
+
 def team_palette(col):
     """col = [name, body, yoke, stripe1, stripe2, number, outline] from the page's C table -> (main, dark, accent) rgb tuples.
     main: the jersey colour, unless the jersey is black or grey, then the team's most colourful other colour (red for Calgary), so
@@ -63,7 +76,8 @@ def team_palette(col):
     cand = sorted([c for c in cols if _hex_dist(c, orig) > 30 and _hue_gap(c, orig) > 20 and _sat(c) >= 0.2 and _lum(c) > 0.18], key=_sat, reverse=True)
     if cand:
         accent = cand[0]
-        if _lum(accent) < 0.55: accent = _mix(accent, (255, 255, 255), 0.40)   # a darker gold or tan: lift it so it shows on the dark header
+        if _redish(accent): accent = accent if _light(accent) <= 0.55 else TRUE_RED   # red stays a true red: lightening it turns it pink
+        elif _lum(accent) < 0.55: accent = _mix(accent, (255, 255, 255), 0.40)   # a darker gold or tan: lift it so it shows on the dark header
     if gold_on_black:                      # gold or brown on a black jersey darkens to mud: black bar with a gold line instead
         main = BLACK; dark = _mix(main, (0, 0, 0), 0.50)
         accent = orig if _lum(orig) >= 0.55 else _mix(orig, (255, 255, 255), 0.35)
@@ -90,12 +104,14 @@ PALETTE_OVERRIDES = {
 
 def team_stripes(col, accent):
     """The line colour at the edges of the bars: one colour only. A dark one would sit dark-on-dark against the bar, so it becomes white."""
+    if _redish(accent): return [accent if _light(accent) <= 0.55 else TRUE_RED]   # red, never pink
     return [accent] if _lum(accent) >= 0.35 else [WHITE]
 
 
 def accent_text(stripes):
     """Colour of the date: the brightest stripe; if every stripe is dark (deep red or blue on a dark bar, where a lightened colour looks pink) near-white."""
     best = max(stripes, key=_lum)
+    if _redish(best): return best          # a true red line: the date in the same red
     return best if _lum(best) >= 0.35 else (236, 236, 236)
 
 
