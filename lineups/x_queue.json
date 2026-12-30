@@ -1,1 +1,278 @@
-[]
+[
+ {
+  "id": "whl:1023472:home",
+  "lg": "whl",
+  "key": "whl_vancouver",
+  "team": "Vancouver Giants",
+  "opp": "Kelowna Rockets",
+  "vsat": "vs",
+  "start": "2026-12-29T21:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      34,
+      "Dennis",
+      "Emesibe"
+     ],
+     [
+      17,
+      "Cam",
+      "Parr"
+     ],
+     [
+      22,
+      "Joe",
+      "Iginla"
+     ]
+    ],
+    [
+     [
+      21,
+      "Louis Oscar",
+      "Holowaychuk"
+     ],
+     [
+      16,
+      "Blake",
+      "Chorney"
+     ],
+     [
+      43,
+      "Brogan",
+      "McNeil"
+     ]
+    ],
+    [
+     [
+      20,
+      "Jakob",
+      "Oreskovic"
+     ],
+     [
+      29,
+      "Sam",
+      "Charko"
+     ],
+     [
+      25,
+      "Gleb",
+      "Semenov"
+     ]
+    ],
+    [
+     "h",
+     [
+      18,
+      "Tomas",
+      "Figura"
+     ],
+     [
+      24,
+      "Ethan",
+      "Armstrong"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      8,
+      "Derek",
+      "Thurston"
+     ],
+     [
+      28,
+      "Tyson",
+      "Moss"
+     ]
+    ],
+    [
+     [
+      7,
+      "Kaleb",
+      "Hartmann"
+     ],
+     [
+      2,
+      "Sullivan",
+      "Humeniuk"
+     ]
+    ],
+    [
+     [
+      23,
+      "Crosby",
+      "Mateychuk"
+     ],
+     [
+      6,
+      "Lance",
+      "McCloskey"
+     ]
+    ],
+    [
+     [
+      14,
+      "Nolen",
+      "Miller"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Burke",
+     "Hood"
+    ],
+    [
+     31,
+     "Oliver",
+     "Bryks"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T19:02:54.253847-05:00"
+ },
+ {
+  "id": "whl:1023472:away",
+  "lg": "whl",
+  "key": "whl_kelowna",
+  "team": "Kelowna Rockets",
+  "opp": "Vancouver Giants",
+  "vsat": "at",
+  "start": "2026-12-29T21:00:00-05:00",
+  "local": "2026-12-29T19:00:00",
+  "zone": "America/Vancouver",
+  "entry": {
+   "F": [
+    [
+     [
+      18,
+      "Dawson",
+      "Gerwing"
+     ],
+     [
+      21,
+      "Owen",
+      "Folstrom"
+     ],
+     [
+      19,
+      "Ryan",
+      "Oothoudt"
+     ]
+    ],
+    [
+     [
+      14,
+      "Cole",
+      "Braunshausen"
+     ],
+     [
+      24,
+      "Colton",
+      "Lien"
+     ],
+     [
+      17,
+      "Eli",
+      "Barrett"
+     ]
+    ],
+    [
+     [
+      28,
+      "Gabriel",
+      "O'Brien"
+     ],
+     [
+      25,
+      "Jaxon",
+      "Kehrig"
+     ],
+     [
+      15,
+      "Drew",
+      "Larioza"
+     ]
+    ],
+    [
+     "h",
+     [
+      29,
+      "Joel",
+      "Ngandu"
+     ],
+     [
+      12,
+      "Antonio",
+      "Correia"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Rowan",
+      "Guest"
+     ],
+     [
+      4,
+      "Peyton",
+      "Kettles"
+     ]
+    ],
+    [
+     [
+      22,
+      "Nate",
+      "Corbet"
+     ],
+     [
+      27,
+      "Jacob",
+      "Henderson"
+     ]
+    ],
+    [
+     [
+      3,
+      "Will",
+      "Kelts"
+     ],
+     [
+      2,
+      "Dane",
+      "Sorensen"
+     ]
+    ],
+    [
+     [
+      8,
+      "Remy",
+      "Koch"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Harrison",
+     "Boettiger"
+    ],
+    [
+     31,
+     "Linden",
+     "Sobocan"
+    ]
+   ]
+  },
+  "queued": "2026-12-29T19:02:54.253847-05:00"
+ }
+]
