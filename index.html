@@ -4172,5 +4172,39 @@ var LGS = { kingston: 0.8 };
 <script src="player-search.js?v=4"></script>
 <script>/* NHL Prospects page */ if (/[?&]nhl(=|&|$)/.test(location.search)) { (function () { var s = document.createElement("script"); s.src = "nhl-prospects.js?v=10"; document.body.appendChild(s); })(); }</script>
 <script>/* NHL Draft page */ if (/[?&]draft(=|&|$)/.test(location.search)) { (function () { var s = document.createElement("script"); s.src = "nhl-draft.js?v=28"; document.body.appendChild(s); })(); }</script>
+<script>/* keep each player's first and last name on one line: let a long name use the free space beside its card,
+   and shrink the text only when it still doesn't fit */
+(function () {
+  var MIN = 8, busy = 0, css = document.createElement("style");
+  css.textContent = ".nm{white-space:nowrap}"; document.head.appendChild(css);
+  function room(el) {
+    var c = el.parentElement, p = c && c.parentElement; if (!p) return el.clientWidth;
+    var r = c.getBoundingClientRect(), pr = p.getBoundingClientRect(), L = r.left - pr.left, R = pr.right - r.right;
+    for (var i = 0; i < p.children.length; i++) {
+      var s = p.children[i]; if (s === c) continue;
+      var q = s.getBoundingClientRect(); if (!q.width || q.bottom <= r.top || q.top >= r.bottom) continue;
+      if (q.right <= r.left) L = Math.min(L, r.left - q.right); else if (q.left >= r.right) R = Math.min(R, q.left - r.right);
+    }
+    return el.clientWidth + Math.max(0, Math.min(L, R) - 8);
+  }
+  function fit() {
+    busy = 0;
+    var els = [].filter.call(document.querySelectorAll(".nm"), function (el) { return el.offsetWidth; });
+    els.forEach(function (el) {
+      if (!el.hasAttribute("data-fs0")) { var f0 = el.style.fontSize || ""; el.setAttribute("data-fs0", /rem$/.test(f0) && parseFloat(f0) >= 0.6 ? "" : f0); }   /* the old fixed shrink for long names is no longer needed */
+      el.style.fontSize = el.getAttribute("data-fs0"); el.style.marginLeft = el.style.marginRight = "";
+    });
+    var m = els.map(function (el) { var w = el.clientWidth, sw = el.scrollWidth + 2; return [w, sw, sw > w + 2 ? room(el) : w, parseFloat(getComputedStyle(el).fontSize)]; });
+    els.forEach(function (el, i) {
+      var w = m[i][0], sw = m[i][1], rm = m[i][2]; if (sw <= w + 2) return;
+      var use = Math.min(sw, rm), ext = (use - w) / 2;
+      if (ext > 0) el.style.marginLeft = el.style.marginRight = (-ext) + "px";
+      if (sw > rm) el.style.fontSize = Math.max(MIN, Math.floor(m[i][3] * rm / sw * 10) / 10) + "px";
+    });
+  }
+  function soon() { if (!busy) { busy = 1; requestAnimationFrame(fit); } }
+  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { soon(); return; } }).observe(document.body, { childList: true, subtree: true });
+  addEventListener("resize", soon); soon();
+})();</script>
 </body>
 </html>
