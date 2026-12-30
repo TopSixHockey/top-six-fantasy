@@ -1594,7 +1594,7 @@ function j2smooth(t, raw) {
     im.src = raw;
   } catch (e) {}
 }
-function j2src(k, t) { if (J2U[t]) return J2U[t]; try { var s = atob(k.img.split(",")[1]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); J2U[t] = URL.createObjectURL(new Blob([a], { type: "image/webp" })); j2smooth(t, J2U[t]); } catch (e) { J2U[t] = k.img; } return J2U[t]; }
+function j2src(k, t) { if (J2U[t]) return J2U[t]; try { var s = atob(k.img.split(",")[1]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); J2U[t] = URL.createObjectURL(new Blob([a], { type: "image/webp" })); if (String(t).indexOf("glyph_") !== 0) j2smooth(t, J2U[t]); } catch (e) { J2U[t] = k.img; } return J2U[t]; }
 var J2D = (function () {
   var h = function (x0, y0, x1, y1, c) { return "M" + (x0 + c) + " " + y0 + "H" + (x1 - c) + "L" + x1 + " " + (y0 + c) + "V" + (y1 - c) + "L" + (x1 - c) + " " + y1 + "H" + (x0 + c) + "L" + x0 + " " + (y1 - c) + "V" + (y0 + c) + "Z"; };
   var R = "M16 0H84Q100 0 100 16V114Q100 130 84 130H16Q0 130 0 114V16Q0 0 16 0Z";
