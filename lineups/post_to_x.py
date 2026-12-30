@@ -342,6 +342,15 @@ def fit_tile(data, ratio, bg=(11, 18, 32)):
 
 USE_POSTER = True       # poster-style pictures (lineups/poster.py) for every post; False = the old screenshots
 
+def _color_row(colors, key):
+    """The team's colour row: from the C table, else from any other "key":[name, #hex, ...] row in index.html (CCHA, World Juniors, ...)."""
+    if colors.get(key): return colors[key]
+    try:
+        m = re.search(r'"%s":(\[[^\]]*\])' % re.escape(key), open(INDEX, encoding="utf-8").read())
+        return json.loads(m.group(1))
+    except Exception: return None
+
+
 def post_item(item, colors, caps, creds, prefix="", shooter=None):
     """-> (outcome, detail). outcome: ok | dup | retry | limit | fatal.  Pictures: forwards, defence, goalies+scratches."""
     images = []
@@ -350,7 +359,7 @@ def post_item(item, colors, caps, creds, prefix="", shooter=None):
             import poster
             d = datetime.datetime.now(ET).date()
             head = {"team": item["team"], "date": poster.fmt_date(d)}
-            images = [(b, "image/jpeg") for _n, b in poster.poster_shots(shooter, item["key"], head, colors[item["key"]])]
+            images = [(b, "image/jpeg") for _n, b in poster.poster_shots(shooter, item["key"], head, _color_row(colors, item["key"]))]
         except Exception as e: print("poster pictures failed for", item["team"], "-", e)
     if shooter and not images:
         try: images = [(b, "image/jpeg") for _n, b in shooter.shots(item["key"])]
