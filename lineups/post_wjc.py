@@ -37,7 +37,17 @@ def main(argv):
     rc = 0
     with shots.Shooter() as sh:
         for key, text in caps.items():
-            imgs = sh.shots(key)
+            imgs = []
+            try:     # poster-style pictures; the old screenshots if that fails
+                import datetime, re, poster
+                src = open(X.INDEX, encoding="utf-8").read()
+                m = re.search(r'"%s":(\[[^\]]*\])' % re.escape(key), src)
+                col = json.loads(m.group(1))
+                head = {"team": col[0], "date": poster.fmt_date(datetime.datetime.now(X.ET).date())}
+                imgs = poster.poster_shots(sh, key, head, col)
+            except Exception as e:
+                print(key, "-> poster pictures failed:", e)
+            if len(imgs) != 3: imgs = sh.shots(key)
             if len(imgs) != 3:
                 print(key, "-> expected 3 screenshots, got", len(imgs)); rc = 1; continue
             if mode == "preview":
