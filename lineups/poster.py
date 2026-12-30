@@ -188,9 +188,6 @@ body>*:not(#tsh-poster){display:none!important}
 #tsh-poster .cols.g3 .ch{max-width:none;min-width:0;margin:0 6px}
 #tsh-poster .cols.g3 .ch.st{grid-column:1}
 #tsh-poster .cols.g3 .ch.bk{grid-column:2 / span 2}
-#tsh-poster .row.sc2{justify-content:center;gap:6px}
-#tsh-poster .row.sc2 .p{flex:0 0 31%%}
-#tsh-poster .row.sc2 .p.ph{display:none}
 %(extra)s"""
 
 JS_BUILD = """
@@ -220,12 +217,6 @@ JS_BUILD = """
   }
   // empty cells (the missing 12th or 13th forward, a 7th defenceman) keep no glow: it belongs behind a jersey only
   P.querySelectorAll('.p').forEach(c => { if (!c.querySelector('svg')) c.classList.add('ph'); });
-  // a scratches row with only two players: sit them side by side in the middle instead of far apart
-  { let inSc = false;
-    for (const el of [...z.children]) {
-      if (el.classList.contains('sec')) { inSc = /scratch/i.test(el.textContent); continue; }
-      if (inSc && el.classList.contains('row') && el.querySelectorAll('.p:not(.ph)').length === 2) el.classList.add('sc2');
-    } }
   // goalies with no scratches: a hidden block the size of a typical scratches row keeps the goalies where they sit on a normal goalies picture
   if (a.toLowerCase() === 'goalies' && !grp.some(el => el.classList && el.classList.contains('sec') && /scratch/i.test(el.textContent))) {
     const sp = document.createElement('div'); sp.style.cssText = 'height:' + SPACER + 'px;visibility:hidden;flex:none'; z.appendChild(sp);
