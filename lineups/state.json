@@ -4429,10 +4429,10 @@
  },
  "whl:1023472:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023472:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  }
 }
