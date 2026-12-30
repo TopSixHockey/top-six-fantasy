@@ -50,6 +50,11 @@ def team_palette(col):
     if _lum(body) < 0.10 or _sat(body) < 0.18:                 # black, near-black or grey jersey
         cand = sorted([c for c in cols[1:] if _sat(c) >= 0.22 and 0.10 < _lum(c) < 0.75], key=_sat, reverse=True)
         main = cand[0] if cand else _mix(body, (255, 255, 255), 0.25)
+    body_h = colorsys.rgb_to_hls(*(v / 255 for v in body))[0] * 360
+    navy = _lum(body) < 0.20 and 190 <= body_h <= 260 and body[2] - body[0] >= 25
+    h_main = colorsys.rgb_to_hls(*(v / 255 for v in main))[0] * 360
+    gold_on_black = (not navy) and (_lum(body) < 0.10 or _sat(body) < 0.18) and 25 <= h_main <= 62 and _lum(main) < 0.8
+    if navy: main = body                                     # a navy jersey: navy bar (not the muddy brown its orange makes when darkened)
     orig = main
     # always on the dark side: deep, muted team colours that frame the jerseys instead of competing with them
     main = _mix(main, (0, 0, 0), 0.62 if _lum(main) > 0.55 else 0.42)
@@ -59,7 +64,44 @@ def team_palette(col):
     if cand:
         accent = cand[0]
         if _lum(accent) < 0.55: accent = _mix(accent, (255, 255, 255), 0.40)   # a darker gold or tan: lift it so it shows on the dark header
+    if gold_on_black:                      # gold or brown on a black jersey darkens to mud: black bar with a gold line instead
+        main = BLACK; dark = _mix(main, (0, 0, 0), 0.50)
+        accent = orig if _lum(orig) >= 0.55 else _mix(orig, (255, 255, 255), 0.35)
+    ov = PALETTE_OVERRIDES.get(col[0] if col else "")
+    if ov:
+        if "main" in ov: main = ov["main"]; dark = _mix(main, (0, 0, 0), 0.50)
+        if "accent" in ov: accent = ov["accent"]
     return main, dark, accent
+
+
+# hand-picked bars where the automatic choice looked wrong (keyed by the name in the page's colour table).
+BLACK = (28, 28, 28)
+WHITE = (255, 255, 255)
+PALETTE_OVERRIDES = {
+    "Sweden": {"main": BLACK, "accent": (254, 204, 0)},          # black bars, yellow line
+    "Germany": {"main": BLACK, "accent": (255, 206, 0)},         # black bars, yellow line
+    "United States": {"accent": WHITE},                           # white line (the automatic red looked pink)
+    "USA": {"accent": WHITE},
+    "Czechia": {"accent": WHITE},                                 # white line (the blue one was dark-on-dark)
+    "Norway": {"accent": WHITE},
+    "Shawinigan Cataractes": {"main": (27, 58, 45), "accent": (248, 168, 28)},   # green bar, gold line (a darkened gold was brown)
+}
+
+
+def team_stripes(col, accent):
+    """The line colour at the edges of the bars: one colour only. A dark one would sit dark-on-dark against the bar, so it becomes white."""
+    return [accent] if _lum(accent) >= 0.35 else [WHITE]
+
+
+def accent_text(stripes):
+    """Colour of the date: the brightest stripe; if every stripe is dark (deep red or blue on a dark bar, where a lightened colour looks pink) near-white."""
+    best = max(stripes, key=_lum)
+    return best if _lum(best) >= 0.35 else (236, 236, 236)
+
+
+def stripe_css(stripes):
+    """Edge lines of the header, the section bars and the tabs. One colour only, so nothing extra is needed."""
+    return ""
 
 
 def _hue_gap(a, b):
@@ -67,6 +109,16 @@ def _hue_gap(a, b):
     hb = colorsys.rgb_to_hls(*(v / 255 for v in b))[0] * 360
     d = abs(ha - hb) % 360
     return min(d, 360 - d)
+
+
+def jersey_look(col):
+    """(rim filter, glow strengths) for the jerseys. Every jersey gets the thin light edge and the glow behind it; the edge is a little
+    stronger on dark jerseys (black, navy, maroon), where it keeps the outline from sinking into the dark arena."""
+    body = _hex(col[1]) if col and len(col) > 1 and len(col[1]) in (4, 7) else (128, 128, 128)
+    d = _lum(body)
+    k = 1.0 if d < 0.16 else (0.75 if d < 0.45 else 0.55)
+    return ("drop-shadow(0 0 1.2px rgba(255,255,255,%.2f)) drop-shadow(0 0 2.5px rgba(255,255,255,%.2f)) drop-shadow(0 0 14px rgba(255,255,255,%.2f))" % (0.95 * k, 0.55 * k, 0.30 * k),
+            ".50", ".22")
 
 
 def _hex_dist(a, b): return sum(abs(a[i] - b[i]) for i in range(3)) / 3
@@ -78,35 +130,39 @@ html,body{margin:0!important;padding:0!important;background:#05080d!important}
 body>*:not(#tsh-poster){display:none!important}
 #tsh-poster{position:fixed;left:0;top:0;width:%(W)dpx;height:%(H)dpx;overflow:hidden;display:flex!important;flex-direction:column;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#0a1018;
-  --main:%(main)s;--dark:%(dark)s;--accent:%(accent)s}
+  --main:%(main)s;--dark:%(dark)s;--accent:%(accent)s;--atext:%(atext)s}
 #tsh-poster .bg{position:absolute;inset:-12px;background:var(--bgurl) center 38%%/cover no-repeat;filter:blur(2px) brightness(.58) saturate(.9);z-index:0}
 #tsh-poster .bgv{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50%% 42%%,rgba(0,0,0,0) 0,rgba(0,0,0,.38) 100%%)}
-#tsh-poster .hd{position:relative;z-index:2;height:82px;flex:none;display:flex;align-items:center;gap:16px;padding:0 22px;
+#tsh-poster .hd{position:relative;z-index:2;height:82px;flex:none;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 22px;
   background:linear-gradient(180deg,var(--main) 0,var(--dark) 100%%);border-top:3px solid var(--accent);border-bottom:3px solid var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.55)}
 #tsh-poster .hd img{height:62px;width:auto;max-width:96px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+#tsh-poster .hd img.flag{height:46px;width:69px;max-width:none;object-fit:fill;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.6);filter:none}
 #tsh-poster .hd .tn{font:400 46px/1 Anton,"Roboto Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.5)}
-#tsh-poster .hd .sep{width:2px;height:34px;background:var(--accent);opacity:.55}
-#tsh-poster .hd .dt{font:700 19.2px/1 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--accent);opacity:.92;white-space:nowrap}
+#tsh-poster .hd .sep{width:2px;height:34px;background:var(--atext);opacity:.55}
+#tsh-poster .hd .dt{font:700 19.2px/1 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--atext);opacity:.92;white-space:nowrap}
 #tsh-poster .hd .gp{margin-left:auto;font:700 15px/1 system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;white-space:nowrap}
 #tsh-poster .bd{position:relative;z-index:1;flex:1;min-height:0;padding:14px 18px 8px;display:flex;flex-direction:column;justify-content:space-evenly}
 #tsh-poster .bd .zoomer{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
 #tsh-poster .sec{background:linear-gradient(180deg,var(--main),var(--dark));color:#fff;text-align:center;font:700 19px/1 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;
-  padding:9px 8px;margin:10px 0 8px;border-radius:5px;border-bottom:1px solid var(--accent)}
+  padding:9px 8px;margin:10px 0 8px;border-radius:5px;border-bottom:2px solid var(--accent)}
 #tsh-poster .cols{display:flex;justify-content:space-around;gap:2px;margin:0 0 16px}
 #tsh-poster .ch{flex:1;max-width:236px;margin:0 6px;text-align:center;background:var(--main);color:#fff;font:600 19px/1 system-ui,sans-serif;letter-spacing:1px;
-  padding:9px 0;border-radius:3px;border-bottom:1px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+  padding:9px 0;border-radius:3px;border-bottom:2px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.45)}
 #tsh-poster .row{display:flex;justify-content:space-around;align-items:flex-start;gap:2px;margin:0 0 2px}
 #tsh-poster .p{flex:1;max-width:none;min-width:0;text-align:center;position:relative}
 #tsh-poster .p::before{content:"";position:absolute;left:50%%;top:42%%;width:188px;height:150px;transform:translate(-50%%,-50%%);z-index:0;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.34) 0,rgba(255,255,255,.14) 42%%,rgba(255,255,255,0) 72%%);pointer-events:none}
+  background:radial-gradient(ellipse at center,rgba(255,255,255,%(g1)s) 0,rgba(255,255,255,%(g2)s) 42%%,rgba(255,255,255,0) 72%%);pointer-events:none}
 #tsh-poster .p>*{position:relative;z-index:1}
-#tsh-poster .p svg{width:100%%;max-width:%(jw)dpx;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+#tsh-poster .p svg{width:100%%;max-width:%(jw)dpx;height:auto;display:block;margin:0 auto;filter:%(rim)s drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 #tsh-poster .p .nm{white-space:nowrap;overflow:visible;text-transform:uppercase;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);margin-top:13px;line-height:1.2}
+#tsh-poster .p.ph::before{display:none}
+#tsh-poster .hd img.mk{max-width:none;flex:none;height:60px;width:auto;opacity:1;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+#tsh-poster .hd img.mk.hdr{margin-left:4px}
 #tsh-poster .ft{position:relative;z-index:2;flex:none;text-align:center;font:600 13px/1 system-ui,sans-serif;letter-spacing:1.3px;color:rgba(255,255,255,.72);padding:0 0 9px;text-shadow:0 1px 2px #000}
-"""
+%(extra)s"""
 
 JS_BUILD = """
-([a, b, hd, css, bgurl]) => {
+([a, b, hd, css, bgurl, SPACER]) => {
   const out = document.getElementById('out');
   const kids = [...out.children];
   const find = t => kids.find(e => e.classList.contains('sec') && e.textContent.trim().toLowerCase() === t.toLowerCase());
@@ -116,16 +172,25 @@ JS_BUILD = """
   const old = document.getElementById('tsh-poster'); if (old) old.remove();
   let st = document.getElementById('tsh-poster-css'); if (!st) { st = document.createElement('style'); st.id = 'tsh-poster-css'; document.head.appendChild(st); }
   st.textContent = css;
-  const P = document.createElement('div'); P.id = 'tsh-poster'; P.style.setProperty('--bgurl', 'url("' + bgurl + '")');
+  const P = document.createElement('div'); P.id = 'tsh-poster';  P.style.setProperty('--bgurl', 'url("' + bgurl + '")');
   P.innerHTML = '<div class="bg"></div><div class="bgv"></div><div class="hd"><img alt=""><div class="tn"></div><div class="sep"></div><div class="dt"></div></div><div class="bd"><div class="zoomer"></div></div>';
   P.querySelector('.hd img').src = hd.logo;
+  if (hd.flag) P.querySelector('.hd img').classList.add('flag');
+  if (!hd.logo) P.querySelector('.hd img').style.display = 'none';
   P.querySelector('.tn').textContent = hd.team;
   P.querySelector('.dt').textContent = hd.date;
+  if (hd.mark) { const m = document.createElement('img'); m.className = 'mk ' + hd.mark; m.alt = ''; m.src = hd.marksrc || 'logo.webp'; P.querySelector('.hd').appendChild(m); }
   document.body.appendChild(P);
   const z = P.querySelector('.zoomer');
   for (const el of grp) {
     if (el === s && a.toLowerCase() !== 'goalies') continue;     // the LW / C / RW (LD / RD) tabs say it already; Goalies keeps no bar either, its Starter / Backup tabs do
     z.appendChild(el);
+  }
+  // empty cells (the missing 12th or 13th forward, a 7th defenceman) keep no glow: it belongs behind a jersey only
+  P.querySelectorAll('.p').forEach(c => { if (!c.querySelector('svg')) c.classList.add('ph'); });
+  // goalies with no scratches: a hidden block the size of a typical scratches row keeps the goalies where they sit on a normal goalies picture
+  if (a.toLowerCase() === 'goalies' && !grp.some(el => el.classList && el.classList.contains('sec') && /scratch/i.test(el.textContent))) {
+    const sp = document.createElement('div'); sp.style.cssText = 'height:' + SPACER + 'px;visibility:hidden;flex:none'; z.appendChild(sp);
   }
   return true;
 }
@@ -134,6 +199,30 @@ JS_BUILD = """
 JS_FIT = """
 () => {
   const P = document.getElementById('tsh-poster'), bd = P.querySelector('.bd'), z = P.querySelector('.zoomer');
+  // logo: centre the VISIBLE part of the logo between the header's top and bottom lines (many logo files carry uneven transparent padding)
+  const lg = P.querySelector('.hd img');
+  try {
+    const nw = lg.naturalWidth, nh = lg.naturalHeight;
+    if (nw && nh) {
+      const c = document.createElement('canvas'); c.width = nw; c.height = nh;
+      const cx = c.getContext('2d'); cx.drawImage(lg, 0, 0);
+      const px = cx.getImageData(0, 0, nw, nh).data; let top = -1, bot = -1;
+      for (let y = 0; y < nh && top < 0; y++) for (let x = 0; x < nw; x++) if (px[(y * nw + x) * 4 + 3] > 40) { top = y; break; }
+      for (let y = nh - 1; y >= 0 && bot < 0; y--) for (let x = 0; x < nw; x++) if (px[(y * nw + x) * 4 + 3] > 40) { bot = y; break; }
+      if (top >= 0 && bot >= top) {
+        lg.style.transform = 'none';
+        const r = lg.getBoundingClientRect(), h = P.querySelector('.hd').getBoundingClientRect();
+        const sc = Math.min(r.width / nw, r.height / nh), oy = r.top + (r.height - nh * sc) / 2;
+        const visMid = oy + ((top + bot + 1) / 2) * sc, barMid = (h.top + 3 + h.bottom - 3) / 2;
+        lg.style.transform = 'translateY(' + (barMid - visMid).toFixed(1) + 'px)';
+      }
+    }
+  } catch (e) {}
+  // header: a long team name shrinks until the name, the divider, the date and the Top Six badge all fit on the bar
+  const hd = P.querySelector('.hd'), tn = hd.querySelector('.tn'); let fs = 46;
+  const hdUsed = () => { const cs = getComputedStyle(hd); const kids = [...hd.children].filter(c => getComputedStyle(c).position !== 'absolute'); return kids.reduce((a, c) => a + c.getBoundingClientRect().width, 0) + parseFloat(cs.columnGap || 0) * Math.max(0, kids.length - 1); };
+  const hdAvail = () => { const cs = getComputedStyle(hd); return hd.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); };
+  while (fs > 22 && hdUsed() > hdAvail() - 2) { fs -= 1; tn.style.fontSize = fs + 'px'; }
   // names: as big as the cell allows (up to 22px), each one shrunk only as far as it needs; a very long one wraps onto two lines
   const names = [...P.querySelectorAll('.p .nm')];
   const cells = [...P.querySelectorAll('.p')];
@@ -154,11 +243,23 @@ JS_FIT = """
 """
 
 
+SCRATCH_SPACER = 290      # css px: about one row of three scratches with its bar
 JERSEY_W = {"forwards": 148, "defence": 200, "goalies": 176}
 
 
-def poster_shots(shooter, key, head, col):
-    """shooter: an open shots.Shooter. head: {"team","date","tag"}; col: the team's colour row. -> [(name, jpeg_bytes)]."""
+MARK_B64 = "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"
+
+
+def _mark_src():
+    """The round Top Six badge (transparent webp), shown at the right end of the header."""
+    return "data:image/webp;base64," + MARK_B64
+
+
+SITE_MARK = "hdr"       # the small Top Six badge at the right end of the header bar ("hdr"); None = no badge
+
+
+def poster_shots(shooter, key, head, col, mark=None):
+    """shooter: an open shots.Shooter. head: {"team","date"}; col: the team's colour row. -> [(name, jpeg_bytes)]."""
     p = shooter.page
     main, dark, accent = team_palette(col)
     p.set_viewport_size({"width": W, "height": H})
@@ -168,14 +269,21 @@ def poster_shots(shooter, key, head, col):
     p.wait_for_timeout(1500)
     logo = p.evaluate("(()=>{const i=document.getElementById('teamLogo');return i?i.src:''})()")
     bgurl = p.evaluate("(()=>{const b=document.getElementById('bgimg');return b?b.src:''})()")
-    head = dict(head, logo=logo)
+    flag = False
+    if not logo:      # national teams: the site's own flag picture (WJC_FLAG, all 3:2) where clubs have a logo
+        logo = p.evaluate("(k)=>{try{const m=String(WJC_FLAG[k]||'').match(/src=\"([^\"]+)\"/);return m?m[1]:''}catch(e){return ''}}", key) or ""
+        flag = bool(logo)
+    head = dict(head, logo=logo, flag=flag, mark=mark or SITE_MARK, marksrc=_mark_src())
     out = []
     for name, a, b in GROUPS:
         # the page is re-rendered for each group because building a poster moves the rows out of the page
         p.evaluate("(k)=>render(k)", key)
         p.wait_for_timeout(900)
-        css = CSS % {"W": W, "H": H, "main": _css(main), "dark": _css(dark), "accent": _css(accent), "jw": JERSEY_W[name]}
-        ok = p.evaluate(JS_BUILD, [a, b, head, css, bgurl])
+        stripes = team_stripes(col, accent)
+        rim, g1, g2 = jersey_look(col)
+        css = CSS % {"W": W, "H": H, "main": _css(main), "dark": _css(dark), "accent": _css(accent), "jw": JERSEY_W[name], "rim": rim, "g1": g1, "g2": g2,
+                     "atext": _css(accent_text(stripes)), "extra": stripe_css(stripes)}
+        ok = p.evaluate(JS_BUILD, [a, b, head, css, bgurl, SCRATCH_SPACER])
         if not ok: continue
         p.wait_for_timeout(500)
         try:   # the posting machine has no Anton / Roboto Condensed installed; the CSS @import fetches them, so wait for them
