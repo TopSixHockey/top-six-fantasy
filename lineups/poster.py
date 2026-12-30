@@ -81,6 +81,9 @@ def team_palette(col):
     if gold_on_black:                      # gold or brown on a black jersey darkens to mud: black bar with a gold line instead
         main = BLACK; dark = _mix(main, (0, 0, 0), 0.50)
         accent = orig if _lum(orig) >= 0.55 else _mix(orig, (255, 255, 255), 0.35)
+    h, l, sa = colorsys.rgb_to_hls(*(v / 255 for v in accent))
+    if (h * 360 >= 340 or h * 360 <= 18) and sa > 0.25 and accent != WHITE and (l > 0.52 or sa < 0.7):
+        accent = RED                       # a red lifted toward white looks pink: always use a true red instead
     ov = PALETTE_OVERRIDES.get(col[0] if col else "")
     if ov:
         if "main" in ov: main = ov["main"]; dark = _mix(main, (0, 0, 0), 0.50)
@@ -91,6 +94,7 @@ def team_palette(col):
 # hand-picked bars where the automatic choice looked wrong (keyed by the name in the page's colour table).
 BLACK = (28, 28, 28)
 WHITE = (255, 255, 255)
+RED = (214, 38, 56)
 PALETTE_OVERRIDES = {
     "Sweden": {"main": BLACK, "accent": (254, 204, 0)},          # black bars, yellow line
     "Germany": {"main": BLACK, "accent": (255, 206, 0)},         # black bars, yellow line
@@ -98,6 +102,8 @@ PALETTE_OVERRIDES = {
     "USA": {"accent": WHITE},
     "Czechia": {"accent": WHITE},                                 # white line (the blue one was dark-on-dark)
     "Norway": {"accent": WHITE},
+    "Newfoundland Regiment": {"accent": RED},
+    "Halifax Mooseheads": {"accent": RED},
     "Shawinigan Cataractes": {"main": (27, 58, 45), "accent": (248, 168, 28)},   # green bar, gold line (a darkened gold was brown)
 }
 
@@ -175,6 +181,16 @@ body>*:not(#tsh-poster){display:none!important}
 #tsh-poster .hd img.mk{max-width:none;flex:none;height:60px;width:auto;opacity:1;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.55))}
 #tsh-poster .hd img.mk.hdr{margin-left:4px}
 #tsh-poster .ft{position:relative;z-index:2;flex:none;text-align:center;font:600 13px/1 system-ui,sans-serif;letter-spacing:1.3px;color:rgba(255,255,255,.72);padding:0 0 9px;text-shadow:0 1px 2px #000}
+#tsh-poster .cols.g3,#tsh-poster .row.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;justify-content:normal}
+#tsh-poster .row.g3 .p:nth-child(1){grid-column:1}
+#tsh-poster .row.g3 .p:nth-child(2){grid-column:2}
+#tsh-poster .row.g3 .p:nth-child(3){grid-column:3}
+#tsh-poster .cols.g3 .ch{max-width:none;min-width:0;margin:0 6px}
+#tsh-poster .cols.g3 .ch.st{grid-column:1}
+#tsh-poster .cols.g3 .ch.bk{grid-column:2 / span 2}
+#tsh-poster .row.sc2{justify-content:center;gap:6px}
+#tsh-poster .row.sc2 .p{flex:0 0 31%%}
+#tsh-poster .row.sc2 .p.ph{display:none}
 %(extra)s"""
 
 JS_BUILD = """
@@ -204,6 +220,12 @@ JS_BUILD = """
   }
   // empty cells (the missing 12th or 13th forward, a 7th defenceman) keep no glow: it belongs behind a jersey only
   P.querySelectorAll('.p').forEach(c => { if (!c.querySelector('svg')) c.classList.add('ph'); });
+  // a scratches row with only two players: sit them side by side in the middle instead of far apart
+  { let inSc = false;
+    for (const el of [...z.children]) {
+      if (el.classList.contains('sec')) { inSc = /scratch/i.test(el.textContent); continue; }
+      if (inSc && el.classList.contains('row') && el.querySelectorAll('.p:not(.ph)').length === 2) el.classList.add('sc2');
+    } }
   // goalies with no scratches: a hidden block the size of a typical scratches row keeps the goalies where they sit on a normal goalies picture
   if (a.toLowerCase() === 'goalies' && !grp.some(el => el.classList && el.classList.contains('sec') && /scratch/i.test(el.textContent))) {
     const sp = document.createElement('div'); sp.style.cssText = 'height:' + SPACER + 'px;visibility:hidden;flex:none'; z.appendChild(sp);
