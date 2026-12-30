@@ -1554,7 +1554,7 @@ function j2smooth(t, raw) {
         for (i = 0; i < n; i++) a[i] = p[i * 4 + 3];
         var known = new Uint8Array(n);
         for (i = 0; i < n; i++) known[i] = p[i * 4 + 3] > 160 ? 1 : 0;
-        for (var it = 0; it < 14; it++) {
+        for (var it = 0; it < 24; it++) {
           var nk = known.slice();
           for (var yy = 1; yy < h - 1; yy++) for (var xx = 1; xx < w - 1; xx++) {
             i = yy * w + xx; if (known[i]) continue;
@@ -1564,7 +1564,7 @@ function j2smooth(t, raw) {
           }
           known = nk;
         }
-        var R = 4, pass, y, X, sum, q;
+        var R = 8, pass, y, X, sum, q;
         for (pass = 0; pass < 3; pass++) {
           for (y = 0; y < h; y++) {
             sum = 0; q = y * w;
@@ -1578,7 +1578,7 @@ function j2smooth(t, raw) {
           }
         }
         for (i = 0; i < n; i++) {
-          var v = (a[i] / 255 - 0.4) / 0.2; v = v < 0 ? 0 : v > 1 ? 1 : v;
+          var v = (a[i] / 255 - 0.38) / 0.24; v = v < 0 ? 0 : v > 1 ? 1 : v;
           p[i * 4 + 3] = Math.round(v * v * (3 - 2 * v) * 255);
         }
         x.putImageData(d, 0, 0);
