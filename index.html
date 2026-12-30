@@ -3557,7 +3557,7 @@ var NCAA_HIST = {};
   CAP[K] = { "74": "C", "4": "A", "18": "A" };
 })();
 /* final score of each NCAA team's last game: [team goals, opponent goals, optional "OT"/"SO"] */
-L.ncaa_michiganstate.score = [1, 5]; L.ncaa_michigan.score = [4, 5, "OT"]; L.ncaa_wisconsin.score = [2, 5]; L.ncaa_notredame.score = [7, 5]; L.ncaa_ohiostate.score = [4, 1]; L.ncaa_minnesota.score = [5, 1]; L.ncaa_pennstate.score = [4, 0];
+L.ncaa_michiganstate.score = [1, 5]; L.ncaa_michigan.score = [4, 5, "OT"]; L.ncaa_wisconsin.score = [1, 2]; L.ncaa_notredame.score = [7, 5]; L.ncaa_ohiostate.score = [4, 1]; L.ncaa_minnesota.score = [5, 1]; L.ncaa_pennstate.score = [4, 0];
 /* NHL Draft eligibility (source: Elite Prospects draft center 2027/2028/2029 lists; refreshed weekly) */
 [["ncaa_michigan", "8", "Top Prospect · Eligible for the 2027 NHL Draft"], ["ncaa_notredame", "34", "Top Prospect · Eligible for the 2027 NHL Draft"]].forEach(function (c) { if (PL[c[0]] && PL[c[0]][c[1]] && !PL[c[0]][c[1]].nhl) PL[c[0]][c[1]].nhl = c[2]; });
 /* NCAA commitments missing from CHL player pop-ups */
