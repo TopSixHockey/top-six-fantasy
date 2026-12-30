@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29347:away",
+  "lg": "ohl",
+  "key": "brampton",
+  "team": "Brampton Steelheads",
+  "opp": "Sudbury Wolves",
+  "vsat": "at",
+  "start": "2026-12-30T19:05:00-05:00",
+  "local": "2026-12-30T19:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      13,
+      "Kieran",
+      "Witkowski"
+     ],
+     [
+      71,
+      "Weston",
+      "Cameron"
+     ],
+     [
+      10,
+      "Keaton",
+      "Ardagh"
+     ]
+    ],
+    [
+     [
+      29,
+      "Nathan",
+      "Amidovski"
+     ],
+     [
+      77,
+      "Troy",
+      "Patton"
+     ],
+     [
+      16,
+      "Tyler",
+      "Cooper"
+     ]
+    ],
+    [
+     [
+      42,
+      "Manuel",
+      "Amado"
+     ],
+     [
+      17,
+      "Lucas",
+      "DeMiglio"
+     ],
+     [
+      73,
+      "MacGregor",
+      "Richmond"
+     ]
+    ],
+    [
+     [
+      12,
+      "Easton",
+      "Mikus"
+     ],
+     [
+      97,
+      "Matej",
+      "Stankoven"
+     ],
+     [
+      11,
+      "Arjun",
+      "Nanubhai"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Elliot",
+      "Arnett"
+     ],
+     [
+      58,
+      "Carter",
+      "Hicks"
+     ]
+    ],
+    [
+     [
+      64,
+      "Mason",
+      "Roy"
+     ],
+     [
+      4,
+      "Peter",
+      "Green"
+     ]
+    ],
+    [
+     [
+      8,
+      "Reed",
+      "Gee"
+     ],
+     [
+      88,
+      "Jay",
+      "Nimchonok"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Neilan",
+     "Johnson"
+    ],
+    [
+     32,
+     "Oskari",
+     "Ahmajarvi"
+    ]
+   ]
+  },
+  "queued": "2026-12-30T17:17:01.351124-05:00"
+ }
+]
