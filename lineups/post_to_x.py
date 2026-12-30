@@ -340,10 +340,19 @@ def fit_tile(data, ratio, bg=(11, 18, 32)):
         print("could not fit picture to tile:", e)
         return data
 
+USE_POSTER = False      # set by  --test poster:<team>
+
 def post_item(item, colors, caps, creds, prefix="", shooter=None):
     """-> (outcome, detail). outcome: ok | dup | retry | limit | fatal.  Pictures: forwards, defence, goalies+scratches."""
     images = []
-    if shooter:
+    if shooter and USE_POSTER:      # new poster-style pictures (lineups/poster.py); test posts only until approved
+        try:
+            import poster
+            d = datetime.datetime.now(ET).date()
+            head = {"team": item["team"], "date": poster.fmt_date(d)}
+            images = [(b, "image/jpeg") for _n, b in poster.poster_shots(shooter, item["key"], head, colors[item["key"]])]
+        except Exception as e: print("poster pictures failed for", item["team"], "-", e)
+    if shooter and not images:
         try: images = [(b, "image/jpeg") for _n, b in shooter.shots(item["key"])]
         except Exception as e: print("screenshots failed for", item["team"], "-", e)
     if not images:
@@ -538,7 +547,9 @@ def run_queue():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--preview"]: preview(a[1], a[2:])
-    elif a[:1] == ["--test"]: sys.exit(test_post(a[1]))
+    elif a[:1] == ["--test"]:
+        if a[1].startswith("poster:"): USE_POSTER = True; a[1] = a[1][7:]
+        sys.exit(test_post(a[1]))
     elif a[:1] == ["--backfill"]: sys.exit(backfill(a[1]))
     elif a[:1] == ["--repost"]: sys.exit(repost(a[1]))
     else: sys.exit(run_queue())
