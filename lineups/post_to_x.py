@@ -340,12 +340,12 @@ def fit_tile(data, ratio, bg=(11, 18, 32)):
         print("could not fit picture to tile:", e)
         return data
 
-USE_POSTER = False      # set by  --test poster:<team>
+USE_POSTER = True       # poster-style pictures (lineups/poster.py) for every post; False = the old screenshots
 
 def post_item(item, colors, caps, creds, prefix="", shooter=None):
     """-> (outcome, detail). outcome: ok | dup | retry | limit | fatal.  Pictures: forwards, defence, goalies+scratches."""
     images = []
-    if shooter and USE_POSTER:      # new poster-style pictures (lineups/poster.py); test posts only until approved
+    if shooter and USE_POSTER:      # new poster-style pictures (lineups/poster.py); falls back to the old screenshots if it fails
         try:
             import poster
             d = datetime.datetime.now(ET).date()
