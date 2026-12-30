@@ -783,5 +783,10 @@
   "tweet": "2138041890721128780",
   "sig": "6980cc7036b0",
   "backup": false
+ },
+ "ncaa:ncaa_wisconsin:7bf15d10": {
+  "tweet": "2138082666465431565",
+  "sig": "c0de035ef4c9",
+  "backup": false
  }
 }
