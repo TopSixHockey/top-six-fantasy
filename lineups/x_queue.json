@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29346:home",
+  "lg": "ohl",
+  "key": "soo",
+  "team": "Soo Greyhounds",
+  "opp": "Flint Firebirds",
+  "vsat": "vs",
+  "start": "2026-12-30T19:07:00-05:00",
+  "local": "2026-12-30T19:07:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      91,
+      "Noah",
+      "Laus"
+     ],
+     [
+      24,
+      "Quinn",
+      "McKenzie"
+     ],
+     [
+      77,
+      "Colin",
+      "Fitzgerald"
+     ]
+    ],
+    [
+     [
+      28,
+      "Christopher",
+      "Brown"
+     ],
+     [
+      83,
+      "Trevor",
+      "Daley Jr"
+     ],
+     [
+      13,
+      "Travis",
+      "Hayes"
+     ]
+    ],
+    [
+     [
+      89,
+      "Ryan",
+      "Kaczynski"
+     ],
+     [
+      22,
+      "Doman",
+      "Szongoth"
+     ],
+     [
+      27,
+      "Jordan",
+      "Charron"
+     ]
+    ],
+    [
+     [
+      93,
+      "Jeremy",
+      "Martin"
+     ],
+     [
+      85,
+      "Alexander",
+      "Milojevic"
+     ],
+     [
+      20,
+      "Cam",
+      "Anderson"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      8,
+      "Charlie",
+      "Ashcroft"
+     ],
+     [
+      16,
+      "Spencer",
+      "Evans"
+     ]
+    ],
+    [
+     [
+      17,
+      "Christopher",
+      "Weiss"
+     ],
+     [
+      21,
+      "Jakub",
+      "Winkelhofer"
+     ]
+    ],
+    [
+     [
+      74,
+      "Jaden",
+      "Licastro"
+     ],
+     [
+      14,
+      "Callum",
+      "Croskery"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "William",
+     "Camputaro"
+    ],
+    [
+     2,
+     "David",
+     "Vermirovsky"
+    ]
+   ]
+  },
+  "queued": "2026-12-30T17:41:14.617226-05:00"
+ }
+]
