@@ -7,7 +7,7 @@ saves every game's time, teams, status and score to live/wjc_live.json. The work
 "live-wjc" branch, so frequent updates never rebuild the site. Only written when something changed.
 Exit codes: 0 = a game is on or about to start (keep polling), 10 = nothing is happening (stop for now), 1 = feed error.
 """
-import datetime, json, os, re, sys, time, unicodedata, urllib.request
+import datetime, json, os, sys, time, urllib.request
 
 FEED = "https://game-center-api.iihf.com/game-center/tournaments/781/schedule"
 # TSN's scoreboard feed (same data as tsn.ca/world-juniors/scores) has the game clock, which the IIHF feed does not
@@ -43,109 +43,47 @@ def get(path):
     return json.load(urllib.request.urlopen(req, timeout=20))
 
 
-EP_URL = "https://www.eliteprospects.com/league/wjc-20/stats/2026-2027?%spage=%d"
-EP_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-         "Accept-Language": "en-US,en;q=0.9"}
-EP_TEAM = {"canada": "CAN", "usa": "USA", "united": "USA", "sweden": "SWE", "finland": "FIN", "czechia": "CZE", "czech": "CZE",
-           "slovakia": "SVK", "switzerland": "SUI", "germany": "GER", "latvia": "LAT", "norway": "NOR", "denmark": "DEN", "kazakhstan": "KAZ"}
-
-
-def nrm(s):
-    s = unicodedata.normalize("NFD", str(s or ""))
-    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
-    return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", " ", s)).strip()
-
-
-def ep_rows(goalies):
-    """[(IIHF team code, player name, regularStats)] from Elite Prospects' WJC stats pages (every player, unlike the
-    IIHF's leader tables, which only list the top 36 scorers and the goalies with the most minutes)."""
-    out, pg = [], 1
-    while pg <= 6:
-        req = urllib.request.Request(EP_URL % ("tab=goalies&" if goalies else "", pg), headers=EP_UA)
-        h = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
-        pp = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S).group(1))["props"]["pageProps"]
-        st = ((pp.get("goalieStats") if goalies else pp.get("skaterStats")) or {}).get("stats") or {}
-        for e in st.get("edges") or []:
-            t = EP_TEAM.get(nrm(e.get("teamName")).split(" ")[0]) if e.get("teamName") else None
-            if t and e.get("regularStats") and (e.get("player") or {}).get("name"): out.append((t, e["player"]["name"], e["regularStats"]))
-        if not (st.get("pageInfo") or {}).get("hasNextPage"): break
-        pg += 1; time.sleep(1.5)
-    return out
-
-
-def ep_fill(sk, gs, names):
-    """Fill what the IIHF tables leave out: +/- for every skater and the stat line of every goalie who has played."""
-    def find(t, name):
-        n = nrm(name)
-        if (t, n) in names: return names[(t, n)]
-        last = [v for (tt, k), v in names.items() if tt == t and k.split(" ")[-1] == n.split(" ")[-1]]
-        return last[0] if len(set(last)) == 1 else None
-    def ival(v):
-        try: return int(str(v).replace("+", ""))
-        except (TypeError, ValueError): return None
-    filled = 0
-    for t, name, r in ep_rows(False):
-        m = find(t, name); row = sk.get(t, {}).get(m) if m else None
-        if row and row[4] == "-" and ival(r.get("PM")) is not None: row[4] = ival(r.get("PM")); filled += 1
-    time.sleep(1.5)
-    for t, name, r in ep_rows(True):
-        m = find(t, name); gp = ival(r.get("GP")) or 0
-        if not m or gp < 1 or m in gs.get(t, {}): continue
-        try: sv = ("%.3f" % float(r.get("SVP"))).lstrip("0")
-        except (TypeError, ValueError): sv = ".000"
-        try: gaa = "%.2f" % float(r.get("GAA"))
-        except (TypeError, ValueError): gaa = "0.00"
-        gs.setdefault(t, {})[m] = [gp, gaa, sv, ival(r.get("W")) or 0, ival(r.get("L")) or 0, 0, ival(r.get("SO")) or 0]; filled += 1
-    print("Elite Prospects filled %d stat lines" % filled)
+def secs(t):
+    try:
+        m, s_ = str(t).split(":"); return int(m) * 60 + int(s_)
+    except (ValueError, AttributeError):
+        return 0
 
 
 def player_stats(done):
-    """Tournament stats for the stat pop-ups, from the finished games' line-ups and goal/penalty events, plus the IIHF's
-    own scoring (+/-) and goalie tables. {"ps": {team: {number: [GP, G, A, PTS, +/-, PIM]}},
-    "gs": {team: {number: [GP, GAA, SV%, W, L, OTL, SO]}}}; +/- is "-" for a player the IIHF table doesn't list."""
-    sk, ids, gk_start, names = {}, {}, {}, {}
+    """Tournament stats for the stat pop-ups, added up from every finished game's IIHF box score (which has +/- for every
+    skater and shots, saves and time for every goalie), with the line-ups for jersey numbers and games played.
+    {"ps": {team: {number: [GP, G, A, PTS, +/-, PIM]}}, "gs": {team: {number: [GP, GAA, SV%, W, L, OTL, SO]}}}"""
+    sk, gk, gk_start = {}, {}, {}
     for n in done:
-        lu, ev = get("games/%d/lineups" % n), get("games/%d/events" % n)
+        lu, bx = get("games/%d/lineups" % n), get("games/%d/box-score" % n)
+        ids = {}
         for side in ("home", "guest"):
             team = lu.get(side + "TeamCode")
             for p in lu.get(side) or []:
-                num = str(p.get("number") or "0"); ids[p.get("playerId")] = (team, num)
-                names[(team, nrm("%s %s" % (p.get("givenName") or "", p.get("familyName") or "")))] = num
-                if p.get("position") == "GK":
-                    if p.get("starting"): gk_start[(n, team)] = num
-                    continue
-                r = sk.setdefault(team, {}).setdefault(num, [0, 0, 0, 0, "-", 0]); r[0] += 1
-        for e in ev.get("events") or []:
-            if e.get("type") == "goal":
-                if e.get("playerId") in ids: t, m = ids[e["playerId"]]; sk.get(t, {}).get(m, [0] * 6)[1] += 1
-                for a in e.get("assistIds") or []:
-                    if a in ids: t, m = ids[a]; sk.get(t, {}).get(m, [0] * 6)[2] += 1
-            elif e.get("type") == "penalty" and e.get("playerId") in ids:
-                t, m = ids[e["playerId"]]
-                if m in sk.get(t, {}): sk[t][m][5] += int(e.get("penaltyMinutes") or 0)
+                num = str(p.get("number") or "0"); ids[str(p.get("playerId"))] = (team, num)
+                if p.get("position") == "GK" and p.get("starting"): gk_start[(n, team)] = num
+        for b in bx.get("skaters") or []:
+            if str(b.get("playerId")) not in ids: continue
+            t, m = ids[str(b["playerId"])]
+            r = sk.setdefault(t, {}).setdefault(m, [0, 0, 0, 0, 0, 0])
+            r[0] += 1; r[1] += int(b.get("goals") or 0); r[2] += int(b.get("assists") or 0)
+            r[4] += int(b.get("plusMinus") or 0); r[5] += int(b.get("penaltyMinutes") or 0)
+        lost = {lu.get("homeTeamCode"), lu.get("guestTeamCode")}
+        for b in bx.get("goalkeepers") or []:
+            if b.get("won"): lost.discard(b.get("teamCode"))
+        for b in bx.get("goalkeepers") or []:
+            sec = secs(b.get("timeOnIce"))
+            if str(b.get("playerId")) not in ids or sec <= 0: continue   # dressed, did not play
+            t, m = ids[str(b["playerId"])]
+            g = gk.setdefault(t, {}).setdefault(m, {"gp": 0, "sec": 0, "sa": 0, "sv": 0, "ga": 0, "w": 0, "l": 0, "so": 0})
+            g["gp"] += 1; g["sec"] += sec; g["sa"] += int(b.get("shotsAgainst") or 0); g["sv"] += int(b.get("saves") or 0)
+            g["ga"] += int(b.get("goalsAgainst") or 0); g["w"] += 1 if b.get("won") else 0; g["so"] += 1 if b.get("shutout") else 0
+            if t in lost and gk_start.get((n, t)) == m: g["l"] += 1   # the loss goes to the starter
     for t in sk:
         for r in sk[t].values(): r[3] = r[1] + r[2]
-    try:
-        for row in get("stats/players/sl").get("rows") or []:
-            r = sk.get(row.get("teamCode"), {}).get(str(row.get("number")))
-            if r:
-                v = str((row.get("values") or {}).get("netResult") or "0").replace("+", "")
-                try: r[4] = int(v)
-                except ValueError: pass
-    except Exception as e:
-        print("scoring table:", e)
-    gs = {}
-    try:
-        for row in get("stats/players/gk").get("rows") or []:
-            v = row.get("values") or {}; gp = int(row.get("gamesPlayed") or 0); w = int(v.get("gamesWon") or 0); t_ = int(v.get("gamesTied") or 0)
-            sv = v.get("svsPerc") or ""
-            gs.setdefault(row.get("teamCode"), {})[str(row.get("number"))] = [gp, v.get("goalsAgainstAvg") or "0.00", ("%.3f" % (float(sv) / 100)).lstrip("0") if sv else ".000", w, max(gp - w - t_, 0), 0, int(v.get("shutouts") or 0)]
-    except Exception as e:
-        print("goalie table:", e)
-    try:
-        ep_fill(sk, gs, names)
-    except Exception as e:
-        print("Elite Prospects:", e)
+    gs = {t: {m: [g["gp"], "%.2f" % (g["ga"] * 3600.0 / g["sec"]), ("%.3f" % (g["sv"] / float(g["sa"]))).lstrip("0") if g["sa"] else ".000",
+                  g["w"], g["l"], 0, g["so"]] for m, g in v.items()} for t, v in gk.items()}
     return {"ps": sk, "gs": gs}
 
 
