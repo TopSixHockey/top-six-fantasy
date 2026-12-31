@@ -1,1 +1,278 @@
-[]
+[
+ {
+  "id": "ohl:29355:home",
+  "lg": "ohl",
+  "key": "windsor",
+  "team": "Windsor Spitfires",
+  "opp": "Saginaw Spirit",
+  "vsat": "vs",
+  "start": "2026-12-31T14:05:00-05:00",
+  "local": "2026-12-31T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      77,
+      "Ethan",
+      "Garden"
+     ],
+     [
+      17,
+      "John",
+      "McLaughlin"
+     ],
+     [
+      44,
+      "Anthony",
+      "Cristoforo"
+     ]
+    ],
+    [
+     [
+      87,
+      "Bogdan",
+      "Yakushevsky"
+     ],
+     [
+      11,
+      "Caden",
+      "Harvey"
+     ],
+     [
+      42,
+      "Max",
+      "Brocklehurst"
+     ]
+    ],
+    [
+     [
+      7,
+      "Ty",
+      "Bergeron"
+     ],
+     [
+      10,
+      "Shawn",
+      "Costello"
+     ],
+     [
+      22,
+      "Hamza",
+      "Havusic"
+     ]
+    ],
+    [
+     "h",
+     [
+      3,
+      "Thanasi",
+      "Marentette"
+     ],
+     [
+      88,
+      "Lauchlan",
+      "Whelan"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      28,
+      "Conor",
+      "Walton"
+     ],
+     [
+      5,
+      "Jonathan",
+      "Brown"
+     ]
+    ],
+    [
+     [
+      27,
+      "Andrew",
+      "Robinson"
+     ],
+     [
+      13,
+      "Jesse",
+      "Debruyn"
+     ]
+    ],
+    [
+     [
+      89,
+      "Alexander",
+      "Karmanov"
+     ],
+     [
+      21,
+      "Grady",
+      "Spicer"
+     ]
+    ],
+    [
+     [
+      98,
+      "Sam",
+      "Wathier"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Michael",
+     "Newlove"
+    ],
+    [
+     34,
+     "Jake",
+     "Windbiel"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T12:31:03.315854-05:00"
+ },
+ {
+  "id": "ohl:29355:away",
+  "lg": "ohl",
+  "key": "saginaw",
+  "team": "Saginaw Spirit",
+  "opp": "Windsor Spitfires",
+  "vsat": "at",
+  "start": "2026-12-31T14:05:00-05:00",
+  "local": "2026-12-31T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      62,
+      "Brody",
+      "Pepoy"
+     ],
+     [
+      92,
+      "Parker",
+      "Vaughan"
+     ],
+     [
+      98,
+      "Nikita",
+      "Klepov"
+     ]
+    ],
+    [
+     [
+      66,
+      "Braidy",
+      "Wassilyn"
+     ],
+     [
+      27,
+      "Lucas",
+      "Karmiris"
+     ],
+     [
+      42,
+      "Jacob",
+      "Cloutier"
+     ]
+    ],
+    [
+     [
+      88,
+      "Ryan",
+      "Hanrahan"
+     ],
+     [
+      95,
+      "Gensen",
+      "Geldart"
+     ],
+     [
+      18,
+      "Drew",
+      "Bate"
+     ]
+    ],
+    [
+     "h",
+     [
+      12,
+      "Hudson",
+      "Leenders"
+     ],
+     [
+      90,
+      "Sawyer",
+      "Schmidt"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      24,
+      "Tyler",
+      "Martyniuk"
+     ],
+     [
+      4,
+      "Levi",
+      "Harper"
+     ]
+    ],
+    [
+     [
+      5,
+      "Josh",
+      "Glavin"
+     ],
+     [
+      11,
+      "Drew",
+      "Roscoe"
+     ]
+    ],
+    [
+     [
+      7,
+      "Gordei",
+      "Khotkov"
+     ],
+     [
+      72,
+      "Blake",
+      "Barnes"
+     ]
+    ],
+    [
+     [
+      17,
+      "Xander",
+      "Velliaris"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     63,
+     "Stepan",
+     "Shurygin"
+    ],
+    [
+     31,
+     "Brian",
+     "Rathwell"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T12:31:03.315854-05:00"
+ }
+]
