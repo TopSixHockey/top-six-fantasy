@@ -62,8 +62,15 @@ def xget(path, params):
 def recent_photo_posts(handle, since, extra="", limit=20, replies=False, since_id=None):
     """Posts by the account that have an attachment, newest first. Uses recent search, so X bills only for the posts returned."""
     q = ("from:%s has:media -is:retweet%s %s" % (handle, "" if replies else " -is:reply", extra)).strip()  # some teams post their lines as a reply in a game-day thread
-    d = xget("/tweets/search/recent", {"query": q, "max_results": max(10, min(limit, 100)), **({"since_id": since_id} if since_id else {"start_time": since.strftime("%Y-%m-%dT%H:%M:%SZ")}),
-                                       "tweet.fields": "created_at", "expansions": "attachments.media_keys", "media.fields": "type,url,preview_image_url"})
+    base = {"query": q, "max_results": max(10, min(limit, 100)), "tweet.fields": "created_at", "expansions": "attachments.media_keys", "media.fields": "type,url,preview_image_url"}
+    try:
+        d = xget("/tweets/search/recent", dict(base, **({"since_id": since_id} if since_id else {"start_time": since.strftime("%Y-%m-%dT%H:%M:%SZ")})))
+    except Exception as e:
+        # recent search only goes back 7 days: a saved position older than that (a team with no posts for a week, e.g. the NTDP over
+        # the holidays) is refused with HTTP 400 on every run, so fall back to the time window instead
+        if not since_id or "since_id" not in str(e):
+            raise
+        d = xget("/tweets/search/recent", dict(base, start_time=since.strftime("%Y-%m-%dT%H:%M:%SZ")))
     media = {m["media_key"]: m for m in d.get("includes", {}).get("media", [])}
     out, withmedia = [], 0
     for t in d.get("data", []):
@@ -348,6 +355,7 @@ def write_team(html, key, fmt, F, D, G, S, game, updated, note, cap):
             c.update(cap)
             t["cap"] = c
         return html[:i] + js(data) + ";" + line[len(line.rstrip()):] + html[j:]
+    F = [["h", g[0], g[1], "h"] if len(g) == 2 else g for g in F]   # a line of two (11 forwards) sits centred, as on the site's other pages
     if fmt == "nchc":
         i = html.index("var NCHC_DATA = ") + len("var NCHC_DATA = ")
         j = html.index("\n", i)
@@ -547,8 +555,8 @@ def check(lu, key=""):
                 bad.append("forwards are not 4 lines (plus optional extra forwards)")
             if not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2):
                 bad.append("defence is not 3-5 pairs")
-        if not key.startswith(("ushl_", "pwhl_")) and (len(F) not in (4, 5) or any(len(x) != 3 for x in F[:4]) or (len(F) == 5 and len(F[4]) != 1)):
-            bad.append("forwards are not 4 lines of 3 (+ optional 13th forward)")
+        if not key.startswith(("ushl_", "pwhl_")) and (len(F) not in (4, 5) or any(len(x) != 3 for x in F[:3]) or len(F[3]) not in (2, 3) or (len(F) == 5 and len(F[4]) != 1)):
+            bad.append("forwards are not 4 lines of 3 (the 4th may have 2; + optional 13th forward)")   # 11 forwards: Michigan State, Dec 30, 2026 (7 players at the World Juniors)
         if not key.startswith(("ushl_", "pwhl_")) and (not 3 <= len(D) <= 5 or any(len(x) != 2 for x in D[:-1]) or len(D[-1]) not in (1, 2)):
             bad.append("defence is not 3-5 rows of pairs (the last row may be one player)")
         if not 1 <= len(G) <= 3:
