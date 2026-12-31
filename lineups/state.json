@@ -2709,6 +2709,10 @@
   "done": true,
   "flipped": true
  },
+ "qmjhl:32892:away": {
+  "done": true,
+  "flipped": false
+ },
  "qmjhl:32919:away": {
   "done": true,
   "flipped": true
@@ -3024,6 +3028,14 @@
  "qmjhl:33086:home": {
   "done": true,
   "flipped": true
+ },
+ "qmjhl:33087:away": {
+  "done": true,
+  "flipped": false
+ },
+ "qmjhl:33087:home": {
+  "done": true,
+  "flipped": false
  },
  "qmjhl:33108:away": {
   "done": true,
