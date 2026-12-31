@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""World Juniors lines watcher: reads On The Fly's (@OnTheFly1515) lineup graphics on X and puts them on the site.
+"""World Juniors lines watcher: reads the lineups the IIHF publishes for each game (game-center-api.iihf.com, the data behind the lineups page
+on iihf.com; owner decision Dec 31, 2026, replacing @OnTheFly1515's graphics on X, which are now only a fallback if the IIHF cannot be reached)
+and puts them on the site.
 
 Runs in GitHub Actions (no computer needed). Each run:
   1. looks at the World Juniors schedule below; if no game starts within the next WINDOW minutes, it stops (no X or Claude cost),
@@ -83,6 +85,71 @@ def claude_read(img, mt, text, model):
     txt = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
     m = re.search(r"\{.*\}", txt, re.S)
     return json.loads(m.group(0)) if m else None
+
+
+IIHF_URL = "https://game-center-api.iihf.com/game-center/tournaments/781/games/%d/lineups"
+IIHF_GAMES = 40       # game numbers 1..40 cover the whole tournament
+IIHF_DONE = ("finished", "final", "official", "closed", "ended")
+
+
+def iihf_name(s):
+    return " ".join("-".join(w.capitalize() for w in t.split("-")) for t in (s or "").split())
+
+
+def iihf_side(players):
+    """The IIHF's list for one team -> {"F": rows, "D": rows, "G": [...], "S": []}.
+    Each player has line (0 = goalies, 1-5), slot (1-2 defence, 3-4-5 = left wing / centre / right wing, goalies 1 = starter, 2 = backup).
+    Line 5 holds the 13th forward and the 7th defenceman (a team may list the 7th defenceman on line 4 instead: both are the same lineup)."""
+    def pl(p): return [int(p["number"]), (iihf_name(p.get("givenName")) + " " + iihf_name(p.get("familyName"))).strip()]
+    F, D = [], []
+    for ln in sorted({p["line"] for p in players if p["line"] > 0}):
+        ps = sorted((p for p in players if p["line"] == ln), key=lambda p: p["slot"])
+        f = [pl(p) for p in ps if p["position"] != "D"]
+        d = [pl(p) for p in ps if p["position"] == "D"]
+        if f: F.append(f)
+        if d: D.append(d)
+    G = [pl(p) for p in sorted((p for p in players if p["position"] == "GK"), key=lambda p: p["slot"])]
+    return {"F": F, "D": D, "G": G, "S": []}
+
+
+def iihf_posts(soon, state, want, force):
+    """Stand-ins for X posts (one per team with published lines) so the rest of main() works unchanged: each reading is put in the
+    reads cache under the post's id. Returns None when the IIHF cannot be reached (the caller then falls back to X)."""
+    import hashlib
+    cache = state.setdefault("reads", {})
+    pairs = {frozenset(ks): t for t, ks in soon if len(ks) == 2}
+    playoff = any(not ks for _, ks in soon)
+    posts, misses, reached = [], 0, False
+    for n in range(1, IIHF_GAMES + 1):
+        try:
+            body, _ = http(IIHF_URL % n, {"User-Agent": "Mozilla/5.0 (TopSixLinesWatcher)", "Accept": "application/json"}, None, 30)
+            g = json.loads(body)
+        except Exception as e:
+            misses += 1
+            if misses >= 3:
+                if not reached:
+                    print("IIHF not reachable (%s); falling back to X" % e); return None
+                break
+            continue
+        reached = True
+        hk, gk = CODE.get(g.get("homeTeamCode")), CODE.get(g.get("guestTeamCode"))
+        if not hk or not gk: continue
+        if (g.get("status") or "").lower() in IIHF_DONE and not force: continue
+        t = pairs.get(frozenset((hk, gk)))
+        if not force and t is None and not playoff: continue   # not a game in the window
+        if not force and not ({hk, gk} & want): continue
+        gd = (t or datetime.datetime.now(ET)).date().isoformat()
+        for side, key, opp in (("home", hk, gk), ("guest", gk, hk)):
+            pl = g.get(side) or []
+            if not pl or (key not in want and not force): continue
+            lu = iihf_side(pl)
+            lu.update({"is_lineup": True, "team": NAME[key], "opponent": NAME[opp], "pre_tournament": False,
+                       "game_date": gd, "game_time": None, "uncertain": []})
+            pid = "iihf%d%s%s" % (n, key[4:8], hashlib.md5(json.dumps([lu["F"], lu["D"], lu["G"]]).encode()).hexdigest()[:8])
+            cache[pid + "|iihf"] = lu
+            posts.append({"id": pid, "text": "line combination (IIHF)", "images": ["iihf"]})
+    print("IIHF: lines published for %d team(s)" % len(posts))
+    return list(reversed(posts))   # main() walks the list oldest-first (reversed)
 
 
 def shape(lu):
@@ -266,9 +333,11 @@ def main():
         try: state = json.load(open(STATE))
         except Exception: state = {}
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
-    posts, info = recent_photo_posts(HANDLE, since, limit=20, since_id=None)
+    posts = iihf_posts(soon, state, want, a.force)
+    if posts is None:   # the IIHF could not be reached: read On The Fly on X as before
+        posts, info = recent_photo_posts(HANDLE, since, limit=20, since_id=None)
     done = set(state.get("done", []))
-    print("Posts with photos in the last %.0f h: %d" % (a.hours, len(posts)))
+    print("Lineup sources to read: %d" % len(posts))
     changed, report, captions = [], [], {}
     for p in reversed(posts):   # oldest first, so a later post for the same team wins
         if "line combination" not in p["text"].lower():
