@@ -223,9 +223,9 @@ JS_BUILD = """
   }
   // empty cells (the missing 12th or 13th forward, a 7th defenceman) keep no glow: it belongs behind a jersey only
   P.querySelectorAll('.p').forEach(c => { if (!c.querySelector('svg')) c.classList.add('ph'); });
-  // a forwards row with only two players (11 forwards): each one sits halfway between the two players above it
+  // a forwards row with only two players (11 forwards): each one sits halfway between the two players above it; a lone player (10 forwards) sits in the middle (C) column
   if (a.toLowerCase() === 'forwards') {
-    for (const el of [...z.children]) if (el.classList.contains('row') && el.querySelectorAll('.p:not(.ph)').length === 2) el.classList.add('fw2');
+    for (const el of [...z.children]) if (el.classList.contains('row') && [1, 2].includes(el.querySelectorAll('.p:not(.ph)').length)) el.classList.add('fw2');
   }
   // goalies with no scratches: a hidden block the size of a typical scratches row keeps the goalies where they sit on a normal goalies picture
   if (a.toLowerCase() === 'goalies' && !grp.some(el => el.classList && el.classList.contains('sec') && /scratch/i.test(el.textContent))) {
