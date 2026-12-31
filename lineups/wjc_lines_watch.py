@@ -94,8 +94,8 @@ def check(lu):
     errs = []
     F, D, G = lu.get("F") or [], lu.get("D") or [], lu.get("G") or []
     allp = [p for row in F + D for p in row] + list(G) + list(lu.get("S") or [])
-    if sum(len(r) for r in F) < 12: errs.append("fewer than 12 forwards")
-    if sum(len(r) for r in D) < 6: errs.append("fewer than 6 defencemen")
+    if sum(len(r) for r in F) < 11: errs.append("fewer than 11 forwards")      # owner rule (Dec 30, 2026): 11 forwards or 5 defencemen is normal
+    if sum(len(r) for r in D) < 5: errs.append("fewer than 5 defencemen")
     if not 1 <= len(G) <= 3: errs.append("goalies: %d" % len(G))
     if any(len(r) > 3 for r in F) or any(len(r) > 2 for r in D): errs.append("row too long")
     for p in allp:
