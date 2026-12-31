@@ -503,6 +503,36 @@ def top_posts(day, n=5):
         return ["- Could not read the posts' numbers from X: %s" % str(e)[:200]]
 
 
+def _tidy_summary(games, day):
+    """The day's games for the nightly summary, brought up to date from the site and the poster's records: the watchdog's
+    own notes can be stale (a lineup that arrived after its last check) and the scoreboard lists some games twice."""
+    try:
+        rows = site_rows(open(INDEX, encoding="utf-8").read())
+    except Exception:
+        rows = {}
+    done = set(load(os.path.join(HERE, "ncaa_x_posted.json"), []))
+    tweets = load(os.path.join(HERE, "ncaa_x_tweets.json"), {})
+    by_name = {v[0]: k for k, v in rows.items()}
+    merged = {}
+    for g in games:
+        g = dict(g)
+        key = by_name.get(g.get("team"))
+        pg = parse_game(rows[key][1]) if key else None
+        if pg and pg[2] == day:
+            gid = game_id(key, pg[0], pg[1], day.isoformat())
+            g["on_site"] = True
+            g["posted"] = gid in tweets or (g.get("posted") and gid not in done)
+            g["skipped"] = gid in done and gid not in tweets          # recorded as handled, but no post was made
+        m = re.match(r".*? (?:vs|at) (.*) \(", g["game"])
+        k = (g["lg"], g["team"], m.group(1) if m else g["game"])
+        o = merged.get(k)
+        if o:                                                         # the same game listed twice: keep the later start time, combine what is known
+            later = g if g["start"] > o["start"] else o
+            g = dict(later, on_site=g["on_site"] or o["on_site"], posted=g["posted"] or o["posted"], skipped=(g.get("skipped") or o.get("skipped")) and not (g["posted"] or o["posted"]))
+        merged[k] = g
+    return list(merged.values())
+
+
 def write_issue(title, body):
     with open(os.path.join(OUT, "watchdog_title.txt"), "w", encoding="utf-8") as f:
         f.write(title)
@@ -524,6 +554,7 @@ def main(argv):
             day = datetime.date.fromisoformat(argv[1])   # a chosen day, e.g. to re-send a missed summary
         log = [x for x in state.get("log", []) if x.get("day") == str(day)]
         games = [g for g in state.get("games", {}).values() if g.get("day") == str(day)]
+        games = _tidy_summary(games, day)
         lines = ["Nightly lineup summary for **%s**." % day.strftime("%A, %B %-d"), ""]
         if games:
             for lg in sorted({g["lg"] for g in games}):
@@ -532,7 +563,8 @@ def main(argv):
                 lines.append("### %s: %d of %d lineups on the site, %d posted to X%s" % (lg, on, len(gl), po,
                              " (only the U17 and U18 NTDP teams are posted to X)" if lg == "USHL" else ""))
                 for g in gl:
-                    mark = "posted" if g["posted"] else ("on the site (website only, no X post)" if g["on_site"] and g.get("xoff") else
+                    mark = "posted" if g["posted"] else ("on the site, not posted: the lines came in more than 20 minutes after puck drop" if g["on_site"] and g.get("skipped") else
+                                                         "on the site (website only, no X post)" if g["on_site"] and g.get("xoff") else
                                                          "on the site, not posted" if g["on_site"] else "no lineup")
                     lines.append("- %s: %s" % (g["game"], mark))
                 lines.append("")
