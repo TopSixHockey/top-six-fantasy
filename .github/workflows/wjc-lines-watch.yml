@@ -1,6 +1,6 @@
 name: World Juniors lines watcher
 
-# Reads On The Fly's (@OnTheFly1515) World Juniors line-combination graphics on X and puts them on the site.
+# Reads the lineups the IIHF publishes for each World Juniors game (falls back to On The Fly on X if the IIHF cannot be reached) and puts them on the site.
 # GitHub's schedules run late or skip runs, so one run stays up for ~55 minutes and checks every 10 minutes,
 # then starts the next run itself (11 am to midnight Eastern on game days); the hourly cron is a backup.
 # Each check first looks at the schedule in lineups/wjc_lines_watch.py: when no game starts within the next
@@ -62,7 +62,7 @@ jobs:
           path: lineups/wjc_watch_state.json
           key: wjc-watch-${{ github.run_id }}
           restore-keys: wjc-watch-
-      - name: Read On The Fly's lineup posts, put new lines on the site
+      - name: Read the IIHF lineups, put new lines on the site
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -103,7 +103,7 @@ jobs:
             fi
             TEAMS=$(sed -n 's/^Updated: \(.*\) (applied)$/\1/p' lineups/_wjc_log.txt | tail -1)
             git add index.html
-            git commit -q -m "World Juniors lines: $TEAMS (from On The Fly)"
+            git commit -q -m "World Juniors lines: $TEAMS (from the IIHF)"
             PUSHED=no
             for i in 1 2 3 4 5; do
               if git push -q origin HEAD:main; then PUSHED=yes; break; fi
@@ -113,7 +113,7 @@ jobs:
               if git diff --quiet -- index.html; then echo "Already on main."; return 0; fi
               check_page || { git checkout -- index.html; return 0; }
               git add index.html
-              git commit -q -m "World Juniors lines: $TEAMS (from On The Fly)"
+              git commit -q -m "World Juniors lines: $TEAMS (from the IIHF)"
             done
             if [ "$PUSHED" = "yes" ]; then
               echo "Committed: $TEAMS" | tee -a "$GITHUB_STEP_SUMMARY"
