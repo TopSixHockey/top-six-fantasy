@@ -1,1 +1,133 @@
-[]
+[
+ {
+  "id": "ohl:29348:away",
+  "lg": "ohl",
+  "key": "owensound",
+  "team": "Owen Sound Attack",
+  "opp": "Barrie Colts",
+  "vsat": "at",
+  "start": "2026-12-31T19:30:00-05:00",
+  "local": "2026-12-31T19:30:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      27,
+      "Jace",
+      "Voortman"
+     ],
+     [
+      93,
+      "Brenner",
+      "Lammens"
+     ],
+     [
+      34,
+      "Harry",
+      "Nansi"
+     ]
+    ],
+    [
+     [
+      7,
+      "Lucas",
+      "Prud'homme"
+     ],
+     [
+      20,
+      "Leo",
+      "Serlin"
+     ],
+     [
+      33,
+      "Jeremy",
+      "Freeman"
+     ]
+    ],
+    [
+     [
+      17,
+      "Dillon",
+      "Atkinson"
+     ],
+     [
+      9,
+      "Ethan",
+      "Kindree"
+     ],
+     [
+      6,
+      "Brody",
+      "Cook"
+     ]
+    ],
+    [
+     "h",
+     [
+      88,
+      "Alexander",
+      "Lisi"
+     ],
+     [
+      13,
+      "Alex",
+      "Taylor"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      5,
+      "Julian",
+      "Brown"
+     ],
+     [
+      43,
+      "Max",
+      "Fransen"
+     ]
+    ],
+    [
+     [
+      12,
+      "John",
+      "Banks"
+     ],
+     [
+      8,
+      "Caden",
+      "Bell"
+     ]
+    ],
+    [
+     [
+      23,
+      "Cameron",
+      "Merrick"
+     ],
+     [
+      44,
+      "Adrian",
+      "Manzo"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Maksim",
+     "Corovic"
+    ],
+    [
+     31,
+     "Ryerson",
+     "Leenders"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T17:33:44.234414-05:00"
+ }
+]
