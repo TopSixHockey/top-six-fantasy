@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "qmjhl:32892:home",
+  "lg": "qmjhl",
+  "key": "qmjhl_halifax",
+  "team": "Halifax Mooseheads",
+  "opp": "Cape Breton Eagles",
+  "vsat": "vs",
+  "start": "2026-12-31T13:00:00-05:00",
+  "local": "2026-12-31T14:00:00",
+  "zone": "America/Halifax",
+  "entry": {
+   "F": [
+    [
+     [
+      55,
+      "Shawn",
+      "Carrier"
+     ],
+     [
+      71,
+      "Nathan",
+      "Langlois"
+     ],
+     [
+      88,
+      "Quinn",
+      "Kennedy"
+     ]
+    ],
+    [
+     [
+      90,
+      "Giovanni",
+      "Collin"
+     ],
+     [
+      16,
+      "Mateo",
+      "Nobert"
+     ],
+     [
+      10,
+      "Oleg",
+      "Kulebiakin"
+     ]
+    ],
+    [
+     [
+      11,
+      "Paul",
+      "Sintschnig"
+     ],
+     [
+      20,
+      "Daniel",
+      "Walters"
+     ],
+     [
+      12,
+      "William",
+      "Bent"
+     ]
+    ],
+    [
+     [
+      43,
+      "Evan",
+      "Nee"
+     ],
+     [
+      17,
+      "Patrick",
+      "McNab"
+     ],
+     [
+      34,
+      "Émrik",
+      "Ménard"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Brady",
+      "Smith"
+     ],
+     [
+      26,
+      "Owen",
+      "Phillips"
+     ]
+    ],
+    [
+     [
+      23,
+      "Cameron",
+      "Minella"
+     ],
+     [
+      77,
+      "Malik",
+      "L'Italien"
+     ]
+    ],
+    [
+     [
+      81,
+      "Nico",
+      "Uschan"
+     ],
+     [
+      51,
+      "Eddy",
+      "Doyle"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     30,
+     "Jack",
+     "Fichthorn"
+    ],
+    [
+     35,
+     "Carson",
+     "Mertz"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T12:45:55.556047-05:00"
+ }
+]
