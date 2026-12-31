@@ -182,6 +182,7 @@ body>*:not(#tsh-poster){display:none!important}
   background:radial-gradient(ellipse at center,rgba(255,255,255,%(g1)s) 0,rgba(255,255,255,%(g2)s) 42%%,rgba(255,255,255,0) 72%%);pointer-events:none}
 #tsh-poster .p>*{position:relative;z-index:1}
 #tsh-poster .p svg{width:100%%;max-width:%(jw)dpx;height:auto;display:block;margin:0 auto;filter:%(rim)s drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+#tsh-poster .p .nm svg{width:1.2em;height:1.2em;max-width:none;display:inline-block;margin:0 0 0 4px;vertical-align:-.22em;filter:none}
 #tsh-poster .p .nm{white-space:nowrap;overflow:visible;text-transform:uppercase;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);margin-top:13px;line-height:1.2}
 #tsh-poster .p.ph::before{display:none}
 #tsh-poster .hd img.mk{max-width:none;flex:none;height:60px;width:auto;opacity:1;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.55))}
