@@ -7,7 +7,7 @@ saves every game's time, teams, status and score to live/wjc_live.json. The work
 "live-wjc" branch, so frequent updates never rebuild the site. Only written when something changed.
 Exit codes: 0 = a game is on or about to start (keep polling), 10 = nothing is happening (stop for now), 1 = feed error.
 """
-import datetime, json, os, sys, urllib.request
+import datetime, json, os, re, sys, time, unicodedata, urllib.request
 
 FEED = "https://game-center-api.iihf.com/game-center/tournaments/781/schedule"
 # TSN's scoreboard feed (same data as tsn.ca/world-juniors/scores) has the game clock, which the IIHF feed does not
@@ -43,17 +43,74 @@ def get(path):
     return json.load(urllib.request.urlopen(req, timeout=20))
 
 
+EP_URL = "https://www.eliteprospects.com/league/wjc-20/stats/2026-2027?%spage=%d"
+EP_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+         "Accept-Language": "en-US,en;q=0.9"}
+EP_TEAM = {"canada": "CAN", "usa": "USA", "united": "USA", "sweden": "SWE", "finland": "FIN", "czechia": "CZE", "czech": "CZE",
+           "slovakia": "SVK", "switzerland": "SUI", "germany": "GER", "latvia": "LAT", "norway": "NOR", "denmark": "DEN", "kazakhstan": "KAZ"}
+
+
+def nrm(s):
+    s = unicodedata.normalize("NFD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", " ", s)).strip()
+
+
+def ep_rows(goalies):
+    """[(IIHF team code, player name, regularStats)] from Elite Prospects' WJC stats pages (every player, unlike the
+    IIHF's leader tables, which only list the top 36 scorers and the goalies with the most minutes)."""
+    out, pg = [], 1
+    while pg <= 6:
+        req = urllib.request.Request(EP_URL % ("tab=goalies&" if goalies else "", pg), headers=EP_UA)
+        h = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+        pp = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S).group(1))["props"]["pageProps"]
+        st = ((pp.get("goalieStats") if goalies else pp.get("skaterStats")) or {}).get("stats") or {}
+        for e in st.get("edges") or []:
+            t = EP_TEAM.get(nrm(e.get("teamName")).split(" ")[0]) if e.get("teamName") else None
+            if t and e.get("regularStats") and (e.get("player") or {}).get("name"): out.append((t, e["player"]["name"], e["regularStats"]))
+        if not (st.get("pageInfo") or {}).get("hasNextPage"): break
+        pg += 1; time.sleep(1.5)
+    return out
+
+
+def ep_fill(sk, gs, names):
+    """Fill what the IIHF tables leave out: +/- for every skater and the stat line of every goalie who has played."""
+    def find(t, name):
+        n = nrm(name)
+        if (t, n) in names: return names[(t, n)]
+        last = [v for (tt, k), v in names.items() if tt == t and k.split(" ")[-1] == n.split(" ")[-1]]
+        return last[0] if len(set(last)) == 1 else None
+    def ival(v):
+        try: return int(str(v).replace("+", ""))
+        except (TypeError, ValueError): return None
+    filled = 0
+    for t, name, r in ep_rows(False):
+        m = find(t, name); row = sk.get(t, {}).get(m) if m else None
+        if row and row[4] == "-" and ival(r.get("PM")) is not None: row[4] = ival(r.get("PM")); filled += 1
+    time.sleep(1.5)
+    for t, name, r in ep_rows(True):
+        m = find(t, name); gp = ival(r.get("GP")) or 0
+        if not m or gp < 1 or m in gs.get(t, {}): continue
+        try: sv = ("%.3f" % float(r.get("SVP"))).lstrip("0")
+        except (TypeError, ValueError): sv = ".000"
+        try: gaa = "%.2f" % float(r.get("GAA"))
+        except (TypeError, ValueError): gaa = "0.00"
+        gs.setdefault(t, {})[m] = [gp, gaa, sv, ival(r.get("W")) or 0, ival(r.get("L")) or 0, 0, ival(r.get("SO")) or 0]; filled += 1
+    print("Elite Prospects filled %d stat lines" % filled)
+
+
 def player_stats(done):
     """Tournament stats for the stat pop-ups, from the finished games' line-ups and goal/penalty events, plus the IIHF's
     own scoring (+/-) and goalie tables. {"ps": {team: {number: [GP, G, A, PTS, +/-, PIM]}},
     "gs": {team: {number: [GP, GAA, SV%, W, L, OTL, SO]}}}; +/- is "-" for a player the IIHF table doesn't list."""
-    sk, ids, gk_start = {}, {}, {}
+    sk, ids, gk_start, names = {}, {}, {}, {}
     for n in done:
         lu, ev = get("games/%d/lineups" % n), get("games/%d/events" % n)
         for side in ("home", "guest"):
             team = lu.get(side + "TeamCode")
             for p in lu.get(side) or []:
                 num = str(p.get("number") or "0"); ids[p.get("playerId")] = (team, num)
+                names[(team, nrm("%s %s" % (p.get("givenName") or "", p.get("familyName") or "")))] = num
                 if p.get("position") == "GK":
                     if p.get("starting"): gk_start[(n, team)] = num
                     continue
@@ -85,6 +142,10 @@ def player_stats(done):
             gs.setdefault(row.get("teamCode"), {})[str(row.get("number"))] = [gp, v.get("goalsAgainstAvg") or "0.00", ("%.3f" % (float(sv) / 100)).lstrip("0") if sv else ".000", w, max(gp - w - t_, 0), 0, int(v.get("shutouts") or 0)]
     except Exception as e:
         print("goalie table:", e)
+    try:
+        ep_fill(sk, gs, names)
+    except Exception as e:
+        print("Elite Prospects:", e)
     return {"ps": sk, "gs": gs}
 
 
@@ -122,11 +183,12 @@ def main():
     except Exception: pass
     # tournament stats for the pop-ups: worked out again whenever another game has finished
     done = sorted(x["n"] for x in games if x["st"] not in ("scheduled", "inPlay") and x["n"])
-    if old and old.get("done") == done and "ps" in old:
-        out.update({"done": done, "ps": old["ps"], "gs": old.get("gs", {})})
+    fresh = old and old.get("at") and time.time() - old["at"] < 1800
+    if old and old.get("done") == done and "ps" in old and fresh:
+        out.update({"done": done, "ps": old["ps"], "gs": old.get("gs", {}), "at": old["at"]})
     elif done:
         try:
-            out.update(player_stats(done)); out["done"] = done
+            out.update(player_stats(done)); out["done"] = done; out["at"] = int(time.time())
             # an overtime/shootout loss for the goalie who started that game
             for x in games:
                 if x["n"] in done and (x["ot"] or x["so"]):
