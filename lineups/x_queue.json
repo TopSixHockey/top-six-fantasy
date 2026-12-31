@@ -1,1 +1,278 @@
-[]
+[
+ {
+  "id": "ohl:29353:home",
+  "lg": "ohl",
+  "key": "northbay",
+  "team": "North Bay Battalion",
+  "opp": "Brampton Steelheads",
+  "vsat": "vs",
+  "start": "2026-12-31T13:00:00-05:00",
+  "local": "2026-12-31T13:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      14,
+      "Cam",
+      "Warren"
+     ],
+     [
+      18,
+      "Evgeny",
+      "Dubrovtsev"
+     ],
+     [
+      24,
+      "Shamar",
+      "Moses"
+     ]
+    ],
+    [
+     [
+      20,
+      "Arseny",
+      "Pronin"
+     ],
+     [
+      8,
+      "Dmitry",
+      "Savin"
+     ],
+     [
+      11,
+      "Ryder",
+      "Carey"
+     ]
+    ],
+    [
+     [
+      22,
+      "Jax",
+      "Pereira"
+     ],
+     [
+      19,
+      "Nolan",
+      "Laird"
+     ],
+     [
+      21,
+      "Kam",
+      "Hodgson"
+     ]
+    ],
+    [
+     "h",
+     [
+      23,
+      "Max",
+      "Crete"
+     ],
+     [
+      17,
+      "Rene",
+      "Van Bommel"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Aaron",
+      "Enright"
+     ],
+     [
+      5,
+      "Kent",
+      "Greer"
+     ]
+    ],
+    [
+     [
+      10,
+      "Zach",
+      "Nyman"
+     ],
+     [
+      13,
+      "Hayden",
+      "Barch"
+     ]
+    ],
+    [
+     [
+      15,
+      "Carter",
+      "Kunopaski"
+     ],
+     [
+      6,
+      "Oskar",
+      "Konobelj"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jean-Samuel",
+      "Daigneault"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Owen",
+     "Loftus"
+    ],
+    [
+     34,
+     "Mike",
+     "McIvor"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T11:32:23.922151-05:00"
+ },
+ {
+  "id": "ohl:29353:away",
+  "lg": "ohl",
+  "key": "brampton",
+  "team": "Brampton Steelheads",
+  "opp": "North Bay Battalion",
+  "vsat": "at",
+  "start": "2026-12-31T13:00:00-05:00",
+  "local": "2026-12-31T13:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      42,
+      "Manuel",
+      "Amado"
+     ],
+     [
+      13,
+      "Kieran",
+      "Witkowski"
+     ],
+     [
+      10,
+      "Keaton",
+      "Ardagh"
+     ]
+    ],
+    [
+     [
+      29,
+      "Nathan",
+      "Amidovski"
+     ],
+     [
+      77,
+      "Troy",
+      "Patton"
+     ],
+     [
+      16,
+      "Tyler",
+      "Cooper"
+     ]
+    ],
+    [
+     [
+      12,
+      "Easton",
+      "Mikus"
+     ],
+     [
+      71,
+      "Weston",
+      "Cameron"
+     ],
+     [
+      73,
+      "MacGregor",
+      "Richmond"
+     ]
+    ],
+    [
+     "h",
+     [
+      17,
+      "Lucas",
+      "DeMiglio"
+     ],
+     [
+      11,
+      "Arjun",
+      "Nanubhai"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      6,
+      "Elliot",
+      "Arnett"
+     ],
+     [
+      4,
+      "Peter",
+      "Green"
+     ]
+    ],
+    [
+     [
+      64,
+      "Mason",
+      "Roy"
+     ],
+     [
+      58,
+      "Carter",
+      "Hicks"
+     ]
+    ],
+    [
+     [
+      8,
+      "Reed",
+      "Gee"
+     ],
+     [
+      88,
+      "Jay",
+      "Nimchonok"
+     ]
+    ],
+    [
+     [
+      24,
+      "Jared",
+      "Harding"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     32,
+     "Oskari",
+     "Ahmajarvi"
+    ],
+    [
+     33,
+     "Neilan",
+     "Johnson"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T11:32:23.922151-05:00"
+ }
+]
