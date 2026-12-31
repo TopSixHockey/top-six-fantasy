@@ -28,7 +28,7 @@ ET = ZoneInfo("America/Toronto")
 HANDLE = "OnTheFly1515"
 MODEL = os.environ.get("LINES_MODEL", "claude-sonnet-5-5")
 CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-opus-5-5")
-WINDOW = 150          # minutes before puck drop when reading starts
+WINDOW = 60           # minutes before puck drop when reading starts (owner rule Dec 31, 2026: from 1 hour before, every 10 minutes)
 AFTER = 20            # keep reading until this many minutes after puck drop
 STATE = os.path.join(HERE, "wjc_watch_state.json")
 
@@ -143,6 +143,7 @@ def iihf_posts(soon, state, want, force):
         for side, key, opp in (("home", hk, gk), ("guest", gk, hk)):
             pl = g.get(side) or []
             if not pl or (key not in want and not force): continue
+            if not force and any(d.startswith("iihf%d%s" % (n, key[4:8])) for d in state.get("done", [])): continue   # already on the site and posted: stop checking this team for this game
             lu = iihf_side(pl)
             lu.update({"is_lineup": True, "team": NAME[key], "opponent": NAME[opp], "pre_tournament": False,
                        "game_date": gd, "game_time": None, "uncertain": []})
