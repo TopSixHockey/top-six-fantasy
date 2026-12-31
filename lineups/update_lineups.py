@@ -817,6 +817,11 @@ def main():
                 if len(card["players"]) < 12 or len(card["F"]) < 2 or len(card["D"]) < 2:
                     print("could not parse card:", tname, gid); continue      # never post a lineup with no defence pairs
                 ent, caps, nums = build_entry(card)
+                nf = sum(1 for r in ent["F"] for p in r if p and p != "h"); nd = sum(len(r) for r in ent["D"])
+                if nf < 11 or nd < 5:
+                    # a sheet read while the team is still filling it in (Niagara, Dec 31: 9 forwards, the card and the league's
+                    # sheet were both completed a minute later). 11 forwards or 5 defencemen is normal; fewer means wait.
+                    print("lineup incomplete (%d F, %d D), waiting:" % (nf, nd), tname, gid); continue
                 scr = []
                 rnums = None                      # jersey numbers still on the roster (None = unknown)
                 gset = set()                      # roster goalies who are not on the card
