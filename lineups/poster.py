@@ -106,6 +106,7 @@ PALETTE_OVERRIDES = {
     "Halifax Mooseheads": {"accent": RED},
     "Shawinigan Cataractes": {"main": (27, 58, 45), "accent": (248, 168, 28)},   # green bar, gold line (a darkened gold was brown)
     "Prince George Cougars": {"accent": (255, 199, 44)},             # yellow line (as on the jersey stripes)
+    "Victoria Royals": {"main": (26, 40, 125)},                      # deep royal blue bar (the blue of the jersey stripes; the colour table only has black and white)
 }
 
 
