@@ -109,7 +109,8 @@ def iihf_side(players):
         if f: F.append(f)
         if d: D.append(d)
     G = [pl(p) for p in sorted((p for p in players if p["position"] == "GK"), key=lambda p: p["slot"])]
-    return {"F": F, "D": D, "G": G, "S": []}
+    caps = {str(int(p["number"])): p["captaincy"] for p in players if p.get("captaincy") in ("C", "A")}
+    return {"F": F, "D": D, "G": G, "S": [], "caps": caps}
 
 
 def iihf_posts(soon, state, want, force):
@@ -145,7 +146,7 @@ def iihf_posts(soon, state, want, force):
             lu = iihf_side(pl)
             lu.update({"is_lineup": True, "team": NAME[key], "opponent": NAME[opp], "pre_tournament": False,
                        "game_date": gd, "game_time": None, "uncertain": []})
-            pid = "iihf%d%s%s" % (n, key[4:8], hashlib.md5(json.dumps([lu["F"], lu["D"], lu["G"]]).encode()).hexdigest()[:8])
+            pid = "iihf%d%s%s" % (n, key[4:8], hashlib.md5(json.dumps([lu["F"], lu["D"], lu["G"], lu["caps"]]).encode()).hexdigest()[:8])
             cache[pid + "|iihf"] = lu
             posts.append({"id": pid, "text": "line combination (IIHF)", "images": ["iihf"]})
     print("IIHF: lines published for %d team(s)" % len(posts))
@@ -304,6 +305,25 @@ def popup_numbers(html, key):
     return out
 
 
+def apply_caps(html, key, caps, numbers, report):
+    """Captain and assistant letters the IIHF lists for this game (owner decision Dec 31, 2026: use the IIHF's when it has them).
+    For every player in the game's lineup the IIHF's letter (or none) replaces the old one; players not dressed keep theirs."""
+    if not caps: return html, False
+    lines = html.split("\n")
+    for i, ln in enumerate(lines):
+        if '"wjc_canada":{' in ln and ':"C"' in ln:
+            m = re.search(r'"%s":(\{[^{}]*\})' % key, ln)
+            if not m: break
+            old = json.loads(m.group(1))
+            new = {k: v for k, v in old.items() if int(k) not in numbers}
+            new.update({k: v for k, v in caps.items() if int(k) in numbers})
+            if new == old: return html, False
+            lines[i] = ln[:m.start(1)] + json.dumps(new, separators=(",", ":")) + ln[m.end(1):]
+            report.append("%s captain letters from the IIHF: %s" % (NAME.get(key, key), ", ".join("#%s %s" % kv for kv in sorted(caps.items(), key=lambda kv: int(kv[0])))))
+            return "\n".join(lines), True
+    return html, False
+
+
 def fmt_md(d):
     return d.strftime("%b ") + str(d.day)
 
@@ -339,6 +359,7 @@ def main():
     done = set(state.get("done", []))
     print("Lineup sources to read: %d" % len(posts))
     changed, report, captions = [], [], {}
+    caps_changed = False
     for p in reversed(posts):   # oldest first, so a later post for the same team wins
         if "line combination" not in p["text"].lower():
             continue
@@ -394,10 +415,12 @@ def main():
             new_block = write_block(key, lu, site, pop, note, updated)
             if not old_block.endswith(","): new_block = new_block[:-1]
             if new_block == old_block:
+                html, cc = apply_caps(html, key, lu.get("caps"), {q[0] for q in allp if q[0]}, report); caps_changed = caps_changed or cc
                 print("%s: already up to date" % NAME[key]); done.add(rk); continue
             html = html[:s] + new_block + html[e:]
             html = remap_numbers(html, key, moves, report)
             html = rekey_named(html, key, [(q[0], " ".join(split_name(q[1], site, pop))) for q in allp], report)
+            html, cc = apply_caps(html, key, lu.get("caps"), {q[0] for q in allp if q[0]}, report); caps_changed = caps_changed or cc
             have = popup_numbers(html, key)
             missing = ["#%d %s" % (q[0], q[1]) for q in allp if str(q[0]) not in have and not any(k.split("|")[0] == str(q[0]) and nz(k.split("|", 1)[1]) == nz(q[1]) for k in have if "|" in k)]
             if missing: report.append("%s players with no stat pop-up yet: %s" % (NAME[key], ", ".join(missing)))
@@ -420,7 +443,7 @@ def main():
     state["done"] = sorted(done)[-400:]
     state["reads"] = dict(list(state.get("reads", {}).items())[-200:])
     json.dump(state, open(STATE, "w"))
-    if a.apply and changed:
+    if a.apply and (changed or caps_changed):
         open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="").write(html.replace("\n", "\r\n") if crlf else html)
     json.dump({"changed": changed, "captions": captions, "report": report}, open(os.path.join(HERE, "_wjc_post.json"), "w"), ensure_ascii=False)
     for r in report: print("NOTE:", r)
