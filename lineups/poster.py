@@ -200,13 +200,24 @@ body>*:not(#tsh-poster){display:none!important}
 %(extra)s"""
 
 JS_BUILD = """
-([a, b, hd, css, bgurl, SPACER]) => {
+([a, b, hd, css, bgurl, SPACER, WJC]) => {
   const out = document.getElementById('out');
   const kids = [...out.children];
   const find = t => kids.find(e => e.classList.contains('sec') && e.textContent.trim().toLowerCase() === t.toLowerCase());
   const s = find(a); if (!s) return null;
   const e = b ? find(b) : null;
-  const grp = kids.slice(kids.indexOf(s), e ? kids.indexOf(e) : kids.length);
+  let grp = kids.slice(kids.indexOf(s), e ? kids.indexOf(e) : kids.length);
+  // World Juniors only: the 13th forward (a fifth forwards row) and the 7th defenceman (a fourth defence row) leave the first two
+  // pictures and sit at the top of the third one, as "Extra Forward" and "Extra Defence", above the goalies
+  let extraF = [], extraD = [];
+  if (WJC) {
+    const rowsOf = (t, n) => { const s0 = find(t), e0 = n ? find(n) : null; return s0 ? kids.slice(kids.indexOf(s0) + 1, e0 ? kids.indexOf(e0) : kids.length).filter(el => el.classList.contains('row')) : []; };
+    const fr = rowsOf('Forwards', 'Defence').slice(4), dr = rowsOf('Defence', 'Goalies').slice(3);
+    const real = rows => rows.flatMap(r => [...r.querySelectorAll('.p')].filter(c => c.querySelector('svg')));
+    extraF = real(fr); extraD = real(dr);
+    if (a.toLowerCase() === 'forwards') grp = grp.filter(el => !fr.includes(el));
+    if (a.toLowerCase() === 'defence') grp = grp.filter(el => !dr.includes(el));
+  }
   const old = document.getElementById('tsh-poster'); if (old) old.remove();
   let st = document.getElementById('tsh-poster-css'); if (!st) { st = document.createElement('style'); st.id = 'tsh-poster-css'; document.head.appendChild(st); }
   st.textContent = css;
@@ -220,6 +231,15 @@ JS_BUILD = """
   if (hd.mark) { const m = document.createElement('img'); m.className = 'mk ' + hd.mark; m.alt = ''; m.src = hd.marksrc || 'logo.webp'; P.querySelector('.hd').appendChild(m); }
   document.body.appendChild(P);
   const z = P.querySelector('.zoomer');
+  const hasExtras = WJC && a.toLowerCase() === 'goalies' && (extraF.length || extraD.length);
+  if (hasExtras) {
+    const cols = document.createElement('div'); cols.className = 'cols';
+    const row = document.createElement('div'); row.className = 'row';
+    for (const [t, cells] of [['Extra Forward', extraF], ['Extra Defence', extraD]]) if (cells.length) {
+      const ch = document.createElement('div'); ch.className = 'ch'; ch.textContent = t; cols.appendChild(ch); row.appendChild(cells[0]);
+    }
+    z.appendChild(cols); z.appendChild(row);
+  }
   for (const el of grp) {
     if (el === s && a.toLowerCase() !== 'goalies') continue;     // the LW / C / RW (LD / RD) tabs say it already; Goalies keeps no bar either, its Starter / Backup tabs do
     z.appendChild(el);
@@ -231,7 +251,7 @@ JS_BUILD = """
     for (const el of [...z.children]) if (el.classList.contains('row') && [1, 2].includes(el.querySelectorAll('.p:not(.ph)').length)) el.classList.add('fw2');
   }
   // goalies with no scratches: a hidden block the size of a typical scratches row keeps the goalies where they sit on a normal goalies picture
-  if (a.toLowerCase() === 'goalies' && !grp.some(el => el.classList && el.classList.contains('sec') && /scratch/i.test(el.textContent))) {
+  if (a.toLowerCase() === 'goalies' && !hasExtras && !grp.some(el => el.classList && el.classList.contains('sec') && /scratch/i.test(el.textContent))) {
     const sp = document.createElement('div'); sp.style.cssText = 'height:' + SPACER + 'px;visibility:hidden;flex:none'; z.appendChild(sp);
   }
   return true;
@@ -325,7 +345,7 @@ def poster_shots(shooter, key, head, col, mark=None):
         rim, g1, g2 = jersey_look(col)
         css = CSS % {"W": W, "H": H, "main": _css(main), "dark": _css(dark), "accent": _css(accent), "jw": JERSEY_W[name], "rim": rim, "g1": g1, "g2": g2,
                      "atext": _css(accent_text(stripes)), "extra": stripe_css(stripes)}
-        ok = p.evaluate(JS_BUILD, [a, b, head, css, bgurl, SCRATCH_SPACER])
+        ok = p.evaluate(JS_BUILD, [a, b, head, css, bgurl, SCRATCH_SPACER, key.startswith("wjc_")])
         if not ok: continue
         p.wait_for_timeout(500)
         try:   # the posting machine has no Anton / Roboto Condensed installed; the CSS @import fetches them, so wait for them
