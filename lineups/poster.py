@@ -113,6 +113,7 @@ PALETTE_OVERRIDES = {
     "Prince George Cougars": {"accent": (255, 199, 44)},             # yellow line (as on the jersey stripes)
     "Victoria Royals": {"main": (26, 40, 125)},                      # deep royal blue bar (the blue of the jersey stripes; the colour table only has black and white)
     "San Jose Sea Lions": {"main": (18, 50, 105)},                   # dark blue bar (the table navy read as black), orange line kept
+    "Portland Winterhawks": {"accent": (206, 17, 38)},               # red line (as on the jersey stripes)
 }
 
 
