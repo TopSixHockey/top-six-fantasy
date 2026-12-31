@@ -1,1 +1,136 @@
-[]
+[
+ {
+  "id": "ohl:29348:home",
+  "lg": "ohl",
+  "key": "barrie",
+  "team": "Barrie Colts",
+  "opp": "Owen Sound Attack",
+  "vsat": "vs",
+  "start": "2026-12-31T19:30:00-05:00",
+  "local": "2026-12-31T19:30:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Michael",
+      "Tang"
+     ],
+     [
+      81,
+      "Luca",
+      "Testa"
+     ],
+     [
+      37,
+      "Eamon",
+      "Edgar"
+     ]
+    ],
+    [
+     [
+      24,
+      "Ben",
+      "Lombardi"
+     ],
+     [
+      2,
+      "Nicholas",
+      "Desiderio"
+     ],
+     [
+      17,
+      "Patrick",
+      "Babin"
+     ]
+    ],
+    [
+     [
+      8,
+      "Sebastian",
+      "Mogull"
+     ],
+     [
+      27,
+      "Luke",
+      "Hartman"
+     ],
+     [
+      39,
+      "Rocco",
+      "Olek"
+     ]
+    ],
+    [
+     [
+      83,
+      "Jonah",
+      "McCormick"
+     ],
+     [
+      89,
+      "Dylan",
+      "Tsherna"
+     ],
+     [
+      98,
+      "Anthony",
+      "Figliomeni"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      74,
+      "Declan",
+      "McNally"
+     ],
+     [
+      22,
+      "Lucas",
+      "Matheson"
+     ]
+    ],
+    [
+     [
+      9,
+      "Luke",
+      "Howard"
+     ],
+     [
+      72,
+      "Aiden",
+      "Mowrey"
+     ]
+    ],
+    [
+     [
+      21,
+      "Ryan",
+      "Yurkiw"
+     ],
+     [
+      6,
+      "Marc",
+      "Ruggere"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     33,
+     "Hagan",
+     "Bach"
+    ],
+    [
+     70,
+     "Matvei",
+     "Nikonovich"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T17:58:22.795882-05:00"
+ }
+]
