@@ -192,7 +192,7 @@ def build_entry(card, roster_prev=None):
         F.append([nm(n) for n in grp] if len(grp) == 3 else (["h"] + [nm(n) for n in grp] + ["h"] if len(grp) == 2 else [None, None, nm(grp[0])]))
     for n in ld: D.append([nm(n)])
     used.update(left)
-    gs = [n for n in card["order"] if n in P and P[n][2] == "G"]
+    gs = list(dict.fromkeys(n for n in card["order"] if n in P and P[n][2] == "G"))   # a goalie the card lists twice counts once (Shawinigan, Dec 31)
     gs.sort(key=lambda n: (not P[n][3]))
     G = [nm(n) for n in gs]
     caps = {str(n): P[n][4] for n in P if P[n][4]}
