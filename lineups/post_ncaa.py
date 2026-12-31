@@ -473,6 +473,7 @@ def fix_backups(items, state, tweets, colors, caps, creds, shooter):
 
 
 # PWHL lineups are posted to X only for games from this day on (owner decision, Dec 12, 2026: nothing for the games already played that day)
+LATE_POST_MIN = 20   # lines may be posted up to this many minutes after puck drop (owner decision, Dec 31, 2026)
 PWHL_X_START = "2026-12-13"
 # USHL lineups are posted to X only for the two US NTDP teams (owner decision, Dec 16, 2026); every other USHL team is website only
 USHL_X_KEYS = {"ushl_usntdp17", "ushl_usntdp18"}
@@ -541,8 +542,8 @@ def main(argv):
             if not it.get("zone"):           # every post must show the local puck-drop time: hold it and try again next run
                 print(it["team"], "-> held back until its puck-drop time can be found (next run)")
                 continue
-            if it.get("start") and datetime.datetime.fromisoformat(it["start"]) <= datetime.datetime.now(datetime.timezone.utc):   # owner rule (Dec 19, 2026): never post lines for a game that has already started
-                print(it["team"], "-> the game has already started; not posting it")
+            if it.get("start") and datetime.datetime.fromisoformat(it["start"]) + datetime.timedelta(minutes=LATE_POST_MIN) <= datetime.datetime.now(datetime.timezone.utc):   # owner rule (Dec 19, 2026, changed Dec 31): lines may still be posted up to 20 minutes after puck drop, never later
+                print(it["team"], "-> more than %d minutes after puck drop; not posting it" % LATE_POST_MIN)
                 state.append(it["id"])
                 continue
             out, info = X.post_item(it, colors, caps.get(it["key"]), creds, shooter=shooter)
