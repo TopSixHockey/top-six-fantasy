@@ -105,6 +105,7 @@ PALETTE_OVERRIDES = {
     "Newfoundland Regiment": {"accent": RED},
     "Halifax Mooseheads": {"accent": RED},
     "Shawinigan Cataractes": {"main": (27, 58, 45), "accent": (248, 168, 28)},   # green bar, gold line (a darkened gold was brown)
+    "Rouyn-Noranda Huskies": {"main": (34, 34, 37), "accent": RED},   # grey-black bars, red line (owner, Dec 31)
     "Moncton Wildcats": {"accent": (22,38,112)},                      # dark blue line (owner, Dec 31)
     "London Knights": {"accent": WHITE},                             # white line (owner, Dec 31)
     "Prince George Cougars": {"accent": (255, 199, 44)},             # yellow line (as on the jersey stripes)
