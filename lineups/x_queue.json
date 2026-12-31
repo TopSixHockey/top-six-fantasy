@@ -1,1 +1,408 @@
-[]
+[
+ {
+  "id": "ohl:29352:away",
+  "lg": "ohl",
+  "key": "guelph",
+  "team": "Guelph Storm",
+  "opp": "Niagara IceDogs",
+  "vsat": "at",
+  "start": "2026-12-31T18:00:00-05:00",
+  "local": "2026-12-31T18:00:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      25,
+      "Ryan",
+      "Roobroeck"
+     ],
+     [
+      22,
+      "Ethan",
+      "Czata"
+     ],
+     [
+      10,
+      "Owen",
+      "Griffin"
+     ]
+    ],
+    [
+     [
+      81,
+      "Illia",
+      "Shybinskyi"
+     ],
+     [
+      91,
+      "Tyler",
+      "Hopkins"
+     ],
+     [
+      96,
+      "Carter",
+      "Stevens"
+     ]
+    ],
+    [
+     [
+      15,
+      "Adrien",
+      "Bartovic"
+     ],
+     [
+      77,
+      "Jaakko",
+      "Wycisk"
+     ],
+     [
+      17,
+      "Wesley",
+      "Royston"
+     ]
+    ],
+    [
+     [
+      86,
+      "Joshua",
+      "Avery"
+     ],
+     [
+      8,
+      "Alex",
+      "Carscadden"
+     ],
+     [
+      16,
+      "Braeden",
+      "Van Gelder"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      14,
+      "Noah",
+      "Jenken"
+     ],
+     [
+      12,
+      "Rowan",
+      "Topp"
+     ]
+    ],
+    [
+     [
+      21,
+      "Grant",
+      "Spada"
+     ],
+     [
+      88,
+      "Evan",
+      "Passmore"
+     ]
+    ],
+    [
+     [
+      6,
+      "Hayden",
+      "Martin"
+     ],
+     [
+      3,
+      "Eric",
+      "Frossard"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     62,
+     "Ben",
+     "Hrebik"
+    ],
+    [
+     30,
+     "Zach",
+     "Jovanovski"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T16:01:09.970476-05:00"
+ },
+ {
+  "id": "ohl:29349:home",
+  "lg": "ohl",
+  "key": "erie",
+  "team": "Erie Otters",
+  "opp": "Brantford Bulldogs",
+  "vsat": "vs",
+  "start": "2026-12-31T18:00:00-05:00",
+  "local": "2026-12-31T18:00:00",
+  "zone": "America/New_York",
+  "entry": {
+   "F": [
+    [
+     [
+      25,
+      "Michael",
+      "Dec"
+     ],
+     [
+      89,
+      "Ulysses",
+      "Lombardi"
+     ],
+     [
+      92,
+      "Mclean",
+      "Agrette"
+     ]
+    ],
+    [
+     [
+      34,
+      "Kase",
+      "Kamzik"
+     ],
+     [
+      27,
+      "Colin",
+      "Kennedy"
+     ],
+     [
+      11,
+      "Jack",
+      "Torr"
+     ]
+    ],
+    [
+     [
+      21,
+      "Luka",
+      "Arkko"
+     ],
+     [
+      81,
+      "Evan",
+      "Headrick"
+     ],
+     [
+      96,
+      "Paul",
+      "Schuster"
+     ]
+    ],
+    [
+     [
+      13,
+      "Kayden",
+      "Edwards"
+     ],
+     [
+      80,
+      "Jake",
+      "Murray"
+     ],
+     [
+      15,
+      "Anton",
+      "Gesink"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      2,
+      "Ty",
+      "Henry"
+     ],
+     [
+      10,
+      "Tristen",
+      "Trevino"
+     ]
+    ],
+    [
+     [
+      73,
+      "Lucas",
+      "Ambrosio"
+     ],
+     [
+      22,
+      "A.J.",
+      "Gladman"
+     ]
+    ],
+    [
+     [
+      9,
+      "Colton",
+      "Cribari"
+     ],
+     [
+      29,
+      "Gairin",
+      "Michalski"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     88,
+     "David",
+     "Egorov"
+    ],
+    [
+     30,
+     "Liam",
+     "Karbowski"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T16:01:09.970476-05:00"
+ },
+ {
+  "id": "ohl:29349:away",
+  "lg": "ohl",
+  "key": "hamilton",
+  "team": "Brantford Bulldogs",
+  "opp": "Erie Otters",
+  "vsat": "at",
+  "start": "2026-12-31T18:00:00-05:00",
+  "local": "2026-12-31T18:00:00",
+  "zone": "America/New_York",
+  "entry": {
+   "F": [
+    [
+     [
+      10,
+      "Jason",
+      "Musa"
+     ],
+     [
+      66,
+      "Aiden",
+      "Kelly"
+     ],
+     [
+      94,
+      "Carson",
+      "Andrew"
+     ]
+    ],
+    [
+     [
+      20,
+      "Camden",
+      "McCuaig"
+     ],
+     [
+      17,
+      "Xavier",
+      "Lieb"
+     ],
+     [
+      72,
+      "Owen",
+      "DeGraff"
+     ]
+    ],
+    [
+     [
+      21,
+      "Brayden",
+      "Lappalainen"
+     ],
+     [
+      86,
+      "Philip",
+      "Govedaris"
+     ],
+     [
+      16,
+      "Kaden",
+      "McGregor"
+     ]
+    ],
+    [
+     "h",
+     [
+      23,
+      "Adam",
+      "Nemec"
+     ],
+     [
+      7,
+      "Nathan",
+      "Hauad"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      13,
+      "Abe",
+      "Barnett"
+     ],
+     [
+      26,
+      "Jet",
+      "Kwajah"
+     ]
+    ],
+    [
+     [
+      71,
+      "David",
+      "Buchman"
+     ],
+     [
+      53,
+      "Cullen",
+      "McCrate"
+     ]
+    ],
+    [
+     [
+      22,
+      "Noah",
+      "Lapointe"
+     ],
+     [
+      2,
+      "George",
+      "Komadoski"
+     ]
+    ],
+    [
+     [
+      37,
+      "Heath",
+      "Bogart"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Vilmer",
+     "Salen Forsberg"
+    ],
+    [
+     30,
+     "Chase",
+     "Petrova"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T16:01:09.970476-05:00"
+ }
+]
