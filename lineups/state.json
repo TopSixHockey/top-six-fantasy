@@ -202,7 +202,7 @@
    "name": "Freddy Meyer"
   }
  ],
- "disc:ushl": 1798687465.728933,
+ "disc:ushl": 1798703217.804096,
  "disc:ushl:done": [
   "2026-11-07|Cruz Waltze",
   "2026-11-07|Ritter Coombs",
@@ -232,6 +232,14 @@
   "2026-12-18|Austin Brekelmans"
  ],
  "disc:ushl:rows": [
+  {
+   "after": "2026-12-30",
+   "date": "2026-12-29",
+   "desc": "One game (Slew-Foot)",
+   "games": 1,
+   "key": "ushl_muskegon",
+   "name": "Gustas Zemaitis"
+  },
   {
    "after": "2026-12-20",
    "date": "2026-12-19",
@@ -1212,7 +1220,7 @@
  ],
  "inj:ohl": 1796747153.115258,
  "inj:pwhl": 1797472629.064724,
- "inj:pwhl:day": "2026-12-30",
+ "inj:pwhl:day": "2026-12-31",
  "inj:whl": 1796747153.115258,
  "ncaa_chn_fetched": "2026-12-30T13:06:46.345524+00:00",
  "ncaa_fetched": "2026-12-30T13:06:46.345524+00:00",
