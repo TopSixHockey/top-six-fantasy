@@ -107,6 +107,7 @@ PALETTE_OVERRIDES = {
     "Shawinigan Cataractes": {"main": (27, 58, 45), "accent": (248, 168, 28)},   # green bar, gold line (a darkened gold was brown)
     "Rouyn-Noranda Huskies": {"main": (34, 34, 37), "accent": RED},   # grey-black bars, red line (owner, Dec 31)
     "Chicoutimi Saguenéens": {"main": (11, 35, 89)},                  # the same blue bar as the Brampton Steelheads (owner, Dec 31)
+    "Medicine Hat Tigers": {"main": (196, 84, 12)},                  # brighter orange bar (owner, Dec 31)
     "Moncton Wildcats": {"accent": (22,38,112)},                      # dark blue line (owner, Dec 31)
     "London Knights": {"accent": WHITE},                             # white line (owner, Dec 31)
     "Prince George Cougars": {"accent": (255, 199, 44)},             # yellow line (as on the jersey stripes)
