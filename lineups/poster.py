@@ -116,10 +116,8 @@ def team_stripes(col, accent):
 
 
 def accent_text(stripes):
-    """Colour of the date: the brightest stripe; if every stripe is dark (deep red or blue on a dark bar, where a lightened colour looks pink) near-white."""
-    best = max(stripes, key=_lum)
-    if _redish(best): return best          # a true red line: the date in the same red
-    return best if _lum(best) >= 0.35 else (236, 236, 236)
+    """Colour of the date (and the divider beside it): always white, whatever the team colours."""
+    return WHITE
 
 
 def stripe_css(stripes):
@@ -162,7 +160,7 @@ body>*:not(#tsh-poster){display:none!important}
 #tsh-poster .hd img.flag{height:46px;width:69px;max-width:none;object-fit:fill;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.6);filter:none}
 #tsh-poster .hd .tn{font:400 46px/1 Anton,"Roboto Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.5)}
 #tsh-poster .hd .sep{width:2px;height:34px;background:var(--atext);opacity:.55}
-#tsh-poster .hd .dt{font:700 19.2px/1 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--atext);opacity:.92;white-space:nowrap}
+#tsh-poster .hd .dt{font:700 19.2px/1 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--atext);white-space:nowrap}
 #tsh-poster .hd .gp{margin-left:auto;font:700 15px/1 system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;white-space:nowrap}
 #tsh-poster .bd{position:relative;z-index:1;flex:1;min-height:0;padding:14px 18px 8px;display:flex;flex-direction:column;justify-content:space-evenly}
 #tsh-poster .bd .zoomer{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
