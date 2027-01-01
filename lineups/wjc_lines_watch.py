@@ -427,7 +427,7 @@ def main():
             if missing: report.append("%s players with no stat pop-up yet: %s" % (NAME[key], ", ".join(missing)))
             print("%s vs %s: new lines (%s)%s" % (NAME[key], opp, note, (" | numbers moved: %s" % moves) if moves else ""))
             changed.append(key); done.add(rk)
-            when = fmt_md(gd)
+            when = fmt_md(gd) + ", %d" % gd.year       # the caption carries the year: "Jan 1, 2027"
             # the time comes from the schedule above (Eastern, IIHF times), not the graphic
             st = [datetime.datetime.strptime(g[0], "%Y-%m-%d %H:%M") for g in GAMES if g[0][:10] == gd.isoformat() and key in [CODE.get(c) for c in g[1:3]]]
             if not st:   # medal-round games have no teams in the schedule: take the scheduled game nearest the graphic's time

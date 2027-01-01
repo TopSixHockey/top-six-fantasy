@@ -257,10 +257,10 @@ def caption(item):
     tags = " ".join(["#" + tag] + [x for x in [team_tag(item.get("key", ""))] if x])
     if item.get("date_only"):                      # catch-up posts: the date, no puck-drop time
         d = datetime.date.fromisoformat(item["date_only"])
-        when_line = "%s %d" % (d.strftime("%b"), d.day)
+        when_line = "%s %d, %d" % (d.strftime("%b"), d.day, d.year)
     else:
         when, ab = local_when(item)
-        when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
+        when_line = "%s %s · %s %d, %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day, when.year)
     text = "\U0001F3D2 %s lines %s %s\n%s\n\n%s" % (item["team"], item["vsat"], item["opp"], when_line, tags)
     return text.replace("\u0153", "oe").replace("\u0152", "Oe")   # X posts: no French ligature (matches the site)
 

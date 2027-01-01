@@ -60,10 +60,10 @@ READ = """() => Object.keys(L).filter(k => k.indexOf('ncaa_') === 0 || k.indexOf
 
 def caption(item):
     d = datetime.date.fromisoformat(item["date_only"])
-    when_line = "%s %d" % (d.strftime("%b"), d.day)
+    when_line = "%s %d, %d" % (d.strftime("%b"), d.day, d.year)
     if item.get("local"):
         when, ab = X.local_when(item)
-        when_line = "%s %s · %s %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day)
+        when_line = "%s %s · %s %d, %d" % (when.strftime("%I:%M %p").lstrip("0"), ab, when.strftime("%b"), when.day, when.year)
     tags = ["#NCAAHockey"] + ([] if item["key"] in IND_KEYS else ["#HockeyEast" if item["key"] in HE_KEYS else ("#NCHC" if item["key"] in NCHC_KEYS else ("#CCHA" if item["key"] in CCHA_KEYS else ("#ECAC" if item["key"] in ECAC_KEYS else ("#AtlanticHockey" if item["key"] in AHA_KEYS else "#BigTen"))))]) + (["#" + TAGS[item["key"]]] if TAGS.get(item["key"]) else [])
     if item["key"].startswith("ushl_"): tags = ["#USHL"]   # USHL posts: just #USHL
     if item["key"].startswith("pwhl_"): tags = ["#PWHL"]   # PWHL posts: just #PWHL
