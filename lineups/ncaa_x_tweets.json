@@ -923,5 +923,10 @@
   "tweet": "2139143132428054736",
   "sig": "2a124ed94e66",
   "backup": false
+ },
+ "ncaa:ncaa_brown:52d1cb07": {
+  "tweet": "2139145687900320247",
+  "sig": "d1938358e076",
+  "backup": false
  }
 }
