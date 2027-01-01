@@ -1,1 +1,140 @@
-[]
+[
+ {
+  "id": "ohl:29357:away",
+  "lg": "ohl",
+  "key": "northbay",
+  "team": "North Bay Battalion",
+  "opp": "Oshawa Generals",
+  "vsat": "at",
+  "start": "2027-01-01T14:05:00-05:00",
+  "local": "2027-01-01T14:05:00",
+  "zone": "America/Toronto",
+  "entry": {
+   "F": [
+    [
+     [
+      19,
+      "Nolan",
+      "Laird"
+     ],
+     [
+      18,
+      "Evgeny",
+      "Dubrovtsev"
+     ],
+     [
+      14,
+      "Cam",
+      "Warren"
+     ]
+    ],
+    [
+     [
+      20,
+      "Arseny",
+      "Pronin"
+     ],
+     [
+      8,
+      "Dmitry",
+      "Savin"
+     ],
+     [
+      11,
+      "Ryder",
+      "Carey"
+     ]
+    ],
+    [
+     [
+      23,
+      "Max",
+      "Crete"
+     ],
+     [
+      22,
+      "Jax",
+      "Pereira"
+     ],
+     [
+      21,
+      "Kam",
+      "Hodgson"
+     ]
+    ],
+    [
+     "h",
+     [
+      27,
+      "Lincoln",
+      "Edwards"
+     ],
+     [
+      17,
+      "Rene",
+      "Van Bommel"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      4,
+      "Aaron",
+      "Enright"
+     ],
+     [
+      5,
+      "Kent",
+      "Greer"
+     ]
+    ],
+    [
+     [
+      10,
+      "Zach",
+      "Nyman"
+     ],
+     [
+      13,
+      "Hayden",
+      "Barch"
+     ]
+    ],
+    [
+     [
+      15,
+      "Carter",
+      "Kunopaski"
+     ],
+     [
+      6,
+      "Oskar",
+      "Konobelj"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jean-Samuel",
+      "Daigneault"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     29,
+     "Owen",
+     "Loftus"
+    ],
+    [
+     34,
+     "Mike",
+     "McIvor"
+    ]
+   ]
+  },
+  "queued": "2027-01-01T12:08:45.305618-05:00"
+ }
+]
