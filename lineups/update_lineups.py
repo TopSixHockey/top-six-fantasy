@@ -162,7 +162,11 @@ def goalie_gp(src, key, n):
 
 def build_entry(card, roster_prev=None):
     subs = card.get("subs", set())          # "?" on the sheet = substitute who is not in the lineup
-    P = {n: v for n, v in card["players"].items() if n not in subs}   # a sub listed in the pairings table is still a scratch
+    # ...unless the card puts him in a regular spot (forward lines 1-4, defence pairs 1-3): then he is dressed (Spokane, Dec 31:
+    # sub Owen Martin centred the top line). A sub only in the extra rows (a 5th forward line, a 4th pair) stays a scratch.
+    core = {n for row in card["F"][:4] + card["D"][:3] for n in row if n is not None}
+    subs = {n for n in subs if n not in core}
+    P = {n: v for n, v in card["players"].items() if n not in subs}
     def nm(n): return [n, P[n][0], P[n][1]]
     used = set()
     F = []
