@@ -47,9 +47,9 @@ def main(argv):
                 imgs = poster.poster_shots(sh, key, head, col)
             except Exception as e:
                 print(key, "-> poster pictures failed:", e)
-            if len(imgs) != 3: imgs = sh.shots(key)
-            if len(imgs) != 3:
-                print(key, "-> expected 3 screenshots, got", len(imgs)); rc = 1; continue
+            if len(imgs) not in (3, 4): imgs = sh.shots(key)       # 4 when the scratches get their own picture
+            if len(imgs) not in (3, 4):
+                print(key, "-> expected 3 or 4 pictures, got", len(imgs)); rc = 1; continue
             if mode == "preview":
                 for i, (_n, b) in enumerate(imgs, 1):
                     with open(os.path.join(OUT, "%s-%d.jpg" % (key, i)), "wb") as f:

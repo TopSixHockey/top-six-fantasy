@@ -10,7 +10,8 @@ poster_shots() moves each group's rows into a fixed 730x912 css px poster (1460x
 import colorsys
 
 W, H = 730, 912
-GROUPS = [("forwards", "Forwards", "Defence"), ("defence", "Defence", "Goalies"), ("goalies", "Goalies", None)]
+GROUPS = [("forwards", "Forwards", "Defence"), ("defence", "Defence", "Goalies"), ("goalies", "Goalies", None), ("scratches", "Scratches", None)]
+MAX_SCRATCH_ON_GOALIES = 3   # more scratches than this: they get a fourth picture of their own
 
 
 def fmt_date(d):
@@ -205,17 +206,22 @@ body>*:not(#tsh-poster){display:none!important}
 %(extra)s"""
 
 JS_BUILD = """
-([a, b, hd, css, bgurl, SPACER, WJC]) => {
+([a, b, hd, css, bgurl, SPACER, WJC, MAXS]) => {
   const out = document.getElementById('out');
   const kids = [...out.children];
   const find = t => kids.find(e => e.classList.contains('sec') && e.textContent.trim().toLowerCase() === t.toLowerCase());
   const s = find(a); if (!s) return null;
   const e = b ? find(b) : null;
   let grp = kids.slice(kids.indexOf(s), e ? kids.indexOf(e) : kids.length);
-  // World Juniors only: the 13th forward (a fifth forwards row) and the 7th defenceman (a fourth defence row) leave the first two
+  // every league: forwards past the 12th (a fifth forwards row) and defencemen past the 6th (a fourth defence row) leave the first two
   // pictures and sit at the top of the third one, as "Extra Forward" and "Extra Defence", above the goalies
   let extraF = [], extraD = [];
-  if (WJC) {
+  const scrSec = find('Scratches');
+  const scrN = scrSec ? kids.slice(kids.indexOf(scrSec) + 1).reduce((n, el) => n + el.querySelectorAll('.p svg').length, 0) : 0;
+  const scrOwn = scrN > MAXS;        // too many scratches for the goalies picture: they move to a fourth picture
+  if (a.toLowerCase() === 'scratches' && !scrOwn) return null;
+  if (a.toLowerCase() === 'goalies' && scrOwn) grp = grp.slice(0, grp.indexOf(scrSec));
+  {
     const rowsOf = (t, n) => { const s0 = find(t), e0 = n ? find(n) : null; return s0 ? kids.slice(kids.indexOf(s0) + 1, e0 ? kids.indexOf(e0) : kids.length).filter(el => el.classList.contains('row')) : []; };
     const fr = rowsOf('Forwards', 'Defence').slice(4), dr = rowsOf('Defence', 'Goalies').slice(3);
     const real = rows => rows.flatMap(r => [...r.querySelectorAll('.p')].filter(c => c.querySelector('svg')));
@@ -236,19 +242,28 @@ JS_BUILD = """
   if (hd.mark) { const m = document.createElement('img'); m.className = 'mk ' + hd.mark; m.alt = ''; m.src = hd.marksrc || 'logo.webp'; P.querySelector('.hd').appendChild(m); }
   document.body.appendChild(P);
   const z = P.querySelector('.zoomer');
-  const hasExtras = WJC && a.toLowerCase() === 'goalies' && (extraF.length || extraD.length);
+  const hasExtras = a.toLowerCase() === 'goalies' && (extraF.length || extraD.length);
   if (hasExtras) {
     const cols = document.createElement('div'); cols.className = 'cols';
     const row = document.createElement('div'); row.className = 'row';
+    const n = extraF.length + extraD.length;
+    // three or more extras (e.g. 8 defencemen): a grid, and each tab spans its own players (like two backup goalies in the NCAA)
+    if (n >= 3) { cols.classList.add('g3'); row.classList.add('g3');
+      for (const el of [cols, row]) el.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))'; }
+    let col = 1;
     for (const [t, cells] of [['Extra Forward', extraF], ['Extra Defence', extraD]]) if (cells.length) {
-      const ch = document.createElement('div'); ch.className = 'ch'; ch.textContent = t; cols.appendChild(ch); row.appendChild(cells[0]);
+      const ch = document.createElement('div'); ch.className = 'ch'; ch.textContent = t; cols.appendChild(ch);
+      if (n >= 3) ch.style.gridColumn = col + ' / span ' + cells.length;
+      for (const c of cells) { if (n >= 3) c.style.gridColumn = String(col++); row.appendChild(c); }
     }
     z.appendChild(cols); z.appendChild(row);
   }
   for (const el of grp) {
-    if (el === s && a.toLowerCase() !== 'goalies') continue;     // the LW / C / RW (LD / RD) tabs say it already; Goalies keeps no bar either, its Starter / Backup tabs do
+    if (el === s && !['goalies', 'scratches'].includes(a.toLowerCase())) continue;     // the LW / C / RW (LD / RD) tabs say it already; Goalies keeps no bar either, its Starter / Backup tabs do
     z.appendChild(el);
   }
+  // a goalies picture with extras, and the scratches picture: everything packed at the top under the header, not spread over the page
+  if (hasExtras || a.toLowerCase() === 'scratches') { z.style.justifyContent = 'flex-start'; z.style.flex = 'none'; P.querySelector('.bd').style.justifyContent = 'flex-start'; }
   // empty cells (the missing 12th or 13th forward, a 7th defenceman) keep no glow: it belongs behind a jersey only
   P.querySelectorAll('.p').forEach(c => { if (!c.querySelector('svg')) c.classList.add('ph'); });
   // a forwards row with only two players (11 forwards): each one sits halfway between the two players above it; a lone player (10 forwards) sits in the middle (C) column
@@ -311,7 +326,7 @@ JS_FIT = """
 
 
 SCRATCH_SPACER = 290      # css px: about one row of three scratches with its bar
-JERSEY_W = {"forwards": 148, "defence": 200, "goalies": 176}
+JERSEY_W = {"forwards": 148, "defence": 200, "goalies": 176, "scratches": 176}
 
 
 MARK_B64 = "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"
@@ -350,7 +365,7 @@ def poster_shots(shooter, key, head, col, mark=None):
         rim, g1, g2 = jersey_look(col)
         css = CSS % {"W": W, "H": H, "main": _css(main), "dark": _css(dark), "accent": _css(accent), "jw": JERSEY_W[name], "rim": rim, "g1": g1, "g2": g2,
                      "atext": _css(accent_text(stripes)), "extra": stripe_css(stripes)}
-        ok = p.evaluate(JS_BUILD, [a, b, head, css, bgurl, SCRATCH_SPACER, key.startswith("wjc_")])
+        ok = p.evaluate(JS_BUILD, [a, b, head, css, bgurl, SCRATCH_SPACER, key.startswith("wjc_"), MAX_SCRATCH_ON_GOALIES])
         if not ok: continue
         p.wait_for_timeout(500)
         try:   # the posting machine has no Anton / Roboto Condensed installed; the CSS @import fetches them, so wait for them
