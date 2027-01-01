@@ -868,5 +868,10 @@
   "tweet": "2139105207657300089",
   "sig": "e07cbc607190",
   "backup": false
+ },
+ "ncaa:ncaa_union:feb5f94b": {
+  "tweet": "2139107707328340386",
+  "sig": "7319cce62415",
+  "backup": false
  }
 }
