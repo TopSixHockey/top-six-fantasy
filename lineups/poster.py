@@ -114,11 +114,14 @@ PALETTE_OVERRIDES = {
     "Victoria Royals": {"main": (26, 40, 125)},                      # deep royal blue bar (the blue of the jersey stripes; the colour table only has black and white)
     "San Jose Sea Lions": {"main": (18, 50, 105)},                   # dark blue bar (the table navy read as black), orange line kept
     "Portland Winterhawks": {"accent": (206, 17, 38)},               # red line (as on the jersey stripes)
+    "Spokane Chiefs": {"accent": (29, 63, 143)},                     # dark blue line (the jersey blue; the lifted version looked lavender)
 }
 
 
 def team_stripes(col, accent):
     """The line colour at the edges of the bars: one colour only. A dark one would sit dark-on-dark against the bar, so it becomes white."""
+    ov = PALETTE_OVERRIDES.get(col[0] if col else "")
+    if ov and "accent" in ov: return [ov["accent"]]   # a hand-picked line colour is used as is, even a dark one (Spokane dark blue)
     if _redish(accent): return [accent if _light(accent) <= 0.55 else TRUE_RED]   # red, never pink
     return [accent] if _lum(accent) >= 0.35 else [WHITE]
 
