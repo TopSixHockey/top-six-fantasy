@@ -918,5 +918,10 @@
   "tweet": "2139139668235194428",
   "sig": "01d67dbbf585",
   "backup": false
+ },
+ "ncaa:ncaa_yale:02968f2c": {
+  "tweet": "2139143132428054736",
+  "sig": "2a124ed94e66",
+  "backup": false
  }
 }
