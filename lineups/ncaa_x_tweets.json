@@ -908,5 +908,10 @@
   "tweet": "2139135816660128007",
   "sig": "4caa24c0b362",
   "backup": false
+ },
+ "ncaa:ncaa_northdakota:56262cbb": {
+  "tweet": "2139137207570968877",
+  "sig": "ee53166e8c20",
+  "backup": false
  }
 }
