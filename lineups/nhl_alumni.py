@@ -21,6 +21,9 @@ INDEX = na.INDEX
 CACHE = os.path.join(ROOT, "lineups", "nhl_alumni_cache.json")
 API = "https://api-web.nhle.com/v1"
 LEAGUES = ("OHL", "WHL", "QMJHL", "USHL", "NCAA")
+# The NHL's player pages label many college seasons by conference instead of "NCAA" (Dylan Larkin's Michigan year is "Big Ten"): all of these are NCAA
+COLLEGE_LEAGUES = ("ECAC", "ECAC Hockey", "H-East", "Hockey East", "NCHC", "CCHA", "Big Ten", "WCHA", "AHA", "A-Hockey", "Atlantic Hockey")
+CAREER_V = 2          # bump to read every player's career again (v2: conference-labelled college seasons count)
 PRE = {"OHL": "", "WHL": "whl_", "QMJHL": "qmjhl_", "USHL": "ushl_", "NCAA": "ncaa_"}
 NTDP = ["ushl_usntdp17", "ushl_usntdp18"]
 # Former names of teams that are on the site (same franchise, renamed or moved). Keys that are not on the site are ignored.
@@ -133,6 +136,7 @@ def career(pid):
     rows = []
     for r in d.get("seasonTotals") or []:
         lg = r.get("leagueAbbrev")
+        if lg in COLLEGE_LEAGUES: lg = "NCAA"
         if lg in LEAGUES and r.get("gameTypeId") == 2 and int(r.get("gamesPlayed") or 0) > 0:
             rows.append([lg, (r.get("teamName") or {}).get("default", ""), season_txt(r.get("season")), int(r.get("gamesPlayed") or 0)])
     return rows
@@ -252,15 +256,15 @@ def main(dry=False):
         raise SystemExit("only %d NHL players found; stopping so the lists are not emptied" % len(roster))
 
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-    todo = [p for p in roster if not (cache.get(str(p["id"])) or {}).get("ok")]
+    todo = [p for p in roster if not (cache.get(str(p["id"])) or {}).get("ok") or (cache.get(str(p["id"])) or {}).get("v") != CAREER_V]
     print("Careers to read: %d" % len(todo))
 
     def work(p):
-        try: return str(p["id"]), {"ok": True, "t": career(p["id"]), "at": int(time.time())}
+        try: return str(p["id"]), {"ok": True, "t": career(p["id"]), "at": int(time.time()), "v": CAREER_V, "p": (cache.get(str(p["id"])) or {}).get("p")}
         except Exception as e: return str(p["id"]), {"ok": False, "err": str(e)[:200], "at": int(time.time())}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         for i, (pid, res) in enumerate(ex.map(work, todo), 1):
-            cache[pid] = res
+            if res.get("ok") or not (cache.get(pid) or {}).get("ok"): cache[pid] = res   # a failed re-read keeps the last good copy
             if i % 100 == 0: print("  read %d / %d" % (i, len(todo)))
     bad = sum(1 for p in roster if not (cache.get(str(p["id"])) or {}).get("ok"))
     if bad: print("Career look-ups that failed (retried next run): %d" % bad)
