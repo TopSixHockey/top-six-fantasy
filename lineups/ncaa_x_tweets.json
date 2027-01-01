@@ -863,5 +863,10 @@
   "tweet": "2139097903847153990",
   "sig": "674cc958aefb",
   "backup": false
+ },
+ "ncaa:ncaa_stthomas:1afaa3b1": {
+  "tweet": "2139105207657300089",
+  "sig": "e07cbc607190",
+  "backup": false
  }
 }
