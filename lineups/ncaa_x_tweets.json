@@ -878,5 +878,15 @@
   "tweet": "2139116179230806202",
   "sig": "9c2d5ff6f8cf",
   "backup": false
+ },
+ "ncaa:ncaa_miamioh:02d24c15": {
+  "tweet": "2139121300211921326",
+  "sig": "75e411cb6aa7",
+  "backup": false
+ },
+ "ncaa:ncaa_coloradocollege:678cb63d": {
+  "tweet": "2139121415408517491",
+  "sig": "9d56d4c530ee",
+  "backup": false
  }
 }
