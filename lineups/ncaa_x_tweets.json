@@ -928,5 +928,10 @@
   "tweet": "2139145687900320247",
   "sig": "d1938358e076",
   "backup": false
+ },
+ "ncaa:ncaa_dartmouth:4c9810f1": {
+  "tweet": "2139149396864573564",
+  "sig": "8b7b5d8efd25",
+  "backup": false
  }
 }
