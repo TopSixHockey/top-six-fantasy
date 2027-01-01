@@ -2290,11 +2290,11 @@
  },
  "ohl:29348:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29348:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "ohl:29349:away": {
   "done": true,
@@ -4701,10 +4701,10 @@
  },
  "whl:1023479:away": {
   "done": true,
-  "flipped": false
+  "flipped": true
  },
  "whl:1023479:home": {
   "done": true,
-  "flipped": false
+  "flipped": true
  }
 }
