@@ -1,1 +1,271 @@
-[]
+[
+ {
+  "id": "whl:1023478:home",
+  "lg": "whl",
+  "key": "whl_tricity",
+  "team": "Tri-City Americans",
+  "opp": "Spokane Chiefs",
+  "vsat": "vs",
+  "start": "2026-12-31T21:05:00-05:00",
+  "local": "2026-12-31T18:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     [
+      28,
+      "Grady",
+      "Martin"
+     ],
+     [
+      22,
+      "David",
+      "Huk"
+     ],
+     [
+      11,
+      "Cruz",
+      "Pavao"
+     ]
+    ],
+    [
+     [
+      26,
+      "Brock",
+      "Cheslock"
+     ],
+     [
+      20,
+      "Alexander",
+      "Laing"
+     ],
+     [
+      4,
+      "Ben",
+      "Oliverio"
+     ]
+    ],
+    [
+     [
+      77,
+      "Finn",
+      "Kallay"
+     ],
+     [
+      29,
+      "Aidan",
+      "Tkachuk"
+     ],
+     [
+      17,
+      "Eli",
+      "McKamey"
+     ]
+    ],
+    [
+     "h",
+     [
+      18,
+      "Trae",
+      "Peterson"
+     ],
+     [
+      37,
+      "John",
+      "Main"
+     ],
+     "h"
+    ]
+   ],
+   "D": [
+    [
+     [
+      10,
+      "Aden",
+      "Bouchard"
+     ],
+     [
+      2,
+      "Dylan",
+      "LeBret"
+     ]
+    ],
+    [
+     [
+      3,
+      "Jaxen",
+      "Adam"
+     ],
+     [
+      6,
+      "Carter",
+      "Bylycia"
+     ]
+    ],
+    [
+     [
+      5,
+      "Lukasz",
+      "McIsaac"
+     ],
+     [
+      7,
+      "Caden",
+      "Campion"
+     ]
+    ],
+    [
+     [
+      13,
+      "Lincoln",
+      "Baschuk"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Ryan",
+     "Grout"
+    ],
+    [
+     31,
+     "Karter",
+     "Gibson"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T19:06:37.426535-05:00"
+ },
+ {
+  "id": "whl:1023478:away",
+  "lg": "whl",
+  "key": "whl_spokane",
+  "team": "Spokane Chiefs",
+  "opp": "Tri-City Americans",
+  "vsat": "at",
+  "start": "2026-12-31T21:05:00-05:00",
+  "local": "2026-12-31T18:05:00",
+  "zone": "America/Los_Angeles",
+  "entry": {
+   "F": [
+    [
+     "h",
+     [
+      10,
+      "Parker",
+      "Colmer"
+     ],
+     [
+      8,
+      "Coco",
+      "Armstrong"
+     ],
+     "h"
+    ],
+    [
+     [
+      26,
+      "Chase",
+      "Harrington"
+     ],
+     [
+      12,
+      "Gavin",
+      "Burcar"
+     ],
+     [
+      88,
+      "Tyus",
+      "Sparks"
+     ]
+    ],
+    [
+     [
+      96,
+      "Matěj",
+      "Tománek"
+     ],
+     [
+      17,
+      "Brody",
+      "Gillespie"
+     ],
+     [
+      15,
+      "Luca",
+      "Jarvis"
+     ]
+    ],
+    [
+     [
+      86,
+      "Jan",
+      "Brabenec"
+     ],
+     [
+      91,
+      "Ethan",
+      "Hughes"
+     ],
+     [
+      16,
+      "Caden",
+      "Zasada"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     [
+      7,
+      "Owen",
+      "Schoettler"
+     ],
+     [
+      47,
+      "Rhett",
+      "Sather"
+     ]
+    ],
+    [
+     [
+      4,
+      "Bryson",
+      "Roberts"
+     ],
+     [
+      5,
+      "Nathan",
+      "Mayes"
+     ]
+    ],
+    [
+     [
+      2,
+      "Nolan",
+      "Saunderson"
+     ],
+     [
+      71,
+      "Sean",
+      "Murphy"
+     ]
+    ]
+   ],
+   "G": [
+    [
+     35,
+     "Bryce",
+     "Francisco"
+    ],
+    [
+     30,
+     "Carter",
+     "Esler"
+    ]
+   ]
+  },
+  "queued": "2026-12-31T19:06:37.426535-05:00"
+ }
+]
