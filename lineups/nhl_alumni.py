@@ -54,6 +54,7 @@ NCAA_ALIAS = {
     "connecticut": "uconn", "new hampshire": "unh", "miami": "miamioh", "miami of ohio": "miamioh",
     "minnesota duluth": "minnesotaduluth", "miami university ohio": "miamioh", "umass amherst": "umass",
     "minnesota state university mankato": "minnesotastate", "minnesota state mankato": "minnesotastate", "st cloud state": "stcloudstate", "st lawrence": "stlawrence",
+    "miami u": "miamioh", "u minn duluth": "minnesotaduluth", "brown u": "brown",
     "michigan technological": "michigantech", "lake superior state": "lakesuperiorstate", "bowling green state": "bowlinggreen",
 }
 
@@ -74,7 +75,7 @@ def season_txt(s):
 def school(name):
     """'Univ. of Wisconsin' -> 'wisconsin', 'Michigan State Univ.' -> 'michigan state'; 'Boston University' / 'Boston College' stay."""
     t = re.sub(r"\buniv\b", "university", nrm(name))
-    t = re.sub(r"^(the )?(univ|university|college) of ", "", t)
+    t = re.sub(r"^(the )?(u|univ|university|college) of ", "", t)   # the NHL also writes "U. of Michigan"
     if t not in ("boston university", "boston college", "colorado college"):
         t = re.sub(r" (university|college)$", "", t)
     return t
