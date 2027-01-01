@@ -11,7 +11,7 @@ import colorsys
 
 W, H = 730, 912
 GROUPS = [("forwards", "Forwards", "Defence"), ("defence", "Defence", "Goalies"), ("goalies", "Goalies", None), ("scratches", "Scratches", None)]
-MAX_SCRATCH_ON_GOALIES = 3   # more scratches than this: they get a fourth picture of their own
+MAX_SCRATCH_ON_GOALIES = [3, 9]   # more scratches than this get a fourth picture of their own: [with Extra Forward/Defence, without]
 
 
 def fmt_date(d):
@@ -217,10 +217,7 @@ JS_BUILD = """
   // pictures and sit at the top of the third one, as "Extra Forward" and "Extra Defence", above the goalies
   let extraF = [], extraD = [];
   const scrSec = find('Scratches');
-  const scrN = scrSec ? kids.slice(kids.indexOf(scrSec) + 1).reduce((n, el) => n + el.querySelectorAll('.p svg').length, 0) : 0;
-  const scrOwn = scrN > MAXS;        // too many scratches for the goalies picture: they move to a fourth picture
-  if (a.toLowerCase() === 'scratches' && !scrOwn) return null;
-  if (a.toLowerCase() === 'goalies' && scrOwn) grp = grp.slice(0, grp.indexOf(scrSec));
+  const scrN = scrSec ? kids.slice(kids.indexOf(scrSec) + 1).reduce((n, el) => n + [...el.querySelectorAll('.p')].filter(c => [...c.querySelectorAll('svg')].some(v => !v.closest('.nm'))).length, 0) : 0;   // jerseys only, not the injury / suspension marks
   {
     const rowsOf = (t, n) => { const s0 = find(t), e0 = n ? find(n) : null; return s0 ? kids.slice(kids.indexOf(s0) + 1, e0 ? kids.indexOf(e0) : kids.length).filter(el => el.classList.contains('row')) : []; };
     const fr = rowsOf('Forwards', 'Defence').slice(4), dr = rowsOf('Defence', 'Goalies').slice(3);
@@ -229,6 +226,10 @@ JS_BUILD = """
     if (a.toLowerCase() === 'forwards') grp = grp.filter(el => !fr.includes(el));
     if (a.toLowerCase() === 'defence') grp = grp.filter(el => !dr.includes(el));
   }
+  // too many scratches for the goalies picture: they move to a fourth picture (more than 3 when there are extras, more than 9 otherwise)
+  const scrOwn = scrN > ((extraF.length || extraD.length) ? MAXS[0] : MAXS[1]);
+  if (a.toLowerCase() === 'scratches' && !scrOwn) return null;
+  if (a.toLowerCase() === 'goalies' && scrOwn) grp = grp.slice(0, grp.indexOf(scrSec));
   const old = document.getElementById('tsh-poster'); if (old) old.remove();
   let st = document.getElementById('tsh-poster-css'); if (!st) { st = document.createElement('style'); st.id = 'tsh-poster-css'; document.head.appendChild(st); }
   st.textContent = css;
