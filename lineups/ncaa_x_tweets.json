@@ -888,5 +888,15 @@
   "tweet": "2139121415408517491",
   "sig": "9d56d4c530ee",
   "backup": false
+ },
+ "ncaa:ncaa_notredame:0913d684": {
+  "tweet": "2139127294618657073",
+  "sig": "cdf54afc92d7",
+  "backup": false
+ },
+ "ncaa:ncaa_maine:e46d3dd5": {
+  "tweet": "2139127412340175346",
+  "sig": "c81fdbfe8fd3",
+  "backup": true
  }
 }
