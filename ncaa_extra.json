@@ -1,0 +1,1137 @@
+{
+ "standings": [
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Army",
+   "rank": 1,
+   "w": 11,
+   "l": 6,
+   "t": 2
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Bentley",
+   "rank": 2,
+   "w": 10,
+   "l": 8,
+   "t": 0
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Niagara",
+   "rank": 3,
+   "w": 10,
+   "l": 9,
+   "t": 2
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Robert Morris",
+   "rank": 3,
+   "w": 8,
+   "l": 9,
+   "t": 0
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Air Force",
+   "rank": 5,
+   "w": 7,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Holy Cross",
+   "rank": 6,
+   "w": 6,
+   "l": 13,
+   "t": 0
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "RIT",
+   "rank": 7,
+   "w": 5,
+   "l": 11,
+   "t": 1
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Sacred Heart",
+   "rank": 8,
+   "w": 9,
+   "l": 8,
+   "t": 1
+  },
+  {
+   "conf": "Atlantic Hockey",
+   "name": "Canisius",
+   "rank": 8,
+   "w": 5,
+   "l": 11,
+   "t": 2
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Wisconsin",
+   "rank": 1,
+   "w": 15,
+   "l": 3,
+   "t": 2
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Notre Dame",
+   "rank": 2,
+   "w": 10,
+   "l": 8,
+   "t": 1
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Michigan",
+   "rank": 3,
+   "w": 13,
+   "l": 4,
+   "t": 0
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Michigan State",
+   "rank": 4,
+   "w": 12,
+   "l": 5,
+   "t": 1
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Ohio State",
+   "rank": 5,
+   "w": 7,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Minnesota",
+   "rank": 6,
+   "w": 8,
+   "l": 7,
+   "t": 3
+  },
+  {
+   "conf": "Big Ten",
+   "name": "Penn State",
+   "rank": 7,
+   "w": 5,
+   "l": 11,
+   "t": 2
+  },
+  {
+   "conf": "CCHA",
+   "name": "Augustana",
+   "rank": 1,
+   "w": 15,
+   "l": 2,
+   "t": 3
+  },
+  {
+   "conf": "CCHA",
+   "name": "Michigan Tech",
+   "rank": 2,
+   "w": 10,
+   "l": 6,
+   "t": 4
+  },
+  {
+   "conf": "CCHA",
+   "name": "Minnesota State",
+   "rank": 3,
+   "w": 7,
+   "l": 10,
+   "t": 3
+  },
+  {
+   "conf": "CCHA",
+   "name": "Bowling Green",
+   "rank": 4,
+   "w": 9,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "conf": "CCHA",
+   "name": "Northern Michigan",
+   "rank": 5,
+   "w": 8,
+   "l": 10,
+   "t": 2
+  },
+  {
+   "conf": "CCHA",
+   "name": "Lake Superior",
+   "rank": 6,
+   "w": 6,
+   "l": 7,
+   "t": 3
+  },
+  {
+   "conf": "CCHA",
+   "name": "Bemidji State",
+   "rank": 7,
+   "w": 5,
+   "l": 11,
+   "t": 4
+  },
+  {
+   "conf": "CCHA",
+   "name": "Ferris State",
+   "rank": 8,
+   "w": 3,
+   "l": 14,
+   "t": 3
+  },
+  {
+   "conf": "ECAC",
+   "name": "Dartmouth",
+   "rank": 1,
+   "w": 13,
+   "l": 1,
+   "t": 1
+  },
+  {
+   "conf": "ECAC",
+   "name": "Quinnipiac",
+   "rank": 2,
+   "w": 12,
+   "l": 4,
+   "t": 1
+  },
+  {
+   "conf": "ECAC",
+   "name": "Yale",
+   "rank": 3,
+   "w": 5,
+   "l": 6,
+   "t": 1
+  },
+  {
+   "conf": "ECAC",
+   "name": "Harvard",
+   "rank": 3,
+   "w": 7,
+   "l": 5,
+   "t": 1
+  },
+  {
+   "conf": "ECAC",
+   "name": "St. Lawrence",
+   "rank": 5,
+   "w": 5,
+   "l": 8,
+   "t": 2
+  },
+  {
+   "conf": "ECAC",
+   "name": "Colgate",
+   "rank": 6,
+   "w": 5,
+   "l": 13,
+   "t": 0
+  },
+  {
+   "conf": "ECAC",
+   "name": "Union",
+   "rank": 6,
+   "w": 9,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "conf": "ECAC",
+   "name": "Clarkson",
+   "rank": 8,
+   "w": 7,
+   "l": 9,
+   "t": 1
+  },
+  {
+   "conf": "ECAC",
+   "name": "RPI",
+   "rank": 8,
+   "w": 6,
+   "l": 10,
+   "t": 2
+  },
+  {
+   "conf": "ECAC",
+   "name": "Princeton",
+   "rank": 10,
+   "w": 6,
+   "l": 5,
+   "t": 2
+  },
+  {
+   "conf": "ECAC",
+   "name": "Brown",
+   "rank": 11,
+   "w": 3,
+   "l": 10,
+   "t": 0
+  },
+  {
+   "conf": "ECAC",
+   "name": "Cornell",
+   "rank": 11,
+   "w": 7,
+   "l": 5,
+   "t": 0
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Providence",
+   "rank": 1,
+   "w": 15,
+   "l": 2,
+   "t": 0
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Boston College",
+   "rank": 2,
+   "w": 9,
+   "l": 6,
+   "t": 2
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Vermont",
+   "rank": 3,
+   "w": 9,
+   "l": 8,
+   "t": 2
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Boston University",
+   "rank": 4,
+   "w": 10,
+   "l": 9,
+   "t": 1
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Merrimack",
+   "rank": 5,
+   "w": 12,
+   "l": 4,
+   "t": 2
+  },
+  {
+   "conf": "Hockey East",
+   "name": "New Hampshire",
+   "rank": 5,
+   "w": 9,
+   "l": 9,
+   "t": 1
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Massachusetts",
+   "rank": 7,
+   "w": 7,
+   "l": 13,
+   "t": 1
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Northeastern",
+   "rank": 8,
+   "w": 9,
+   "l": 6,
+   "t": 1
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Connecticut",
+   "rank": 8,
+   "w": 6,
+   "l": 11,
+   "t": 1
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Maine",
+   "rank": 10,
+   "w": 7,
+   "l": 11,
+   "t": 2
+  },
+  {
+   "conf": "Hockey East",
+   "name": "Mass.-Lowell",
+   "rank": 11,
+   "w": 5,
+   "l": 12,
+   "t": 1
+  },
+  {
+   "conf": "NCHC",
+   "name": "Minnesota-Duluth",
+   "rank": 1,
+   "w": 13,
+   "l": 4,
+   "t": 3
+  },
+  {
+   "conf": "NCHC",
+   "name": "Denver",
+   "rank": 1,
+   "w": 13,
+   "l": 5,
+   "t": 3
+  },
+  {
+   "conf": "NCHC",
+   "name": "North Dakota",
+   "rank": 1,
+   "w": 12,
+   "l": 6,
+   "t": 2
+  },
+  {
+   "conf": "NCHC",
+   "name": "Omaha",
+   "rank": 4,
+   "w": 11,
+   "l": 5,
+   "t": 2
+  },
+  {
+   "conf": "NCHC",
+   "name": "Miami",
+   "rank": 5,
+   "w": 13,
+   "l": 6,
+   "t": 0
+  },
+  {
+   "conf": "NCHC",
+   "name": "Western Michigan",
+   "rank": 6,
+   "w": 11,
+   "l": 6,
+   "t": 2
+  },
+  {
+   "conf": "NCHC",
+   "name": "Colorado College",
+   "rank": 7,
+   "w": 12,
+   "l": 8,
+   "t": 2
+  },
+  {
+   "conf": "NCHC",
+   "name": "St. Thomas",
+   "rank": 8,
+   "w": 8,
+   "l": 10,
+   "t": 1
+  },
+  {
+   "conf": "NCHC",
+   "name": "Arizona State",
+   "rank": 9,
+   "w": 10,
+   "l": 9,
+   "t": 1
+  },
+  {
+   "conf": "NCHC",
+   "name": "St. Cloud State",
+   "rank": 10,
+   "w": 5,
+   "l": 11,
+   "t": 3
+  },
+  {
+   "conf": "Independents",
+   "name": "Alaska",
+   "rank": 1,
+   "w": 8,
+   "l": 13,
+   "t": 0
+  },
+  {
+   "conf": "Independents",
+   "name": "Alaska-Anchorage",
+   "rank": 1,
+   "w": 2,
+   "l": 19,
+   "t": 1
+  },
+  {
+   "conf": "Independents",
+   "name": "Lindenwood",
+   "rank": 1,
+   "w": 4,
+   "l": 12,
+   "t": 2
+  },
+  {
+   "conf": "Independents",
+   "name": "Long Island",
+   "rank": 1,
+   "w": 8,
+   "l": 13,
+   "t": 0
+  },
+  {
+   "conf": "Independents",
+   "name": "Stonehill",
+   "rank": 1,
+   "w": 6,
+   "l": 12,
+   "t": 0
+  }
+ ],
+ "last": {
+  "union-ny": [
+   {
+    "date": "2027-01-01",
+    "start": 1798840800,
+    "name": "Union (NY)",
+    "home": true,
+    "opp": "Bentley",
+    "us": 2,
+    "them": 0,
+    "period": "FINAL"
+   }
+  ],
+  "bentley": [
+   {
+    "date": "2027-01-01",
+    "start": 1798840800,
+    "name": "Bentley",
+    "home": false,
+    "opp": "Union (NY)",
+    "us": 0,
+    "them": 2,
+    "period": "FINAL"
+   }
+  ],
+  "providence": [
+   {
+    "date": "2027-01-01",
+    "start": 1798840800,
+    "name": "Providence",
+    "home": true,
+    "opp": "St. Thomas (MN)",
+    "us": 4,
+    "them": 0,
+    "period": "FINAL"
+   }
+  ],
+  "st-thomas": [
+   {
+    "date": "2027-01-01",
+    "start": 1798840800,
+    "name": "St. Thomas (MN)",
+    "home": false,
+    "opp": "Providence",
+    "us": 0,
+    "them": 4,
+    "period": "FINAL"
+   }
+  ],
+  "notre-dame": [
+   {
+    "date": "2027-01-01",
+    "start": 1798844400,
+    "name": "Notre Dame",
+    "home": true,
+    "opp": "Stonehill",
+    "us": 3,
+    "them": 0,
+    "period": "FINAL"
+   }
+  ],
+  "stonehill": [
+   {
+    "date": "2027-01-01",
+    "start": 1798844400,
+    "name": "Stonehill",
+    "home": false,
+    "opp": "Notre Dame",
+    "us": 0,
+    "them": 3,
+    "period": "FINAL"
+   }
+  ],
+  "alas-anchorage": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Alas. Anchorage",
+    "home": true,
+    "opp": "Colorado Col.",
+    "us": 1,
+    "them": 2,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-31",
+    "start": 1798772400,
+    "name": "Alas. Anchorage",
+    "home": true,
+    "opp": "Colorado Col.",
+    "us": 2,
+    "them": 2,
+    "period": "FINAL/SO"
+   }
+  ],
+  "colorado-college": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Colorado Col.",
+    "home": false,
+    "opp": "Alas. Anchorage",
+    "us": 2,
+    "them": 1,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-31",
+    "start": 1798772400,
+    "name": "Colorado Col.",
+    "home": false,
+    "opp": "Alas. Anchorage",
+    "us": 2,
+    "them": 2,
+    "period": "FINAL/SO"
+   }
+  ],
+  "yale": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Yale",
+    "home": true,
+    "opp": "Harvard",
+    "us": 2,
+    "them": 7,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798578000,
+    "name": "Yale",
+    "home": false,
+    "opp": "Sacred Heart",
+    "us": 3,
+    "them": 3,
+    "period": "FINAL/SO"
+   }
+  ],
+  "harvard": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Harvard",
+    "home": false,
+    "opp": "Yale",
+    "us": 7,
+    "them": 2,
+    "period": "FINAL"
+   }
+  ],
+  "maine": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Maine",
+    "home": true,
+    "opp": "Miami (OH)",
+    "us": 1,
+    "them": 3,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-19",
+    "start": 1797714000,
+    "name": "Maine",
+    "home": true,
+    "opp": "Army West Point",
+    "us": 4,
+    "them": 4,
+    "period": "FINAL/SO"
+   }
+  ],
+  "miami-oh": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Miami (OH)",
+    "home": false,
+    "opp": "Maine",
+    "us": 3,
+    "them": 1,
+    "period": "FINAL"
+   }
+  ],
+  "brown": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Brown",
+    "home": true,
+    "opp": "Dartmouth",
+    "us": 0,
+    "them": 3,
+    "period": "FINAL"
+   }
+  ],
+  "dartmouth": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848000,
+    "name": "Dartmouth",
+    "home": false,
+    "opp": "Brown",
+    "us": 3,
+    "them": 0,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-19",
+    "start": 1797714000,
+    "name": "Dartmouth",
+    "home": false,
+    "opp": "Vermont",
+    "us": 4,
+    "them": 2,
+    "period": "FINAL"
+   }
+  ],
+  "bowling-green": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848420,
+    "name": "Bowling Green",
+    "home": true,
+    "opp": "Denver",
+    "us": 1,
+    "them": 3,
+    "period": "FINAL"
+   }
+  ],
+  "denver": [
+   {
+    "date": "2027-01-01",
+    "start": 1798848420,
+    "name": "Denver",
+    "home": false,
+    "opp": "Bowling Green",
+    "us": 3,
+    "them": 1,
+    "period": "FINAL"
+   }
+  ],
+  "st-cloud-state": [
+   {
+    "date": "2027-01-01",
+    "start": 1798851600,
+    "name": "St. Cloud St.",
+    "home": true,
+    "opp": "Alas. Fairbanks",
+    "us": 3,
+    "them": 0,
+    "period": "FINAL"
+   }
+  ],
+  "alas-fairbanks": [
+   {
+    "date": "2027-01-01",
+    "start": 1798851600,
+    "name": "Alas. Fairbanks",
+    "home": false,
+    "opp": "St. Cloud St.",
+    "us": 0,
+    "them": 3,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-19",
+    "start": 1797725220,
+    "name": "Alas. Fairbanks",
+    "home": false,
+    "opp": "Augustana (SD)",
+    "us": 3,
+    "them": 5,
+    "period": "FINAL"
+   }
+  ],
+  "north-dakota": [
+   {
+    "date": "2027-01-01",
+    "start": 1798852020,
+    "name": "North Dakota",
+    "home": true,
+    "opp": "Clarkson",
+    "us": 4,
+    "them": 0,
+    "period": "FINAL"
+   }
+  ],
+  "clarkson": [
+   {
+    "date": "2027-01-01",
+    "start": 1798852020,
+    "name": "Clarkson",
+    "home": false,
+    "opp": "North Dakota",
+    "us": 0,
+    "them": 4,
+    "period": "FINAL"
+   }
+  ],
+  "penn-st": [
+   {
+    "date": "2026-12-31",
+    "start": 1798761600,
+    "name": "Penn St.",
+    "home": true,
+    "opp": "Niagara",
+    "us": 6,
+    "them": 2,
+    "period": "FINAL"
+   }
+  ],
+  "niagara": [
+   {
+    "date": "2026-12-31",
+    "start": 1798761600,
+    "name": "Niagara",
+    "home": false,
+    "opp": "Penn St.",
+    "us": 2,
+    "them": 6,
+    "period": "FINAL"
+   }
+  ],
+  "michigan-tech": [
+   {
+    "date": "2026-12-30",
+    "start": 1798662600,
+    "name": "Michigan Tech",
+    "home": true,
+    "opp": "Lindenwood",
+    "us": 3,
+    "them": 3,
+    "period": "FINAL/SO"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798576200,
+    "name": "Michigan Tech",
+    "home": true,
+    "opp": "Western Mich.",
+    "us": 2,
+    "them": 3,
+    "period": "FINAL (OT)"
+   }
+  ],
+  "lindenwood-mo": [
+   {
+    "date": "2026-12-30",
+    "start": 1798662600,
+    "name": "Lindenwood",
+    "home": false,
+    "opp": "Michigan Tech",
+    "us": 3,
+    "them": 3,
+    "period": "FINAL/SO"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798588800,
+    "name": "Lindenwood",
+    "home": false,
+    "opp": "Michigan St.",
+    "us": 1,
+    "them": 3,
+    "period": "FINAL"
+   }
+  ],
+  "arizona-state": [
+   {
+    "date": "2026-12-30",
+    "start": 1798668000,
+    "name": "Arizona St.",
+    "home": true,
+    "opp": "Northern Mich.",
+    "us": 2,
+    "them": 0,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798581600,
+    "name": "Arizona St.",
+    "home": false,
+    "opp": "Massachusetts",
+    "us": 4,
+    "them": 3,
+    "period": "FINAL (OT)"
+   }
+  ],
+  "northern-michigan": [
+   {
+    "date": "2026-12-30",
+    "start": 1798668000,
+    "name": "Northern Mich.",
+    "home": false,
+    "opp": "Arizona St.",
+    "us": 0,
+    "them": 2,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798594200,
+    "name": "Northern Mich.",
+    "home": false,
+    "opp": "Wisconsin",
+    "us": 2,
+    "them": 1,
+    "period": "FINAL"
+   }
+  ],
+  "western-michigan": [
+   {
+    "date": "2026-12-30",
+    "start": 1798675200,
+    "name": "Western Mich.",
+    "home": true,
+    "opp": "Michigan St.",
+    "us": 2,
+    "them": 3,
+    "period": "FINAL (OT)"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798576200,
+    "name": "Western Mich.",
+    "home": false,
+    "opp": "Michigan Tech",
+    "us": 3,
+    "them": 2,
+    "period": "FINAL (OT)"
+   }
+  ],
+  "michigan-st": [
+   {
+    "date": "2026-12-30",
+    "start": 1798675200,
+    "name": "Michigan St.",
+    "home": false,
+    "opp": "Western Mich.",
+    "us": 3,
+    "them": 2,
+    "period": "FINAL (OT)"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798588800,
+    "name": "Michigan St.",
+    "home": true,
+    "opp": "Lindenwood",
+    "us": 3,
+    "them": 1,
+    "period": "FINAL"
+   }
+  ],
+  "wisconsin": [
+   {
+    "date": "2026-12-30",
+    "start": 1798680600,
+    "name": "Wisconsin",
+    "home": true,
+    "opp": "Massachusetts",
+    "us": 6,
+    "them": 1,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798594200,
+    "name": "Wisconsin",
+    "home": true,
+    "opp": "Northern Mich.",
+    "us": 1,
+    "them": 2,
+    "period": "FINAL"
+   }
+  ],
+  "massachusetts": [
+   {
+    "date": "2026-12-30",
+    "start": 1798680600,
+    "name": "Massachusetts",
+    "home": false,
+    "opp": "Wisconsin",
+    "us": 1,
+    "them": 6,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-29",
+    "start": 1798581600,
+    "name": "Massachusetts",
+    "home": true,
+    "opp": "Arizona St.",
+    "us": 3,
+    "them": 4,
+    "period": "FINAL (OT)"
+   }
+  ],
+  "st-lawrence": [
+   {
+    "date": "2026-12-29",
+    "start": 1798574400,
+    "name": "St. Lawrence",
+    "home": true,
+    "opp": "Army West Point",
+    "us": 3,
+    "them": 3,
+    "period": "FINAL/SO"
+   },
+   {
+    "date": "2026-12-28",
+    "start": 1798488000,
+    "name": "St. Lawrence",
+    "home": true,
+    "opp": "Ferris St.",
+    "us": 1,
+    "them": 3,
+    "period": "FINAL"
+   }
+  ],
+  "army": [
+   {
+    "date": "2026-12-29",
+    "start": 1798574400,
+    "name": "Army West Point",
+    "home": false,
+    "opp": "St. Lawrence",
+    "us": 3,
+    "them": 3,
+    "period": "FINAL/SO"
+   },
+   {
+    "date": "2026-12-28",
+    "start": 1798502400,
+    "name": "Army West Point",
+    "home": false,
+    "opp": "LIU",
+    "us": 1,
+    "them": 4,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-19",
+    "start": 1797714000,
+    "name": "Army West Point",
+    "home": false,
+    "opp": "Maine",
+    "us": 4,
+    "them": 4,
+    "period": "FINAL/SO"
+   }
+  ],
+  "sacred-heart": [
+   {
+    "date": "2026-12-29",
+    "start": 1798578000,
+    "name": "Sacred Heart",
+    "home": true,
+    "opp": "Yale",
+    "us": 3,
+    "them": 3,
+    "period": "FINAL/SO"
+   }
+  ],
+  "ferris-state": [
+   {
+    "date": "2026-12-29",
+    "start": 1798588800,
+    "name": "Ferris St.",
+    "home": false,
+    "opp": "LIU",
+    "us": 2,
+    "them": 3,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-28",
+    "start": 1798488000,
+    "name": "Ferris St.",
+    "home": false,
+    "opp": "St. Lawrence",
+    "us": 3,
+    "them": 1,
+    "period": "FINAL"
+   }
+  ],
+  "long-island": [
+   {
+    "date": "2026-12-29",
+    "start": 1798588800,
+    "name": "LIU",
+    "home": true,
+    "opp": "Ferris St.",
+    "us": 3,
+    "them": 2,
+    "period": "FINAL"
+   },
+   {
+    "date": "2026-12-28",
+    "start": 1798502400,
+    "name": "LIU",
+    "home": true,
+    "opp": "Army West Point",
+    "us": 4,
+    "them": 1,
+    "period": "FINAL"
+   }
+  ],
+  "vermont": [
+   {
+    "date": "2026-12-19",
+    "start": 1797714000,
+    "name": "Vermont",
+    "home": true,
+    "opp": "Dartmouth",
+    "us": 2,
+    "them": 4,
+    "period": "FINAL"
+   }
+  ],
+  "augustana": [
+   {
+    "date": "2026-12-19",
+    "start": 1797725220,
+    "name": "Augustana (SD)",
+    "home": true,
+    "opp": "Alas. Fairbanks",
+    "us": 5,
+    "them": 3,
+    "period": "FINAL"
+   }
+  ]
+ },
+ "updated": "2027-01-02T01:46:46-05:00"
+}
