@@ -116,6 +116,7 @@ PALETTE_OVERRIDES = {
     "San Jose Sea Lions": {"main": (18, 50, 105)},                   # dark blue bar (the table navy read as black), orange line kept
     "Portland Winterhawks": {"accent": (206, 17, 38)},               # red line (as on the jersey stripes)
     "Spokane Chiefs": {"accent": (29, 63, 143)},                     # dark blue line (the jersey blue; the lifted version looked lavender)
+    "Kamloops Blazers": {"accent": (226, 92, 18)},                   # darker orange line (the lifted version looked peach)
 }
 
 
