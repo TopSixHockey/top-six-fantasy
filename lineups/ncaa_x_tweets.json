@@ -933,5 +933,10 @@
   "tweet": "2139149396864573564",
   "sig": "8b7b5d8efd25",
   "backup": false
+ },
+ "ncaa:ncaa_clarkson:42e389c7": {
+  "tweet": "2139150707727241466",
+  "sig": "1f8cf196fd16",
+  "backup": false
  }
 }
