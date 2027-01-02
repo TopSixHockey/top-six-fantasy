@@ -40,6 +40,7 @@ Return ONLY a JSON object, with no other text, in this shape:
  "A": list of assistant captain jersey numbers,
  "uncertain": ["short note for anything hard to read"]}
 A graphic that shows only the starting six (3 forwards, 2 defence, 1 goalie) is NOT a lineup: set is_lineup to false.
+A game-notes sheet for the game that lists the forwards in rows of three (often with player bios and no LW/C/RW labels), the defencemen in pairs and the goalies IS a lineup: read each row of three forwards as a line, in order, and each row of two defencemen as a pair.
 Rules: copy jersey numbers and name spellings exactly as shown. Never guess: if a number or name is unreadable use null for it and say so in "uncertain". Do not invent players. If the graphic shows a 13th forward, put him in "S". Use null for home_away when unclear ("vs" means home, "at" means away). If is_lineup is false, the other fields may be null."""
 
 
@@ -488,14 +489,47 @@ def schedule_opponent(html, key, day):
     return None
 
 
+CONFIRM = {}   # post url + new numbers -> result of the second reading (kept in the watch state, so a post is not read again every run)
+
+
+def confirm_new(c, key, new):
+    """New jersey numbers (a call-up, a new backup goalie, a trade) go on the site only when a second, independent reading by the
+    stronger model (CHECK_MODEL) sees each of them with the same last name. -> None when confirmed, otherwise the reason."""
+    ck = "%s|%s" % (c.get("url"), ",".join(map(str, sorted(new, key=str))))
+    if ck in CONFIRM:
+        return CONFIRM[ck] or None
+    try:
+        img, mt = (c["img"], c["mt"]) if c.get("img") else fetch_image(c["url"])
+        lu2, _ = read_lineup(img, mt, "@" + c["handle"], c["text"], key, model=CHECK_MODEL)
+    except Exception as e:
+        return "second reading failed: %s" % str(e)[:80]   # not kept: try again next run
+    if not (lu2 and lu2.get("is_lineup")):
+        why = "the second reading saw no lineup"
+    else:
+        def names(lu):
+            out = {}
+            for q in flat(lu):
+                if isinstance(q, list) and len(q) > 1 and q[0] is not None and q[1]:
+                    out.setdefault(str(q[0]), _nz(q[1]).split()[-1:])
+            return out
+        a, b = names(c["lu"]), names(lu2)
+        bad = [n for n in new if not a.get(str(n)) or a.get(str(n)) != b.get(str(n))]
+        why = ("the second reading disagrees on %s" % bad) if bad else ""
+    CONFIRM[ck] = why
+    return why or None
+
+
 def apply_changes(html, cands, today):
     """Returns (new html, report text). Only teams whose lineup passed every check are written."""
     done, skipped, body = [], [], []
     for key, c in cands.items():
         lu, cur, pdt, row = c["lu"], c["cur"], c["date"], c["row"]
         try:
-            if row.get("new_numbers"):
-                raise ValueError("numbers not on the site roster: %s" % row["new_numbers"])
+            if row.get("new_numbers"):   # a player new to the site: only with a second reading that agrees on his number and name
+                why = confirm_new(c, key, row["new_numbers"])
+                if why:
+                    raise ValueError("numbers not on the site roster: %s (%s)" % (row["new_numbers"], why))
+                print("new numbers %s confirmed by a second reading: %s" % (row["new_numbers"], key))
             if key.startswith("pwhl_") or not lu.get("opponent") or lu.get("home_away") not in ("vs", "at"):
                 got = schedule_opponent(html, key, pdt)   # PWHL: always the schedule's full team name; some graphics (e.g. Union's) do not name the opponent
                 if got:
@@ -832,6 +866,7 @@ def main():
             state = json.load(open(STATE))
         except Exception:
             state = {}
+    CONFIRM.update(state.get("confirm") or {})
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
     print("Looking back %g hours from %s UTC; model %s\n" % (a.hours, since.strftime("%Y-%m-%d %H:%M"), MODEL))
     rep, tin, tout, nimg, cands, cache = [], 0, 0, 0, {}, {}
@@ -1039,6 +1074,7 @@ def main():
         for ck, val in cache.items():
             if ck not in bad and val[1].get("newest_id"):
                 state[skey(ck)] = val[1]["newest_id"]
+        state["confirm"] = dict(list(CONFIRM.items())[-100:])
         json.dump(state, open(STATE, "w"))
     save_reads(reads)
     json.dump({"generated": datetime.datetime.utcnow().isoformat() + "Z", "model": MODEL, "photos_read": nimg, "tokens_in": tin, "tokens_out": tout, "teams": rep},

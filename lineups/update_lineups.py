@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
 SCHED = os.path.join(ROOT, "lineups", "schedule.json")
 STATE = os.path.join(ROOT, "lineups", "state.json")
+SHORT_WAIT_MIN = 10      # a short lineup (under 11 F or 5 D) unchanged this long is posted as is
 CAPS_FILE = os.path.join(ROOT, "lineups", "captains.json")   # manual captain overrides (see merge_caps)
 XQUEUE = os.path.join(ROOT, "lineups", "x_queue.json")   # lineups waiting to be posted to X (see post_to_x.py)
 KEY = "f1aa699db3d81487"
@@ -824,8 +825,17 @@ def main():
                 nf = sum(1 for r in ent["F"] for p in r if p and p != "h"); nd = sum(len(r) for r in ent["D"])
                 if nf < 11 or nd < 5:
                     # a sheet read while the team is still filling it in (Niagara, Dec 31: 9 forwards, the card and the league's
-                    # sheet were both completed a minute later). 11 forwards or 5 defencemen is normal; fewer means wait.
-                    print("lineup incomplete (%d F, %d D), waiting:" % (nf, nd), tname, gid); continue
+                    # sheet were both completed a minute later). 11 forwards or 5 defencemen is normal; fewer means wait, but a
+                    # short lineup that stays the same for SHORT_WAIT_MIN is the team's real one (Kelowna, Jan 1: 10 F and 7 D)
+                    sig = json.dumps([ent["F"], ent["D"]], sort_keys=True)
+                    inc = state.get("short:" + sk)
+                    if not inc or inc[0] != sig:
+                        state["short:" + sk] = [sig, now.timestamp()]
+                        print("lineup incomplete (%d F, %d D), waiting:" % (nf, nd), tname, gid); continue
+                    if now.timestamp() - inc[1] < SHORT_WAIT_MIN * 60:
+                        print("lineup incomplete (%d F, %d D), unchanged for %d min, waiting:" % (nf, nd, (now.timestamp() - inc[1]) // 60), tname, gid); continue
+                    print("short lineup (%d F, %d D) unchanged for %d min: taking it as the real lineup:" % (nf, nd, SHORT_WAIT_MIN), tname, gid)
+                    state.pop("short:" + sk, None)
                 scr = []
                 rnums = None                      # jersey numbers still on the roster (None = unknown)
                 gset = set()                      # roster goalies who are not on the card
