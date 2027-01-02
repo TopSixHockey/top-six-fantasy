@@ -120,6 +120,7 @@ PALETTE_OVERRIDES = {
     "Brown Bears": {"main": (40, 31, 29), "accent": (206, 17, 38)},   # the jersey's grey-black bar, red line
     "Seattle Thunderbirds": {"accent": (0, 122, 64)},                # darker green line (the jersey green; the lifted version looked sage)
     "Bowling Green Falcons": {"accent": (224, 82, 14)},              # deep orange line (the jersey orange)
+    "Maine Black Bears": {"accent": (141, 188, 234)},                # the jersey's light blue line
 }
 
 
