@@ -29,7 +29,8 @@ HANDLE = "OnTheFly1515"
 MODEL = os.environ.get("LINES_MODEL", "claude-sonnet-5-5")
 CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-opus-5-5")
 WINDOW = 60           # minutes before puck drop when reading starts (owner rule Dec 31, 2026: from 1 hour before, every 10 minutes)
-AFTER = 20            # keep reading until this many minutes after puck drop
+AFTER = 120           # keep reading until this many minutes after puck drop: a late lineup still goes on the site
+LATE_POST_MIN = 20    # owner rule (Jan 2, 2027): posted to X only up to this many minutes after puck drop
 STATE = os.path.join(HERE, "wjc_watch_state.json")
 
 TEAMS = {"canada": "wjc_canada", "united states": "wjc_usa", "usa": "wjc_usa", "sweden": "wjc_sweden", "finland": "wjc_finland",
@@ -439,6 +440,8 @@ def main():
                     if cands: st = [min(cands, key=lambda c: abs(c.hour * 60 + c.minute - gm))]
             if st: when += " · " + st[0].strftime("%I:%M %p").lstrip("0") + " ET"
             elif lu.get("game_time"): when += " · " + re.sub(r"\s*(EST|EDT|ET)$", " ET", lu["game_time"].strip())
+            if st and now.replace(tzinfo=None) > st[0] + datetime.timedelta(minutes=LATE_POST_MIN):
+                print("%s: more than %d minutes after puck drop: on the site, not posted to X" % (NAME[key], LATE_POST_MIN)); continue
             captions[key] = "🏒 %s lines vs %s\nWorld Juniors%s\n%s\n\n%s" % (NAME[key], opp, " pre-tournament action" if exh else "", when, TAG[key])
     if not a.apply: done = set(state.get("done", []))   # a dry run never marks a post as handled
     state["done"] = sorted(done)[-400:]

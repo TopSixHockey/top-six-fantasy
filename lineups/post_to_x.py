@@ -40,6 +40,7 @@ QUEUE = os.path.join(ROOT, "lineups", "x_queue.json")
 POSTED = os.path.join(ROOT, "lineups", "x_posted.json")
 API = "https://api.x.com/2"
 MAX_AGE_H = 4          # a queued lineup older than this is dropped instead of posted late
+LATE_POST_MIN = 20     # owner rule (Jan 2, 2027): lines may be posted up to 20 minutes after puck drop, never later (the site always gets them)
 MAX_PER_RUN = 30       # posts per workflow run (the rest wait for the next run, 10 minutes later)
 PAUSE_S = 3            # pause between posts
 MAX_TRIES = 3
@@ -523,6 +524,8 @@ def run_queue():
         age = now - datetime.datetime.fromisoformat(it["queued"])
         if age > datetime.timedelta(hours=MAX_AGE_H):
             print("too old, dropped:", it["team"]); continue
+        if it.get("start") and datetime.datetime.fromisoformat(it["start"]) + datetime.timedelta(minutes=LATE_POST_MIN) < now:
+            print("more than %d minutes after puck drop, not posted (the site has the lines):" % LATE_POST_MIN, it["team"]); continue
         todo.append(it)
     creds = creds_from_env()
     if os.environ.get("X_POSTING", "").lower() != "true" or not creds:

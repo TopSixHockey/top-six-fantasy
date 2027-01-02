@@ -29,7 +29,7 @@ def main(argv):
     mode = argv[0] if argv else "preview"
     caps = json.loads(os.environ.get("CAPTIONS") or "{}")
     if not caps:
-        print("No captions given"); return 1
+        print("No captions given (nothing to post)"); return 0
     creds = X.creds_from_env() if mode == "post" else None
     if mode == "post" and not creds:
         print("The four X secrets are not all set."); return 1

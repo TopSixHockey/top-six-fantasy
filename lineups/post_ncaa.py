@@ -457,8 +457,8 @@ def fix_backups(items, state, tweets, colors, caps, creds, shooter):
         add_time(it)
         if not it.get("zone"):
             continue                       # no puck-drop time yet: try again next run
-        if it.get("start") and datetime.datetime.fromisoformat(it["start"]) <= datetime.datetime.now(datetime.timezone.utc):   # owner rule (Dec 19, 2026): never post lines for a game that has already started
-            print(it["team"], "-> the game has already started; not posting it")
+        if it.get("start") and datetime.datetime.fromisoformat(it["start"]) + datetime.timedelta(minutes=LATE_POST_MIN) <= datetime.datetime.now(datetime.timezone.utc):   # owner rule: lines may be posted up to 20 minutes after puck drop, never later
+            print(it["team"], "-> more than %d minutes after puck drop; not posting it" % LATE_POST_MIN)
             continue
         if not delete_post(rec["tweet"], creds):
             continue
