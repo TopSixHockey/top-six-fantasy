@@ -91,6 +91,27 @@ def claude_read(img, mt, text, model):
 IIHF_URL = "https://game-center-api.iihf.com/game-center/tournaments/781/games/%d/lineups"
 IIHF_GAMES = 40       # game numbers 1..40 cover the whole tournament
 IIHF_DONE = ("finished", "final", "official", "closed", "ended")
+IIHF_ROSTER = "https://game-center-api.iihf.com/game-center/tournaments/781/teams/%s/roster"
+_ROSTERS = {}
+
+
+def iihf_roster(code):
+    """The team's tournament roster from the IIHF ([] when it cannot be read)."""
+    if code not in _ROSTERS:
+        try:
+            body, _ = http(IIHF_ROSTER % code, {"User-Agent": "Mozilla/5.0 (TopSixLinesWatcher)", "Accept": "application/json"}, None, 30)
+            _ROSTERS[code] = json.loads(body).get("players") or []
+        except Exception as e:
+            print("IIHF roster for %s not readable (%s): no scratches" % (code, str(e)[:80])); _ROSTERS[code] = []
+    return _ROSTERS[code]
+
+
+def iihf_scratches(code, players):
+    """Owner rule (Jan 2, 2027): a scratch is anyone on the IIHF roster who is not on the game's lineup."""
+    dressed = {str(int(p["number"])) for p in players if str(p.get("number", "")).isdigit()}
+    out = [[int(p["number"]), (iihf_name(p.get("givenName")) + " " + iihf_name(p.get("familyName"))).strip()]
+           for p in iihf_roster(code) if str(p.get("number", "")).isdigit() and str(int(p["number"])) not in dressed]
+    return sorted(out)
 
 
 def iihf_name(s):
@@ -139,6 +160,9 @@ def iihf_posts(soon, state, want, force):
         if (g.get("status") or "").lower() in IIHF_DONE and not force: continue
         t = pairs.get(frozenset((hk, gk)))
         if not force and t is None and not playoff: continue   # not a game in the window
+        if t is None:   # an older game (read with --force): its date from the schedule, not today's
+            sch = [x for x in GAMES if {CODE.get(x[1]), CODE.get(x[2])} == {hk, gk}]
+            if sch: t = datetime.datetime.strptime(sch[-1][0], "%Y-%m-%d %H:%M").replace(tzinfo=ET)
         if not force and not ({hk, gk} & want): continue
         gd = (t or datetime.datetime.now(ET)).date().isoformat()
         for side, key, opp in (("home", hk, gk), ("guest", gk, hk)):
@@ -146,9 +170,10 @@ def iihf_posts(soon, state, want, force):
             if not pl or (key not in want and not force): continue
             if not force and any(d.startswith("iihf%d%s" % (n, key[4:8])) for d in state.get("done", [])): continue   # already on the site and posted: stop checking this team for this game
             lu = iihf_side(pl)
+            lu["S"] = iihf_scratches(g.get("homeTeamCode") if side == "home" else g.get("guestTeamCode"), pl)
             lu.update({"is_lineup": True, "team": NAME[key], "opponent": NAME[opp], "pre_tournament": False,
                        "game_date": gd, "game_time": None, "uncertain": []})
-            pid = "iihf%d%s%s" % (n, key[4:8], hashlib.md5(json.dumps([lu["F"], lu["D"], lu["G"], lu["caps"]]).encode()).hexdigest()[:8])
+            pid = "iihf%d%s%s" % (n, key[4:8], hashlib.md5(json.dumps([lu["F"], lu["D"], lu["G"], lu["caps"], lu["S"]]).encode()).hexdigest()[:8])
             cache[pid + "|iihf"] = lu
             posts.append({"id": pid, "text": "line combination (IIHF)", "images": ["iihf"]})
     print("IIHF: lines published for %d team(s)" % len(posts))
