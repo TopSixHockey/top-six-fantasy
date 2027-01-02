@@ -117,6 +117,7 @@ PALETTE_OVERRIDES = {
     "Portland Winterhawks": {"accent": (206, 17, 38)},               # red line (as on the jersey stripes)
     "Spokane Chiefs": {"accent": (29, 63, 143)},                     # dark blue line (the jersey blue; the lifted version looked lavender)
     "Kamloops Blazers": {"accent": (226, 92, 18)},                   # darker orange line (the lifted version looked peach)
+    "Brown Bears": {"main": (40, 31, 29), "accent": (206, 17, 38)},   # the jersey's grey-black bar, red line
 }
 
 
