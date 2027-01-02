@@ -1,0 +1,753 @@
+{
+ "updated": "2027-01-02T02:40:58-05:00",
+ "games": [
+  {
+   "id": 6643162,
+   "date": "2027-01-01",
+   "start": 1798840800,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "union-ny",
+     "name": "Union (NY)",
+     "score": 2,
+     "home": true
+    },
+    {
+     "seo": "bentley",
+     "name": "Bentley",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643185,
+   "date": "2027-01-01",
+   "start": 1798840800,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "providence",
+     "name": "Providence",
+     "score": 4,
+     "home": true
+    },
+    {
+     "seo": "st-thomas",
+     "name": "St. Thomas (MN)",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643370,
+   "date": "2027-01-01",
+   "start": 1798844400,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "notre-dame",
+     "name": "Notre Dame",
+     "score": 3,
+     "home": true
+    },
+    {
+     "seo": "stonehill",
+     "name": "Stonehill",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642926,
+   "date": "2027-01-01",
+   "start": 1798848000,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "alas-anchorage",
+     "name": "Alas. Anchorage",
+     "score": 1,
+     "home": true
+    },
+    {
+     "seo": "colorado-college",
+     "name": "Colorado Col.",
+     "score": 2,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643120,
+   "date": "2027-01-01",
+   "start": 1798848000,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "yale",
+     "name": "Yale",
+     "score": 2,
+     "home": true
+    },
+    {
+     "seo": "harvard",
+     "name": "Harvard",
+     "score": 7,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643234,
+   "date": "2027-01-01",
+   "start": 1798848000,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "maine",
+     "name": "Maine",
+     "score": 1,
+     "home": true
+    },
+    {
+     "seo": "miami-oh",
+     "name": "Miami (OH)",
+     "score": 3,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643389,
+   "date": "2027-01-01",
+   "start": 1798848000,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "brown",
+     "name": "Brown",
+     "score": 0,
+     "home": true
+    },
+    {
+     "seo": "dartmouth",
+     "name": "Dartmouth",
+     "score": 3,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643337,
+   "date": "2027-01-01",
+   "start": 1798848420,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "bowling-green",
+     "name": "Bowling Green",
+     "score": 1,
+     "home": true
+    },
+    {
+     "seo": "denver",
+     "name": "Denver",
+     "score": 3,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643580,
+   "date": "2027-01-01",
+   "start": 1798851600,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "st-cloud-state",
+     "name": "St. Cloud St.",
+     "score": 3,
+     "home": true
+    },
+    {
+     "seo": "alas-fairbanks",
+     "name": "Alas. Fairbanks",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643214,
+   "date": "2027-01-01",
+   "start": 1798852020,
+   "state": "F",
+   "period": "FINAL",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "north-dakota",
+     "name": "North Dakota",
+     "score": 4,
+     "home": true
+    },
+    {
+     "seo": "clarkson",
+     "name": "Clarkson",
+     "score": 0,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642823,
+   "date": "2027-01-02",
+   "start": 1798916400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "minnesota-duluth",
+     "name": "Minn. Duluth",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "manitoba-can",
+     "name": "Manitoba (CAN)",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6666288,
+   "date": "2027-01-02",
+   "start": 1798920000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "minnesota",
+     "name": "Minnesota",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "bemidji-state",
+     "name": "Bemidji St.",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642956,
+   "date": "2027-01-02",
+   "start": 1798923600,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "princeton",
+     "name": "Princeton",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "umass-lowell",
+     "name": "UMass Lowell",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643371,
+   "date": "2027-01-02",
+   "start": 1798923600,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "notre-dame",
+     "name": "Notre Dame",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "stonehill",
+     "name": "Stonehill",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643452,
+   "date": "2027-01-02",
+   "start": 1798923600,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "rensselaer",
+     "name": "Rensselaer",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "vermont",
+     "name": "Vermont",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642727,
+   "date": "2027-01-02",
+   "start": 1798927200,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "omaha",
+     "name": "Omaha",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "cornell",
+     "name": "Cornell",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642893,
+   "date": "2027-01-02",
+   "start": 1798927200,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "canisius",
+     "name": "Canisius",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "sacred-heart",
+     "name": "Sacred Heart",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643186,
+   "date": "2027-01-02",
+   "start": 1798927200,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "providence",
+     "name": "Providence",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "st-thomas",
+     "name": "St. Thomas (MN)",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643338,
+   "date": "2027-01-02",
+   "start": 1798931220,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "bowling-green",
+     "name": "Bowling Green",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "denver",
+     "name": "Denver",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643121,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "brown",
+     "name": "Brown",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "harvard",
+     "name": "Harvard",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643163,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "union-ny",
+     "name": "Union (NY)",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "bentley",
+     "name": "Bentley",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643235,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "maine",
+     "name": "Maine",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "miami-oh",
+     "name": "Miami (OH)",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643352,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "robert-morris",
+     "name": "Robert Morris",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "st-lawrence",
+     "name": "St. Lawrence",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643536,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "yale",
+     "name": "Yale",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "dartmouth",
+     "name": "Dartmouth",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643581,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "st-cloud-state",
+     "name": "St. Cloud St.",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "alas-fairbanks",
+     "name": "Alas. Fairbanks",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643630,
+   "date": "2027-01-02",
+   "start": 1798934400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "niagara",
+     "name": "Niagara",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "penn-st",
+     "name": "Penn St.",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643255,
+   "date": "2027-01-02",
+   "start": 1798934700,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "new-hampshire",
+     "name": "New Hampshire",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "rochester-inst",
+     "name": "RIT",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643298,
+   "date": "2027-01-02",
+   "start": 1798934700,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "air-force",
+     "name": "Air Force",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "lake-superior-state",
+     "name": "Lake Superior St.",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643215,
+   "date": "2027-01-02",
+   "start": 1798934820,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "north-dakota",
+     "name": "North Dakota",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "clarkson",
+     "name": "Clarkson",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643103,
+   "date": "2027-01-02",
+   "start": 1798938000,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "long-island",
+     "name": "LIU",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "northeastern",
+     "name": "Northeastern",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642728,
+   "date": "2027-01-03",
+   "start": 1799006400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "omaha",
+     "name": "Omaha",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "cornell",
+     "name": "Cornell",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6642894,
+   "date": "2027-01-03",
+   "start": 1799006400,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "canisius",
+     "name": "Canisius",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "sacred-heart",
+     "name": "Sacred Heart",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643353,
+   "date": "2027-01-03",
+   "start": 1799020800,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "robert-morris",
+     "name": "Robert Morris",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "st-lawrence",
+     "name": "St. Lawrence",
+     "score": null,
+     "home": false
+    }
+   ]
+  },
+  {
+   "id": 6643299,
+   "date": "2027-01-03",
+   "start": 1799021100,
+   "state": "P",
+   "period": "",
+   "clock": "",
+   "teams": [
+    {
+     "seo": "air-force",
+     "name": "Air Force",
+     "score": null,
+     "home": true
+    },
+    {
+     "seo": "lake-superior-state",
+     "name": "Lake Superior St.",
+     "score": null,
+     "home": false
+    }
+   ]
+  }
+ ]
+}
