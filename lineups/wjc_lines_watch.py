@@ -73,7 +73,9 @@ Copy numbers and names exactly as shown, with accents (first name above the last
 
 
 def nz(s):
-    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFD", (s or "").replace("ø", "o").replace("Ø", "O")).encode("ascii", "ignore").decode().lower())
+    # the IIHF writes Norwegian/Danish letters out: å -> aa, æ -> ae (Gagnås = GAGNAAS)
+    s = (s or "").replace("ø", "o").replace("Ø", "O").replace("å", "aa").replace("Å", "Aa").replace("æ", "ae").replace("Æ", "Ae")
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower())
 
 
 def claude_read(img, mt, text, model):
